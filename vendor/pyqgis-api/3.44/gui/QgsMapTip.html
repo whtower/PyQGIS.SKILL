@@ -1,0 +1,319 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsMapTip</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestgui/QgsMapTip.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsMapTool" href="QgsMapTool.html" />
+    <link rel="prev" title="Class: QgsMapOverviewCanvas" href="QgsMapOverviewCanvas.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../core/index.html">core</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">gui</a></li>
+      <li class="breadcrumb-item active">Class: QgsMapTip</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsMapTip">
+<span id="class-qgsmaptip"></span><h1>Class: QgsMapTip<a class="headerlink" href="#module-QgsMapTip" title="Link to this heading">¶</a></h1>
+<p>Displays a tool tip on a map canvas when the mouse is hovered over a
+feature.</p>
+<p>Since QGIS 2.16 a maptip can show full html. <a class="reference internal" href="#module-QgsMapTip" title="QgsMapTip"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapTip</span></code></a> is a
+<code class="xref py py-class docutils literal notranslate"><span class="pre">QgsWebView</span></code>, so you can load full HTML/JS/CSS in it.</p>
+<p>The code found in the map tips tab is inserted in a inline-block div so
+the frame can be resized based on the content size.</p>
+<p>If no element in the html has a width attribute, the frame will squeeze
+down to the widest word. To avoid this you can wrap your HTML in a div
+style=”width:300px” or similar.</p>
+<p>JS can be included using the script tag as usual, while CSS files must
+be linked using link rel=”stylesheet” href=”URL.css” the html specs
+discourages link rel=”stylesheet” in the body, but all browsers allow
+it. see <a class="reference external" href="https://jakearchibald.com/2016/link-in-body">https://jakearchibald.com/2016/link-in-body</a></p>
+<p><a class="reference external" href="QgsMapTip-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-416d51a5ea228b788094ee5375ad7796b1b467ff.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.gui.QgsMapTip</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qwidget.html">QWidget</a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qpaintdevice.html">QPaintDevice</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapTip.__init__" title="qgis.gui.QgsMapTip.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapTip.clear" title="qgis.gui.QgsMapTip.clear"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clear</span></code></a></p></td>
+<td><p>Clear the current maptip if it exists</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapTip.showMapTip" title="qgis.gui.QgsMapTip.showMapTip"><code class="xref py py-obj docutils literal notranslate"><span class="pre">showMapTip</span></code></a></p></td>
+<td><p>Show a maptip at a given point on the map canvas</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapTip.rasterMapTipPreviewText" title="qgis.gui.QgsMapTip.rasterMapTipPreviewText"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rasterMapTipPreviewText</span></code></a></p></td>
+<td><p>Returns the html that would be displayed in a maptip for a given layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapTip.vectorMapTipPreviewText" title="qgis.gui.QgsMapTip.vectorMapTipPreviewText"><code class="xref py py-obj docutils literal notranslate"><span class="pre">vectorMapTipPreviewText</span></code></a></p></td>
+<td><p>Returns the html that would be displayed in a maptip for a given layer.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapTip">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.gui.</span></span><span class="sig-name descname"><span class="pre">QgsMapTip</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaptip.h#L51"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapTip" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QWidget</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapTip.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#qgis.gui.QgsMapTip.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Default constructor</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapTip.clear">
+<span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mpMapCanvas</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><span class="pre">QgsMapCanvas</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">msDelay</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaptip.h#L77"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapTip.clear" title="Link to this definition">¶</a></dt>
+<dd><p>Clear the current maptip if it exists</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mpMapCanvas</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><em>QgsMapCanvas</em></a><em>] </em><em>= None</em>) – the canvas from which the tip should be cleared.</p></li>
+<li><p><strong>msDelay</strong> (<em>int = 0</em>) – optional time in ms to defer clearing the maptip (since
+QGIS 3.26)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapTip.rasterMapTipPreviewText">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rasterMapTipPreviewText</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapCanvas</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><span class="pre">QgsMapCanvas</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapTemplate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaptip.h#L91"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapTip.rasterMapTipPreviewText" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the html that would be displayed in a maptip for a given layer.
+The center pixel of the raster is used to evaluate the expressions.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.32.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><em>QgsMapLayer</em></a><em>]</em>)</p></li>
+<li><p><strong>mapCanvas</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><em>QgsMapCanvas</em></a><em>]</em>)</p></li>
+<li><p><strong>mapTemplate</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapTip.showMapTip">
+<span class="sig-name descname"><span class="pre">showMapTip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thepLayer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapPosition</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">pixelPosition</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPoint</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mpMapCanvas</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><span class="pre">QgsMapCanvas</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaptip.h#L70"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapTip.showMapTip" title="Link to this definition">¶</a></dt>
+<dd><p>Show a maptip at a given point on the map canvas</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>thepLayer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><em>QgsMapLayer</em></a><em>]</em>) – a qgis vector map layer pointer that will be used to
+provide the attribute data for the map tip.</p></li>
+<li><p><strong>mapPosition</strong> (<a class="reference internal" href="../core/QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><em>QgsPointXY</em></a>) – a reference to the position of the cursor in map
+coordinatess.</p></li>
+<li><p><strong>pixelPosition</strong> (<em>QPoint</em>) – a reference to the position of the cursor in pixel
+coordinates.</p></li>
+<li><p><strong>mpMapCanvas</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><em>QgsMapCanvas</em></a><em>]</em>) – a map canvas on which the tip is drawn</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapTip.vectorMapTipPreviewText">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">vectorMapTipPreviewText</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapCanvas</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><span class="pre">QgsMapCanvas</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapTemplate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">displayExpression</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaptip.h#L84"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapTip.vectorMapTipPreviewText" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the html that would be displayed in a maptip for a given layer.
+If the layer has features, the first feature is used to evaluate the
+expressions.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.32.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><em>QgsMapLayer</em></a><em>]</em>)</p></li>
+<li><p><strong>mapCanvas</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><em>QgsMapCanvas</em></a><em>]</em>)</p></li>
+<li><p><strong>mapTemplate</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>displayExpression</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

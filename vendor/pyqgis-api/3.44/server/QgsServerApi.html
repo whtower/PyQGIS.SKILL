@@ -1,0 +1,381 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsServerApi</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestserver/QgsServerApi.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsServerApiBadRequestException" href="QgsServerApiBadRequestException.html" />
+    <link rel="prev" title="Class: QgsServer" href="QgsServer.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../core/index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">server</a></li>
+      <li class="breadcrumb-item active">Class: QgsServerApi</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsServerApi">
+<span id="class-qgsserverapi"></span><h1>Class: QgsServerApi<a class="headerlink" href="#module-QgsServerApi" title="Link to this heading">¶</a></h1>
+<p>Server generic API endpoint abstract base class.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="QgsServerOgcApi.html#module-QgsServerOgcApi" title="QgsServerOgcApi"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsServerOgcApi</span></code></a> for an OGC API (aka WFS3) implementation.</p>
+</div>
+<p>An API must have a name and a (possibly empty) version and define a
+(possibly empty) root path (e.g. “/wfs3”).</p>
+<p>The server routing logic will check incoming request URLs by passing
+them to the API’s accept(url) method, the default implementation
+performs a simple check for the presence of the API’s root path string
+in the URL. This simple logic implies that APIs must be registered in
+reverse order from the most specific to the most generic: given two APIs
+with root paths ‘/wfs’ and ‘/wfs3’, ‘/wfs3’ must be registered first or
+it will be shadowed by ‘/wfs’. APIs developers are encouraged to
+implement a more robust accept(url) logic by making sure that their APIs
+accept only URLs they can actually handle, if they do, the APIs
+registration order becomes irrelevant.</p>
+<p>After the API has been registered to the server API registry:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">API</span><span class="p">(</span><span class="n">QgsServerApi</span><span class="p">):</span>
+
+  <span class="k">def</span> <span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s2">&quot;Test API&quot;</span>
+
+  <span class="k">def</span> <span class="nf">rootPath</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s2">&quot;/testapi&quot;</span>
+
+  <span class="k">def</span> <span class="nf">executeRequest</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request_context</span><span class="p">):</span>
+    <span class="n">request_context</span><span class="o">.</span><span class="n">response</span><span class="p">()</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;</span><span class="se">\&quot;</span><span class="s2">Test API</span><span class="se">\&quot;</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="n">server</span> <span class="o">=</span> <span class="n">QgsServer</span><span class="p">()</span>
+<span class="n">api</span> <span class="o">=</span> <span class="n">API</span><span class="p">(</span><span class="n">server</span><span class="o">.</span><span class="n">serverInterface</span><span class="p">())</span>
+<span class="n">server</span><span class="o">.</span><span class="n">serverInterface</span><span class="p">()</span><span class="o">.</span><span class="n">serviceRegistry</span><span class="p">()</span><span class="o">.</span><span class="n">registerApi</span><span class="p">(</span><span class="n">api</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>the incoming calls with an URL path starting with the API root path will
+be routed to the first matching API and <a class="reference internal" href="#qgis.server.QgsServerApi.executeRequest" title="qgis.server.QgsServerApi.executeRequest"><code class="xref py py-func docutils literal notranslate"><span class="pre">executeRequest()</span></code></a>
+method of the API will be invoked.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="#qgis.server.QgsServerApi.executeRequest" title="qgis.server.QgsServerApi.executeRequest"><code class="xref py py-func docutils literal notranslate"><span class="pre">executeRequest()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsServerApi-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-e13aec5bc407a2ab3f22dbada8f6920084b59839.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.server.QgsServerApi</p></object></div>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsServerOgcApi.html#qgis.server.QgsServerOgcApi" title="qgis.server.QgsServerOgcApi"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsServerOgcApi</span></code></a></p></td>
+<td><p>QGIS Server OGC API endpoint. <a class="reference internal" href="QgsServerOgcApi.html#module-QgsServerOgcApi" title="QgsServerOgcApi"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsServerOgcApi</span></code></a> provides the foundation for the new generation of REST-API based OGC services (e.g. WFS3).</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.server.QgsServerApi.__init__" title="qgis.server.QgsServerApi.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.server.QgsServerApi.executeRequest" title="qgis.server.QgsServerApi.executeRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">executeRequest</span></code></a></p></td>
+<td><p>Executes a request by passing the given <cite>context</cite> to the API handlers.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.server.QgsServerApi.description" title="qgis.server.QgsServerApi.description"><code class="xref py py-obj docutils literal notranslate"><span class="pre">description</span></code></a></p></td>
+<td><p>Returns the API description</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.server.QgsServerApi.name" title="qgis.server.QgsServerApi.name"><code class="xref py py-obj docutils literal notranslate"><span class="pre">name</span></code></a></p></td>
+<td><p>Returns the API name</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.server.QgsServerApi.rootPath" title="qgis.server.QgsServerApi.rootPath"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rootPath</span></code></a></p></td>
+<td><p>Returns the root path for the API</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.server.QgsServerApi.serverIface" title="qgis.server.QgsServerApi.serverIface"><code class="xref py py-obj docutils literal notranslate"><span class="pre">serverIface</span></code></a></p></td>
+<td><p>Returns the server interface</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.server.QgsServerApi.version" title="qgis.server.QgsServerApi.version"><code class="xref py py-obj docutils literal notranslate"><span class="pre">version</span></code></a></p></td>
+<td><p>Returns the version of the service</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsServerApi. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.server.QgsServerApi.accept" title="qgis.server.QgsServerApi.accept"><code class="xref py py-obj docutils literal notranslate"><span class="pre">accept</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the given <cite>url</cite> is handled by the API, default implementation checks for the presence of rootPath inside the <cite>url</cite> path.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.server.QgsServerApi">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.server.</span></span><span class="sig-name descname"><span class="pre">QgsServerApi</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/server/qgsserverapi.h#L79"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.server.QgsServerApi" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.server.QgsServerApi.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">serverIface</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsServerInterface.html#qgis.server.QgsServerInterface" title="qgis.server.QgsServerInterface"><span class="pre">QgsServerInterface</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.server.QgsServerApi.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a QgsServerApi object</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>serverIface</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsServerInterface.html#qgis.server.QgsServerInterface" title="qgis.server.QgsServerInterface"><em>QgsServerInterface</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.server.QgsServerApi" title="qgis.server.QgsServerApi"><span class="pre">QgsServerApi</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>a0</strong> (<a class="reference internal" href="#qgis.server.QgsServerApi" title="qgis.server.QgsServerApi"><em>QgsServerApi</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.server.QgsServerApi.accept">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">accept</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QUrl</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/server/qgsserverapi.h#L113"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.server.QgsServerApi.accept" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the given <code class="docutils literal notranslate"><span class="pre">url</span></code> is handled by the API, default
+implementation checks for the presence of rootPath inside the <code class="docutils literal notranslate"><span class="pre">url</span></code>
+path.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>url</strong> (<em>QUrl</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.server.QgsServerApi.description">
+<span class="sig-name descname"><span class="pre">description</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/server/qgsserverapi.h#L97"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.server.QgsServerApi.description" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the API description</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.server.QgsServerApi.executeRequest">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">executeRequest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsServerApiContext.html#qgis.server.QgsServerApiContext" title="qgis.server.QgsServerApiContext"><span class="pre">QgsServerApiContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/server/qgsserverapi.h#L118"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.server.QgsServerApi.executeRequest" title="Link to this definition">¶</a></dt>
+<dd><p>Executes a request by passing the given <code class="docutils literal notranslate"><span class="pre">context</span></code> to the API handlers.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsServerApiContext.html#qgis.server.QgsServerApiContext" title="qgis.server.QgsServerApiContext"><em>QgsServerApiContext</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.server.QgsServerApi.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/server/qgsserverapi.h#L92"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.server.QgsServerApi.name" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the API name</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.server.QgsServerApi.rootPath">
+<span class="sig-name descname"><span class="pre">rootPath</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/server/qgsserverapi.h#L108"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.server.QgsServerApi.rootPath" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the root path for the API</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.server.QgsServerApi.serverIface">
+<span class="sig-name descname"><span class="pre">serverIface</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsServerInterface.html#qgis.server.QgsServerInterface" title="qgis.server.QgsServerInterface"><span class="pre">QgsServerInterface</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/server/qgsserverapi.h#L123"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.server.QgsServerApi.serverIface" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the server interface</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsServerInterface.html#qgis.server.QgsServerInterface" title="qgis.server.QgsServerInterface">QgsServerInterface</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.server.QgsServerApi.version">
+<span class="sig-name descname"><span class="pre">version</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/server/qgsserverapi.h#L103"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.server.QgsServerApi.version" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the version of the service</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>the default implementation returns an empty string</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

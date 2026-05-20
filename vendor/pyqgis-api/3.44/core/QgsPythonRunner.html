@@ -1,0 +1,405 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsPythonRunner</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsPythonRunner.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsQtLocationConnection" href="QgsQtLocationConnection.html" />
+    <link rel="prev" title="Class: QgsProxyProgressTask" href="QgsProxyProgressTask.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsPythonRunner</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsPythonRunner">
+<span id="class-qgspythonrunner"></span><h1>Class: QgsPythonRunner<a class="headerlink" href="#module-QgsPythonRunner" title="Link to this heading">¶</a></h1>
+<p>Utility class for running Python commands from various parts of QGIS.</p>
+<p>There is no direct Python support in the core library, so it is expected
+that application with Python support creates a subclass that implements
+pure virtual function(s) during the initialization. The static methods
+will then work as expected.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="#qgis.core.QgsPythonRunner.evalCommand" title="qgis.core.QgsPythonRunner.evalCommand"><code class="xref py py-func docutils literal notranslate"><span class="pre">evalCommand()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsPythonRunner.runCommand" title="qgis.core.QgsPythonRunner.runCommand"><code class="xref py py-func docutils literal notranslate"><span class="pre">runCommand()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsPythonRunner.runFileCommand" title="qgis.core.QgsPythonRunner.runFileCommand"><code class="xref py py-func docutils literal notranslate"><span class="pre">runFileCommand()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsPythonRunner.setArgvCommand" title="qgis.core.QgsPythonRunner.setArgvCommand"><code class="xref py py-func docutils literal notranslate"><span class="pre">setArgvCommand()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsPythonRunner-all-members.html">List of all members, including inherited members</a></p>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPythonRunner.__init__" title="qgis.core.QgsPythonRunner.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPythonRunner.evalCommand" title="qgis.core.QgsPythonRunner.evalCommand"><code class="xref py py-obj docutils literal notranslate"><span class="pre">evalCommand</span></code></a></p></td>
+<td><p>Evaluates the given expression, producing a result.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPythonRunner.runCommand" title="qgis.core.QgsPythonRunner.runCommand"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runCommand</span></code></a></p></td>
+<td><p>Runs the given statement.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPythonRunner.runFileCommand" title="qgis.core.QgsPythonRunner.runFileCommand"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runFileCommand</span></code></a></p></td>
+<td><p>Runs the code from the given file.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPythonRunner.setArgvCommand" title="qgis.core.QgsPythonRunner.setArgvCommand"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setArgvCommand</span></code></a></p></td>
+<td><p>Sets sys.argv to the given arguments.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPythonRunner.eval" title="qgis.core.QgsPythonRunner.eval"><code class="xref py py-obj docutils literal notranslate"><span class="pre">eval</span></code></a></p></td>
+<td><p>Eval a Python statement</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPythonRunner.isValid" title="qgis.core.QgsPythonRunner.isValid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isValid</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the runner has an instance (and thus is able to run commands)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPythonRunner.run" title="qgis.core.QgsPythonRunner.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run</span></code></a></p></td>
+<td><p>Execute a Python statement</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPythonRunner.runFile" title="qgis.core.QgsPythonRunner.runFile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runFile</span></code></a></p></td>
+<td><p>Execute a Python <cite>filename</cite>, showing an error message if one occurred.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPythonRunner.setArgv" title="qgis.core.QgsPythonRunner.setArgv"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setArgv</span></code></a></p></td>
+<td><p>Set sys.argv</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPythonRunner.setInstance" title="qgis.core.QgsPythonRunner.setInstance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setInstance</span></code></a></p></td>
+<td><p>Assign an instance of Python runner so that <code class="xref py py-func docutils literal notranslate"><span class="pre">run()</span></code> can be used.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsPythonRunner">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsPythonRunner</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspythonrunner.h#L32"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPythonRunner" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPythonRunner.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsPythonRunner.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Protected constructor: can be instantiated only from children</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsPythonRunner" title="qgis.core.QgsPythonRunner"><span class="pre">QgsPythonRunner</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>a0</strong> (<a class="reference internal" href="#qgis.core.QgsPythonRunner" title="qgis.core.QgsPythonRunner"><em>QgsPythonRunner</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPythonRunner.eval">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspythonrunner.h#L52"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPythonRunner.eval" title="Link to this definition">¶</a></dt>
+<dd><p>Eval a Python statement</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>command</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, str)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPythonRunner.evalCommand">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">evalCommand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">result</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspythonrunner.h#L76"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPythonRunner.evalCommand" title="Link to this definition">¶</a></dt>
+<dd><p>Evaluates the given expression, producing a result.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>command</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>result</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPythonRunner.isValid">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">isValid</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspythonrunner.h#L40"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPythonRunner.isValid" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the runner has an instance (and thus is able to run
+commands)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPythonRunner.run">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">messageOnError</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspythonrunner.h#L43"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPythonRunner.run" title="Link to this definition">¶</a></dt>
+<dd><p>Execute a Python statement</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>command</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>messageOnError</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPythonRunner.runCommand">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">runCommand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">messageOnError</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspythonrunner.h#L70"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPythonRunner.runCommand" title="Link to this definition">¶</a></dt>
+<dd><p>Runs the given statement.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>command</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>messageOnError</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPythonRunner.runFile">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">runFile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">messageOnError</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspythonrunner.h#L49"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPythonRunner.runFile" title="Link to this definition">¶</a></dt>
+<dd><p>Execute a Python <code class="docutils literal notranslate"><span class="pre">filename</span></code>, showing an error message if one occurred.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>true if no error occurred</p>
+</dd>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>filename</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>messageOnError</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPythonRunner.runFileCommand">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">runFileCommand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">messageOnError</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspythonrunner.h#L73"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPythonRunner.runFileCommand" title="Link to this definition">¶</a></dt>
+<dd><p>Runs the code from the given file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>filename</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>messageOnError</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPythonRunner.setArgv">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setArgv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">arguments</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">messageOnError</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspythonrunner.h#L55"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPythonRunner.setArgv" title="Link to this definition">¶</a></dt>
+<dd><p>Set sys.argv</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>arguments</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em>)</p></li>
+<li><p><strong>messageOnError</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPythonRunner.setArgvCommand">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setArgvCommand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arguments</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">messageOnError</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspythonrunner.h#L79"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPythonRunner.setArgvCommand" title="Link to this definition">¶</a></dt>
+<dd><p>Sets sys.argv to the given arguments.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>arguments</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em>)</p></li>
+<li><p><strong>messageOnError</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPythonRunner.setInstance">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setInstance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">runner</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsPythonRunner" title="qgis.core.QgsPythonRunner"><span class="pre">QgsPythonRunner</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspythonrunner.h#L62"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPythonRunner.setInstance" title="Link to this definition">¶</a></dt>
+<dd><p>Assign an instance of Python runner so that
+<a class="reference internal" href="#qgis.core.QgsPythonRunner.run" title="qgis.core.QgsPythonRunner.run"><code class="xref py py-func docutils literal notranslate"><span class="pre">run()</span></code></a> can be used. This method should be
+called during app initialization. Takes ownership of the object, deletes
+previous instance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>runner</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="#qgis.core.QgsPythonRunner" title="qgis.core.QgsPythonRunner"><em>QgsPythonRunner</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,866 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsMapLayerElevationProperties</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsMapLayerElevationProperties.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsMapLayerFactory" href="QgsMapLayerFactory.html" />
+    <link rel="prev" title="Class: QgsMapLayerDependency" href="QgsMapLayerDependency.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsMapLayerElevationProperties</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsMapLayerElevationProperties">
+<span id="class-qgsmaplayerelevationproperties"></span><h1>Class: QgsMapLayerElevationProperties<a class="headerlink" href="#module-QgsMapLayerElevationProperties" title="Link to this heading">¶</a></h1>
+<p>Base class for storage of map layer elevation properties.</p>
+<p><a class="reference internal" href="#module-QgsMapLayerElevationProperties" title="QgsMapLayerElevationProperties"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapLayerElevationProperties</span></code></a> exposes user-configurable
+settings for controlling how an individual <a class="reference internal" href="QgsMapLayer.html#module-QgsMapLayer" title="QgsMapLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapLayer</span></code></a>
+behaves with relation to z values or elevations.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.</span></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.clone" title="qgis.core.QgsMapLayerElevationProperties.clone"><code class="xref py py-func docutils literal notranslate"><span class="pre">clone()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.readXml" title="qgis.core.QgsMapLayerElevationProperties.readXml"><code class="xref py py-func docutils literal notranslate"><span class="pre">readXml()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.writeXml" title="qgis.core.QgsMapLayerElevationProperties.writeXml"><code class="xref py py-func docutils literal notranslate"><span class="pre">writeXml()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsMapLayerElevationProperties-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-0dd7a9887c8d57d60198246f29c53278060cef5c.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsMapLayerElevationProperties</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsMeshLayerElevationProperties.html#qgis.core.QgsMeshLayerElevationProperties" title="qgis.core.QgsMeshLayerElevationProperties"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMeshLayerElevationProperties</span></code></a></p></td>
+<td><p>Mesh layer specific subclass of <a class="reference internal" href="#module-QgsMapLayerElevationProperties" title="QgsMapLayerElevationProperties"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapLayerElevationProperties</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsPointCloudLayerElevationProperties.html#qgis.core.QgsPointCloudLayerElevationProperties" title="qgis.core.QgsPointCloudLayerElevationProperties"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointCloudLayerElevationProperties</span></code></a></p></td>
+<td><p>Point cloud layer specific subclass of <a class="reference internal" href="#module-QgsMapLayerElevationProperties" title="QgsMapLayerElevationProperties"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapLayerElevationProperties</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsRasterLayerElevationProperties.html#qgis.core.QgsRasterLayerElevationProperties" title="qgis.core.QgsRasterLayerElevationProperties"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRasterLayerElevationProperties</span></code></a></p></td>
+<td><p>Raster layer specific subclass of <a class="reference internal" href="#module-QgsMapLayerElevationProperties" title="QgsMapLayerElevationProperties"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapLayerElevationProperties</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsTiledSceneLayerElevationProperties.html#qgis.core.QgsTiledSceneLayerElevationProperties" title="qgis.core.QgsTiledSceneLayerElevationProperties"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTiledSceneLayerElevationProperties</span></code></a></p></td>
+<td><p>Tiled scene layer specific subclass of <a class="reference internal" href="#module-QgsMapLayerElevationProperties" title="QgsMapLayerElevationProperties"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapLayerElevationProperties</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsVectorLayerElevationProperties.html#qgis.core.QgsVectorLayerElevationProperties" title="qgis.core.QgsVectorLayerElevationProperties"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorLayerElevationProperties</span></code></a></p></td>
+<td><p>Vector layer specific subclass of <a class="reference internal" href="#module-QgsMapLayerElevationProperties" title="QgsMapLayerElevationProperties"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapLayerElevationProperties</span></code></a>.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.__init__" title="qgis.core.QgsMapLayerElevationProperties.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.Flag" title="qgis.core.QgsMapLayerElevationProperties.Flag"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Flag</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.Flags" title="qgis.core.QgsMapLayerElevationProperties.Flags"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Flags</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Enums</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.Property" title="qgis.core.QgsMapLayerElevationProperties.Property"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Property</span></code></a></p></td>
+<td><p>Data definable properties.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.clone" title="qgis.core.QgsMapLayerElevationProperties.clone"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clone</span></code></a></p></td>
+<td><p>Creates a clone of the properties.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.readXml" title="qgis.core.QgsMapLayerElevationProperties.readXml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">readXml</span></code></a></p></td>
+<td><p>Reads the elevation properties from a DOM <cite>element</cite> previously written by <code class="xref py py-func docutils literal notranslate"><span class="pre">writeXml()</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.writeXml" title="qgis.core.QgsMapLayerElevationProperties.writeXml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">writeXml</span></code></a></p></td>
+<td><p>Writes the properties to a DOM <cite>element</cite>, to be used later with <code class="xref py py-func docutils literal notranslate"><span class="pre">readXml()</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.copyCommonProperties" title="qgis.core.QgsMapLayerElevationProperties.copyCommonProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">copyCommonProperties</span></code></a></p></td>
+<td><p>Copies common properties from another object.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.dataDefinedProperties" title="qgis.core.QgsMapLayerElevationProperties.dataDefinedProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dataDefinedProperties</span></code></a></p></td>
+<td><p>Returns a reference to the object's property collection, used for data defined overrides.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.readCommonProperties" title="qgis.core.QgsMapLayerElevationProperties.readCommonProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">readCommonProperties</span></code></a></p></td>
+<td><p>Reads common class properties from a DOM <cite>element</cite> previously written by <code class="xref py py-func docutils literal notranslate"><span class="pre">writeXml()</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.setDataDefinedProperties" title="qgis.core.QgsMapLayerElevationProperties.setDataDefinedProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setDataDefinedProperties</span></code></a></p></td>
+<td><p>Sets the object's property <cite>collection</cite>, used for data defined overrides.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.setZOffset" title="qgis.core.QgsMapLayerElevationProperties.setZOffset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setZOffset</span></code></a></p></td>
+<td><p>Sets the z <cite>offset</cite>, which is a fixed offset amount which will be added to z values from the layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.setZScale" title="qgis.core.QgsMapLayerElevationProperties.setZScale"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setZScale</span></code></a></p></td>
+<td><p>Sets the z <cite>scale</cite>, which is a scaling factor which will be applied to z values from the layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.writeCommonProperties" title="qgis.core.QgsMapLayerElevationProperties.writeCommonProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">writeCommonProperties</span></code></a></p></td>
+<td><p>Writes common class properties to a DOM <cite>element</cite>, to be used later with <code class="xref py py-func docutils literal notranslate"><span class="pre">readXml()</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.zOffset" title="qgis.core.QgsMapLayerElevationProperties.zOffset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">zOffset</span></code></a></p></td>
+<td><p>Returns the z offset, which is a fixed offset amount which should be added to z values from the layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.zScale" title="qgis.core.QgsMapLayerElevationProperties.zScale"><code class="xref py py-obj docutils literal notranslate"><span class="pre">zScale</span></code></a></p></td>
+<td><p>Returns the z scale, which is a scaling factor which should be applied to z values from the layer.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsMapLayerElevationProperties. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.calculateZRange" title="qgis.core.QgsMapLayerElevationProperties.calculateZRange"><code class="xref py py-obj docutils literal notranslate"><span class="pre">calculateZRange</span></code></a></p></td>
+<td><p>Attempts to calculate the overall elevation or z range for the specified <cite>layer</cite>, using the settings defined by this elevation properties object.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.flags" title="qgis.core.QgsMapLayerElevationProperties.flags"><code class="xref py py-obj docutils literal notranslate"><span class="pre">flags</span></code></a></p></td>
+<td><p>Returns flags associated to the elevation properties.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.hasElevation" title="qgis.core.QgsMapLayerElevationProperties.hasElevation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hasElevation</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the layer has an elevation or z component.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.htmlSummary" title="qgis.core.QgsMapLayerElevationProperties.htmlSummary"><code class="xref py py-obj docutils literal notranslate"><span class="pre">htmlSummary</span></code></a></p></td>
+<td><p>Returns a HTML formatted summary of the properties.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.isVisibleInZRange" title="qgis.core.QgsMapLayerElevationProperties.isVisibleInZRange"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isVisibleInZRange</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the layer should be visible and rendered for the specified z <cite>range</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.setDefaultsFromLayer" title="qgis.core.QgsMapLayerElevationProperties.setDefaultsFromLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setDefaultsFromLayer</span></code></a></p></td>
+<td><p>Sets default properties based on sensible choices for the given map <cite>layer</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.showByDefaultInElevationProfilePlots" title="qgis.core.QgsMapLayerElevationProperties.showByDefaultInElevationProfilePlots"><code class="xref py py-obj docutils literal notranslate"><span class="pre">showByDefaultInElevationProfilePlots</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the layer should be visible by default in newly created elevation profile plots.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.significantZValues" title="qgis.core.QgsMapLayerElevationProperties.significantZValues"><code class="xref py py-obj docutils literal notranslate"><span class="pre">significantZValues</span></code></a></p></td>
+<td><p>Returns a list of significant elevation/z-values for the specified <cite>layer</cite>, using the settings defined by this elevation properties object.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.propertyDefinitions" title="qgis.core.QgsMapLayerElevationProperties.propertyDefinitions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">propertyDefinitions</span></code></a></p></td>
+<td><p>Returns the definitions for data defined properties available for use in elevation properties.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.changed" title="qgis.core.QgsMapLayerElevationProperties.changed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">changed</span></code></a></p></td>
+<td><p>Emitted when any of the elevation properties have changed.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.profileGenerationPropertyChanged" title="qgis.core.QgsMapLayerElevationProperties.profileGenerationPropertyChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">profileGenerationPropertyChanged</span></code></a></p></td>
+<td><p>Emitted when any of the elevation properties which relate solely to generation of elevation profiles have changed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.profileRenderingPropertyChanged" title="qgis.core.QgsMapLayerElevationProperties.profileRenderingPropertyChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">profileRenderingPropertyChanged</span></code></a></p></td>
+<td><p>Emitted when any of the elevation properties which relate solely to presentation of elevation results have changed.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.zOffsetChanged" title="qgis.core.QgsMapLayerElevationProperties.zOffsetChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">zOffsetChanged</span></code></a></p></td>
+<td><p>Emitted when the z offset changes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.zScaleChanged" title="qgis.core.QgsMapLayerElevationProperties.zScaleChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">zScaleChanged</span></code></a></p></td>
+<td><p>Emitted when the z scale changes.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.FlagDontInvalidateCachedRendersWhenRangeChanges" title="qgis.core.QgsMapLayerElevationProperties.FlagDontInvalidateCachedRendersWhenRangeChanges"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FlagDontInvalidateCachedRendersWhenRangeChanges</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsMapLayerElevationProperties</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L44"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QObject</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QObject</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for QgsMapLayerElevationProperties, with the specified
+<code class="docutils literal notranslate"><span class="pre">parent</span></code> object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> (<em>Optional</em><em>[</em><em>QObject</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.Flag">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Flag</span></span><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.Flag" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.FlagDontInvalidateCachedRendersWhenRangeChanges">
+<span class="sig-name descname"><span class="pre">FlagDontInvalidateCachedRendersWhenRangeChanges</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.FlagDontInvalidateCachedRendersWhenRangeChanges" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.Flags">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Flags</span></span><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.Flags" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Flags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.Flags" title="qgis.core.QgsMapLayerElevationProperties.Flags"><span class="pre">QgsMapLayerElevationProperties.Flags</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.Flag" title="qgis.core.QgsMapLayerElevationProperties.Flag"><span class="pre">QgsMapLayerElevationProperties.Flag</span></a></span></em><span class="sig-paren">)</span></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Flags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.Flags" title="qgis.core.QgsMapLayerElevationProperties.Flags"><span class="pre">QgsMapLayerElevationProperties.Flags</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.Property">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Property</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.Property" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>Data definable properties.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">ZOffset</span></code>: Z offset</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ExtrusionHeight</span></code>: Extrusion height</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RasterPerBandLowerElevation</span></code>: Lower elevation for each raster band</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.38.</span></p>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RasterPerBandUpperElevation</span></code>: Upper elevation for each raster band</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.38.</span></p>
+</div>
+</li>
+</ul>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.calculateZRange">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">calculateZRange</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsDoubleRange.html#qgis.core.QgsDoubleRange" title="qgis.core.QgsDoubleRange"><span class="pre">QgsDoubleRange</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L171"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.calculateZRange" title="Link to this definition">¶</a></dt>
+<dd><p>Attempts to calculate the overall elevation or z range for the specified
+<code class="docutils literal notranslate"><span class="pre">layer</span></code>, using the settings defined by this elevation properties
+object.</p>
+<p>May return an infinite range if the extent could not be calculated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><em>QgsMapLayer</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsDoubleRange.html#qgis.core.QgsDoubleRange" title="qgis.core.QgsDoubleRange">QgsDoubleRange</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.changed">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">changed</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L281"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.changed" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when any of the elevation properties have changed.</p>
+<p>See <code class="xref py py-func docutils literal notranslate"><span class="pre">renderingPropertyChanged()</span></code>
+and
+<a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.profileGenerationPropertyChanged" title="qgis.core.QgsMapLayerElevationProperties.profileGenerationPropertyChanged"><code class="xref py py-func docutils literal notranslate"><span class="pre">profileGenerationPropertyChanged()</span></code></a>
+for more fine-grained signals.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.clone">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">clone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties" title="qgis.core.QgsMapLayerElevationProperties"><span class="pre">QgsMapLayerElevationProperties</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L151"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.clone" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a clone of the properties.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties" title="qgis.core.QgsMapLayerElevationProperties">QgsMapLayerElevationProperties</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.copyCommonProperties">
+<span class="sig-name descname"><span class="pre">copyCommonProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties" title="qgis.core.QgsMapLayerElevationProperties"><span class="pre">QgsMapLayerElevationProperties</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L350"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.copyCommonProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Copies common properties from another object.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>other</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties" title="qgis.core.QgsMapLayerElevationProperties"><em>QgsMapLayerElevationProperties</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.dataDefinedProperties">
+<span class="sig-name descname"><span class="pre">dataDefinedProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsPropertyCollection.html#qgis.core.QgsPropertyCollection" title="qgis.core.QgsPropertyCollection"><span class="pre">QgsPropertyCollection</span></a></span></span><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.dataDefinedProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a reference to the object’s property collection, used for data
+defined overrides.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.setDataDefinedProperties" title="qgis.core.QgsMapLayerElevationProperties.setDataDefinedProperties"><code class="xref py py-func docutils literal notranslate"><span class="pre">setDataDefinedProperties()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsPropertyCollection.html#qgis.core.QgsPropertyCollection" title="qgis.core.QgsPropertyCollection">QgsPropertyCollection</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.flags">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">flags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.Flags" title="qgis.core.QgsMapLayerElevationProperties.Flags"><span class="pre">QgsMapLayerElevationProperties.Flags</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L163"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.flags" title="Link to this definition">¶</a></dt>
+<dd><p>Returns flags associated to the elevation properties.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.Flags" title="qgis.core.QgsMapLayerElevationProperties.Flags">QgsMapLayerElevationProperties.Flags</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.hasElevation">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">hasElevation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L116"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.hasElevation" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the layer has an elevation or z component.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.htmlSummary">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">htmlSummary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L144"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.htmlSummary" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a HTML formatted summary of the properties.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.isVisibleInZRange">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">isVisibleInZRange</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">range</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsDoubleRange.html#qgis.core.QgsDoubleRange" title="qgis.core.QgsDoubleRange"><span class="pre">QgsDoubleRange</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L158"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.isVisibleInZRange" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the layer should be visible and rendered for the
+specified z <code class="docutils literal notranslate"><span class="pre">range</span></code>.</p>
+<p>Since QGIS 3.38 the <code class="docutils literal notranslate"><span class="pre">layer</span></code> argument can be used to specify the target
+layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>range</strong> (<a class="reference internal" href="QgsDoubleRange.html#qgis.core.QgsDoubleRange" title="qgis.core.QgsDoubleRange"><em>QgsDoubleRange</em></a>)</p></li>
+<li><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><em>QgsMapLayer</em></a><em>] </em><em>= None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.profileGenerationPropertyChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">profileGenerationPropertyChanged</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L315"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.profileGenerationPropertyChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when any of the elevation properties which relate solely to
+generation of elevation profiles have changed.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.changed" title="qgis.core.QgsMapLayerElevationProperties.changed"><code class="xref py py-func docutils literal notranslate"><span class="pre">changed()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.profileRenderingPropertyChanged" title="qgis.core.QgsMapLayerElevationProperties.profileRenderingPropertyChanged"><code class="xref py py-func docutils literal notranslate"><span class="pre">profileRenderingPropertyChanged()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.profileRenderingPropertyChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">profileRenderingPropertyChanged</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L305"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.profileRenderingPropertyChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when any of the elevation properties which relate solely to
+presentation of elevation results have changed.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.changed" title="qgis.core.QgsMapLayerElevationProperties.changed"><code class="xref py py-func docutils literal notranslate"><span class="pre">changed()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.profileGenerationPropertyChanged" title="qgis.core.QgsMapLayerElevationProperties.profileGenerationPropertyChanged"><code class="xref py py-func docutils literal notranslate"><span class="pre">profileGenerationPropertyChanged()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.propertyDefinitions">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">propertyDefinitions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="QgsPropertyDefinition.html#qgis.core.QgsPropertyDefinition" title="qgis.core.QgsPropertyDefinition"><span class="pre">QgsPropertyDefinition</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L272"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.propertyDefinitions" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the definitions for data defined properties available for use in
+elevation properties.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[int, <a class="reference internal" href="QgsPropertyDefinition.html#qgis.core.QgsPropertyDefinition" title="qgis.core.QgsPropertyDefinition">QgsPropertyDefinition</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.readCommonProperties">
+<span class="sig-name descname"><span class="pre">readCommonProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomElement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L343"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.readCommonProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Reads common class properties from a DOM <code class="docutils literal notranslate"><span class="pre">element</span></code> previously written
+by <a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.writeXml" title="qgis.core.QgsMapLayerElevationProperties.writeXml"><code class="xref py py-func docutils literal notranslate"><span class="pre">writeXml()</span></code></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.writeCommonProperties" title="qgis.core.QgsMapLayerElevationProperties.writeCommonProperties"><code class="xref py py-func docutils literal notranslate"><span class="pre">writeCommonProperties()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>element</strong> (<em>QDomElement</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.readXml">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">readXml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomElement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L130"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.readXml" title="Link to this definition">¶</a></dt>
+<dd><p>Reads the elevation properties from a DOM <code class="docutils literal notranslate"><span class="pre">element</span></code> previously written
+by <a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.writeXml" title="qgis.core.QgsMapLayerElevationProperties.writeXml"><code class="xref py py-func docutils literal notranslate"><span class="pre">writeXml()</span></code></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.writeXml" title="qgis.core.QgsMapLayerElevationProperties.writeXml"><code class="xref py py-func docutils literal notranslate"><span class="pre">writeXml()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>element</strong> (<em>QDomElement</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.setDataDefinedProperties">
+<span class="sig-name descname"><span class="pre">setDataDefinedProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">collection</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPropertyCollection.html#qgis.core.QgsPropertyCollection" title="qgis.core.QgsPropertyCollection"><span class="pre">QgsPropertyCollection</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L265"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.setDataDefinedProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the object’s property <code class="docutils literal notranslate"><span class="pre">collection</span></code>, used for data defined
+overrides.</p>
+<p>Any existing properties will be discarded.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.dataDefinedProperties" title="qgis.core.QgsMapLayerElevationProperties.dataDefinedProperties"><code class="xref py py-func docutils literal notranslate"><span class="pre">dataDefinedProperties()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Property</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>collection</strong> (<a class="reference internal" href="QgsPropertyCollection.html#qgis.core.QgsPropertyCollection" title="qgis.core.QgsPropertyCollection"><em>QgsPropertyCollection</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.setDefaultsFromLayer">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setDefaultsFromLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L137"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.setDefaultsFromLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Sets default properties based on sensible choices for the given map
+<code class="docutils literal notranslate"><span class="pre">layer</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><em>QgsMapLayer</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.setZOffset">
+<span class="sig-name descname"><span class="pre">setZOffset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L212"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.setZOffset" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the z <code class="docutils literal notranslate"><span class="pre">offset</span></code>, which is a fixed offset amount which will be
+added to z values from the layer.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Any scaling specified via <a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.zScale" title="qgis.core.QgsMapLayerElevationProperties.zScale"><code class="xref py py-func docutils literal notranslate"><span class="pre">zScale()</span></code></a> is applied before any offset value specified via <a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.zOffset" title="qgis.core.QgsMapLayerElevationProperties.zOffset"><code class="xref py py-func docutils literal notranslate"><span class="pre">zOffset()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.zOffset" title="qgis.core.QgsMapLayerElevationProperties.zOffset"><code class="xref py py-func docutils literal notranslate"><span class="pre">zOffset()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>offset</strong> (<em>float</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.setZScale">
+<span class="sig-name descname"><span class="pre">setZScale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L238"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.setZScale" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the z <code class="docutils literal notranslate"><span class="pre">scale</span></code>, which is a scaling factor which will be applied to
+z values from the layer.</p>
+<p>This can be used to correct or manually adjust for incorrect elevation
+values in a layer, such as conversion of elevation values in feet to
+meters.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Any scaling specified via <a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.zScale" title="qgis.core.QgsMapLayerElevationProperties.zScale"><code class="xref py py-func docutils literal notranslate"><span class="pre">zScale()</span></code></a> is applied before any offset value specified via <a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.zOffset" title="qgis.core.QgsMapLayerElevationProperties.zOffset"><code class="xref py py-func docutils literal notranslate"><span class="pre">zOffset()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.zScale" title="qgis.core.QgsMapLayerElevationProperties.zScale"><code class="xref py py-func docutils literal notranslate"><span class="pre">zScale()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>scale</strong> (<em>float</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.showByDefaultInElevationProfilePlots">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">showByDefaultInElevationProfilePlots</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L192"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.showByDefaultInElevationProfilePlots" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the layer should be visible by default in newly
+created elevation profile plots.</p>
+<p>Subclasses should override this with logic which determines whether the
+layer is likely desirable to be initially checked in these plots.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.significantZValues">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">significantZValues</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.significantZValues" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of significant elevation/z-values for the specified
+<code class="docutils literal notranslate"><span class="pre">layer</span></code>, using the settings defined by this elevation properties
+object.</p>
+<p>These values will be highlighted in elevation related widgets for the
+layer.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.38.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><em>QgsMapLayer</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[float]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.writeCommonProperties">
+<span class="sig-name descname"><span class="pre">writeCommonProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomElement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomDocument</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L335"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.writeCommonProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Writes common class properties to a DOM <code class="docutils literal notranslate"><span class="pre">element</span></code>, to be used later
+with <a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.readXml" title="qgis.core.QgsMapLayerElevationProperties.readXml"><code class="xref py py-func docutils literal notranslate"><span class="pre">readXml()</span></code></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.readCommonProperties" title="qgis.core.QgsMapLayerElevationProperties.readCommonProperties"><code class="xref py py-func docutils literal notranslate"><span class="pre">readCommonProperties()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>element</strong> (<em>QDomElement</em>)</p></li>
+<li><p><strong>doc</strong> (<em>QDomDocument</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.writeXml">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">writeXml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomElement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomDocument</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QDomElement</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L123"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.writeXml" title="Link to this definition">¶</a></dt>
+<dd><p>Writes the properties to a DOM <code class="docutils literal notranslate"><span class="pre">element</span></code>, to be used later with
+<a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.readXml" title="qgis.core.QgsMapLayerElevationProperties.readXml"><code class="xref py py-func docutils literal notranslate"><span class="pre">readXml()</span></code></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.readXml" title="qgis.core.QgsMapLayerElevationProperties.readXml"><code class="xref py py-func docutils literal notranslate"><span class="pre">readXml()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>element</strong> (<em>QDomElement</em>)</p></li>
+<li><p><strong>doc</strong> (<em>QDomDocument</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QDomElement</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.zOffset">
+<span class="sig-name descname"><span class="pre">zOffset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L202"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.zOffset" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the z offset, which is a fixed offset amount which should be
+added to z values from the layer.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Any scaling specified via <a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.zScale" title="qgis.core.QgsMapLayerElevationProperties.zScale"><code class="xref py py-func docutils literal notranslate"><span class="pre">zScale()</span></code></a> is applied before any offset value specified via <a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.zOffset" title="qgis.core.QgsMapLayerElevationProperties.zOffset"><code class="xref py py-func docutils literal notranslate"><span class="pre">zOffset()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.setZOffset" title="qgis.core.QgsMapLayerElevationProperties.setZOffset"><code class="xref py py-func docutils literal notranslate"><span class="pre">setZOffset()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.zOffsetChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">zOffsetChanged</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L288"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.zOffsetChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the z offset changes.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.zScale">
+<span class="sig-name descname"><span class="pre">zScale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L225"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.zScale" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the z scale, which is a scaling factor which should be applied
+to z values from the layer.</p>
+<p>This can be used to correct or manually adjust for incorrect elevation
+values in a layer, such as conversion of elevation values in feet to
+meters.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Any scaling specified via <a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.zScale" title="qgis.core.QgsMapLayerElevationProperties.zScale"><code class="xref py py-func docutils literal notranslate"><span class="pre">zScale()</span></code></a> is applied before any offset value specified via <a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.zOffset" title="qgis.core.QgsMapLayerElevationProperties.zOffset"><code class="xref py py-func docutils literal notranslate"><span class="pre">zOffset()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapLayerElevationProperties.setZScale" title="qgis.core.QgsMapLayerElevationProperties.setZScale"><code class="xref py py-func docutils literal notranslate"><span class="pre">setZScale()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsMapLayerElevationProperties.zScaleChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">zScaleChanged</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmaplayerelevationproperties.h#L295"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapLayerElevationProperties.zScaleChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the z scale changes.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

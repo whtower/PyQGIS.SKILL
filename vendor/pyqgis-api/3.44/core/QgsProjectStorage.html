@@ -1,0 +1,472 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsProjectStorage</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsProjectStorage.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsProjectStorageRegistry" href="QgsProjectStorageRegistry.html" />
+    <link rel="prev" title="Class: QgsProjectServerValidator" href="QgsProjectServerValidator.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsProjectStorage</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsProjectStorage">
+<span id="class-qgsprojectstorage"></span><h1>Class: QgsProjectStorage<a class="headerlink" href="#module-QgsProjectStorage" title="Link to this heading">¶</a></h1>
+<p>Abstract interface for project storage - to be implemented by various
+backends and registered in <a class="reference internal" href="QgsProjectStorageRegistry.html#module-QgsProjectStorageRegistry" title="QgsProjectStorageRegistry"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProjectStorageRegistry</span></code></a>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.</span></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="#qgis.core.QgsProjectStorage.listProjects" title="qgis.core.QgsProjectStorage.listProjects"><code class="xref py py-func docutils literal notranslate"><span class="pre">listProjects()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsProjectStorage.readProject" title="qgis.core.QgsProjectStorage.readProject"><code class="xref py py-func docutils literal notranslate"><span class="pre">readProject()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsProjectStorage.removeProject" title="qgis.core.QgsProjectStorage.removeProject"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeProject()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsProjectStorage.type" title="qgis.core.QgsProjectStorage.type"><code class="xref py py-func docutils literal notranslate"><span class="pre">type()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsProjectStorage.writeProject" title="qgis.core.QgsProjectStorage.writeProject"><code class="xref py py-func docutils literal notranslate"><span class="pre">writeProject()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsProjectStorage-all-members.html">List of all members, including inherited members</a></p>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProjectStorage.Metadata" title="qgis.core.QgsProjectStorage.Metadata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Metadata</span></code></a></p></td>
+<td><p>Metadata associated with a project.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProjectStorage.listProjects" title="qgis.core.QgsProjectStorage.listProjects"><code class="xref py py-obj docutils literal notranslate"><span class="pre">listProjects</span></code></a></p></td>
+<td><p>Returns list of all projects for given URI (specific to each storage backend)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProjectStorage.readProject" title="qgis.core.QgsProjectStorage.readProject"><code class="xref py py-obj docutils literal notranslate"><span class="pre">readProject</span></code></a></p></td>
+<td><p>Reads project file content stored in the backend at the specified URI to the given device (could be e.g. a temporary file or a memory buffer).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProjectStorage.removeProject" title="qgis.core.QgsProjectStorage.removeProject"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeProject</span></code></a></p></td>
+<td><p>Removes an existing project at the given URI.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProjectStorage.type" title="qgis.core.QgsProjectStorage.type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">type</span></code></a></p></td>
+<td><p>Unique identifier of the project storage type.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProjectStorage.writeProject" title="qgis.core.QgsProjectStorage.writeProject"><code class="xref py py-obj docutils literal notranslate"><span class="pre">writeProject</span></code></a></p></td>
+<td><p>Writes project file content stored in given device (could be e.g. a temporary file or a memory buffer) using the backend to the specified URI.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsProjectStorage. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProjectStorage.filePath" title="qgis.core.QgsProjectStorage.filePath"><code class="xref py py-obj docutils literal notranslate"><span class="pre">filePath</span></code></a></p></td>
+<td><p>Extracts and returns the file path from a storage backend <cite>uri</cite>, filesystem-based storage backends should implement this method in order to support relative paths storage.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProjectStorage.isSupportedUri" title="qgis.core.QgsProjectStorage.isSupportedUri"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isSupportedUri</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the specified <cite>uri</cite> is supported by the storage provider.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProjectStorage.readProjectStorageMetadata" title="qgis.core.QgsProjectStorage.readProjectStorageMetadata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">readProjectStorageMetadata</span></code></a></p></td>
+<td><p>Reads project metadata (e.g. last modified time) if this is supported by the storage implementation.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProjectStorage.renameProject" title="qgis.core.QgsProjectStorage.renameProject"><code class="xref py py-obj docutils literal notranslate"><span class="pre">renameProject</span></code></a></p></td>
+<td><p>Rename an existing project at the given URI to a different URI.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProjectStorage.showLoadGui" title="qgis.core.QgsProjectStorage.showLoadGui"><code class="xref py py-obj docutils literal notranslate"><span class="pre">showLoadGui</span></code></a></p></td>
+<td><p>Opens GUI to allow user to select a project to be loaded (GUI specific to this storage type).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProjectStorage.showSaveGui" title="qgis.core.QgsProjectStorage.showSaveGui"><code class="xref py py-obj docutils literal notranslate"><span class="pre">showSaveGui</span></code></a></p></td>
+<td><p>Opens GUI to allow user to select where a project should be saved (GUI specific to this storage type).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProjectStorage.visibleName" title="qgis.core.QgsProjectStorage.visibleName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">visibleName</span></code></a></p></td>
+<td><p>Returns human-readable name of the storage.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsProjectStorage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsProjectStorage</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/project/qgsprojectstorage.h#L36"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProjectStorage" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsProjectStorage.Metadata">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Metadata</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/project/qgsprojectstorage.h#L45"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProjectStorage.Metadata" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Metadata associated with a project.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.</span></p>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProjectStorage.Metadata.lastModified">
+<span class="sig-name descname"><span class="pre">lastModified</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">QDateTime</span></span><a class="headerlink" href="#qgis.core.QgsProjectStorage.Metadata.lastModified" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProjectStorage.Metadata.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#qgis.core.QgsProjectStorage.Metadata.name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProjectStorage.filePath">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">filePath</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/project/qgsprojectstorage.h#L116"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProjectStorage.filePath" title="Link to this definition">¶</a></dt>
+<dd><p>Extracts and returns the file path from a storage backend <code class="docutils literal notranslate"><span class="pre">uri</span></code>,
+filesystem-based storage backends should implement this method in order
+to support relative paths storage. The default implementation returns an
+empty string.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.8.1.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProjectStorage.isSupportedUri">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">isSupportedUri</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/project/qgsprojectstorage.h#L71"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProjectStorage.isSupportedUri" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the specified <code class="docutils literal notranslate"><span class="pre">uri</span></code> is supported by the storage
+provider.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This method does not actually test whether the <code class="docutils literal notranslate"><span class="pre">uri</span></code> contains projects, but
+rather it is a quick test to determine if it is possible that the uri may
+contain projects.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProjectStorage.listProjects">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">listProjects</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/project/qgsprojectstorage.h#L74"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProjectStorage.listProjects" title="Link to this definition">¶</a></dt>
+<dd><p>Returns list of all projects for given URI (specific to each storage
+backend)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProjectStorage.readProject">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">readProject</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QIODevice</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/project/qgsprojectstorage.h#L82"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProjectStorage.readProject" title="Link to this definition">¶</a></dt>
+<dd><p>Reads project file content stored in the backend at the specified URI to
+the given device (could be e.g. a temporary file or a memory buffer).
+The device is expected to be empty when passed to
+<a class="reference internal" href="#qgis.core.QgsProjectStorage.readProject" title="qgis.core.QgsProjectStorage.readProject"><code class="xref py py-func docutils literal notranslate"><span class="pre">readProject()</span></code></a> so that the method can write
+all data to it and then rewind it using seek(0) to make it ready for
+reading in <a class="reference internal" href="QgsProject.html#module-QgsProject" title="QgsProject"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProject</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>device</strong> (<em>Optional</em><em>[</em><em>QIODevice</em><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProjectStorage.readProjectStorageMetadata">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">readProjectStorageMetadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/project/qgsprojectstorage.h#L108"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProjectStorage.readProjectStorageMetadata" title="Link to this definition">¶</a></dt>
+<dd><p>Reads project metadata (e.g. last modified time) if this is supported by
+the storage implementation. Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the metadata were read
+with success.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, <a class="reference internal" href="#qgis.core.QgsProjectStorage.Metadata" title="qgis.core.QgsProjectStorage.Metadata">QgsProjectStorage.Metadata</a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProjectStorage.removeProject">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">removeProject</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/project/qgsprojectstorage.h#L96"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProjectStorage.removeProject" title="Link to this definition">¶</a></dt>
+<dd><p>Removes an existing project at the given URI. Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the
+removal was successful.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProjectStorage.renameProject">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">renameProject</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uriNew</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/project/qgsprojectstorage.h#L102"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProjectStorage.renameProject" title="Link to this definition">¶</a></dt>
+<dd><p>Rename an existing project at the given URI to a different URI. Returns
+<code class="docutils literal notranslate"><span class="pre">True</span></code> if renaming was successful.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>uriNew</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProjectStorage.showLoadGui">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">showLoadGui</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/project/qgsprojectstorage.h#L131"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProjectStorage.showLoadGui" title="Link to this definition">¶</a></dt>
+<dd><p>Opens GUI to allow user to select a project to be loaded (GUI specific
+to this storage type). Returns project URI if user has picked a project
+or empty string if the GUI was canceled.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.10: </span>Use <a class="reference internal" href="../gui/QgsProjectStorageGuiProvider.html#module-QgsProjectStorageGuiProvider" title="QgsProjectStorageGuiProvider"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProjectStorageGuiProvider</span></code></a> for GUI-related project storage functionality.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProjectStorage.showSaveGui">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">showSaveGui</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/project/qgsprojectstorage.h#L138"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProjectStorage.showSaveGui" title="Link to this definition">¶</a></dt>
+<dd><p>Opens GUI to allow user to select where a project should be saved (GUI
+specific to this storage type). Returns project URI if user has picked a
+destination or empty string if the GUI was canceled.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.10: </span>Use <a class="reference internal" href="../gui/QgsProjectStorageGuiProvider.html#module-QgsProjectStorageGuiProvider" title="QgsProjectStorageGuiProvider"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProjectStorageGuiProvider</span></code></a> for GUI-related project storage functionality.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProjectStorage.type">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/project/qgsprojectstorage.h#L60"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProjectStorage.type" title="Link to this definition">¶</a></dt>
+<dd><p>Unique identifier of the project storage type. If
+<a class="reference internal" href="#qgis.core.QgsProjectStorage.type" title="qgis.core.QgsProjectStorage.type"><code class="xref py py-func docutils literal notranslate"><span class="pre">type()</span></code></a> returns “memory”, all project file
+names starting with “memory:” will have read/write redirected through
+that storage implementation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProjectStorage.visibleName">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">visibleName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/project/qgsprojectstorage.h#L124"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProjectStorage.visibleName" title="Link to this definition">¶</a></dt>
+<dd><p>Returns human-readable name of the storage. Used as the menu item text
+in QGIS. Empty name indicates that the storage does not implement GUI
+support (<a class="reference internal" href="#qgis.core.QgsProjectStorage.showLoadGui" title="qgis.core.QgsProjectStorage.showLoadGui"><code class="xref py py-func docutils literal notranslate"><span class="pre">showLoadGui()</span></code></a> and
+<a class="reference internal" href="#qgis.core.QgsProjectStorage.showSaveGui" title="qgis.core.QgsProjectStorage.showSaveGui"><code class="xref py py-func docutils literal notranslate"><span class="pre">showSaveGui()</span></code></a>). The name may be translatable
+and ideally unique as well.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.10: </span>Use <a class="reference internal" href="../gui/QgsProjectStorageGuiProvider.html#module-QgsProjectStorageGuiProvider" title="QgsProjectStorageGuiProvider"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProjectStorageGuiProvider</span></code></a> for GUI-related project storage functionality.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProjectStorage.writeProject">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">writeProject</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QIODevice</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/project/qgsprojectstorage.h#L90"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProjectStorage.writeProject" title="Link to this definition">¶</a></dt>
+<dd><p>Writes project file content stored in given device (could be e.g. a
+temporary file or a memory buffer) using the backend to the specified
+URI. The device is expected to contain all project file data and having
+position at the start of the content when passed to
+<a class="reference internal" href="#qgis.core.QgsProjectStorage.writeProject" title="qgis.core.QgsProjectStorage.writeProject"><code class="xref py py-func docutils literal notranslate"><span class="pre">writeProject()</span></code></a> so that the method can read
+all data from it until it reaches its end.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>device</strong> (<em>Optional</em><em>[</em><em>QIODevice</em><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

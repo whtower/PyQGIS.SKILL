@@ -1,0 +1,765 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsGeometryCheck</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestanalysis/QgsGeometryCheck.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsGeometryCheckContext" href="QgsGeometryCheckContext.html" />
+    <link rel="prev" title="Class: QgsGcpTransformerInterface" href="QgsGcpTransformerInterface.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../core/index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">analysis</a></li>
+      <li class="breadcrumb-item active">Class: QgsGeometryCheck</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsGeometryCheck">
+<span id="class-qgsgeometrycheck"></span><h1>Class: QgsGeometryCheck<a class="headerlink" href="#module-QgsGeometryCheck" title="Link to this heading">¶</a></h1>
+<p>Base class for geometry checks.</p>
+<p>Geometry checks run over a set of features and can detect errors like
+topological or other issues which are reported in the geometry
+validation panel in QGIS and help a user to create valid geometries.</p>
+<p>Implementing a custom geometry check consists of the following parts</p>
+<section id="writing-the-check">
+<h2>Writing the check<a class="headerlink" href="#writing-the-check" title="Link to this heading">¶</a></h2>
+<p>A new subclass of <a class="reference internal" href="#module-QgsGeometryCheck" title="QgsGeometryCheck"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsGeometryCheck</span></code></a> needs to be written and
+at least the following abstract methods need to be implemented:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.compatibleGeometryTypes" title="qgis.analysis.QgsGeometryCheck.compatibleGeometryTypes"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleGeometryTypes()</span></code></a>: A list of geometry types to which
+this check applies</p></li>
+<li><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.availableResolutionMethods" title="qgis.analysis.QgsGeometryCheck.availableResolutionMethods"><code class="xref py py-func docutils literal notranslate"><span class="pre">availableResolutionMethods()</span></code></a>: A list of resolution methods
+that can be used to fix errors of this type</p></li>
+<li><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.description" title="qgis.analysis.QgsGeometryCheck.description"><code class="xref py py-func docutils literal notranslate"><span class="pre">description()</span></code></a>: A description for the geometry check.</p></li>
+<li><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.id" title="qgis.analysis.QgsGeometryCheck.id"><code class="xref py py-func docutils literal notranslate"><span class="pre">id()</span></code></a>: A unique id for this check.</p></li>
+<li><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.checkType" title="qgis.analysis.QgsGeometryCheck.checkType"><code class="xref py py-func docutils literal notranslate"><span class="pre">checkType()</span></code></a>: One of <a class="reference internal" href="#module-QgsGeometryCheck" title="QgsGeometryCheck"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsGeometryCheck</span></code></a>.LayerCheck,
+<a class="reference internal" href="#module-QgsGeometryCheck" title="QgsGeometryCheck"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsGeometryCheck</span></code></a>.FeatureCheck,
+<a class="reference internal" href="#module-QgsGeometryCheck" title="QgsGeometryCheck"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsGeometryCheck</span></code></a>.FeatureNodeCheck</p></li>
+<li><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.collectErrors" title="qgis.analysis.QgsGeometryCheck.collectErrors"><code class="xref py py-func docutils literal notranslate"><span class="pre">collectErrors()</span></code></a>: This method will be called to validate
+geometries. All geometries which should be validated are passed into
+this method with the parameter ids and should be retrieved from the
+available featurePools to make use of caching. New errors should be
+appended to the error list and other message strings to messages. The
+method needs to return a tuple (errors, messages).</p></li>
+</ul>
+</section>
+<section id="creating-a-geometry-check-factory">
+<h2>Creating a geometry check factory<a class="headerlink" href="#creating-a-geometry-check-factory" title="Link to this heading">¶</a></h2>
+<p>A Geometry check factory manages meta information for checks. There will
+always be one single geometry check factory created per check type, but
+it’s possible that multiple <a class="reference internal" href="#module-QgsGeometryCheck" title="QgsGeometryCheck"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsGeometryCheck</span></code></a> instances are
+created and used in parallel.</p>
+<p>A new subclass of <a class="reference internal" href="QgsGeometryCheckFactory.html#module-QgsGeometryCheckFactory" title="QgsGeometryCheckFactory"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsGeometryCheckFactory</span></code></a> needs to be
+written and at least the following abstract methods need to be
+implemented:</p>
+<ul class="simple">
+<li><p><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsGeometryCheckFactory.createGeometryCheck()</span></code>: Needs to
+return a new subclassed <a class="reference internal" href="#module-QgsGeometryCheck" title="QgsGeometryCheck"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsGeometryCheck</span></code></a> object that has
+been written in the previous step.</p></li>
+<li><p><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsGeometryCheckFactory.id()</span></code>: A unique id for this geometry
+check.</p></li>
+<li><p><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsGeometryCheckFactory.description()</span></code>: A description for
+this geometry check that can be presented to the user for more
+explanation.</p></li>
+<li><p><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsGeometryCheckFactory.isCompatible()</span></code>: Returns a boolean
+that determines if this check is available for a given layer. This
+often checks for the geometry type of the layer.</p></li>
+<li><p><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsGeometryCheckFactory.flags()</span></code>: Returns additional flags
+for a geometry check. If unsure return
+<a class="reference internal" href="#module-QgsGeometryCheck" title="QgsGeometryCheck"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsGeometryCheck</span></code></a>.AvailableInValidation.</p></li>
+<li><p><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsGeometryCheckFactory.checkType()</span></code>: Returns the type of
+this geometry check.</p></li>
+</ul>
+</section>
+<section id="registering-the-geometry-check">
+<h2>Registering the geometry check<a class="headerlink" href="#registering-the-geometry-check" title="Link to this heading">¶</a></h2>
+<p>Finally the geometry check factory needs to be registered in QGIS, so
+the system is aware of the available geometry checks.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Make sure you always keep a reference</span>
+<span class="n">checkFactory</span> <span class="o">=</span> <span class="n">MyGeometryCheckFactory</span><span class="p">()</span>
+<span class="n">QgsAnalysis</span><span class="o">.</span><span class="n">geometryCheckRegistry</span><span class="p">()</span><span class="o">.</span><span class="n">registerGeometryCheck</span><span class="p">(</span><span class="n">checkFactory</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This class is a technology preview and unstable API.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.checkType" title="qgis.analysis.QgsGeometryCheck.checkType"><code class="xref py py-func docutils literal notranslate"><span class="pre">checkType()</span></code></a>, <a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.compatibleGeometryTypes" title="qgis.analysis.QgsGeometryCheck.compatibleGeometryTypes"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleGeometryTypes()</span></code></a>, <a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.description" title="qgis.analysis.QgsGeometryCheck.description"><code class="xref py py-func docutils literal notranslate"><span class="pre">description()</span></code></a>, <a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.id" title="qgis.analysis.QgsGeometryCheck.id"><code class="xref py py-func docutils literal notranslate"><span class="pre">id()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsGeometryCheck-all-members.html">List of all members, including inherited members</a></p>
+</section>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-4e901977068349b872532448db16f45beb373fc9.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.analysis.QgsGeometryCheck</p></object></div>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsSingleGeometryCheck.html#qgis.analysis.QgsSingleGeometryCheck" title="qgis.analysis.QgsSingleGeometryCheck"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsSingleGeometryCheck</span></code></a></p></td>
+<td><p>Base class for geometry checks for a single geometry without any context of the layer or other layers in the project.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.__init__" title="qgis.analysis.QgsGeometryCheck.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.Change" title="qgis.analysis.QgsGeometryCheck.Change"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Change</span></code></a></p></td>
+<td><p>Descripts a change to fix a geometry.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.ChangeType" title="qgis.analysis.QgsGeometryCheck.ChangeType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ChangeType</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.ChangeWhat" title="qgis.analysis.QgsGeometryCheck.ChangeWhat"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ChangeWhat</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.CheckType" title="qgis.analysis.QgsGeometryCheck.CheckType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CheckType</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.Flag" title="qgis.analysis.QgsGeometryCheck.Flag"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Flag</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.Flags" title="qgis.analysis.QgsGeometryCheck.Flags"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Flags</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.LayerFeatureIds" title="qgis.analysis.QgsGeometryCheck.LayerFeatureIds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LayerFeatureIds</span></code></a></p></td>
+<td><p>A list of layers and feature ids for each of these layers.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Enums</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.Result" title="qgis.analysis.QgsGeometryCheck.Result"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Result</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.checkType" title="qgis.analysis.QgsGeometryCheck.checkType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">checkType</span></code></a></p></td>
+<td><p>Returns the check type.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.compatibleGeometryTypes" title="qgis.analysis.QgsGeometryCheck.compatibleGeometryTypes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compatibleGeometryTypes</span></code></a></p></td>
+<td><p>A list of geometry types for which this check can be performed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.description" title="qgis.analysis.QgsGeometryCheck.description"><code class="xref py py-obj docutils literal notranslate"><span class="pre">description</span></code></a></p></td>
+<td><p>Returns a human readable description for this check.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.id" title="qgis.analysis.QgsGeometryCheck.id"><code class="xref py py-obj docutils literal notranslate"><span class="pre">id</span></code></a></p></td>
+<td><p>Returns an id for this check.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.context" title="qgis.analysis.QgsGeometryCheck.context"><code class="xref py py-obj docutils literal notranslate"><span class="pre">context</span></code></a></p></td>
+<td><p>Returns the context</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsGeometryCheck. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.availableResolutionMethods" title="qgis.analysis.QgsGeometryCheck.availableResolutionMethods"><code class="xref py py-obj docutils literal notranslate"><span class="pre">availableResolutionMethods</span></code></a></p></td>
+<td><p>Returns a list of available resolution methods.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.collectErrors" title="qgis.analysis.QgsGeometryCheck.collectErrors"><code class="xref py py-obj docutils literal notranslate"><span class="pre">collectErrors</span></code></a></p></td>
+<td><p>The main worker method.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.flags" title="qgis.analysis.QgsGeometryCheck.flags"><code class="xref py py-obj docutils literal notranslate"><span class="pre">flags</span></code></a></p></td>
+<td><p>Flags for this geometry check.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.isCompatible" title="qgis.analysis.QgsGeometryCheck.isCompatible"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isCompatible</span></code></a></p></td>
+<td><p>Returns if this geometry check is compatible with <cite>layer</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.prepare" title="qgis.analysis.QgsGeometryCheck.prepare"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prepare</span></code></a></p></td>
+<td><p>Will be run in the main thread before <code class="xref py py-func docutils literal notranslate"><span class="pre">collectErrors()</span></code> is called (which may be run from a background thread).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.resolutionMethods" title="qgis.analysis.QgsGeometryCheck.resolutionMethods"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resolutionMethods</span></code></a></p></td>
+<td><p>Returns a list of descriptions for available resolutions for errors.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.AvailableInValidation" title="qgis.analysis.QgsGeometryCheck.AvailableInValidation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AvailableInValidation</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.ChangeAdded" title="qgis.analysis.QgsGeometryCheck.ChangeAdded"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ChangeAdded</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.ChangeChanged" title="qgis.analysis.QgsGeometryCheck.ChangeChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ChangeChanged</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.ChangeFeature" title="qgis.analysis.QgsGeometryCheck.ChangeFeature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ChangeFeature</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.ChangeNode" title="qgis.analysis.QgsGeometryCheck.ChangeNode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ChangeNode</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.ChangePart" title="qgis.analysis.QgsGeometryCheck.ChangePart"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ChangePart</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.ChangeRemoved" title="qgis.analysis.QgsGeometryCheck.ChangeRemoved"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ChangeRemoved</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.ChangeRing" title="qgis.analysis.QgsGeometryCheck.ChangeRing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ChangeRing</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.FeatureCheck" title="qgis.analysis.QgsGeometryCheck.FeatureCheck"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FeatureCheck</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.FeatureNodeCheck" title="qgis.analysis.QgsGeometryCheck.FeatureNodeCheck"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FeatureNodeCheck</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.LayerCheck" title="qgis.analysis.QgsGeometryCheck.LayerCheck"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LayerCheck</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.analysis.</span></span><span class="sig-name descname"><span class="pre">QgsGeometryCheck</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/vector/geometry_checker/qgsgeometrycheck.h#L91"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsGeometryCheckContext.html#qgis.analysis.QgsGeometryCheckContext" title="qgis.analysis.QgsGeometryCheckContext"><span class="pre">QgsGeometryCheckContext</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">configuration</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Create a new geometry check.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>context</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsGeometryCheckContext.html#qgis.analysis.QgsGeometryCheckContext" title="qgis.analysis.QgsGeometryCheckContext"><em>QgsGeometryCheckContext</em></a><em>]</em>)</p></li>
+<li><p><strong>configuration</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck" title="qgis.analysis.QgsGeometryCheck"><span class="pre">QgsGeometryCheck</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>a0</strong> (<a class="reference internal" href="#qgis.analysis.QgsGeometryCheck" title="qgis.analysis.QgsGeometryCheck"><em>QgsGeometryCheck</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.AvailableInValidation">
+<span class="sig-name descname"><span class="pre">AvailableInValidation</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.AvailableInValidation" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.Change">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Change</span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.Change" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Descripts a change to fix a geometry.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.Change.type">
+<span class="sig-name descname"><span class="pre">type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.ChangeType" title="qgis.analysis.QgsGeometryCheck.ChangeType"><span class="pre">QgsGeometryCheck.ChangeType</span></a></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.Change.type" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.Change.vidx">
+<span class="sig-name descname"><span class="pre">vidx</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../core/QgsVertexId.html#qgis.core.QgsVertexId" title="qgis.core.QgsVertexId"><span class="pre">QgsVertexId</span></a></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.Change.vidx" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.Change.what">
+<span class="sig-name descname"><span class="pre">what</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.ChangeWhat" title="qgis.analysis.QgsGeometryCheck.ChangeWhat"><span class="pre">QgsGeometryCheck.ChangeWhat</span></a></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.Change.what" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.ChangeAdded">
+<span class="sig-name descname"><span class="pre">ChangeAdded</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.ChangeAdded" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.ChangeChanged">
+<span class="sig-name descname"><span class="pre">ChangeChanged</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.ChangeChanged" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.ChangeFeature">
+<span class="sig-name descname"><span class="pre">ChangeFeature</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.ChangeFeature" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.ChangeNode">
+<span class="sig-name descname"><span class="pre">ChangeNode</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.ChangeNode" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.ChangePart">
+<span class="sig-name descname"><span class="pre">ChangePart</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.ChangePart" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.ChangeRemoved">
+<span class="sig-name descname"><span class="pre">ChangeRemoved</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.ChangeRemoved" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.ChangeRing">
+<span class="sig-name descname"><span class="pre">ChangeRing</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.ChangeRing" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.ChangeType">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ChangeType</span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.ChangeType" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.ChangeWhat">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ChangeWhat</span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.ChangeWhat" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.CheckType">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CheckType</span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.CheckType" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.FeatureCheck">
+<span class="sig-name descname"><span class="pre">FeatureCheck</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.FeatureCheck" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.FeatureNodeCheck">
+<span class="sig-name descname"><span class="pre">FeatureNodeCheck</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.FeatureNodeCheck" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.Flag">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Flag</span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.Flag" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.Flags">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Flags</span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.Flags" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Flags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.Flags" title="qgis.analysis.QgsGeometryCheck.Flags"><span class="pre">QgsGeometryCheck.Flags</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.Flag" title="qgis.analysis.QgsGeometryCheck.Flag"><span class="pre">QgsGeometryCheck.Flag</span></a></span></em><span class="sig-paren">)</span></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Flags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.Flags" title="qgis.analysis.QgsGeometryCheck.Flags"><span class="pre">QgsGeometryCheck.Flags</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.LayerCheck">
+<span class="sig-name descname"><span class="pre">LayerCheck</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.LayerCheck" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.LayerFeatureIds">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">LayerFeatureIds</span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.LayerFeatureIds" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A list of layers and feature ids for each of these layers.
+In C++, the member <cite>ids</cite> can be accessed directly.
+In Python some accessor methods will need to be written.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.Result">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Result</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.Result" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 4.0.</span></p>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Success</span></code>: Operation completed successfully</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Canceled</span></code>: User canceled calculation</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DuplicatedUniqueId</span></code>: Found duplicated unique ID value</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">InvalidReferenceLayer</span></code>: Missed or invalid reference layer</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GeometryOverlayError</span></code>: Error performing geometry overlay operation</p></li>
+</ul>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.Result.Canceled">
+<span class="sig-name descname"><span class="pre">Canceled</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.Result.Canceled" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.Result.DuplicatedUniqueId">
+<span class="sig-name descname"><span class="pre">DuplicatedUniqueId</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.Result.DuplicatedUniqueId" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.Result.GeometryOverlayError">
+<span class="sig-name descname"><span class="pre">GeometryOverlayError</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.Result.GeometryOverlayError" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.Result.InvalidReferenceLayer">
+<span class="sig-name descname"><span class="pre">InvalidReferenceLayer</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.Result.InvalidReferenceLayer" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.Result.Success">
+<span class="sig-name descname"><span class="pre">Success</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.Result.Success" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.availableResolutionMethods">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">availableResolutionMethods</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsGeometryCheckResolutionMethod.html#qgis.analysis.QgsGeometryCheckResolutionMethod" title="qgis.analysis.QgsGeometryCheckResolutionMethod"><span class="pre">QgsGeometryCheckResolutionMethod</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.availableResolutionMethods" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of available resolution methods.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="QgsGeometryCheckResolutionMethod.html#qgis.analysis.QgsGeometryCheckResolutionMethod" title="qgis.analysis.QgsGeometryCheckResolutionMethod">QgsGeometryCheckResolutionMethod</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.checkType">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">checkType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.CheckType" title="qgis.analysis.QgsGeometryCheck.CheckType"><span class="pre">QgsGeometryCheck.CheckType</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/vector/geometry_checker/qgsgeometrycheck.h#L333"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.checkType" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the check type.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.CheckType" title="qgis.analysis.QgsGeometryCheck.CheckType">QgsGeometryCheck.CheckType</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.collectErrors">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">collectErrors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">featurePools</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">errors</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsGeometryCheckError.html#qgis.analysis.QgsGeometryCheckError" title="qgis.analysis.QgsGeometryCheckError"><span class="pre">QgsGeometryCheckError</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">messages</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feedback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><span class="pre">QgsFeedback</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.LayerFeatureIds" title="qgis.analysis.QgsGeometryCheck.LayerFeatureIds"><span class="pre">QgsGeometryCheck.LayerFeatureIds</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsGeometryCheck.LayerFeatureIds()</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/vector/geometry_checker/qgsgeometrycheck.h#L286"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.collectErrors" title="Link to this definition">¶</a></dt>
+<dd><p>The main worker method. Check all features available from
+<code class="docutils literal notranslate"><span class="pre">featurePools</span></code> and write errors found to <code class="docutils literal notranslate"><span class="pre">errors</span></code>. Other status
+messages can be written to <code class="docutils literal notranslate"><span class="pre">messages</span></code>. Progress should be reported to
+<code class="docutils literal notranslate"><span class="pre">feedback</span></code>. Only features and layers listed in <code class="docutils literal notranslate"><span class="pre">ids</span></code> should be
+checked.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(<a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.Result" title="qgis.analysis.QgsGeometryCheck.Result">QgsGeometryCheck.Result</a>, list[<a class="reference internal" href="QgsGeometryCheckError.html#qgis.analysis.QgsGeometryCheckError" title="qgis.analysis.QgsGeometryCheckError">QgsGeometryCheckError</a>], list[str])</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>QgsGeometryCheck.Result.Success in case of success or error
+value on failure.</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>featurePools</strong> (<a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>)</p></li>
+<li><p><strong>errors</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="QgsGeometryCheckError.html#qgis.analysis.QgsGeometryCheckError" title="qgis.analysis.QgsGeometryCheckError"><em>QgsGeometryCheckError</em></a><em>]</em>)</p></li>
+<li><p><strong>messages</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em>)</p></li>
+<li><p><strong>feedback</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><em>QgsFeedback</em></a><em>]</em>)</p></li>
+<li><p><strong>ids</strong> (<em>QgsGeometryCheck.LayerFeatureIds = QgsGeometryCheck.LayerFeatureIds</em><em>(</em><em>)</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.compatibleGeometryTypes">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">compatibleGeometryTypes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.GeometryType" title="qgis.core.Qgis.GeometryType"><span class="pre">Qgis.GeometryType</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.compatibleGeometryTypes" title="Link to this definition">¶</a></dt>
+<dd><p>A list of geometry types for which this check can be performed.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.GeometryType" title="qgis.core.Qgis.GeometryType">Qgis.GeometryType</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.context">
+<span class="sig-name descname"><span class="pre">context</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsGeometryCheckContext.html#qgis.analysis.QgsGeometryCheckContext" title="qgis.analysis.QgsGeometryCheckContext"><span class="pre">QgsGeometryCheckContext</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/vector/geometry_checker/qgsgeometrycheck.h#L340"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.context" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the context</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsGeometryCheckContext.html#qgis.analysis.QgsGeometryCheckContext" title="qgis.analysis.QgsGeometryCheckContext">QgsGeometryCheckContext</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.description">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">description</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/vector/geometry_checker/qgsgeometrycheck.h#L319"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.description" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a human readable description for this check.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.flags">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">flags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.Flags" title="qgis.analysis.QgsGeometryCheck.Flags"><span class="pre">QgsGeometryCheck.Flags</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/vector/geometry_checker/qgsgeometrycheck.h#L275"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.flags" title="Link to this definition">¶</a></dt>
+<dd><p>Flags for this geometry check.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.Flags" title="qgis.analysis.QgsGeometryCheck.Flags">QgsGeometryCheck.Flags</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.id">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/vector/geometry_checker/qgsgeometrycheck.h#L326"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.id" title="Link to this definition">¶</a></dt>
+<dd><p>Returns an id for this check.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.isCompatible">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">isCompatible</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/vector/geometry_checker/qgsgeometrycheck.h#L263"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.isCompatible" title="Link to this definition">¶</a></dt>
+<dd><p>Returns if this geometry check is compatible with <code class="docutils literal notranslate"><span class="pre">layer</span></code>. By default
+it checks for the geometry type in
+<a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.compatibleGeometryTypes" title="qgis.analysis.QgsGeometryCheck.compatibleGeometryTypes"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleGeometryTypes()</span></code></a>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.prepare">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">prepare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsGeometryCheckContext.html#qgis.analysis.QgsGeometryCheckContext" title="qgis.analysis.QgsGeometryCheckContext"><span class="pre">QgsGeometryCheckContext</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">configuration</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/vector/geometry_checker/qgsgeometrycheck.h#L242"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.prepare" title="Link to this definition">¶</a></dt>
+<dd><p>Will be run in the main thread before
+<a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.collectErrors" title="qgis.analysis.QgsGeometryCheck.collectErrors"><code class="xref py py-func docutils literal notranslate"><span class="pre">collectErrors()</span></code></a> is called (which may be run
+from a background thread).</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>context</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsGeometryCheckContext.html#qgis.analysis.QgsGeometryCheckContext" title="qgis.analysis.QgsGeometryCheckContext"><em>QgsGeometryCheckContext</em></a><em>]</em>)</p></li>
+<li><p><strong>configuration</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsGeometryCheck.resolutionMethods">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">resolutionMethods</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/vector/geometry_checker/qgsgeometrycheck.h#L312"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsGeometryCheck.resolutionMethods" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of descriptions for available resolutions for errors. The
+index will be passed as <code class="docutils literal notranslate"><span class="pre">method</span></code> to <code class="xref py py-func docutils literal notranslate"><span class="pre">fixError()</span></code>.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.12: </span>Use <a class="reference internal" href="#qgis.analysis.QgsGeometryCheck.availableResolutionMethods" title="qgis.analysis.QgsGeometryCheck.availableResolutionMethods"><code class="xref py py-func docutils literal notranslate"><span class="pre">availableResolutionMethods()</span></code></a> instead.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

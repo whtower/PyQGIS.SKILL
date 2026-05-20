@@ -1,0 +1,646 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsAuxiliaryLayer</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsAuxiliaryLayer.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsAuxiliaryStorage" href="QgsAuxiliaryStorage.html" />
+    <link rel="prev" title="Class: QgsAuthMethodConfig" href="QgsAuthMethodConfig.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsAuxiliaryLayer</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsAuxiliaryLayer">
+<span id="class-qgsauxiliarylayer"></span><h1>Class: QgsAuxiliaryLayer<a class="headerlink" href="#module-QgsAuxiliaryLayer" title="Link to this heading">¶</a></h1>
+<p>Allows managing the auxiliary storage for a vector layer.</p>
+<p>Such auxiliary data are data used mostly for the needs of QGIS
+(symbology) and have no real interest in being stored with the native
+raw geospatial data.</p>
+<p>The need arises from the restrictions existing in the manual placement
+of labels. Manual placement of labels are possible in QGIS by setting
+some labeling properties (X and Y position, and rotation angle
+optionally) as being “data-defined”, meaning that values come from a
+column (or an expression). But setting this up on an existing layer
+requires either to add new columns to the source layer, while it is not
+always possible or desirable.</p>
+<p>This <a class="reference internal" href="#module-QgsAuxiliaryLayer" title="QgsAuxiliaryLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAuxiliaryLayer</span></code></a> provides the solution to this
+limitation. Actually it’s an editable join to the original vector layer
+with some synchronisation mechanisms activated such as “Upsert On Edit”
+or “Delete Cascade”. Thus, auxiliary fields are editable even if the
+source layer is not and edition of a joined field is also possible.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="QgsFeatureSink.html#qgis.core.QgsFeatureSink.addFeatures" title="qgis.core.QgsFeatureSink.addFeatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsFeatureSink.addFeatures()</span></code></a>, <a class="reference internal" href="QgsExpressionContextGenerator.html#qgis.core.QgsExpressionContextGenerator.createExpressionContext" title="qgis.core.QgsExpressionContextGenerator.createExpressionContext"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsExpressionContextGenerator.createExpressionContext()</span></code></a>, <a class="reference internal" href="QgsExpressionContextScopeGenerator.html#qgis.core.QgsExpressionContextScopeGenerator.createExpressionContextScope" title="qgis.core.QgsExpressionContextScopeGenerator.createExpressionContextScope"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsExpressionContextScopeGenerator.createExpressionContextScope()</span></code></a>, <a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer.createMapRenderer" title="qgis.core.QgsMapLayer.createMapRenderer"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMapLayer.createMapRenderer()</span></code></a>, <a class="reference internal" href="QgsFeatureSource.html#qgis.core.QgsFeatureSource.featureCount" title="qgis.core.QgsFeatureSource.featureCount"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsFeatureSource.featureCount()</span></code></a>, <a class="reference internal" href="QgsFeatureSource.html#qgis.core.QgsFeatureSource.fields" title="qgis.core.QgsFeatureSource.fields"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsFeatureSource.fields()</span></code></a>, <a class="reference internal" href="QgsFeatureSource.html#qgis.core.QgsFeatureSource.getFeatures" title="qgis.core.QgsFeatureSource.getFeatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsFeatureSource.getFeatures()</span></code></a>, <a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer.readSymbology" title="qgis.core.QgsMapLayer.readSymbology"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMapLayer.readSymbology()</span></code></a>, <a class="reference internal" href="QgsFeatureSource.html#qgis.core.QgsFeatureSource.sourceCrs" title="qgis.core.QgsFeatureSource.sourceCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsFeatureSource.sourceCrs()</span></code></a>, <a class="reference internal" href="QgsFeatureSource.html#qgis.core.QgsFeatureSource.sourceName" title="qgis.core.QgsFeatureSource.sourceName"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsFeatureSource.sourceName()</span></code></a>, <a class="reference internal" href="QgsFeatureSource.html#qgis.core.QgsFeatureSource.wkbType" title="qgis.core.QgsFeatureSource.wkbType"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsFeatureSource.wkbType()</span></code></a>, <a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer.writeSymbology" title="qgis.core.QgsMapLayer.writeSymbology"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMapLayer.writeSymbology()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsAuxiliaryLayer-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-1b71708dd3b1be8ce6d7a9bf6d69504b92aa149d.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsAuxiliaryLayer</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorLayer</span></code></a></p></td>
+<td><p>Represents a vector layer which manages a vector based dataset.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapLayer</span></code></a></p></td>
+<td><p>Base class for all map layer types.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsExpressionContextGenerator.html#qgis.core.QgsExpressionContextGenerator" title="qgis.core.QgsExpressionContextGenerator"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsExpressionContextGenerator</span></code></a></p></td>
+<td><p>Abstract interface for generating an expression context.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsExpressionContextScopeGenerator.html#qgis.core.QgsExpressionContextScopeGenerator" title="qgis.core.QgsExpressionContextScopeGenerator"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsExpressionContextScopeGenerator</span></code></a></p></td>
+<td><p>Abstract interface for generating an expression context scope.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsFeatureSink.html#qgis.core.QgsFeatureSink" title="qgis.core.QgsFeatureSink"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeatureSink</span></code></a></p></td>
+<td><p>An interface for objects which accept features via addFeature(s) methods.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsFeatureSource.html#qgis.core.QgsFeatureSource" title="qgis.core.QgsFeatureSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeatureSource</span></code></a></p></td>
+<td><p>An interface for objects which provide features via a getFeatures method.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsAbstractProfileSource.html#qgis.core.QgsAbstractProfileSource" title="qgis.core.QgsAbstractProfileSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAbstractProfileSource</span></code></a></p></td>
+<td><p>Interface for classes which can generate elevation profiles.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuxiliaryLayer.__init__" title="qgis.core.QgsAuxiliaryLayer.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuxiliaryLayer.clone" title="qgis.core.QgsAuxiliaryLayer.clone"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clone</span></code></a></p></td>
+<td><p>Returns a new instance equivalent to this one.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuxiliaryLayer.addAuxiliaryField" title="qgis.core.QgsAuxiliaryLayer.addAuxiliaryField"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addAuxiliaryField</span></code></a></p></td>
+<td><p>Adds an auxiliary field for the given property.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuxiliaryLayer.auxiliaryFields" title="qgis.core.QgsAuxiliaryLayer.auxiliaryFields"><code class="xref py py-obj docutils literal notranslate"><span class="pre">auxiliaryFields</span></code></a></p></td>
+<td><p>Returns a list of all auxiliary fields currently managed by the layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuxiliaryLayer.clear" title="qgis.core.QgsAuxiliaryLayer.clear"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clear</span></code></a></p></td>
+<td><p>Deletes all features from the layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuxiliaryLayer.exists" title="qgis.core.QgsAuxiliaryLayer.exists"><code class="xref py py-obj docutils literal notranslate"><span class="pre">exists</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the property is stored in the layer already, <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuxiliaryLayer.indexOfPropertyDefinition" title="qgis.core.QgsAuxiliaryLayer.indexOfPropertyDefinition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">indexOfPropertyDefinition</span></code></a></p></td>
+<td><p>Returns the index of the auxiliary field for a specific property definition.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuxiliaryLayer.isHiddenProperty" title="qgis.core.QgsAuxiliaryLayer.isHiddenProperty"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isHiddenProperty</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the underlying field has to be hidden from editing tools like attribute table, <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuxiliaryLayer.joinInfo" title="qgis.core.QgsAuxiliaryLayer.joinInfo"><code class="xref py py-obj docutils literal notranslate"><span class="pre">joinInfo</span></code></a></p></td>
+<td><p>Returns information to use for joining with primary key and so on.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuxiliaryLayer.propertyDefinitionFromIndex" title="qgis.core.QgsAuxiliaryLayer.propertyDefinitionFromIndex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">propertyDefinitionFromIndex</span></code></a></p></td>
+<td><p>Returns the property definition for the underlying field index.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuxiliaryLayer.propertyFromIndex" title="qgis.core.QgsAuxiliaryLayer.propertyFromIndex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">propertyFromIndex</span></code></a></p></td>
+<td><p>Returns the underlying property key for the field index.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuxiliaryLayer.save" title="qgis.core.QgsAuxiliaryLayer.save"><code class="xref py py-obj docutils literal notranslate"><span class="pre">save</span></code></a></p></td>
+<td><p>Commits changes and starts editing then.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuxiliaryLayer.toSpatialLayer" title="qgis.core.QgsAuxiliaryLayer.toSpatialLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">toSpatialLayer</span></code></a></p></td>
+<td><p>An auxiliary layer is not spatial.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsAuxiliaryLayer. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuxiliaryLayer.deleteAttribute" title="qgis.core.QgsAuxiliaryLayer.deleteAttribute"><code class="xref py py-obj docutils literal notranslate"><span class="pre">deleteAttribute</span></code></a></p></td>
+<td><p>Removes attribute from the layer and commits changes.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuxiliaryLayer.createAuxiliaryField" title="qgis.core.QgsAuxiliaryLayer.createAuxiliaryField"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createAuxiliaryField</span></code></a></p></td>
+<td><p>Creates a new auxiliary field from a property definition.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuxiliaryLayer.createProperty" title="qgis.core.QgsAuxiliaryLayer.createProperty"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createProperty</span></code></a></p></td>
+<td><p>Creates if necessary a new auxiliary field for a PAL property and activates this property in settings.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuxiliaryLayer.nameFromProperty" title="qgis.core.QgsAuxiliaryLayer.nameFromProperty"><code class="xref py py-obj docutils literal notranslate"><span class="pre">nameFromProperty</span></code></a></p></td>
+<td><p>Returns the name of the auxiliary field for a property definition.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuxiliaryLayer.propertyDefinitionFromField" title="qgis.core.QgsAuxiliaryLayer.propertyDefinitionFromField"><code class="xref py py-obj docutils literal notranslate"><span class="pre">propertyDefinitionFromField</span></code></a></p></td>
+<td><p>Returns the property definition from an auxiliary field.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsAuxiliaryLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsAuxiliaryLayer</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsauxiliarystorage.h#L60"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuxiliaryLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis._core.QgsVectorLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorLayer</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuxiliaryLayer.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pkField</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">table</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vlayer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsAuxiliaryLayer.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pkField</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – The primary key to use for joining</p></li>
+<li><p><strong>filename</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – The database path</p></li>
+<li><p><strong>table</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – The table name</p></li>
+<li><p><strong>vlayer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>) – The target vector layer in join definition</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuxiliaryLayer.addAuxiliaryField">
+<span class="sig-name descname"><span class="pre">addAuxiliaryField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">definition</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPropertyDefinition.html#qgis.core.QgsPropertyDefinition" title="qgis.core.QgsPropertyDefinition"><span class="pre">QgsPropertyDefinition</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsauxiliarystorage.h#L141"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuxiliaryLayer.addAuxiliaryField" title="Link to this definition">¶</a></dt>
+<dd><p>Adds an auxiliary field for the given property. Setup for widget editors
+are updated in the target layer as well as the attribute table config to
+hide auxiliary fields by default.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>definition</strong> (<a class="reference internal" href="QgsPropertyDefinition.html#qgis.core.QgsPropertyDefinition" title="qgis.core.QgsPropertyDefinition"><em>QgsPropertyDefinition</em></a>) – The definition of the property to add</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the auxiliary field is well added, <code class="docutils literal notranslate"><span class="pre">False</span></code>
+otherwise</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuxiliaryLayer.auxiliaryFields">
+<span class="sig-name descname"><span class="pre">auxiliaryFields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><span class="pre">QgsFields</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsauxiliarystorage.h#L146"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuxiliaryLayer.auxiliaryFields" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of all auxiliary fields currently managed by the layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields">QgsFields</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuxiliaryLayer.clear">
+<span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsauxiliarystorage.h#L115"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuxiliaryLayer.clear" title="Link to this definition">¶</a></dt>
+<dd><p>Deletes all features from the layer. Changes are automatically committed
+and the layer remains editable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if changes are committed without error, <code class="docutils literal notranslate"><span class="pre">False</span></code>
+otherwise.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuxiliaryLayer.clone">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">clone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsAuxiliaryLayer" title="qgis.core.QgsAuxiliaryLayer"><span class="pre">QgsAuxiliaryLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsauxiliarystorage.h#L99"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuxiliaryLayer.clone" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a new instance equivalent to this one. The underlying table is
+duplicate for the layer given in parameter. Note that the current
+auxiliary layer should be saved to have a proper duplicated table.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>) – The layer for which the clone is made</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="#qgis.core.QgsAuxiliaryLayer" title="qgis.core.QgsAuxiliaryLayer">QgsAuxiliaryLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuxiliaryLayer.createAuxiliaryField">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">createAuxiliaryField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">definition</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPropertyDefinition.html#qgis.core.QgsPropertyDefinition" title="qgis.core.QgsPropertyDefinition"><span class="pre">QgsPropertyDefinition</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsField.html#qgis.core.QgsField" title="qgis.core.QgsField"><span class="pre">QgsField</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsauxiliarystorage.h#L249"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuxiliaryLayer.createAuxiliaryField" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a new auxiliary field from a property definition.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>definition</strong> (<a class="reference internal" href="QgsPropertyDefinition.html#qgis.core.QgsPropertyDefinition" title="qgis.core.QgsPropertyDefinition"><em>QgsPropertyDefinition</em></a>) – The property definition of the auxiliary field to
+create</p>
+</dd>
+</dl>
+<p>createAuxiliaryField(field: <a class="reference internal" href="QgsField.html#qgis.core.QgsField" title="qgis.core.QgsField"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsField</span></code></a>) -&gt; QgsField
+Creates a new auxiliary field from a field.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>field</strong> – The field to use to create the auxiliary field</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsField.html#qgis.core.QgsField" title="qgis.core.QgsField">QgsField</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuxiliaryLayer.createProperty">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">createProperty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">property</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPalLayerSettings.html#qgis.core.QgsPalLayerSettings.Property" title="qgis.core.QgsPalLayerSettings.Property"><span class="pre">QgsPalLayerSettings.Property</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">vlayer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overwriteExisting</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsauxiliarystorage.h#L235"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuxiliaryLayer.createProperty" title="Link to this definition">¶</a></dt>
+<dd><p>Creates if necessary a new auxiliary field for a PAL property and
+activates this property in settings.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>property</strong> (<a class="reference internal" href="QgsPalLayerSettings.html#qgis.core.QgsPalLayerSettings.Property" title="qgis.core.QgsPalLayerSettings.Property"><em>QgsPalLayerSettings.Property</em></a>) – The property to create</p></li>
+<li><p><strong>vlayer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>) – The vector layer</p></li>
+<li><p><strong>overwriteExisting</strong> (<em>bool = True</em>) – since QGIS 3.22, controls whether an existing
+property should be completely overwritten or
+upgraded to a coalesce(“new aux field”,
+‘existing’ || ‘property’ || ‘expression’) type
+property</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The index of the auxiliary field or -1</p>
+</dd>
+</dl>
+<p>createProperty(property: QgsDiagramLayerSettings.Property, vlayer: Optional[QgsVectorLayer], overwriteExisting: bool = True) -&gt; int
+Creates if necessary a new auxiliary field for a diagram’s property and
+activates this property in settings.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>property</strong> – The property to create</p></li>
+<li><p><strong>vlayer</strong> – The vector layer</p></li>
+<li><p><strong>overwriteExisting</strong> – since QGIS 3.22, controls whether an existing
+property should be completely overwritten or
+upgraded to a coalesce(“new aux field”,
+‘existing’ || ‘property’ || ‘expression’) type
+property</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The index of the auxiliary field or -1</p>
+</dd>
+</dl>
+<p>createProperty(property: QgsCallout.Property, vlayer: Optional[QgsVectorLayer], overwriteExisting: bool = True) -&gt; int
+Creates if necessary a new auxiliary field for a callout’s property and
+activates this property in settings.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>property</strong> – The property to create</p></li>
+<li><p><strong>vlayer</strong> – The vector layer</p></li>
+<li><p><strong>overwriteExisting</strong> – since QGIS 3.22, controls whether an existing
+property should be completely overwritten or
+upgraded to a coalesce(“new aux field”,
+‘existing’ || ‘property’ || ‘expression’) type
+property</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The index of the auxiliary field or -1</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuxiliaryLayer.deleteAttribute">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">deleteAttribute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsauxiliarystorage.h#L163"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuxiliaryLayer.deleteAttribute" title="Link to this definition">¶</a></dt>
+<dd><p>Removes attribute from the layer and commits changes. The layer remains
+editable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>attr</strong> (<em>int</em>) – The index of the attribute to remove</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the attribute is well deleted, <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuxiliaryLayer.exists">
+<span class="sig-name descname"><span class="pre">exists</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">definition</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPropertyDefinition.html#qgis.core.QgsPropertyDefinition" title="qgis.core.QgsPropertyDefinition"><span class="pre">QgsPropertyDefinition</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsauxiliarystorage.h#L130"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuxiliaryLayer.exists" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the property is stored in the layer already,
+<code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>definition</strong> (<a class="reference internal" href="QgsPropertyDefinition.html#qgis.core.QgsPropertyDefinition" title="qgis.core.QgsPropertyDefinition"><em>QgsPropertyDefinition</em></a>) – The property definition to check</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the property is stored, <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuxiliaryLayer.indexOfPropertyDefinition">
+<span class="sig-name descname"><span class="pre">indexOfPropertyDefinition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">definition</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPropertyDefinition.html#qgis.core.QgsPropertyDefinition" title="qgis.core.QgsPropertyDefinition"><span class="pre">QgsPropertyDefinition</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsauxiliarystorage.h#L181"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuxiliaryLayer.indexOfPropertyDefinition" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the index of the auxiliary field for a specific property
+definition.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>definition</strong> (<a class="reference internal" href="QgsPropertyDefinition.html#qgis.core.QgsPropertyDefinition" title="qgis.core.QgsPropertyDefinition"><em>QgsPropertyDefinition</em></a>) – The property definition</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The index of the field corresponding to the property or -1</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuxiliaryLayer.isHiddenProperty">
+<span class="sig-name descname"><span class="pre">isHiddenProperty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsauxiliarystorage.h#L171"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuxiliaryLayer.isHiddenProperty" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the underlying field has to be hidden from editing
+tools like attribute table, <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<em>int</em>) – The index of the field for which visibility is checked</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuxiliaryLayer.joinInfo">
+<span class="sig-name descname"><span class="pre">joinInfo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsVectorLayerJoinInfo.html#qgis.core.QgsVectorLayerJoinInfo" title="qgis.core.QgsVectorLayerJoinInfo"><span class="pre">QgsVectorLayerJoinInfo</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsauxiliarystorage.h#L120"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuxiliaryLayer.joinInfo" title="Link to this definition">¶</a></dt>
+<dd><p>Returns information to use for joining with primary key and so on.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsVectorLayerJoinInfo.html#qgis.core.QgsVectorLayerJoinInfo" title="qgis.core.QgsVectorLayerJoinInfo">QgsVectorLayerJoinInfo</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuxiliaryLayer.nameFromProperty">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">nameFromProperty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">def_</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPropertyDefinition.html#qgis.core.QgsPropertyDefinition" title="qgis.core.QgsPropertyDefinition"><span class="pre">QgsPropertyDefinition</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">joined</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsauxiliarystorage.h#L257"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuxiliaryLayer.nameFromProperty" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the name of the auxiliary field for a property definition.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>def</strong> (<a class="reference internal" href="QgsPropertyDefinition.html#qgis.core.QgsPropertyDefinition" title="qgis.core.QgsPropertyDefinition"><em>QgsPropertyDefinition</em></a>) – The property definition</p></li>
+<li><p><strong>joined</strong> (<em>bool = False</em>) – The join prefix is taken into account if <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p><strong>def</strong></p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuxiliaryLayer.propertyDefinitionFromField">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">propertyDefinitionFromField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsField.html#qgis.core.QgsField" title="qgis.core.QgsField"><span class="pre">QgsField</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsPropertyDefinition.html#qgis.core.QgsPropertyDefinition" title="qgis.core.QgsPropertyDefinition"><span class="pre">QgsPropertyDefinition</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsauxiliarystorage.h#L264"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuxiliaryLayer.propertyDefinitionFromField" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the property definition from an auxiliary field.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>field</strong> (<a class="reference internal" href="QgsField.html#qgis.core.QgsField" title="qgis.core.QgsField"><em>QgsField</em></a>) – The auxiliary field</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsPropertyDefinition.html#qgis.core.QgsPropertyDefinition" title="qgis.core.QgsPropertyDefinition">QgsPropertyDefinition</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuxiliaryLayer.propertyDefinitionFromIndex">
+<span class="sig-name descname"><span class="pre">propertyDefinitionFromIndex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsPropertyDefinition.html#qgis.core.QgsPropertyDefinition" title="qgis.core.QgsPropertyDefinition"><span class="pre">QgsPropertyDefinition</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsauxiliarystorage.h#L198"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuxiliaryLayer.propertyDefinitionFromIndex" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the property definition for the underlying field index.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<em>int</em>) – The index of the field</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsPropertyDefinition.html#qgis.core.QgsPropertyDefinition" title="qgis.core.QgsPropertyDefinition">QgsPropertyDefinition</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuxiliaryLayer.propertyFromIndex">
+<span class="sig-name descname"><span class="pre">propertyFromIndex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsauxiliarystorage.h#L191"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuxiliaryLayer.propertyFromIndex" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the underlying property key for the field index. The key may be
+a PAL, diagram or symbology property according to the underlying
+property definition of the field. The key -1 is returned if an error
+happened.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<em>int</em>) – The index of the field</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuxiliaryLayer.save">
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsauxiliarystorage.h#L153"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuxiliaryLayer.save" title="Link to this definition">¶</a></dt>
+<dd><p>Commits changes and starts editing then.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if commit step passed, <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuxiliaryLayer.toSpatialLayer">
+<span class="sig-name descname"><span class="pre">toSpatialLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsauxiliarystorage.h#L107"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuxiliaryLayer.toSpatialLayer" title="Link to this definition">¶</a></dt>
+<dd><p>An auxiliary layer is not spatial. This method returns a spatial
+representation of auxiliary data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer">QgsVectorLayer</a>]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A new spatial vector layer</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

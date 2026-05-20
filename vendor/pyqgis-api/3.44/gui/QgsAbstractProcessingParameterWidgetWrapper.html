@@ -1,0 +1,693 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsAbstractProcessingParameterWidgetWrapper</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestgui/QgsAbstractProcessingParameterWidgetWrapper.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsAbstractRelationEditorConfigWidget" href="QgsAbstractRelationEditorConfigWidget.html" />
+    <link rel="prev" title="Class: QgsAbstractMapToolHandler" href="QgsAbstractMapToolHandler.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../core/index.html">core</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">gui</a></li>
+      <li class="breadcrumb-item active">Class: QgsAbstractProcessingParameterWidgetWrapper</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsAbstractProcessingParameterWidgetWrapper">
+<span id="class-qgsabstractprocessingparameterwidgetwrapper"></span><h1>Class: QgsAbstractProcessingParameterWidgetWrapper<a class="headerlink" href="#module-QgsAbstractProcessingParameterWidgetWrapper" title="Link to this heading">¶</a></h1>
+<p>A widget wrapper for Processing parameter value widgets.</p>
+<p>Widget wrappers are used to create widgets for individual Processing
+parameters, and handle retrieving and setting the current value for
+those parameters.</p>
+<p>Widget wrappers can be created for different dialog types, allowing
+different appearance and behavior of widgets depending on whether they
+are being created for use in a standard algorithm dialog, a batch
+processing dialog, or a modeler dialog.</p>
+<p>Individual widget wrappers are not usually created directly, instead
+they are constructed through the central registry, via calls to
+<code class="xref py py-func docutils literal notranslate"><span class="pre">QgsGui.processingGuiRegistry()</span></code>-&gt;:py:func:<cite>createParameterWidgetWrapper() &lt;qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createParameterWidgetWrapper&gt;</cite>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWidget" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWidget"><code class="xref py py-func docutils literal notranslate"><span class="pre">createWidget()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setWidgetValue" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setWidgetValue"><code class="xref py py-func docutils literal notranslate"><span class="pre">setWidgetValue()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.widgetValue" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.widgetValue"><code class="xref py py-func docutils literal notranslate"><span class="pre">widgetValue()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsAbstractProcessingParameterWidgetWrapper-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-f0fca448574e99babd51cf5db95f79fc0b332f66.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.gui.QgsAbstractProcessingParameterWidgetWrapper</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../core/QgsExpressionContextGenerator.html#qgis.core.QgsExpressionContextGenerator" title="qgis.core.QgsExpressionContextGenerator"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsExpressionContextGenerator</span></code></a></p></td>
+<td><p>Abstract interface for generating an expression context.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsProcessingHiddenWidgetWrapper.html#qgis.gui.QgsProcessingHiddenWidgetWrapper" title="qgis.gui.QgsProcessingHiddenWidgetWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProcessingHiddenWidgetWrapper</span></code></a></p></td>
+<td><p>A widget wrapper for hidden widgets.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.__init__" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWidget" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWidget"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createWidget</span></code></a></p></td>
+<td><p>Creates a new widget which allows customization of the parameter's value.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setWidgetValue" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setWidgetValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setWidgetValue</span></code></a></p></td>
+<td><p>Sets the current <cite>value</cite> for the parameter to show in the widget.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.widgetValue" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.widgetValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">widgetValue</span></code></a></p></td>
+<td><p>Returns the current value of the parameter.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWrappedLabel" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWrappedLabel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createWrappedLabel</span></code></a></p></td>
+<td><p>Creates and returns a new label to accompany widgets created by the wrapper.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWrappedWidget" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWrappedWidget"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createWrappedWidget</span></code></a></p></td>
+<td><p>Creates and return a new wrapped widget which allows customization of the parameter's value.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.linkedVectorLayer" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.linkedVectorLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">linkedVectorLayer</span></code></a></p></td>
+<td><p>Returns the optional vector layer associated with this widget wrapper, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if no vector layer is applicable.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.parameterDefinition" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.parameterDefinition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parameterDefinition</span></code></a></p></td>
+<td><p>Returns the parameter definition associated with this wrapper.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.parameterValue" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.parameterValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parameterValue</span></code></a></p></td>
+<td><p>Returns the current value of the parameter.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.registerProcessingParametersGenerator" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.registerProcessingParametersGenerator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">registerProcessingParametersGenerator</span></code></a></p></td>
+<td><p>Registers a Processing parameters <cite>generator</cite> class that will be used to retrieve algorithm parameters for the wrapper when required (e.g. when a wrapper needs access to other parameter's values).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setParameterValue" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setParameterValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setParameterValue</span></code></a></p></td>
+<td><p>Sets the current <cite>value</cite> for the parameter.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.type" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">type</span></code></a></p></td>
+<td><p>Returns the dialog type for which widgets and labels will be created by this wrapper.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.widgetContext" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.widgetContext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">widgetContext</span></code></a></p></td>
+<td><p>Returns the context in which the Processing parameter widget is shown, e.g., the parent model algorithm, a linked map canvas, and other relevant information which allows the widget to fine-tune its behavior.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.wrappedLabel" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.wrappedLabel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">wrappedLabel</span></code></a></p></td>
+<td><p>Returns the current wrapped label, if any.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.wrappedWidget" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.wrappedWidget"><code class="xref py py-obj docutils literal notranslate"><span class="pre">wrappedWidget</span></code></a></p></td>
+<td><p>Returns the current wrapped widget, if any.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsAbstractProcessingParameterWidgetWrapper. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createLabel" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createLabel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createLabel</span></code></a></p></td>
+<td><p>Creates a new label to accompany widgets created by the wrapper.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.customProperties" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.customProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">customProperties</span></code></a></p></td>
+<td><p>Returns any custom properties set by the wrapper.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.postInitialize" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.postInitialize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">postInitialize</span></code></a></p></td>
+<td><p>Called after all wrappers have been created within a particular dialog or context, allowing the wrapper to connect to the wrappers of other, related parameters.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.registerProcessingContextGenerator" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.registerProcessingContextGenerator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">registerProcessingContextGenerator</span></code></a></p></td>
+<td><p>Registers a Processing context <cite>generator</cite> class that will be used to retrieve a Processing context for the wrapper when required.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setDialog" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setDialog"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setDialog</span></code></a></p></td>
+<td><p>Sets the parent <cite>dialog</cite> in which the wrapper is shown.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setWidgetContext" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setWidgetContext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setWidgetContext</span></code></a></p></td>
+<td><p>Sets the <cite>context</cite> in which the Processing parameter widget is shown, e.g., the parent model algorithm, a linked map canvas, and other relevant information which allows the widget to fine-tune its behavior.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.stretch" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.stretch"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stretch</span></code></a></p></td>
+<td><p>Returns the Qt layout &quot;stretch&quot; factor to use when adding this widget to a layout.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.widgetValueHasChanged" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.widgetValueHasChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">widgetValueHasChanged</span></code></a></p></td>
+<td><p>Emitted whenever the parameter value (as defined by the wrapped widget) is changed.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.gui.</span></span><span class="sig-name descname"><span class="pre">QgsAbstractProcessingParameterWidgetWrapper</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L269"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QObject</span></code>, <a class="reference internal" href="../core/QgsExpressionContextGenerator.html#qgis.core.QgsExpressionContextGenerator" title="qgis._core.QgsExpressionContextGenerator"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsExpressionContextGenerator</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parameter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsProcessingParameterDefinition.html#qgis.core.QgsProcessingParameterDefinition" title="qgis.core.QgsProcessingParameterDefinition"><span class="pre">QgsProcessingParameterDefinition</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.ProcessingMode" title="qgis.core.Qgis.ProcessingMode"><span class="pre">Qgis.ProcessingMode</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qgis.ProcessingMode.Standard</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QObject</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for QgsAbstractProcessingParameterWidgetWrapper, for the
+specified <code class="docutils literal notranslate"><span class="pre">parameter</span></code> definition and dialog <code class="docutils literal notranslate"><span class="pre">type</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parameter</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsProcessingParameterDefinition.html#qgis.core.QgsProcessingParameterDefinition" title="qgis.core.QgsProcessingParameterDefinition"><em>QgsProcessingParameterDefinition</em></a><em>] </em><em>= None</em>)</p></li>
+<li><p><strong>type</strong> (<em>Qgis.ProcessingMode = Qgis.ProcessingMode.Standard</em>)</p></li>
+<li><p><strong>parent</strong> (<em>Optional</em><em>[</em><em>QObject</em><em>] </em><em>= None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createLabel">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">createLabel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QLabel</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L446"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createLabel" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a new label to accompany widgets created by the wrapper.</p>
+<p>The caller takes ownership of the returned label. Some parameter type
+and dialog type combinations will return <code class="docutils literal notranslate"><span class="pre">None</span></code> for this method. If
+<code class="docutils literal notranslate"><span class="pre">None</span></code> is returned, then no label should be shown for the parameter’s
+widget (i.e. the label is embedded inside the widget itself).</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWidget" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWidget"><code class="xref py py-func docutils literal notranslate"><span class="pre">createWidget()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QLabel]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWidget">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">createWidget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L434"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWidget" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a new widget which allows customization of the parameter’s
+value.</p>
+<p>The caller takes ownership of the returned widget.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createLabel" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createLabel"><code class="xref py py-func docutils literal notranslate"><span class="pre">createLabel()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QWidget]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWrappedLabel">
+<span class="sig-name descname"><span class="pre">createWrappedLabel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QLabel</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L329"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWrappedLabel" title="Link to this definition">¶</a></dt>
+<dd><p>Creates and returns a new label to accompany widgets created by the
+wrapper.</p>
+<p>The caller takes ownership of the returned label. Some parameter type
+and dialog type combinations will return <code class="docutils literal notranslate"><span class="pre">None</span></code> for this method. If
+<code class="docutils literal notranslate"><span class="pre">None</span></code> is returned, then no label should be shown for the parameter’s
+widget (i.e. the label is embedded inside the widget itself).</p>
+<p>The wrapped label can be retrieved at a later stage by calling
+<a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.wrappedLabel" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.wrappedLabel"><code class="xref py py-func docutils literal notranslate"><span class="pre">wrappedLabel()</span></code></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWrappedWidget" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWrappedWidget"><code class="xref py py-func docutils literal notranslate"><span class="pre">createWrappedWidget()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QLabel]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWrappedWidget">
+<span class="sig-name descname"><span class="pre">createWrappedWidget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><span class="pre">QgsProcessingContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L315"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWrappedWidget" title="Link to this definition">¶</a></dt>
+<dd><p>Creates and return a new wrapped widget which allows customization of
+the parameter’s value.</p>
+<p>The caller takes ownership of the returned widget. The wrapped widget
+can be retrieved at a later stage by calling
+<a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.wrappedWidget" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.wrappedWidget"><code class="xref py py-func docutils literal notranslate"><span class="pre">wrappedWidget()</span></code></a>.</p>
+<p>The supplied <code class="docutils literal notranslate"><span class="pre">context</span></code> is used while initializing the widget to the
+parameter’s default value.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWrappedLabel" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWrappedLabel"><code class="xref py py-func docutils literal notranslate"><span class="pre">createWrappedLabel()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="../core/QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><em>QgsProcessingContext</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[QWidget]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.customProperties">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">customProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L373"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.customProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Returns any custom properties set by the wrapper.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, <a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.linkedVectorLayer">
+<span class="sig-name descname"><span class="pre">linkedVectorLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L474"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.linkedVectorLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the optional vector layer associated with this widget wrapper,
+or <code class="docutils literal notranslate"><span class="pre">None</span></code> if no vector layer is applicable.</p>
+<p>This is used to correctly generate expression contexts within the GUI,
+e.g. to allow expression buttons and property override buttons to
+correctly show the appropriate vector layer fields.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.6.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="../core/QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer">QgsVectorLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.param">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">param</span></span><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.param" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the parameter definition associated with this wrapper.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="../core/QgsProcessingParameterDefinition.html#qgis.core.QgsProcessingParameterDefinition" title="qgis.core.QgsProcessingParameterDefinition">QgsProcessingParameterDefinition</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.parameterDefinition">
+<span class="sig-name descname"><span class="pre">parameterDefinition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/QgsProcessingParameterDefinition.html#qgis.core.QgsProcessingParameterDefinition" title="qgis.core.QgsProcessingParameterDefinition"><span class="pre">QgsProcessingParameterDefinition</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L346"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.parameterDefinition" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the parameter definition associated with this wrapper.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="../core/QgsProcessingParameterDefinition.html#qgis.core.QgsProcessingParameterDefinition" title="qgis.core.QgsProcessingParameterDefinition">QgsProcessingParameterDefinition</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.parameterValue">
+<span class="sig-name descname"><span class="pre">parameterValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L368"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.parameterValue" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the current value of the parameter.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setParameterValue" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setParameterValue"><code class="xref py py-func docutils literal notranslate"><span class="pre">setParameterValue()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.postInitialize">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">postInitialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wrappers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper"><span class="pre">QgsAbstractProcessingParameterWidgetWrapper</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L396"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.postInitialize" title="Link to this definition">¶</a></dt>
+<dd><p>Called after all wrappers have been created within a particular dialog
+or context, allowing the wrapper to connect to the wrappers of other,
+related parameters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>wrappers</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper"><em>QgsAbstractProcessingParameterWidgetWrapper</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.registerProcessingContextGenerator">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">registerProcessingContextGenerator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProcessingContextGenerator.html#qgis.gui.QgsProcessingContextGenerator" title="qgis.gui.QgsProcessingContextGenerator"><span class="pre">QgsProcessingContextGenerator</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L381"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.registerProcessingContextGenerator" title="Link to this definition">¶</a></dt>
+<dd><p>Registers a Processing context <code class="docutils literal notranslate"><span class="pre">generator</span></code> class that will be used to
+retrieve a Processing context for the wrapper when required.</p>
+<p>Care must be taken to call the base class implementation if overwrite
+this method.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>generator</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsProcessingContextGenerator.html#qgis.gui.QgsProcessingContextGenerator" title="qgis.gui.QgsProcessingContextGenerator"><em>QgsProcessingContextGenerator</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.registerProcessingParametersGenerator">
+<span class="sig-name descname"><span class="pre">registerProcessingParametersGenerator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProcessingParametersGenerator.html#qgis.gui.QgsProcessingParametersGenerator" title="qgis.gui.QgsProcessingParametersGenerator"><span class="pre">QgsProcessingParametersGenerator</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L390"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.registerProcessingParametersGenerator" title="Link to this definition">¶</a></dt>
+<dd><p>Registers a Processing parameters <code class="docutils literal notranslate"><span class="pre">generator</span></code> class that will be used
+to retrieve algorithm parameters for the wrapper when required (e.g.
+when a wrapper needs access to other parameter’s values).</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>generator</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsProcessingParametersGenerator.html#qgis.gui.QgsProcessingParametersGenerator" title="qgis.gui.QgsProcessingParametersGenerator"><em>QgsProcessingParametersGenerator</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setDialog">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setDialog</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dialog</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDialog</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L414"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setDialog" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the parent <code class="docutils literal notranslate"><span class="pre">dialog</span></code> in which the wrapper is shown.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.8.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dialog</strong> (<em>Optional</em><em>[</em><em>QDialog</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setParameterValue">
+<span class="sig-name descname"><span class="pre">setParameterValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><span class="pre">QgsProcessingContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L361"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setParameterValue" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the current <code class="docutils literal notranslate"><span class="pre">value</span></code> for the parameter.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">context</span></code> argument is used to specify the wider Processing context
+which the current value is associated with.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.parameterValue" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.parameterValue"><code class="xref py py-func docutils literal notranslate"><span class="pre">parameterValue()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="../core/QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><em>QgsProcessingContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setWidgetContext">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setWidgetContext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProcessingParameterWidgetContext.html#qgis.gui.QgsProcessingParameterWidgetContext" title="qgis.gui.QgsProcessingParameterWidgetContext"><span class="pre">QgsProcessingParameterWidgetContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L294"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setWidgetContext" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the <code class="docutils literal notranslate"><span class="pre">context</span></code> in which the Processing parameter widget is shown,
+e.g., the parent model algorithm, a linked map canvas, and other
+relevant information which allows the widget to fine-tune its behavior.</p>
+<p>Subclasses should take care to call the base class method when
+reimplementing this method.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.widgetContext" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.widgetContext"><code class="xref py py-func docutils literal notranslate"><span class="pre">widgetContext()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsProcessingParameterWidgetContext.html#qgis.gui.QgsProcessingParameterWidgetContext" title="qgis.gui.QgsProcessingParameterWidgetContext"><em>QgsProcessingParameterWidgetContext</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setWidgetValue">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setWidgetValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><span class="pre">QgsProcessingContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L456"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setWidgetValue" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the current <code class="docutils literal notranslate"><span class="pre">value</span></code> for the parameter to show in the widget.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">context</span></code> argument is used to specify the wider Processing context
+which the current value is associated with.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.widgetValue" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.widgetValue"><code class="xref py py-func docutils literal notranslate"><span class="pre">widgetValue()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="../core/QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><em>QgsProcessingContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.stretch">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">stretch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L405"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.stretch" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the Qt layout “stretch” factor to use when adding this widget to
+a layout.</p>
+<p>The default implementation returns 0.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.type">
+<span class="sig-name descname"><span class="pre">type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.ProcessingMode" title="qgis.core.Qgis.ProcessingMode"><span class="pre">Qgis.ProcessingMode</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L283"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.type" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the dialog type for which widgets and labels will be created by
+this wrapper.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.ProcessingMode" title="qgis.core.Qgis.ProcessingMode">Qgis.ProcessingMode</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.widgetContext">
+<span class="sig-name descname"><span class="pre">widgetContext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsProcessingParameterWidgetContext.html#qgis.gui.QgsProcessingParameterWidgetContext" title="qgis.gui.QgsProcessingParameterWidgetContext"><span class="pre">QgsProcessingParameterWidgetContext</span></a></span></span><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.widgetContext" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the context in which the Processing parameter widget is shown,
+e.g., the parent model algorithm, a linked map canvas, and other
+relevant information which allows the widget to fine-tune its behavior.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setWidgetContext" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setWidgetContext"><code class="xref py py-func docutils literal notranslate"><span class="pre">setWidgetContext()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsProcessingParameterWidgetContext.html#qgis.gui.QgsProcessingParameterWidgetContext" title="qgis.gui.QgsProcessingParameterWidgetContext">QgsProcessingParameterWidgetContext</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.widgetValue">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">widgetValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L463"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.widgetValue" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the current value of the parameter.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setWidgetValue" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.setWidgetValue"><code class="xref py py-func docutils literal notranslate"><span class="pre">setWidgetValue()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.widgetValueHasChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">widgetValueHasChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wrapper</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper"><span class="pre">QgsAbstractProcessingParameterWidgetWrapper</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L424"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.widgetValueHasChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted whenever the parameter value (as defined by the wrapped widget)
+is changed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>wrapper</strong> (<a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper"><em>QgsAbstractProcessingParameterWidgetWrapper</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.wrappedLabel">
+<span class="sig-name descname"><span class="pre">wrappedLabel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QLabel</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L341"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.wrappedLabel" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the current wrapped label, if any.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWrappedLabel" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWrappedLabel"><code class="xref py py-func docutils literal notranslate"><span class="pre">createWrappedLabel()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QLabel]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.wrappedWidget">
+<span class="sig-name descname"><span class="pre">wrappedWidget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L335"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.wrappedWidget" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the current wrapped widget, if any.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWrappedWidget" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper.createWrappedWidget"><code class="xref py py-func docutils literal notranslate"><span class="pre">createWrappedWidget()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QWidget]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

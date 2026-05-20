@@ -1,0 +1,685 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsVectorTileLayer</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsVectorTileLayer.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsVectorTileMatrixSet" href="QgsVectorTileMatrixSet.html" />
+    <link rel="prev" title="Class: QgsVectorTileLabeling" href="QgsVectorTileLabeling.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsVectorTileLayer</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsVectorTileLayer">
+<span id="class-qgsvectortilelayer"></span><h1>Class: QgsVectorTileLayer<a class="headerlink" href="#module-QgsVectorTileLayer" title="Link to this heading">¶</a></h1>
+<p>Implements a map layer that is dedicated to rendering of vector tiles.</p>
+<p>Vector tiles compared to “ordinary” vector layers are pre-processed data
+optimized for fast rendering. A dataset is provided with a series of
+zoom levels for different map scales. Each zoom level has a matrix of
+tiles that contain actual data. A single vector tile may be a a file
+stored on a local drive, requested over HTTP request or retrieved from a
+database.</p>
+<p>Content of a vector tile is divided into one or more named sub-layers.
+Each such sub-layer may contain many features which consist of geometry
+and attributes. Contrary to traditional vector layers, these sub-layers
+do not need to have a rigid schema where geometry type and attributes
+are the same for all features. A single sub-layer may have multiple
+geometry types in a single tile or have some attributes defined only at
+particular zoom levels.</p>
+<p>Vector tile layer currently does not use the concept of data providers
+that other layer types use. The process of rendering of vector tiles
+looks like this:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">+--------+</span>                <span class="o">+------+</span>                 <span class="o">+---------+</span>
+<span class="o">|</span>  <span class="n">DATA</span>  <span class="o">|</span>                <span class="o">|</span>  <span class="n">RAW</span> <span class="o">|</span>                 <span class="o">|</span> <span class="n">DECODED</span> <span class="o">|</span>
+<span class="o">|</span>        <span class="o">|</span> <span class="o">--&gt;</span> <span class="n">LOADER</span> <span class="o">--&gt;</span> <span class="o">|</span>      <span class="o">|</span> <span class="o">--&gt;</span> <span class="n">DECODER</span> <span class="o">--&gt;</span> <span class="o">|</span>         <span class="o">|</span> <span class="o">--&gt;</span> <span class="n">RENDERER</span>
+<span class="o">|</span> <span class="n">SOURCE</span> <span class="o">|</span>                <span class="o">|</span> <span class="n">TILE</span> <span class="o">|</span>                 <span class="o">|</span>  <span class="n">TILE</span>   <span class="o">|</span>
+<span class="o">+--------+</span>                <span class="o">+------+</span>                 <span class="o">+---------+</span>
+</pre></div>
+</div>
+<p>Data source is a place from where tiles are fetched from (URL for HTTP
+access, local files, MBTiles file, GeoPackage file or others. Loader
+(<code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorTileLoader</span></code>) class takes care of loading data from
+the data source. The “raw tile” data is just a blob (QByteArray) that is
+encoded in some way. There are multiple ways how vector tiles are
+encoded just like there are different formats how to store images. For
+example, tiles can be encoded using Mapbox Vector Tiles (MVT) format or
+in GeoJSON. Decoder (<code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorTileDecoder</span></code>) takes care of
+decoding raw tile data into <a class="reference internal" href="QgsFeature.html#module-QgsFeature" title="QgsFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeature</span></code></a> objects. A decoded
+tile is essentially an array of vector features for each sub-layer found
+in the tile - this is what vector tile renderer
+(<a class="reference internal" href="QgsVectorTileRenderer.html#module-QgsVectorTileRenderer" title="QgsVectorTileRenderer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorTileRenderer</span></code></a>) expects and does the map rendering.</p>
+<p>To construct a vector tile layer, it is best to use
+<a class="reference internal" href="QgsDataSourceUri.html#module-QgsDataSourceUri" title="QgsDataSourceUri"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDataSourceUri</span></code></a> class and set the following parameters to
+get a valid encoded URI:</p>
+<ul class="simple">
+<li><p>“type” - what kind of data source will be used</p></li>
+<li><p>“url” - URL or path of the data source (specific to each data source type, see below)</p></li>
+</ul>
+<p>Currently supported data source types:</p>
+<ul class="simple">
+<li><p>“xyz” - the “url” should be a template like
+<a class="reference external" href="http://example.com">http://example.com</a>/{z}/{x}/{y}.pbf where {x},{y},{z} will be replaced
+by tile coordinates</p></li>
+<li><p>“mbtiles” - tiles read from a MBTiles file (a SQLite database)</p></li>
+</ul>
+<p>Currently supported decoders:</p>
+<ul class="simple">
+<li><p>MVT - following Mapbox Vector Tiles specification</p></li>
+</ul>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<p><a class="reference external" href="QgsVectorTileLayer-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-e2c5c3c03aa5417b67ffe975f0909bf2a583f21b.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsVectorTileLayer</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapLayer</span></code></a></p></td>
+<td><p>Base class for all map layer types.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.__init__" title="qgis.core.QgsVectorTileLayer.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.LayerOptions" title="qgis.core.QgsVectorTileLayer.LayerOptions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LayerOptions</span></code></a></p></td>
+<td><p>Setting options for loading vector tile layers.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.isTileBorderRenderingEnabled" title="qgis.core.QgsVectorTileLayer.isTileBorderRenderingEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isTileBorderRenderingEnabled</span></code></a></p></td>
+<td><p>Returns whether to render also borders of tiles (useful for debugging)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.labeling" title="qgis.core.QgsVectorTileLayer.labeling"><code class="xref py py-obj docutils literal notranslate"><span class="pre">labeling</span></code></a></p></td>
+<td><p>Returns currently assigned labeling</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.labelsEnabled" title="qgis.core.QgsVectorTileLayer.labelsEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">labelsEnabled</span></code></a></p></td>
+<td><p>Returns whether the layer contains labels which are enabled and should be drawn.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.loadDefaultStyleAndSubLayers" title="qgis.core.QgsVectorTileLayer.loadDefaultStyleAndSubLayers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">loadDefaultStyleAndSubLayers</span></code></a></p></td>
+<td><p>Loads the default style for the layer, and returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the style was successfully loaded.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.removeSelection" title="qgis.core.QgsVectorTileLayer.removeSelection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeSelection</span></code></a></p></td>
+<td><p>Clear selection</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.renderer" title="qgis.core.QgsVectorTileLayer.renderer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">renderer</span></code></a></p></td>
+<td><p>Returns currently assigned renderer</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.selectByGeometry" title="qgis.core.QgsVectorTileLayer.selectByGeometry"><code class="xref py py-obj docutils literal notranslate"><span class="pre">selectByGeometry</span></code></a></p></td>
+<td><p>Selects features found within the search <cite>geometry</cite> (in layer's coordinates).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.selectedFeatureCount" title="qgis.core.QgsVectorTileLayer.selectedFeatureCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">selectedFeatureCount</span></code></a></p></td>
+<td><p>Returns the number of features that are selected in this layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.selectedFeatures" title="qgis.core.QgsVectorTileLayer.selectedFeatures"><code class="xref py py-obj docutils literal notranslate"><span class="pre">selectedFeatures</span></code></a></p></td>
+<td><p>Returns the list of features currently selected in the layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.setLabeling" title="qgis.core.QgsVectorTileLayer.setLabeling"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setLabeling</span></code></a></p></td>
+<td><p>Sets labeling for the map layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.setLabelsEnabled" title="qgis.core.QgsVectorTileLayer.setLabelsEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setLabelsEnabled</span></code></a></p></td>
+<td><p>Sets whether labels should be <cite>enabled</cite> for the layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.setRenderer" title="qgis.core.QgsVectorTileLayer.setRenderer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setRenderer</span></code></a></p></td>
+<td><p>Sets renderer for the map layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.setTileBorderRenderingEnabled" title="qgis.core.QgsVectorTileLayer.setTileBorderRenderingEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setTileBorderRenderingEnabled</span></code></a></p></td>
+<td><p>Sets whether to render also borders of tiles (useful for debugging)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.sourceMaxZoom" title="qgis.core.QgsVectorTileLayer.sourceMaxZoom"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sourceMaxZoom</span></code></a></p></td>
+<td><p>Returns maximum zoom level at which source has any valid tiles (negative = unconstrained)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.sourceMinZoom" title="qgis.core.QgsVectorTileLayer.sourceMinZoom"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sourceMinZoom</span></code></a></p></td>
+<td><p>Returns minimum zoom level at which source has any valid tiles (negative = unconstrained)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.sourcePath" title="qgis.core.QgsVectorTileLayer.sourcePath"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sourcePath</span></code></a></p></td>
+<td><p>Returns URL/path of the data source (syntax different to each data source type)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.sourceType" title="qgis.core.QgsVectorTileLayer.sourceType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sourceType</span></code></a></p></td>
+<td><p>Returns type of the data source</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.tileMatrixSet" title="qgis.core.QgsVectorTileLayer.tileMatrixSet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tileMatrixSet</span></code></a></p></td>
+<td><p>Returns the vector tile matrix set.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.selectionChanged" title="qgis.core.QgsVectorTileLayer.selectionChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">selectionChanged</span></code></a></p></td>
+<td><p>Emitted whenever the selected features in the layer are changed.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsVectorTileLayer</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilelayer.h#L89"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis._core.QgsMapLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapLayer</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileLayer.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">baseName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.LayerOptions" title="qgis.core.QgsVectorTileLayer.LayerOptions"><span class="pre">QgsVectorTileLayer.LayerOptions</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsVectorTileLayer.LayerOptions()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsVectorTileLayer.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructs a new vector tile layer</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+<li><p><strong>baseName</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+<li><p><strong>options</strong> (<em>QgsVectorTileLayer.LayerOptions = QgsVectorTileLayer.LayerOptions</em><em>(</em><em>)</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileLayer.LayerOptions">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">LayerOptions</span></span><a class="headerlink" href="#qgis.core.QgsVectorTileLayer.LayerOptions" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Setting options for loading vector tile layers.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileLayer.isTileBorderRenderingEnabled">
+<span class="sig-name descname"><span class="pre">isTileBorderRenderingEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilelayer.h#L246"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileLayer.isTileBorderRenderingEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether to render also borders of tiles (useful for debugging)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileLayer.labeling">
+<span class="sig-name descname"><span class="pre">labeling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsVectorTileLabeling.html#qgis.core.QgsVectorTileLabeling" title="qgis.core.QgsVectorTileLabeling"><span class="pre">QgsVectorTileLabeling</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilelayer.h#L220"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileLayer.labeling" title="Link to this definition">¶</a></dt>
+<dd><p>Returns currently assigned labeling</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsVectorTileLabeling.html#qgis.core.QgsVectorTileLabeling" title="qgis.core.QgsVectorTileLabeling">QgsVectorTileLabeling</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileLayer.labelsEnabled">
+<span class="sig-name descname"><span class="pre">labelsEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilelayer.h#L229"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileLayer.labelsEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether the layer contains labels which are enabled and should
+be drawn.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if layer contains enabled labels</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.setLabelsEnabled" title="qgis.core.QgsVectorTileLayer.setLabelsEnabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">setLabelsEnabled()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.34.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileLayer.loadDefaultStyleAndSubLayers">
+<span class="sig-name descname"><span class="pre">loadDefaultStyleAndSubLayers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warnings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilelayer.h#L170"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileLayer.loadDefaultStyleAndSubLayers" title="Link to this definition">¶</a></dt>
+<dd><p>Loads the default style for the layer, and returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the style
+was successfully loaded. Also loads any sub layers (such as raster
+terrain layers) associated with the layer’s default style.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">error</span></code> string will be filled with a translated error message if
+an error occurs during the style load. The <code class="docutils literal notranslate"><span class="pre">warnings</span></code> list will be
+populated with any warning messages generated during the style load
+(e.g. default style properties which could not be converted).</p>
+<p>Ownership of the <code class="docutils literal notranslate"><span class="pre">subLayers</span></code> is transferrred to the caller.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>error</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>warnings</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, list[<a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer">QgsMapLayer</a>])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileLayer.removeSelection">
+<span class="sig-name descname"><span class="pre">removeSelection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilelayer.h#L296"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileLayer.removeSelection" title="Link to this definition">¶</a></dt>
+<dd><p>Clear selection</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.selectByGeometry" title="qgis.core.QgsVectorTileLayer.selectByGeometry"><code class="xref py py-func docutils literal notranslate"><span class="pre">selectByGeometry()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.selectionChanged" title="qgis.core.QgsVectorTileLayer.selectionChanged"><code class="xref py py-func docutils literal notranslate"><span class="pre">selectionChanged()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileLayer.renderer">
+<span class="sig-name descname"><span class="pre">renderer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsVectorTileRenderer.html#qgis.core.QgsVectorTileRenderer" title="qgis.core.QgsVectorTileRenderer"><span class="pre">QgsVectorTileRenderer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilelayer.h#L212"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileLayer.renderer" title="Link to this definition">¶</a></dt>
+<dd><p>Returns currently assigned renderer</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsVectorTileRenderer.html#qgis.core.QgsVectorTileRenderer" title="qgis.core.QgsVectorTileRenderer">QgsVectorTileRenderer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileLayer.selectByGeometry">
+<span class="sig-name descname"><span class="pre">selectByGeometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><span class="pre">QgsGeometry</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsSelectionContext.html#qgis.core.QgsSelectionContext" title="qgis.core.QgsSelectionContext"><span class="pre">QgsSelectionContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">behavior</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SelectBehavior" title="qgis.core.Qgis.SelectBehavior"><span class="pre">Qgis.SelectBehavior</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qgis.SelectBehavior.SetSelection</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relationship</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SelectGeometryRelationship" title="qgis.core.Qgis.SelectGeometryRelationship"><span class="pre">Qgis.SelectGeometryRelationship</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qgis.SelectGeometryRelationship.Intersect</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flags</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SelectionFlags" title="qgis.core.Qgis.SelectionFlags"><span class="pre">Qgis.SelectionFlags</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SelectionFlag" title="qgis.core.Qgis.SelectionFlag"><span class="pre">Qgis.SelectionFlag</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qgis.SelectionFlags()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">renderContext</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><span class="pre">QgsRenderContext</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilelayer.h#L281"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileLayer.selectByGeometry" title="Link to this definition">¶</a></dt>
+<dd><p>Selects features found within the search <code class="docutils literal notranslate"><span class="pre">geometry</span></code> (in layer’s
+coordinates).</p>
+<p>A render context can optionally be specified in order to avoid selecting
+features which are not currently rendered.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.selectedFeatures" title="qgis.core.QgsVectorTileLayer.selectedFeatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">selectedFeatures()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.removeSelection" title="qgis.core.QgsVectorTileLayer.removeSelection"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeSelection()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.selectionChanged" title="qgis.core.QgsVectorTileLayer.selectionChanged"><code class="xref py py-func docutils literal notranslate"><span class="pre">selectionChanged()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>geometry</strong> (<a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><em>QgsGeometry</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsSelectionContext.html#qgis.core.QgsSelectionContext" title="qgis.core.QgsSelectionContext"><em>QgsSelectionContext</em></a>)</p></li>
+<li><p><strong>behavior</strong> (<em>Qgis.SelectBehavior = Qgis.SelectBehavior.SetSelection</em>)</p></li>
+<li><p><strong>relationship</strong> (<em>Qgis.SelectGeometryRelationship = Qgis.SelectGeometryRelationship.Intersect</em>)</p></li>
+<li><p><strong>flags</strong> (<em>Union</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SelectionFlags" title="qgis.core.Qgis.SelectionFlags"><em>Qgis.SelectionFlags</em></a><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SelectionFlag" title="qgis.core.Qgis.SelectionFlag"><em>Qgis.SelectionFlag</em></a><em>] </em><em>= Qgis.SelectionFlags</em><em>(</em><em>)</em>)</p></li>
+<li><p><strong>renderContext</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><em>QgsRenderContext</em></a><em>] </em><em>= None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileLayer.selectedFeatureCount">
+<span class="sig-name descname"><span class="pre">selectedFeatureCount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilelayer.h#L268"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileLayer.selectedFeatureCount" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the number of features that are selected in this layer.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.selectedFeatures" title="qgis.core.QgsVectorTileLayer.selectedFeatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">selectedFeatures()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.selectByGeometry" title="qgis.core.QgsVectorTileLayer.selectByGeometry"><code class="xref py py-func docutils literal notranslate"><span class="pre">selectByGeometry()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.removeSelection" title="qgis.core.QgsVectorTileLayer.removeSelection"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeSelection()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.selectionChanged" title="qgis.core.QgsVectorTileLayer.selectionChanged"><code class="xref py py-func docutils literal notranslate"><span class="pre">selectionChanged()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileLayer.selectedFeatures">
+<span class="sig-name descname"><span class="pre">selectedFeatures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><span class="pre">QgsFeature</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsVectorTileLayer.selectedFeatures" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of features currently selected in the layer.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.selectedFeatureCount" title="qgis.core.QgsVectorTileLayer.selectedFeatureCount"><code class="xref py py-func docutils literal notranslate"><span class="pre">selectedFeatureCount()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.selectByGeometry" title="qgis.core.QgsVectorTileLayer.selectByGeometry"><code class="xref py py-func docutils literal notranslate"><span class="pre">selectByGeometry()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.removeSelection" title="qgis.core.QgsVectorTileLayer.removeSelection"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeSelection()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.selectionChanged" title="qgis.core.QgsVectorTileLayer.selectionChanged"><code class="xref py py-func docutils literal notranslate"><span class="pre">selectionChanged()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature">QgsFeature</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileLayer.selectionChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">selectionChanged</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilelayer.h#L305"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileLayer.selectionChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted whenever the selected features in the layer are changed.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileLayer.setLabeling">
+<span class="sig-name descname"><span class="pre">setLabeling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labeling</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorTileLabeling.html#qgis.core.QgsVectorTileLabeling" title="qgis.core.QgsVectorTileLabeling"><span class="pre">QgsVectorTileLabeling</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilelayer.h#L218"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileLayer.setLabeling" title="Link to this definition">¶</a></dt>
+<dd><p>Sets labeling for the map layer.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Takes ownership of the passed labeling</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>labeling</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorTileLabeling.html#qgis.core.QgsVectorTileLabeling" title="qgis.core.QgsVectorTileLabeling"><em>QgsVectorTileLabeling</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileLayer.setLabelsEnabled">
+<span class="sig-name descname"><span class="pre">setLabelsEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilelayer.h#L241"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileLayer.setLabelsEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether labels should be <code class="docutils literal notranslate"><span class="pre">enabled</span></code> for the layer.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Labels will only be rendered if <a class="reference internal" href="#qgis.core.QgsVectorTileLayer.labelsEnabled" title="qgis.core.QgsVectorTileLayer.labelsEnabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">labelsEnabled()</span></code></a> is <code class="docutils literal notranslate"><span class="pre">True</span></code> and a labeling
+object is returned by <a class="reference internal" href="#qgis.core.QgsVectorTileLayer.labeling" title="qgis.core.QgsVectorTileLayer.labeling"><code class="xref py py-func docutils literal notranslate"><span class="pre">labeling()</span></code></a>.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.labelsEnabled" title="qgis.core.QgsVectorTileLayer.labelsEnabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">labelsEnabled()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileLayer.labeling" title="qgis.core.QgsVectorTileLayer.labeling"><code class="xref py py-func docutils literal notranslate"><span class="pre">labeling()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.34.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileLayer.setRenderer">
+<span class="sig-name descname"><span class="pre">setRenderer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorTileRenderer.html#qgis.core.QgsVectorTileRenderer" title="qgis.core.QgsVectorTileRenderer"><span class="pre">QgsVectorTileRenderer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilelayer.h#L210"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileLayer.setRenderer" title="Link to this definition">¶</a></dt>
+<dd><p>Sets renderer for the map layer.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Takes ownership of the passed renderer</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>r</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorTileRenderer.html#qgis.core.QgsVectorTileRenderer" title="qgis.core.QgsVectorTileRenderer"><em>QgsVectorTileRenderer</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileLayer.setTileBorderRenderingEnabled">
+<span class="sig-name descname"><span class="pre">setTileBorderRenderingEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilelayer.h#L244"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileLayer.setTileBorderRenderingEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether to render also borders of tiles (useful for debugging)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileLayer.sourceMaxZoom">
+<span class="sig-name descname"><span class="pre">sourceMaxZoom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilelayer.h#L195"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileLayer.sourceMaxZoom" title="Link to this definition">¶</a></dt>
+<dd><p>Returns maximum zoom level at which source has any valid tiles (negative
+= unconstrained)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileLayer.sourceMinZoom">
+<span class="sig-name descname"><span class="pre">sourceMinZoom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilelayer.h#L193"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileLayer.sourceMinZoom" title="Link to this definition">¶</a></dt>
+<dd><p>Returns minimum zoom level at which source has any valid tiles (negative
+= unconstrained)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileLayer.sourcePath">
+<span class="sig-name descname"><span class="pre">sourcePath</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilelayer.h#L190"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileLayer.sourcePath" title="Link to this definition">¶</a></dt>
+<dd><p>Returns URL/path of the data source (syntax different to each data
+source type)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileLayer.sourceType">
+<span class="sig-name descname"><span class="pre">sourceType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilelayer.h#L188"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileLayer.sourceType" title="Link to this definition">¶</a></dt>
+<dd><p>Returns type of the data source</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileLayer.tileMatrixSet">
+<span class="sig-name descname"><span class="pre">tileMatrixSet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsVectorTileMatrixSet.html#qgis.core.QgsVectorTileMatrixSet" title="qgis.core.QgsVectorTileMatrixSet"><span class="pre">QgsVectorTileMatrixSet</span></a></span></span><a class="headerlink" href="#qgis.core.QgsVectorTileLayer.tileMatrixSet" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the vector tile matrix set.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.6.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsVectorTileMatrixSet.html#qgis.core.QgsVectorTileMatrixSet" title="qgis.core.QgsVectorTileMatrixSet">QgsVectorTileMatrixSet</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,713 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsBrowserModel</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsBrowserModel.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsBrowserProxyModel" href="QgsBrowserProxyModel.html" />
+    <link rel="prev" title="Class: QgsBrightnessContrastFilter" href="QgsBrightnessContrastFilter.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsBrowserModel</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsBrowserModel">
+<span id="class-qgsbrowsermodel"></span><h1>Class: QgsBrowserModel<a class="headerlink" href="#module-QgsBrowserModel" title="Link to this heading">¶</a></h1>
+<p>A model for showing available data sources and other items in a
+structured tree.</p>
+<p><a class="reference internal" href="#module-QgsBrowserModel" title="QgsBrowserModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsBrowserModel</span></code></a> is the foundation for the QGIS browser
+panel, and includes items for the different data providers and folders
+accessible to users.</p>
+<p><a class="reference internal" href="#module-QgsBrowserModel" title="QgsBrowserModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsBrowserModel</span></code></a> models are not initially populated and use a
+deferred initialization approach. After constructing a
+<a class="reference internal" href="#module-QgsBrowserModel" title="QgsBrowserModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsBrowserModel</span></code></a>, a call must be made to
+<a class="reference internal" href="#qgis.core.QgsBrowserModel.initialize" title="qgis.core.QgsBrowserModel.initialize"><code class="xref py py-func docutils literal notranslate"><span class="pre">initialize()</span></code></a> in order to populate the model.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Since QGIS 3.10 it is recommended to use <a class="reference internal" href="../gui/QgsBrowserGuiModel.html#module-QgsBrowserGuiModel" title="QgsBrowserGuiModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsBrowserGuiModel</span></code></a> from GUI library.
+Implementation of data items used from <a class="reference internal" href="#module-QgsBrowserModel" title="QgsBrowserModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsBrowserModel</span></code></a> should not trigger any GUI
+operations such as opening of widgets/dialogs or showing message boxes. Such actions
+should be implemented in a new <a class="reference internal" href="../gui/QgsDataItemGuiProvider.html#module-QgsDataItemGuiProvider" title="QgsDataItemGuiProvider"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDataItemGuiProvider</span></code></a> subclass which is used
+by <a class="reference internal" href="../gui/QgsBrowserGuiModel.html#module-QgsBrowserGuiModel" title="QgsBrowserGuiModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsBrowserGuiModel</span></code></a> (but not by <a class="reference internal" href="#module-QgsBrowserModel" title="QgsBrowserModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsBrowserModel</span></code></a>).</p>
+</div>
+<p><a class="reference external" href="QgsBrowserModel-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-b69b99e0481466d669e1ffd5906c7c877284fd10.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsBrowserModel</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qabstractitemmodel.html">QAbstractItemModel</a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="../gui/QgsBrowserGuiModel.html#qgis.gui.QgsBrowserGuiModel" title="qgis.gui.QgsBrowserGuiModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsBrowserGuiModel</span></code></a></p></td>
+<td><p>A model for showing available data sources and other items in a structured tree.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.__init__" title="qgis.core.QgsBrowserModel.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Enums</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.CustomRole" title="qgis.core.QgsBrowserModel.CustomRole"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CustomRole</span></code></a></p></td>
+<td><p>Custom model roles.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.ItemDataRole" title="qgis.core.QgsBrowserModel.ItemDataRole"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ItemDataRole</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.addFavoriteDirectory" title="qgis.core.QgsBrowserModel.addFavoriteDirectory"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addFavoriteDirectory</span></code></a></p></td>
+<td><p>Adds a <cite>directory</cite> to the favorites group.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.addRootItems" title="qgis.core.QgsBrowserModel.addRootItems"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addRootItems</span></code></a></p></td>
+<td><p>Populates the model</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.beginInsertItems" title="qgis.core.QgsBrowserModel.beginInsertItems"><code class="xref py py-obj docutils literal notranslate"><span class="pre">beginInsertItems</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.beginRemoveItems" title="qgis.core.QgsBrowserModel.beginRemoveItems"><code class="xref py py-obj docutils literal notranslate"><span class="pre">beginRemoveItems</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.connectItem" title="qgis.core.QgsBrowserModel.connectItem"><code class="xref py py-obj docutils literal notranslate"><span class="pre">connectItem</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.dataItem" title="qgis.core.QgsBrowserModel.dataItem"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dataItem</span></code></a></p></td>
+<td><p>Returns the data item at the specified index, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if no item exists at the index.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.driveItems" title="qgis.core.QgsBrowserModel.driveItems"><code class="xref py py-obj docutils literal notranslate"><span class="pre">driveItems</span></code></a></p></td>
+<td><p>Returns a map of the root drive items shown in the browser.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.endInsertItems" title="qgis.core.QgsBrowserModel.endInsertItems"><code class="xref py py-obj docutils literal notranslate"><span class="pre">endInsertItems</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.endRemoveItems" title="qgis.core.QgsBrowserModel.endRemoveItems"><code class="xref py py-obj docutils literal notranslate"><span class="pre">endRemoveItems</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.findItem" title="qgis.core.QgsBrowserModel.findItem"><code class="xref py py-obj docutils literal notranslate"><span class="pre">findItem</span></code></a></p></td>
+<td><p>Returns the model index corresponding to the specified data <cite>item</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.findPath" title="qgis.core.QgsBrowserModel.findPath"><code class="xref py py-obj docutils literal notranslate"><span class="pre">findPath</span></code></a></p></td>
+<td><p>Returns index of item with given path.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.findUri" title="qgis.core.QgsBrowserModel.findUri"><code class="xref py py-obj docutils literal notranslate"><span class="pre">findUri</span></code></a></p></td>
+<td><p>Returns index of layer item with given uri.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.hidePath" title="qgis.core.QgsBrowserModel.hidePath"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hidePath</span></code></a></p></td>
+<td><p>Hide the given path in the browser model</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.initialize" title="qgis.core.QgsBrowserModel.initialize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">initialize</span></code></a></p></td>
+<td><p>Delayed initialization, needed because the provider registry must be already populated.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.initialized" title="qgis.core.QgsBrowserModel.initialized"><code class="xref py py-obj docutils literal notranslate"><span class="pre">initialized</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the model has been initialized.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.itemDataChanged" title="qgis.core.QgsBrowserModel.itemDataChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">itemDataChanged</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.itemStateChanged" title="qgis.core.QgsBrowserModel.itemStateChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">itemStateChanged</span></code></a></p></td>
+<td><p>Emitted when an <cite>item</cite>'s state is changed.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.refresh" title="qgis.core.QgsBrowserModel.refresh"><code class="xref py py-obj docutils literal notranslate"><span class="pre">refresh</span></code></a></p></td>
+<td><p>Refresh item specified by path</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.refreshDrives" title="qgis.core.QgsBrowserModel.refreshDrives"><code class="xref py py-obj docutils literal notranslate"><span class="pre">refreshDrives</span></code></a></p></td>
+<td><p>Refreshes the list of drive items, removing any corresponding to removed drives and adding newly added drives.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.reload" title="qgis.core.QgsBrowserModel.reload"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reload</span></code></a></p></td>
+<td><p>Reload the whole model</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.removeFavorite" title="qgis.core.QgsBrowserModel.removeFavorite"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeFavorite</span></code></a></p></td>
+<td><p>Removes a favorite directory from its corresponding model index.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.removeRootItems" title="qgis.core.QgsBrowserModel.removeRootItems"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeRootItems</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.rootItems" title="qgis.core.QgsBrowserModel.rootItems"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rootItems</span></code></a></p></td>
+<td><p>Returns the root items for the model.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.updateProjectHome" title="qgis.core.QgsBrowserModel.updateProjectHome"><code class="xref py py-obj docutils literal notranslate"><span class="pre">updateProjectHome</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.connectionsChanged" title="qgis.core.QgsBrowserModel.connectionsChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">connectionsChanged</span></code></a></p></td>
+<td><p>Emitted when connections for the specified <cite>providerKey</cite> have changed in the browser.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBrowserModel.stateChanged" title="qgis.core.QgsBrowserModel.stateChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stateChanged</span></code></a></p></td>
+<td><p>Emitted when item children fetch was finished</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsBrowserModel</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L52"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QAbstractItemModel</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QObject</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsBrowserModel.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for QgsBrowserModel, with the specified <code class="docutils literal notranslate"><span class="pre">parent</span></code> object.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>QgsBrowserModel models are not initially populated and use a deferred initialization
+approach. After constructing a QgsBrowserModel, a call must be made
+to <a class="reference internal" href="#qgis.core.QgsBrowserModel.initialize" title="qgis.core.QgsBrowserModel.initialize"><code class="xref py py-func docutils literal notranslate"><span class="pre">initialize()</span></code></a> in order to populate the model.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> (<em>Optional</em><em>[</em><em>QObject</em><em>] </em><em>= None</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.CustomRole">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CustomRole</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsBrowserModel.CustomRole" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>Custom model roles.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Prior to QGIS 3.36 this was available as QgsBrowserModel.ItemDataRole</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.36.</span></p>
+</div>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">Path</span></code>: Item path used to access path in the tree, see QgsDataItem.mPath</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsBrowserModel.PathRole</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Comment</span></code>: Item comment</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsBrowserModel.CommentRole</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Sort</span></code>: Custom sort role, see QgsDataItem.sortKey()</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsBrowserModel.SortRole</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ProviderKey</span></code>: Data item provider key that created the item, see QgsDataItem.providerKey()</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsBrowserModel.ProviderKeyRole</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LayerMetadata</span></code>:</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsBrowserModel.LayerMetadataRole</span></code> in older QGIS releases.</p>
+</li>
+</ul>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.ItemDataRole">
+<span class="sig-name descname"><span class="pre">ItemDataRole</span></span><a class="headerlink" href="#qgis.core.QgsBrowserModel.ItemDataRole" title="Link to this definition">¶</a></dt>
+<dd><p>alias of <a class="reference internal" href="#qgis.core.QgsBrowserModel.CustomRole" title="qgis._core.QgsBrowserModel.CustomRole"><code class="xref py py-class docutils literal notranslate"><span class="pre">CustomRole</span></code></a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.addFavoriteDirectory">
+<span class="sig-name descname"><span class="pre">addFavoriteDirectory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">directory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L223"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.addFavoriteDirectory" title="Link to this definition">¶</a></dt>
+<dd><p>Adds a <code class="docutils literal notranslate"><span class="pre">directory</span></code> to the favorites group.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">name</span></code> is specified, it will be used as the favorite’s name.
+Otherwise the name will be set to match <code class="docutils literal notranslate"><span class="pre">directory</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsBrowserModel.removeFavorite" title="qgis.core.QgsBrowserModel.removeFavorite"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeFavorite()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>directory</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.addRootItems">
+<span class="sig-name descname"><span class="pre">addRootItems</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L252"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.addRootItems" title="Link to this definition">¶</a></dt>
+<dd><p>Populates the model</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.beginInsertItems">
+<span class="sig-name descname"><span class="pre">beginInsertItems</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsDataItem.html#qgis.core.QgsDataItem" title="qgis.core.QgsDataItem"><span class="pre">QgsDataItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">first</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">last</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L204"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.beginInsertItems" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsDataItem.html#qgis.core.QgsDataItem" title="qgis.core.QgsDataItem"><em>QgsDataItem</em></a><em>]</em>)</p></li>
+<li><p><strong>first</strong> (<em>int</em>)</p></li>
+<li><p><strong>last</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.beginRemoveItems">
+<span class="sig-name descname"><span class="pre">beginRemoveItems</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsDataItem.html#qgis.core.QgsDataItem" title="qgis.core.QgsDataItem"><span class="pre">QgsDataItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">first</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">last</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L206"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.beginRemoveItems" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsDataItem.html#qgis.core.QgsDataItem" title="qgis.core.QgsDataItem"><em>QgsDataItem</em></a><em>]</em>)</p></li>
+<li><p><strong>first</strong> (<em>int</em>)</p></li>
+<li><p><strong>last</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.connectItem">
+<span class="sig-name descname"><span class="pre">connectItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsDataItem.html#qgis.core.QgsDataItem" title="qgis.core.QgsDataItem"><span class="pre">QgsDataItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L154"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.connectItem" title="Link to this definition">¶</a></dt>
+<dd><div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.4.</span></p>
+</div>
+<p>This method has no effect, and is dangerous to call in earlier QGIS versions. Any usage should be removed (and will have no harmful side-effects!).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>item</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsDataItem.html#qgis.core.QgsDataItem" title="qgis.core.QgsDataItem"><em>QgsDataItem</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.connectionsChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">connectionsChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L190"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.connectionsChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when connections for the specified <code class="docutils literal notranslate"><span class="pre">providerKey</span></code> have changed
+in the browser.</p>
+<p>Forwarded to the widget and used to notify the provider dialogs of a
+changed connection.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>providerKey</strong> (<em>str</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.dataItem">
+<span class="sig-name descname"><span class="pre">dataItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QModelIndex</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsDataItem.html#qgis.core.QgsDataItem" title="qgis.core.QgsDataItem"><span class="pre">QgsDataItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L119"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.dataItem" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the data item at the specified index, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if no item
+exists at the index.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>idx</strong> (<em>QModelIndex</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="QgsDataItem.html#qgis.core.QgsDataItem" title="qgis.core.QgsDataItem">QgsDataItem</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.driveItems">
+<span class="sig-name descname"><span class="pre">driveItems</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></span><a class="headerlink" href="#qgis.core.QgsBrowserModel.driveItems" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a map of the root drive items shown in the browser.</p>
+<p>These correspond to the top-level directory items shown, e.g. on Windows
+the C:, D:, etc, and on Linux the “/” root directory.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.6.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.endInsertItems">
+<span class="sig-name descname"><span class="pre">endInsertItems</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L205"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.endInsertItems" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.endRemoveItems">
+<span class="sig-name descname"><span class="pre">endRemoveItems</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L207"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.endRemoveItems" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.findItem">
+<span class="sig-name descname"><span class="pre">findItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsDataItem.html#qgis.core.QgsDataItem" title="qgis.core.QgsDataItem"><span class="pre">QgsDataItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsDataItem.html#qgis.core.QgsDataItem" title="qgis.core.QgsDataItem"><span class="pre">QgsDataItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QModelIndex</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L113"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.findItem" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the model index corresponding to the specified data <code class="docutils literal notranslate"><span class="pre">item</span></code>. If
+the item was not found, an invalid QModelIndex is returned.</p>
+<p>If the <code class="docutils literal notranslate"><span class="pre">parent</span></code> item is argument is specified, then only items which
+are children of <code class="docutils literal notranslate"><span class="pre">parent</span></code> are searched. If no <code class="docutils literal notranslate"><span class="pre">parent</span></code> is specified,
+then all items within the model are searched.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>item</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsDataItem.html#qgis.core.QgsDataItem" title="qgis.core.QgsDataItem"><em>QgsDataItem</em></a><em>]</em>)</p></li>
+<li><p><strong>parent</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsDataItem.html#qgis.core.QgsDataItem" title="qgis.core.QgsDataItem"><em>QgsDataItem</em></a><em>] </em><em>= None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QModelIndex</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.findPath">
+<span class="sig-name descname"><span class="pre">findPath</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">matchFlag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Qt.MatchFlag</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qt.MatchExactly</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QModelIndex</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L135"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.findPath" title="Link to this definition">¶</a></dt>
+<dd><p>Returns index of item with given path. It only searches in currently
+fetched items, i.e. it does not fetch children.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – item path</p></li>
+<li><p><strong>matchFlag</strong> (<em>Qt.MatchFlag = Qt.MatchExactly</em>) – supported is Qt.MatchExactly and Qt.MatchStartsWith
+which has reverse meaning, i.e. find item with the
+longest match from start with path (to get as
+close/deep as possible to deleted item).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QModelIndex</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>model index, invalid if item not found</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.findUri">
+<span class="sig-name descname"><span class="pre">findUri</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QModelIndex</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QModelIndex()</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QModelIndex</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L149"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.findUri" title="Link to this definition">¶</a></dt>
+<dd><p>Returns index of layer item with given uri. It only searches in
+currently fetched items, i.e. it does not fetch children.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – item uri</p></li>
+<li><p><strong>index</strong> (<em>QModelIndex = QModelIndex</em><em>(</em><em>)</em>) – the current index of the parent (to search for children)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QModelIndex</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>model index, invalid if item not found</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.6.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.hidePath">
+<span class="sig-name descname"><span class="pre">hidePath</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsDataItem.html#qgis.core.QgsDataItem" title="qgis.core.QgsDataItem"><span class="pre">QgsDataItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L242"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.hidePath" title="Link to this definition">¶</a></dt>
+<dd><p>Hide the given path in the browser model</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>item</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsDataItem.html#qgis.core.QgsDataItem" title="qgis.core.QgsDataItem"><em>QgsDataItem</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.initialize">
+<span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L248"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.initialize" title="Link to this definition">¶</a></dt>
+<dd><p>Delayed initialization, needed because the provider registry must be
+already populated.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsBrowserModel.initialized" title="qgis.core.QgsBrowserModel.initialized"><code class="xref py py-func docutils literal notranslate"><span class="pre">initialized()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.initialized">
+<span class="sig-name descname"><span class="pre">initialized</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L161"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.initialized" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the model has been initialized.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsBrowserModel.initialize" title="qgis.core.QgsBrowserModel.initialize"><code class="xref py py-func docutils literal notranslate"><span class="pre">initialize()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.itemDataChanged">
+<span class="sig-name descname"><span class="pre">itemDataChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsDataItem.html#qgis.core.QgsDataItem" title="qgis.core.QgsDataItem"><span class="pre">QgsDataItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L208"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.itemDataChanged" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>item</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsDataItem.html#qgis.core.QgsDataItem" title="qgis.core.QgsDataItem"><em>QgsDataItem</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.itemStateChanged">
+<span class="sig-name descname"><span class="pre">itemStateChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsDataItem.html#qgis.core.QgsDataItem" title="qgis.core.QgsDataItem"><span class="pre">QgsDataItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">oldState</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.BrowserItemState" title="qgis.core.Qgis.BrowserItemState"><span class="pre">Qgis.BrowserItemState</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L213"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.itemStateChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when an <code class="docutils literal notranslate"><span class="pre">item</span></code>’s state is changed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>item</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsDataItem.html#qgis.core.QgsDataItem" title="qgis.core.QgsDataItem"><em>QgsDataItem</em></a><em>]</em>)</p></li>
+<li><p><strong>oldState</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.BrowserItemState" title="qgis.core.Qgis.BrowserItemState"><em>Qgis.BrowserItemState</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.refresh">
+<span class="sig-name descname"><span class="pre">refresh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L125"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.refresh" title="Link to this definition">¶</a></dt>
+<dd><p>Refresh item specified by path</p>
+<p>refresh(self, index: QModelIndex = QModelIndex())
+Refresh item children</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.refreshDrives">
+<span class="sig-name descname"><span class="pre">refreshDrives</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L202"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.refreshDrives" title="Link to this definition">¶</a></dt>
+<dd><p>Refreshes the list of drive items, removing any corresponding to removed
+drives and adding newly added drives.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.reload">
+<span class="sig-name descname"><span class="pre">reload</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L194"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.reload" title="Link to this definition">¶</a></dt>
+<dd><p>Reload the whole model</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.removeFavorite">
+<span class="sig-name descname"><span class="pre">removeFavorite</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QModelIndex</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L229"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.removeFavorite" title="Link to this definition">¶</a></dt>
+<dd><p>Removes a favorite directory from its corresponding model index.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsBrowserModel.addFavoriteDirectory" title="qgis.core.QgsBrowserModel.addFavoriteDirectory"><code class="xref py py-func docutils literal notranslate"><span class="pre">addFavoriteDirectory()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<em>QModelIndex</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.removeRootItems">
+<span class="sig-name descname"><span class="pre">removeRootItems</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L253"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.removeRootItems" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.rootItems">
+<span class="sig-name descname"><span class="pre">rootItems</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsDataItem.html#qgis.core.QgsDataItem" title="qgis.core.QgsDataItem"><span class="pre">QgsDataItem</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsBrowserModel.rootItems" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the root items for the model.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="QgsDataItem.html#qgis.core.QgsDataItem" title="qgis.core.QgsDataItem">QgsDataItem</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.stateChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">stateChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QModelIndex</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">oldState</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.BrowserItemState" title="qgis.core.Qgis.BrowserItemState"><span class="pre">Qgis.BrowserItemState</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L183"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.stateChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when item children fetch was finished</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>index</strong> (<em>QModelIndex</em>)</p></li>
+<li><p><strong>oldState</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.BrowserItemState" title="qgis.core.Qgis.BrowserItemState"><em>Qgis.BrowserItemState</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBrowserModel.updateProjectHome">
+<span class="sig-name descname"><span class="pre">updateProjectHome</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/browser/qgsbrowsermodel.h#L239"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBrowserModel.updateProjectHome" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

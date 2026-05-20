@@ -1,0 +1,504 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsMapRendererCache</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsMapRendererCache.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsMapRendererCustomPainterJob" href="QgsMapRendererCustomPainterJob.html" />
+    <link rel="prev" title="Class: QgsMapRendererAbstractCustomPainterJob" href="QgsMapRendererAbstractCustomPainterJob.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsMapRendererCache</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsMapRendererCache">
+<span id="class-qgsmaprenderercache"></span><h1>Class: QgsMapRendererCache<a class="headerlink" href="#module-QgsMapRendererCache" title="Link to this heading">¶</a></h1>
+<p>Responsible for keeping a cache of rendered images resulting from a map
+rendering job.</p>
+<p>Once a job has a rendered image stored in the cache (using
+setCacheImage(…)), the cache listens to <code class="xref py py-func docutils literal notranslate"><span class="pre">repaintRequested()</span></code>
+signals from dependent layers. If triggered, the cache removes the
+rendered image (and disconnects from the layers).</p>
+<p>When user pans/zooms the canvas, the cache is also used in rendering
+period for particular layers between the first render update and the
+moment the layer actually has partially rendered something in the
+resulting image.</p>
+<p>The class is thread-safe (multiple classes can access the same instance
+safely).</p>
+<p><a class="reference external" href="QgsMapRendererCache-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-f8cd350480a438a4814ca009183d33e7cc36886f.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsMapRendererCache</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapRendererCache.cacheImage" title="qgis.core.QgsMapRendererCache.cacheImage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cacheImage</span></code></a></p></td>
+<td><p>Returns the cached image for the specified <cite>cacheKey</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapRendererCache.clear" title="qgis.core.QgsMapRendererCache.clear"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clear</span></code></a></p></td>
+<td><p>Invalidates the cache contents, clearing all cached images.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapRendererCache.clearCacheImage" title="qgis.core.QgsMapRendererCache.clearCacheImage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clearCacheImage</span></code></a></p></td>
+<td><p>Removes an image from the cache with matching <cite>cacheKey</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapRendererCache.dependentLayers" title="qgis.core.QgsMapRendererCache.dependentLayers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dependentLayers</span></code></a></p></td>
+<td><p>Returns a list of map layers on which an image in the cache depends.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapRendererCache.hasAnyCacheImage" title="qgis.core.QgsMapRendererCache.hasAnyCacheImage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hasAnyCacheImage</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the cache contains an image with the specified <cite>cacheKey</cite> with any cache's parameters (extent and scale)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapRendererCache.hasCacheImage" title="qgis.core.QgsMapRendererCache.hasCacheImage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hasCacheImage</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the cache contains an image with the specified <cite>cacheKey</cite> that has the same extent and scale as the cache's global extent and scale</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapRendererCache.init" title="qgis.core.QgsMapRendererCache.init"><code class="xref py py-obj docutils literal notranslate"><span class="pre">init</span></code></a></p></td>
+<td><p>Initialize cache: sets extent and scale parameters and clears the cache if any parameters have changed since last initialization.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapRendererCache.invalidateCacheForLayer" title="qgis.core.QgsMapRendererCache.invalidateCacheForLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">invalidateCacheForLayer</span></code></a></p></td>
+<td><p>Invalidates cached images which relate to the specified map <cite>layer</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapRendererCache.setCacheImage" title="qgis.core.QgsMapRendererCache.setCacheImage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setCacheImage</span></code></a></p></td>
+<td><p>Set the cached <cite>image</cite> for a particular <cite>cacheKey</cite>, using the current cache parameters.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapRendererCache.setCacheImageWithParameters" title="qgis.core.QgsMapRendererCache.setCacheImageWithParameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setCacheImageWithParameters</span></code></a></p></td>
+<td><p>Set the cached <cite>image</cite> for a particular <cite>cacheKey</cite>, using a specific <cite>extent</cite> and <cite>mapToPixel</cite> (which may differ from the current cache parameters).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapRendererCache.transformedCacheImage" title="qgis.core.QgsMapRendererCache.transformedCacheImage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transformedCacheImage</span></code></a></p></td>
+<td><p>Returns the cached image for the specified <cite>cacheKey</cite> transformed to the particular extent and scale.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapRendererCache.updateParameters" title="qgis.core.QgsMapRendererCache.updateParameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">updateParameters</span></code></a></p></td>
+<td><p>Sets extent and scale parameters</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsMapRendererCache">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsMapRendererCache</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/maprenderer/qgsmaprenderercache.h#L46"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapRendererCache" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QObject</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapRendererCache.cacheImage">
+<span class="sig-name descname"><span class="pre">cacheImage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cacheKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QImage</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/maprenderer/qgsmaprenderercache.h#L140"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapRendererCache.cacheImage" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the cached image for the specified <code class="docutils literal notranslate"><span class="pre">cacheKey</span></code>. The
+<code class="docutils literal notranslate"><span class="pre">cacheKey</span></code> usually matches the <a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer.id" title="qgis.core.QgsMapLayer.id"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMapLayer.id()</span></code></a> which the
+image is a render of. Returns a null image if it is not cached.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapRendererCache.setCacheImage" title="qgis.core.QgsMapRendererCache.setCacheImage"><code class="xref py py-func docutils literal notranslate"><span class="pre">setCacheImage()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapRendererCache.hasCacheImage" title="qgis.core.QgsMapRendererCache.hasCacheImage"><code class="xref py py-func docutils literal notranslate"><span class="pre">hasCacheImage()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cacheKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QImage</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapRendererCache.clear">
+<span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/maprenderer/qgsmaprenderercache.h#L57"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapRendererCache.clear" title="Link to this definition">¶</a></dt>
+<dd><p>Invalidates the cache contents, clearing all cached images.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapRendererCache.clearCacheImage" title="qgis.core.QgsMapRendererCache.clearCacheImage"><code class="xref py py-func docutils literal notranslate"><span class="pre">clearCacheImage()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapRendererCache.clearCacheImage">
+<span class="sig-name descname"><span class="pre">clearCacheImage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cacheKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/maprenderer/qgsmaprenderercache.h#L165"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapRendererCache.clearCacheImage" title="Link to this definition">¶</a></dt>
+<dd><p>Removes an image from the cache with matching <code class="docutils literal notranslate"><span class="pre">cacheKey</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapRendererCache.clear" title="qgis.core.QgsMapRendererCache.clear"><code class="xref py py-func docutils literal notranslate"><span class="pre">clear()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cacheKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapRendererCache.dependentLayers">
+<span class="sig-name descname"><span class="pre">dependentLayers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cacheKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsMapRendererCache.dependentLayers" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of map layers on which an image in the cache depends.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cacheKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer">QgsMapLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapRendererCache.hasAnyCacheImage">
+<span class="sig-name descname"><span class="pre">hasAnyCacheImage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cacheKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimumScaleThreshold</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maximumScaleThreshold</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/maprenderer/qgsmaprenderercache.h#L131"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapRendererCache.hasAnyCacheImage" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the cache contains an image with the specified
+<code class="docutils literal notranslate"><span class="pre">cacheKey</span></code> with any cache’s parameters (extent and scale)</p>
+<p>The optional <code class="docutils literal notranslate"><span class="pre">minimumScaleThreshold</span></code> and <code class="docutils literal notranslate"><span class="pre">maximumScaleThreshold</span></code>
+arguments can be used to specify a range of acceptable cached scales vs
+current cache scale parameter. E.g. if the <code class="docutils literal notranslate"><span class="pre">minimumScaleThreshold</span></code> is
+0.5 and <code class="docutils literal notranslate"><span class="pre">maximumScaleThreshold</span></code> is 2.0, then only cached images with a
+scale between 0.5 * current cache scale and 2.0 * current cache scale
+will be considered.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapRendererCache.transformedCacheImage" title="qgis.core.QgsMapRendererCache.transformedCacheImage"><code class="xref py py-func docutils literal notranslate"><span class="pre">transformedCacheImage()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cacheKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>minimumScaleThreshold</strong> (<em>float = 0</em>)</p></li>
+<li><p><strong>maximumScaleThreshold</strong> (<em>float = 0</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapRendererCache.hasCacheImage">
+<span class="sig-name descname"><span class="pre">hasCacheImage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cacheKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/maprenderer/qgsmaprenderercache.h#L116"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapRendererCache.hasCacheImage" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the cache contains an image with the specified
+<code class="docutils literal notranslate"><span class="pre">cacheKey</span></code> that has the same extent and scale as the cache’s global
+extent and scale</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapRendererCache.cacheImage" title="qgis.core.QgsMapRendererCache.cacheImage"><code class="xref py py-func docutils literal notranslate"><span class="pre">cacheImage()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cacheKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapRendererCache.init">
+<span class="sig-name descname"><span class="pre">init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><span class="pre">QgsRectangle</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/maprenderer/qgsmaprenderercache.h#L66"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapRendererCache.init" title="Link to this definition">¶</a></dt>
+<dd><p>Initialize cache: sets extent and scale parameters and clears the cache
+if any parameters have changed since last initialization.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>flag whether the parameters are the same as last time</p>
+</dd>
+</dl>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.18: </span>Will be removed in QGIS 4.0. Use the <a class="reference internal" href="#qgis.core.QgsMapRendererCache.updateParameters" title="qgis.core.QgsMapRendererCache.updateParameters"><code class="xref py py-func docutils literal notranslate"><span class="pre">updateParameters()</span></code></a> and <a class="reference internal" href="#qgis.core.QgsMapRendererCache.clear" title="qgis.core.QgsMapRendererCache.clear"><code class="xref py py-func docutils literal notranslate"><span class="pre">clear()</span></code></a>.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>extent</strong> (<a class="reference internal" href="QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><em>QgsRectangle</em></a>)</p></li>
+<li><p><strong>scale</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapRendererCache.invalidateCacheForLayer">
+<span class="sig-name descname"><span class="pre">invalidateCacheForLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/maprenderer/qgsmaprenderercache.h#L172"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapRendererCache.invalidateCacheForLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Invalidates cached images which relate to the specified map <code class="docutils literal notranslate"><span class="pre">layer</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><em>QgsMapLayer</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapRendererCache.setCacheImage">
+<span class="sig-name descname"><span class="pre">setCacheImage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cacheKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dependentLayers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[]</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/maprenderer/qgsmaprenderercache.h#L89"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapRendererCache.setCacheImage" title="Link to this definition">¶</a></dt>
+<dd><p>Set the cached <code class="docutils literal notranslate"><span class="pre">image</span></code> for a particular <code class="docutils literal notranslate"><span class="pre">cacheKey</span></code>, using the
+current cache parameters.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">cacheKey</span></code> usually matches the <a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer.id" title="qgis.core.QgsMapLayer.id"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMapLayer.id()</span></code></a> which
+the image is a render of.</p>
+<p>A list of <code class="docutils literal notranslate"><span class="pre">dependentLayers</span></code> should be passed containing all layer on
+which this cache image is dependent. If any of these layers triggers a
+repaint then the cache image will be cleared.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapRendererCache.setCacheImageWithParameters" title="qgis.core.QgsMapRendererCache.setCacheImageWithParameters"><code class="xref py py-func docutils literal notranslate"><span class="pre">setCacheImageWithParameters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapRendererCache.cacheImage" title="qgis.core.QgsMapRendererCache.cacheImage"><code class="xref py py-func docutils literal notranslate"><span class="pre">cacheImage()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cacheKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>image</strong> (<em>QImage</em>)</p></li>
+<li><p><strong>dependentLayers</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><em>QgsMapLayer</em></a><em>] </em><em>=</em><em> [</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapRendererCache.setCacheImageWithParameters">
+<span class="sig-name descname"><span class="pre">setCacheImageWithParameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cacheKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><span class="pre">QgsRectangle</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapToPixel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapToPixel.html#qgis.core.QgsMapToPixel" title="qgis.core.QgsMapToPixel"><span class="pre">QgsMapToPixel</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">dependentLayers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[]</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/maprenderer/qgsmaprenderercache.h#L104"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapRendererCache.setCacheImageWithParameters" title="Link to this definition">¶</a></dt>
+<dd><p>Set the cached <code class="docutils literal notranslate"><span class="pre">image</span></code> for a particular <code class="docutils literal notranslate"><span class="pre">cacheKey</span></code>, using a specific
+<code class="docutils literal notranslate"><span class="pre">extent</span></code> and <code class="docutils literal notranslate"><span class="pre">mapToPixel</span></code> (which may differ from the current cache
+parameters).</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">cacheKey</span></code> usually matches the <a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer.id" title="qgis.core.QgsMapLayer.id"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMapLayer.id()</span></code></a> which
+the image is a render of.</p>
+<p>A list of <code class="docutils literal notranslate"><span class="pre">dependentLayers</span></code> should be passed containing all layer on
+which this cache image is dependent. If any of these layers triggers a
+repaint then the cache image will be cleared.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapRendererCache.cacheImage" title="qgis.core.QgsMapRendererCache.cacheImage"><code class="xref py py-func docutils literal notranslate"><span class="pre">cacheImage()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cacheKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>image</strong> (<em>QImage</em>)</p></li>
+<li><p><strong>extent</strong> (<a class="reference internal" href="QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><em>QgsRectangle</em></a>)</p></li>
+<li><p><strong>mapToPixel</strong> (<a class="reference internal" href="QgsMapToPixel.html#qgis.core.QgsMapToPixel" title="qgis.core.QgsMapToPixel"><em>QgsMapToPixel</em></a>)</p></li>
+<li><p><strong>dependentLayers</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><em>QgsMapLayer</em></a><em>] </em><em>=</em><em> [</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapRendererCache.transformedCacheImage">
+<span class="sig-name descname"><span class="pre">transformedCacheImage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cacheKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mtp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapToPixel.html#qgis.core.QgsMapToPixel" title="qgis.core.QgsMapToPixel"><span class="pre">QgsMapToPixel</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QImage</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/maprenderer/qgsmaprenderercache.h#L154"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapRendererCache.transformedCacheImage" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the cached image for the specified <code class="docutils literal notranslate"><span class="pre">cacheKey</span></code> transformed to
+the particular extent and scale.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">cacheKey</span></code> usually matches the <a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer.id" title="qgis.core.QgsMapLayer.id"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMapLayer.id()</span></code></a> which
+the image is a render of. Returns a null image if it is not cached.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapRendererCache.hasAnyCacheImage" title="qgis.core.QgsMapRendererCache.hasAnyCacheImage"><code class="xref py py-func docutils literal notranslate"><span class="pre">hasAnyCacheImage()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cacheKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>mtp</strong> (<a class="reference internal" href="QgsMapToPixel.html#qgis.core.QgsMapToPixel" title="qgis.core.QgsMapToPixel"><em>QgsMapToPixel</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QImage</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapRendererCache.updateParameters">
+<span class="sig-name descname"><span class="pre">updateParameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><span class="pre">QgsRectangle</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">mtp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapToPixel.html#qgis.core.QgsMapToPixel" title="qgis.core.QgsMapToPixel"><span class="pre">QgsMapToPixel</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/maprenderer/qgsmaprenderercache.h#L75"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapRendererCache.updateParameters" title="Link to this definition">¶</a></dt>
+<dd><p>Sets extent and scale parameters</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>flag whether the parameters are the same as last time</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>extent</strong> (<a class="reference internal" href="QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><em>QgsRectangle</em></a>)</p></li>
+<li><p><strong>mtp</strong> (<a class="reference internal" href="QgsMapToPixel.html#qgis.core.QgsMapToPixel" title="qgis.core.QgsMapToPixel"><em>QgsMapToPixel</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

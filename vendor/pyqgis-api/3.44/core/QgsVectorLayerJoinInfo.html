@@ -1,0 +1,668 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsVectorLayerJoinInfo</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsVectorLayerJoinInfo.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsVectorLayerSelectedFeatureSource" href="QgsVectorLayerSelectedFeatureSource.html" />
+    <link rel="prev" title="Class: QgsVectorLayerJoinBuffer" href="QgsVectorLayerJoinBuffer.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsVectorLayerJoinInfo</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsVectorLayerJoinInfo">
+<span id="class-qgsvectorlayerjoininfo"></span><h1>Class: QgsVectorLayerJoinInfo<a class="headerlink" href="#module-QgsVectorLayerJoinInfo" title="Link to this heading">¶</a></h1>
+<p>Defines left outer join from our vector layer to some other vector
+layer.</p>
+<p>The join is done based on [our layer].targetField = [join
+layer].joinField</p>
+<p><a class="reference external" href="QgsVectorLayerJoinInfo-all-members.html">List of all members, including inherited members</a></p>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.extractJoinedFeature" title="qgis.core.QgsVectorLayerJoinInfo.extractJoinedFeature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">extractJoinedFeature</span></code></a></p></td>
+<td><p>Extract the join feature from the target feature for the current join layer information.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.hasCascadedDelete" title="qgis.core.QgsVectorLayerJoinInfo.hasCascadedDelete"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hasCascadedDelete</span></code></a></p></td>
+<td><p>Returns whether a feature deleted on the target layer has to impact the joined layer by deleting the corresponding joined feature.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.hasSubset" title="qgis.core.QgsVectorLayerJoinInfo.hasSubset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hasSubset</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if blocklisted fields is not empty or if a subset of names has been set.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.hasUpsertOnEdit" title="qgis.core.QgsVectorLayerJoinInfo.hasUpsertOnEdit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hasUpsertOnEdit</span></code></a></p></td>
+<td><p>Returns whether a feature created on the target layer has to impact the joined layer by creating a new feature if necessary.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.isDynamicFormEnabled" title="qgis.core.QgsVectorLayerJoinInfo.isDynamicFormEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isDynamicFormEnabled</span></code></a></p></td>
+<td><p>Returns whether the form has to be dynamically updated with joined fields when a feature is being created in the target layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.isEditable" title="qgis.core.QgsVectorLayerJoinInfo.isEditable"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isEditable</span></code></a></p></td>
+<td><p>Returns whether joined fields may be edited through the form of the target layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.isUsingMemoryCache" title="qgis.core.QgsVectorLayerJoinInfo.isUsingMemoryCache"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isUsingMemoryCache</span></code></a></p></td>
+<td><p>Returns whether values from the joined layer should be cached in memory to speed up lookups.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.joinFieldName" title="qgis.core.QgsVectorLayerJoinInfo.joinFieldName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">joinFieldName</span></code></a></p></td>
+<td><p>Returns name of the field of joined layer that will be used for join</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.joinFieldNamesBlackList" title="qgis.core.QgsVectorLayerJoinInfo.joinFieldNamesBlackList"><code class="xref py py-obj docutils literal notranslate"><span class="pre">joinFieldNamesBlackList</span></code></a></p></td>
+<td><p>Returns the list of fields to ignore.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.joinFieldNamesBlockList" title="qgis.core.QgsVectorLayerJoinInfo.joinFieldNamesBlockList"><code class="xref py py-obj docutils literal notranslate"><span class="pre">joinFieldNamesBlockList</span></code></a></p></td>
+<td><p>Returns the list of fields to ignore.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.joinFieldNamesSubset" title="qgis.core.QgsVectorLayerJoinInfo.joinFieldNamesSubset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">joinFieldNamesSubset</span></code></a></p></td>
+<td><p>Returns the list of field names to use for joining considering blocklisted fields and subset.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.joinLayer" title="qgis.core.QgsVectorLayerJoinInfo.joinLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">joinLayer</span></code></a></p></td>
+<td><p>Returns joined layer (may be <code class="docutils literal notranslate"><span class="pre">None</span></code> if the reference was set by layer ID and not resolved yet)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.joinLayerId" title="qgis.core.QgsVectorLayerJoinInfo.joinLayerId"><code class="xref py py-obj docutils literal notranslate"><span class="pre">joinLayerId</span></code></a></p></td>
+<td><p>ID of the joined layer - may be used to resolve reference to the joined layer</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.prefix" title="qgis.core.QgsVectorLayerJoinInfo.prefix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prefix</span></code></a></p></td>
+<td><p>Returns prefix of fields from the joined layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.prefixedFieldName" title="qgis.core.QgsVectorLayerJoinInfo.prefixedFieldName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prefixedFieldName</span></code></a></p></td>
+<td><p>Returns the prefixed name of the field.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.setCascadedDelete" title="qgis.core.QgsVectorLayerJoinInfo.setCascadedDelete"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setCascadedDelete</span></code></a></p></td>
+<td><p>Sets whether a feature deleted on the target layer has to impact the joined layer by deleting the corresponding joined feature.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.setDynamicFormEnabled" title="qgis.core.QgsVectorLayerJoinInfo.setDynamicFormEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setDynamicFormEnabled</span></code></a></p></td>
+<td><p>Sets whether the form has to be dynamically updated with joined fields when a feature is being created in the target layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.setEditable" title="qgis.core.QgsVectorLayerJoinInfo.setEditable"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setEditable</span></code></a></p></td>
+<td><p>Sets whether the form of the target layer allows editing joined fields.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.setJoinFieldName" title="qgis.core.QgsVectorLayerJoinInfo.setJoinFieldName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setJoinFieldName</span></code></a></p></td>
+<td><p>Sets name of the field of joined layer that will be used for join</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.setJoinFieldNamesBlackList" title="qgis.core.QgsVectorLayerJoinInfo.setJoinFieldNamesBlackList"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setJoinFieldNamesBlackList</span></code></a></p></td>
+<td><p>Sets a list of fields to ignore whatever happens.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.setJoinFieldNamesBlockList" title="qgis.core.QgsVectorLayerJoinInfo.setJoinFieldNamesBlockList"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setJoinFieldNamesBlockList</span></code></a></p></td>
+<td><p>Sets a <cite>list</cite> of fields to ignore whatever happens.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.setJoinFieldNamesSubset" title="qgis.core.QgsVectorLayerJoinInfo.setJoinFieldNamesSubset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setJoinFieldNamesSubset</span></code></a></p></td>
+<td><p>Sets the subset of fields to be used from joined layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.setJoinLayer" title="qgis.core.QgsVectorLayerJoinInfo.setJoinLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setJoinLayer</span></code></a></p></td>
+<td><p>Sets weak reference to the joined layer</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.setJoinLayerId" title="qgis.core.QgsVectorLayerJoinInfo.setJoinLayerId"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setJoinLayerId</span></code></a></p></td>
+<td><p>Sets ID of the joined layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.setPrefix" title="qgis.core.QgsVectorLayerJoinInfo.setPrefix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setPrefix</span></code></a></p></td>
+<td><p>Sets prefix of fields from the joined layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.setTargetFieldName" title="qgis.core.QgsVectorLayerJoinInfo.setTargetFieldName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setTargetFieldName</span></code></a></p></td>
+<td><p>Sets name of the field of our layer that will be used for join</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.setUpsertOnEdit" title="qgis.core.QgsVectorLayerJoinInfo.setUpsertOnEdit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setUpsertOnEdit</span></code></a></p></td>
+<td><p>Sets whether a feature created on the target layer has to impact the joined layer by creating a new feature if necessary.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.setUsingMemoryCache" title="qgis.core.QgsVectorLayerJoinInfo.setUsingMemoryCache"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setUsingMemoryCache</span></code></a></p></td>
+<td><p>Sets whether values from the joined layer should be cached in memory to speed up lookups</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.targetFieldName" title="qgis.core.QgsVectorLayerJoinInfo.targetFieldName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">targetFieldName</span></code></a></p></td>
+<td><p>Returns name of the field of our layer that will be used for join</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsVectorLayerJoinInfo</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L33"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.extractJoinedFeature">
+<span class="sig-name descname"><span class="pre">extractJoinedFeature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><span class="pre">QgsFeature</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><span class="pre">QgsFeature</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L133"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.extractJoinedFeature" title="Link to this definition">¶</a></dt>
+<dd><p>Extract the join feature from the target feature for the current join
+layer information.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feature</strong> (<a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><em>QgsFeature</em></a>) – A feature from the target layer</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature">QgsFeature</a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the corresponding joined feature</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.hasCascadedDelete">
+<span class="sig-name descname"><span class="pre">hasCascadedDelete</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L112"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.hasCascadedDelete" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether a feature deleted on the target layer has to impact the
+joined layer by deleting the corresponding joined feature.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.hasSubset">
+<span class="sig-name descname"><span class="pre">hasSubset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocklisted</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L170"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.hasSubset" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if blocklisted fields is not empty or if a subset of
+names has been set.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>blocklisted</strong> (<em>bool = True</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.hasUpsertOnEdit">
+<span class="sig-name descname"><span class="pre">hasUpsertOnEdit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L100"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.hasUpsertOnEdit" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether a feature created on the target layer has to impact the
+joined layer by creating a new feature if necessary.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.isDynamicFormEnabled">
+<span class="sig-name descname"><span class="pre">isDynamicFormEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L77"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.isDynamicFormEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether the form has to be dynamically updated with joined
+fields when a feature is being created in the target layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.isEditable">
+<span class="sig-name descname"><span class="pre">isEditable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L89"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.isEditable" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether joined fields may be edited through the form of the
+target layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.isUsingMemoryCache">
+<span class="sig-name descname"><span class="pre">isUsingMemoryCache</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L71"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.isUsingMemoryCache" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether values from the joined layer should be cached in memory
+to speed up lookups. Will return <code class="docutils literal notranslate"><span class="pre">False</span></code> if upsertOnEdit is enabled.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.joinFieldName">
+<span class="sig-name descname"><span class="pre">joinFieldName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L57"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.joinFieldName" title="Link to this definition">¶</a></dt>
+<dd><p>Returns name of the field of joined layer that will be used for join</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.joinFieldNamesBlackList">
+<span class="sig-name descname"><span class="pre">joinFieldNamesBlackList</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L147"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.joinFieldNamesBlackList" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of fields to ignore.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.40: </span>Use <a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.joinFieldNamesBlockList" title="qgis.core.QgsVectorLayerJoinInfo.joinFieldNamesBlockList"><code class="xref py py-func docutils literal notranslate"><span class="pre">joinFieldNamesBlockList()</span></code></a> instead.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.joinFieldNamesBlockList">
+<span class="sig-name descname"><span class="pre">joinFieldNamesBlockList</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L163"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.joinFieldNamesBlockList" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of fields to ignore.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.setJoinFieldNamesBlockList" title="qgis.core.QgsVectorLayerJoinInfo.setJoinFieldNamesBlockList"><code class="xref py py-func docutils literal notranslate"><span class="pre">setJoinFieldNamesBlockList()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.joinFieldNamesSubset">
+<span class="sig-name descname"><span class="pre">joinFieldNamesSubset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo" title="qgis.core.QgsVectorLayerJoinInfo"><span class="pre">QgsVectorLayerJoinInfo</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocklisted</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L219"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.joinFieldNamesSubset" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of field names to use for joining considering
+blocklisted fields and subset.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This method is NOT thread safe, and MUST be called from the thread where the vector layers
+participating in the join reside. See variant which accepts a <a class="reference internal" href="QgsFields.html#module-QgsFields" title="QgsFields"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFields</span></code></a> argument for a thread safe alternative.</p>
+</div>
+<p>joinFieldNamesSubset(info: <a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo" title="qgis.core.QgsVectorLayerJoinInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorLayerJoinInfo</span></code></a>, joinLayerFields: <a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFields</span></code></a>, blocklisted: bool = True) -&gt; list[str]
+Returns the list of field names to use for joining considering
+blocklisted fields and subset.</p>
+<p>This method is thread safe.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.30.</span></p>
+</div>
+<p>joinFieldNamesSubset(self) -&gt; Optional[list[str]]
+Returns the subset of fields to be used from joined layer.</p>
+<p>All fields will be used if <code class="docutils literal notranslate"><span class="pre">None</span></code> is returned.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.setJoinFieldNamesSubset" title="qgis.core.QgsVectorLayerJoinInfo.setJoinFieldNamesSubset"><code class="xref py py-func docutils literal notranslate"><span class="pre">setJoinFieldNamesSubset()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>info</strong> (<a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo" title="qgis.core.QgsVectorLayerJoinInfo"><em>QgsVectorLayerJoinInfo</em></a>)</p></li>
+<li><p><strong>blocklisted</strong> (<em>bool = True</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.joinLayer">
+<span class="sig-name descname"><span class="pre">joinLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L42"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.joinLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Returns joined layer (may be <code class="docutils literal notranslate"><span class="pre">None</span></code> if the reference was set by layer
+ID and not resolved yet)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer">QgsVectorLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.joinLayerId">
+<span class="sig-name descname"><span class="pre">joinLayerId</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L47"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.joinLayerId" title="Link to this definition">¶</a></dt>
+<dd><p>ID of the joined layer - may be used to resolve reference to the joined
+layer</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.prefix">
+<span class="sig-name descname"><span class="pre">prefix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L62"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.prefix" title="Link to this definition">¶</a></dt>
+<dd><p>Returns prefix of fields from the joined layer. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, joined
+layer’s name will be used.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.prefixedFieldName">
+<span class="sig-name descname"><span class="pre">prefixedFieldName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsField.html#qgis.core.QgsField" title="qgis.core.QgsField"><span class="pre">QgsField</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L125"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.prefixedFieldName" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the prefixed name of the field.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>field</strong> (<a class="reference internal" href="QgsField.html#qgis.core.QgsField" title="qgis.core.QgsField"><em>QgsField</em></a>) – the field</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the prefixed name of the field</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.setCascadedDelete">
+<span class="sig-name descname"><span class="pre">setCascadedDelete</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L118"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.setCascadedDelete" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether a feature deleted on the target layer has to impact the
+joined layer by deleting the corresponding joined feature.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.setDynamicFormEnabled">
+<span class="sig-name descname"><span class="pre">setDynamicFormEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L83"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.setDynamicFormEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether the form has to be dynamically updated with joined fields
+when a feature is being created in the target layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.setEditable">
+<span class="sig-name descname"><span class="pre">setEditable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L94"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.setEditable" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether the form of the target layer allows editing joined fields.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.setJoinFieldName">
+<span class="sig-name descname"><span class="pre">setJoinFieldName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fieldName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L55"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.setJoinFieldName" title="Link to this definition">¶</a></dt>
+<dd><p>Sets name of the field of joined layer that will be used for join</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fieldName</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.setJoinFieldNamesBlackList">
+<span class="sig-name descname"><span class="pre">setJoinFieldNamesBlackList</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blackList</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L140"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.setJoinFieldNamesBlackList" title="Link to this definition">¶</a></dt>
+<dd><p>Sets a list of fields to ignore whatever happens.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.40: </span>Use <a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.setJoinFieldNamesBlockList" title="qgis.core.QgsVectorLayerJoinInfo.setJoinFieldNamesBlockList"><code class="xref py py-func docutils literal notranslate"><span class="pre">setJoinFieldNamesBlockList()</span></code></a> instead.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>blackList</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.setJoinFieldNamesBlockList">
+<span class="sig-name descname"><span class="pre">setJoinFieldNamesBlockList</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">list</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L155"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.setJoinFieldNamesBlockList" title="Link to this definition">¶</a></dt>
+<dd><p>Sets a <code class="docutils literal notranslate"><span class="pre">list</span></code> of fields to ignore whatever happens.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.joinFieldNamesBlockList" title="qgis.core.QgsVectorLayerJoinInfo.joinFieldNamesBlockList"><code class="xref py py-func docutils literal notranslate"><span class="pre">joinFieldNamesBlockList()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>list</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.setJoinFieldNamesSubset">
+<span class="sig-name descname"><span class="pre">setJoinFieldNamesSubset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fieldNamesSubset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L209"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.setJoinFieldNamesSubset" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the subset of fields to be used from joined layer.</p>
+<p>Ownership of <code class="docutils literal notranslate"><span class="pre">fileNamesSubset</span></code> is transferred. A <code class="docutils literal notranslate"><span class="pre">fieldNameSubset</span></code>
+of <code class="docutils literal notranslate"><span class="pre">None</span></code> indicates that all fields should be used.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.joinFieldNamesSubset" title="qgis.core.QgsVectorLayerJoinInfo.joinFieldNamesSubset"><code class="xref py py-func docutils literal notranslate"><span class="pre">joinFieldNamesSubset()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fieldNamesSubset</strong> (<em>Optional</em><em>[</em><em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.setJoinLayer">
+<span class="sig-name descname"><span class="pre">setJoinLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L40"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.setJoinLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Sets weak reference to the joined layer</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.setJoinLayerId">
+<span class="sig-name descname"><span class="pre">setJoinLayerId</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layerId</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L45"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.setJoinLayerId" title="Link to this definition">¶</a></dt>
+<dd><p>Sets ID of the joined layer. It will need to be overwritten by
+<a class="reference internal" href="#qgis.core.QgsVectorLayerJoinInfo.setJoinLayer" title="qgis.core.QgsVectorLayerJoinInfo.setJoinLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">setJoinLayer()</span></code></a> to a reference to real
+layer</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>layerId</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.setPrefix">
+<span class="sig-name descname"><span class="pre">setPrefix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L60"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.setPrefix" title="Link to this definition">¶</a></dt>
+<dd><p>Sets prefix of fields from the joined layer. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, joined layer’s
+name will be used.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>prefix</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.setTargetFieldName">
+<span class="sig-name descname"><span class="pre">setTargetFieldName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fieldName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L50"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.setTargetFieldName" title="Link to this definition">¶</a></dt>
+<dd><p>Sets name of the field of our layer that will be used for join</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fieldName</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.setUpsertOnEdit">
+<span class="sig-name descname"><span class="pre">setUpsertOnEdit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L106"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.setUpsertOnEdit" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether a feature created on the target layer has to impact the
+joined layer by creating a new feature if necessary.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.setUsingMemoryCache">
+<span class="sig-name descname"><span class="pre">setUsingMemoryCache</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L65"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.setUsingMemoryCache" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether values from the joined layer should be cached in memory to
+speed up lookups</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerJoinInfo.targetFieldName">
+<span class="sig-name descname"><span class="pre">targetFieldName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerjoininfo.h#L52"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerJoinInfo.targetFieldName" title="Link to this definition">¶</a></dt>
+<dd><p>Returns name of the field of our layer that will be used for join</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

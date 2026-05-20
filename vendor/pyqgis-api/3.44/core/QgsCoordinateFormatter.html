@@ -1,0 +1,408 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsCoordinateFormatter</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsCoordinateFormatter.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsCoordinateReferenceSystem" href="QgsCoordinateReferenceSystem.html" />
+    <link rel="prev" title="Class: QgsContrastEnhancementFunction" href="QgsContrastEnhancementFunction.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsCoordinateFormatter</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsCoordinateFormatter">
+<span id="class-qgscoordinateformatter"></span><h1>Class: QgsCoordinateFormatter<a class="headerlink" href="#module-QgsCoordinateFormatter" title="Link to this heading">¶</a></h1>
+<p>Contains methods for converting coordinates for display in various
+formats.</p>
+<p><a class="reference internal" href="#module-QgsCoordinateFormatter" title="QgsCoordinateFormatter"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCoordinateFormatter</span></code></a> contains static methods for
+converting numeric coordinates into different formats, for instance as
+degrees, minutes, seconds values. Note that
+<a class="reference internal" href="#module-QgsCoordinateFormatter" title="QgsCoordinateFormatter"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCoordinateFormatter</span></code></a> has no consideration for the validity
+of converting coordinates to the various display formats, and it is up
+to the caller to ensure that sensible formats are used for particular
+coordinates. For instance, ensuring that only geographic coordinates and
+not projected coordinates are formatted to degree based formats.</p>
+<p><a class="reference external" href="QgsCoordinateFormatter-all-members.html">List of all members, including inherited members</a></p>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.Format" title="qgis.core.QgsCoordinateFormatter.Format"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Format</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.FormatFlag" title="qgis.core.QgsCoordinateFormatter.FormatFlag"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FormatFlag</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.FormatFlags" title="qgis.core.QgsCoordinateFormatter.FormatFlags"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FormatFlags</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.asPair" title="qgis.core.QgsCoordinateFormatter.asPair"><code class="xref py py-obj docutils literal notranslate"><span class="pre">asPair</span></code></a></p></td>
+<td><p>Formats coordinates as an &quot;<cite>x</cite>,`y`&quot; pair, with optional decimal <cite>precision</cite> (number of decimal places to include).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.format" title="qgis.core.QgsCoordinateFormatter.format"><code class="xref py py-obj docutils literal notranslate"><span class="pre">format</span></code></a></p></td>
+<td><p>Formats a <cite>point</cite> according to the specified parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.formatX" title="qgis.core.QgsCoordinateFormatter.formatX"><code class="xref py py-obj docutils literal notranslate"><span class="pre">formatX</span></code></a></p></td>
+<td><p>Formats an <cite>x</cite> coordinate value according to the specified parameters.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.formatY" title="qgis.core.QgsCoordinateFormatter.formatY"><code class="xref py py-obj docutils literal notranslate"><span class="pre">formatY</span></code></a></p></td>
+<td><p>Formats a <cite>y</cite> coordinate value according to the specified parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.separator" title="qgis.core.QgsCoordinateFormatter.separator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">separator</span></code></a></p></td>
+<td><p>Returns the character used as X/Y separator, this is a <cite>,</cite> on locales that do not use <cite>,</cite> as decimal separator, it is a space otherwise.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.FlagDegreesPadMinutesSeconds" title="qgis.core.QgsCoordinateFormatter.FlagDegreesPadMinutesSeconds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FlagDegreesPadMinutesSeconds</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.FlagDegreesUseStringSuffix" title="qgis.core.QgsCoordinateFormatter.FlagDegreesUseStringSuffix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FlagDegreesUseStringSuffix</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.FormatDecimalDegrees" title="qgis.core.QgsCoordinateFormatter.FormatDecimalDegrees"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FormatDecimalDegrees</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.FormatDegreesMinutes" title="qgis.core.QgsCoordinateFormatter.FormatDegreesMinutes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FormatDegreesMinutes</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.FormatDegreesMinutesSeconds" title="qgis.core.QgsCoordinateFormatter.FormatDegreesMinutesSeconds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FormatDegreesMinutesSeconds</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.FormatPair" title="qgis.core.QgsCoordinateFormatter.FormatPair"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FormatPair</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateFormatter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsCoordinateFormatter</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgscoordinateformatter.h#L39"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateFormatter" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateFormatter.FlagDegreesPadMinutesSeconds">
+<span class="sig-name descname"><span class="pre">FlagDegreesPadMinutesSeconds</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#qgis.core.QgsCoordinateFormatter.FlagDegreesPadMinutesSeconds" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateFormatter.FlagDegreesUseStringSuffix">
+<span class="sig-name descname"><span class="pre">FlagDegreesUseStringSuffix</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.core.QgsCoordinateFormatter.FlagDegreesUseStringSuffix" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateFormatter.Format">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Format</span></span><a class="headerlink" href="#qgis.core.QgsCoordinateFormatter.Format" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateFormatter.FormatDecimalDegrees">
+<span class="sig-name descname"><span class="pre">FormatDecimalDegrees</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#qgis.core.QgsCoordinateFormatter.FormatDecimalDegrees" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateFormatter.FormatDegreesMinutes">
+<span class="sig-name descname"><span class="pre">FormatDegreesMinutes</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.core.QgsCoordinateFormatter.FormatDegreesMinutes" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateFormatter.FormatDegreesMinutesSeconds">
+<span class="sig-name descname"><span class="pre">FormatDegreesMinutesSeconds</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.core.QgsCoordinateFormatter.FormatDegreesMinutesSeconds" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateFormatter.FormatFlag">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FormatFlag</span></span><a class="headerlink" href="#qgis.core.QgsCoordinateFormatter.FormatFlag" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateFormatter.FormatFlags">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FormatFlags</span></span><a class="headerlink" href="#qgis.core.QgsCoordinateFormatter.FormatFlags" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FormatFlags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.FormatFlags" title="qgis.core.QgsCoordinateFormatter.FormatFlags"><span class="pre">QgsCoordinateFormatter.FormatFlags</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.FormatFlag" title="qgis.core.QgsCoordinateFormatter.FormatFlag"><span class="pre">QgsCoordinateFormatter.FormatFlag</span></a></span></em><span class="sig-paren">)</span></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FormatFlags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.FormatFlags" title="qgis.core.QgsCoordinateFormatter.FormatFlags"><span class="pre">QgsCoordinateFormatter.FormatFlags</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateFormatter.FormatPair">
+<span class="sig-name descname"><span class="pre">FormatPair</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.core.QgsCoordinateFormatter.FormatPair" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateFormatter.asPair">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">asPair</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">precision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">12</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.CoordinateOrder" title="qgis.core.Qgis.CoordinateOrder"><span class="pre">Qgis.CoordinateOrder</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qgis.CoordinateOrder.XY</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgscoordinateformatter.h#L109"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateFormatter.asPair" title="Link to this definition">¶</a></dt>
+<dd><p>Formats coordinates as an “<code class="docutils literal notranslate"><span class="pre">x</span></code>,``y``” pair, with optional decimal
+<code class="docutils literal notranslate"><span class="pre">precision</span></code> (number of decimal places to include).</p>
+<p>Since QGIS 3.26 the optional <code class="docutils literal notranslate"><span class="pre">order</span></code> argument can be used to control
+the order of the coordinates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>float</em>)</p></li>
+<li><p><strong>y</strong> (<em>float</em>)</p></li>
+<li><p><strong>precision</strong> (<em>int = 12</em>)</p></li>
+<li><p><strong>order</strong> (<em>Qgis.CoordinateOrder = Qgis.CoordinateOrder.XY</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateFormatter.format">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">format</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.Format" title="qgis.core.QgsCoordinateFormatter.Format"><span class="pre">QgsCoordinateFormatter.Format</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">precision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">12</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flags</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.FormatFlags" title="qgis.core.QgsCoordinateFormatter.FormatFlags"><span class="pre">QgsCoordinateFormatter.FormatFlags</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.FormatFlag" title="qgis.core.QgsCoordinateFormatter.FormatFlag"><span class="pre">QgsCoordinateFormatter.FormatFlag</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsCoordinateFormatter.FlagDegreesUseStringSuffix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.CoordinateOrder" title="qgis.core.Qgis.CoordinateOrder"><span class="pre">Qgis.CoordinateOrder</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qgis.CoordinateOrder.XY</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgscoordinateformatter.h#L101"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateFormatter.format" title="Link to this definition">¶</a></dt>
+<dd><p>Formats a <code class="docutils literal notranslate"><span class="pre">point</span></code> according to the specified parameters.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">format</span></code> argument indicates the desired display format for the
+coordinate.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">precision</span></code> argument gives the number of decimal places to include
+for coordinates.</p>
+<p>Optional <code class="docutils literal notranslate"><span class="pre">flags</span></code> can be specified to control the output format.</p>
+<p>Since QGIS 3.26 the optional <code class="docutils literal notranslate"><span class="pre">order</span></code> argument can be used to control
+the order of the coordinates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>point</strong> (<a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><em>QgsPointXY</em></a>)</p></li>
+<li><p><strong>format</strong> (<a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.Format" title="qgis.core.QgsCoordinateFormatter.Format"><em>QgsCoordinateFormatter.Format</em></a>)</p></li>
+<li><p><strong>precision</strong> (<em>int = 12</em>)</p></li>
+<li><p><strong>flags</strong> (<em>Union</em><em>[</em><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.FormatFlags" title="qgis.core.QgsCoordinateFormatter.FormatFlags"><em>QgsCoordinateFormatter.FormatFlags</em></a><em>, </em><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.FormatFlag" title="qgis.core.QgsCoordinateFormatter.FormatFlag"><em>QgsCoordinateFormatter.FormatFlag</em></a><em>] </em><em>= QgsCoordinateFormatter.FlagDegreesUseStringSuffix</em>)</p></li>
+<li><p><strong>order</strong> (<em>Qgis.CoordinateOrder = Qgis.CoordinateOrder.XY</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateFormatter.formatX">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">formatX</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.Format" title="qgis.core.QgsCoordinateFormatter.Format"><span class="pre">QgsCoordinateFormatter.Format</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">precision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">12</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flags</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.FormatFlags" title="qgis.core.QgsCoordinateFormatter.FormatFlags"><span class="pre">QgsCoordinateFormatter.FormatFlags</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.FormatFlag" title="qgis.core.QgsCoordinateFormatter.FormatFlag"><span class="pre">QgsCoordinateFormatter.FormatFlag</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsCoordinateFormatter.FlagDegreesUseStringSuffix</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgscoordinateformatter.h#L75"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateFormatter.formatX" title="Link to this definition">¶</a></dt>
+<dd><p>Formats an <code class="docutils literal notranslate"><span class="pre">x</span></code> coordinate value according to the specified parameters.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">format</span></code> argument indicates the desired display format for the
+coordinate.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">precision</span></code> argument gives the number of decimal places to include
+for coordinates.</p>
+<p>Optional <code class="docutils literal notranslate"><span class="pre">flags</span></code> can be specified to control the output format.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.formatY" title="qgis.core.QgsCoordinateFormatter.formatY"><code class="xref py py-func docutils literal notranslate"><span class="pre">formatY()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>float</em>)</p></li>
+<li><p><strong>format</strong> (<a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.Format" title="qgis.core.QgsCoordinateFormatter.Format"><em>QgsCoordinateFormatter.Format</em></a>)</p></li>
+<li><p><strong>precision</strong> (<em>int = 12</em>)</p></li>
+<li><p><strong>flags</strong> (<em>Union</em><em>[</em><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.FormatFlags" title="qgis.core.QgsCoordinateFormatter.FormatFlags"><em>QgsCoordinateFormatter.FormatFlags</em></a><em>, </em><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.FormatFlag" title="qgis.core.QgsCoordinateFormatter.FormatFlag"><em>QgsCoordinateFormatter.FormatFlag</em></a><em>] </em><em>= QgsCoordinateFormatter.FlagDegreesUseStringSuffix</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateFormatter.formatY">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">formatY</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.Format" title="qgis.core.QgsCoordinateFormatter.Format"><span class="pre">QgsCoordinateFormatter.Format</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">precision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">12</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flags</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.FormatFlags" title="qgis.core.QgsCoordinateFormatter.FormatFlags"><span class="pre">QgsCoordinateFormatter.FormatFlags</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.FormatFlag" title="qgis.core.QgsCoordinateFormatter.FormatFlag"><span class="pre">QgsCoordinateFormatter.FormatFlag</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsCoordinateFormatter.FlagDegreesUseStringSuffix</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgscoordinateformatter.h#L88"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateFormatter.formatY" title="Link to this definition">¶</a></dt>
+<dd><p>Formats a <code class="docutils literal notranslate"><span class="pre">y</span></code> coordinate value according to the specified parameters.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">format</span></code> argument indicates the desired display format for the
+coordinate.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">precision</span></code> argument gives the number of decimal places to include
+for coordinates.</p>
+<p>Optional <code class="docutils literal notranslate"><span class="pre">flags</span></code> can be specified to control the output format.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.formatX" title="qgis.core.QgsCoordinateFormatter.formatX"><code class="xref py py-func docutils literal notranslate"><span class="pre">formatX()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>y</strong> (<em>float</em>)</p></li>
+<li><p><strong>format</strong> (<a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.Format" title="qgis.core.QgsCoordinateFormatter.Format"><em>QgsCoordinateFormatter.Format</em></a>)</p></li>
+<li><p><strong>precision</strong> (<em>int = 12</em>)</p></li>
+<li><p><strong>flags</strong> (<em>Union</em><em>[</em><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.FormatFlags" title="qgis.core.QgsCoordinateFormatter.FormatFlags"><em>QgsCoordinateFormatter.FormatFlags</em></a><em>, </em><a class="reference internal" href="#qgis.core.QgsCoordinateFormatter.FormatFlag" title="qgis.core.QgsCoordinateFormatter.FormatFlag"><em>QgsCoordinateFormatter.FormatFlag</em></a><em>] </em><em>= QgsCoordinateFormatter.FlagDegreesUseStringSuffix</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateFormatter.separator">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">separator</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgscoordinateformatter.h#L116"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateFormatter.separator" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the character used as X/Y separator, this is a <cite>,</cite> on locales
+that do not use <cite>,</cite> as decimal separator, it is a space otherwise.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

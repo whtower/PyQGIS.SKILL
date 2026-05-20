@@ -1,0 +1,1755 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsProviderRegistry</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsProviderRegistry.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsProviderSqlQueryBuilder" href="QgsProviderSqlQueryBuilder.html" />
+    <link rel="prev" title="Class: QgsProviderConnectionModel" href="QgsProviderConnectionModel.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsProviderRegistry</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsProviderRegistry">
+<span id="class-qgsproviderregistry"></span><h1>Class: QgsProviderRegistry<a class="headerlink" href="#module-QgsProviderRegistry" title="Link to this heading">¶</a></h1>
+<p>A registry / canonical manager of data providers.</p>
+<p>This is a Singleton class that manages data provider access.</p>
+<p>Providers can be either loaded via libraries or native providers that
+are included in the core QGIS installation and accessed through function
+pointers.</p>
+<p>Loaded providers may be restricted using QGIS_PROVIDER_FILE environment
+variable. QGIS_PROVIDER_FILE is regexp pattern applied to provider file
+name (not provider key). For example, if the variable is set to
+gdal|ogr|postgres it will load only providers gdal, ogr and postgres.</p>
+<p><a class="reference external" href="QgsProviderRegistry-all-members.html">List of all members, including inherited members</a></p>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.ProviderCandidateDetails" title="qgis.core.QgsProviderRegistry.ProviderCandidateDetails"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ProviderCandidateDetails</span></code></a></p></td>
+<td><p>Contains information pertaining to a candidate provider.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.UnusableUriDetails" title="qgis.core.QgsProviderRegistry.UnusableUriDetails"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UnusableUriDetails</span></code></a></p></td>
+<td><p>Contains information about unusable URIs which aren't handled by any registered providers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.UnusableUriHandlerInterface" title="qgis.core.QgsProviderRegistry.UnusableUriHandlerInterface"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UnusableUriHandlerInterface</span></code></a></p></td>
+<td><p>An interface used to handle unusable URIs which aren't handled by any registered providers, and construct user-friendly warnings as to why the URI is unusable.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.WidgetMode" title="qgis.core.QgsProviderRegistry.WidgetMode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WidgetMode</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.absoluteToRelativeUri" title="qgis.core.QgsProviderRegistry.absoluteToRelativeUri"><code class="xref py py-obj docutils literal notranslate"><span class="pre">absoluteToRelativeUri</span></code></a></p></td>
+<td><p>Converts absolute path(s) to relative path(s) in the given provider-specific URI.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.createDb" title="qgis.core.QgsProviderRegistry.createDb"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createDb</span></code></a></p></td>
+<td><p>Creates database by the provider on the path</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.createProvider" title="qgis.core.QgsProviderRegistry.createProvider"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createProvider</span></code></a></p></td>
+<td><p>Creates a new instance of a provider.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.createProviderLibrary" title="qgis.core.QgsProviderRegistry.createProviderLibrary"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createProviderLibrary</span></code></a></p></td>
+<td><p>Returns a new QLibrary for the specified <cite>providerKey</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.createRasterDataProvider" title="qgis.core.QgsProviderRegistry.createRasterDataProvider"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createRasterDataProvider</span></code></a></p></td>
+<td><p>Creates new instance of raster data provider</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.createSelectionWidget" title="qgis.core.QgsProviderRegistry.createSelectionWidget"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createSelectionWidget</span></code></a></p></td>
+<td><p>Returns a new widget for selecting layers from a provider.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.createTransaction" title="qgis.core.QgsProviderRegistry.createTransaction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createTransaction</span></code></a></p></td>
+<td><p>Returns new instance of transaction.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.dataItemProviders" title="qgis.core.QgsProviderRegistry.dataItemProviders"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dataItemProviders</span></code></a></p></td>
+<td><p>Returns list of data item providers of the provider</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.databaseDrivers" title="qgis.core.QgsProviderRegistry.databaseDrivers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">databaseDrivers</span></code></a></p></td>
+<td><p>Returns a string containing the available database drivers</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.decodeUri" title="qgis.core.QgsProviderRegistry.decodeUri"><code class="xref py py-obj docutils literal notranslate"><span class="pre">decodeUri</span></code></a></p></td>
+<td><p>Breaks a provider data source URI into its component paths (e.g. file path, layer name).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.deleteStyleById" title="qgis.core.QgsProviderRegistry.deleteStyleById"><code class="xref py py-obj docutils literal notranslate"><span class="pre">deleteStyleById</span></code></a></p></td>
+<td><p>Deletes a layer style defined by <cite>styleId</cite></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.directoryDrivers" title="qgis.core.QgsProviderRegistry.directoryDrivers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">directoryDrivers</span></code></a></p></td>
+<td><p>Returns a string containing the available directory drivers</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.encodeUri" title="qgis.core.QgsProviderRegistry.encodeUri"><code class="xref py py-obj docutils literal notranslate"><span class="pre">encodeUri</span></code></a></p></td>
+<td><p>Reassembles a provider data source URI from its component paths (e.g. file path, layer name).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileMeshDatasetFilters" title="qgis.core.QgsProviderRegistry.fileMeshDatasetFilters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fileMeshDatasetFilters</span></code></a></p></td>
+<td><p>Returns a file filter string for supported mesh dataset files.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileMeshFilters" title="qgis.core.QgsProviderRegistry.fileMeshFilters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fileMeshFilters</span></code></a></p></td>
+<td><p>Returns a file filter string for supported mesh files.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.filePointCloudFilters" title="qgis.core.QgsProviderRegistry.filePointCloudFilters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">filePointCloudFilters</span></code></a></p></td>
+<td><p>Returns a file filter string for supported point clouds.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileRasterFilters" title="qgis.core.QgsProviderRegistry.fileRasterFilters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fileRasterFilters</span></code></a></p></td>
+<td><p>Returns a file filter string for supported raster files.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileTiledSceneFilters" title="qgis.core.QgsProviderRegistry.fileTiledSceneFilters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fileTiledSceneFilters</span></code></a></p></td>
+<td><p>Returns a file filter string for supported tiled scene files.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileVectorFilters" title="qgis.core.QgsProviderRegistry.fileVectorFilters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fileVectorFilters</span></code></a></p></td>
+<td><p>Returns a file filter string for supported vector files.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileVectorTileFilters" title="qgis.core.QgsProviderRegistry.fileVectorTileFilters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fileVectorTileFilters</span></code></a></p></td>
+<td><p>Returns a file filter string for supported vector tile files.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.function" title="qgis.core.QgsProviderRegistry.function"><code class="xref py py-obj docutils literal notranslate"><span class="pre">function</span></code></a></p></td>
+<td><p>Gets pointer to provider function</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.getStyleById" title="qgis.core.QgsProviderRegistry.getStyleById"><code class="xref py py-obj docutils literal notranslate"><span class="pre">getStyleById</span></code></a></p></td>
+<td><p>Gets a layer style defined by <cite>styleId</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.handleUnusableUri" title="qgis.core.QgsProviderRegistry.handleUnusableUri"><code class="xref py py-obj docutils literal notranslate"><span class="pre">handleUnusableUri</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the specified <cite>uri</cite> can potentially be handled by QGIS, if additional dependencies or build-time requirements are present.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.library" title="qgis.core.QgsProviderRegistry.library"><code class="xref py py-obj docutils literal notranslate"><span class="pre">library</span></code></a></p></td>
+<td><p>Returns path for the library of the provider.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.libraryDirectory" title="qgis.core.QgsProviderRegistry.libraryDirectory"><code class="xref py py-obj docutils literal notranslate"><span class="pre">libraryDirectory</span></code></a></p></td>
+<td><p>Returns the library directory where plugins are found.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.listStyles" title="qgis.core.QgsProviderRegistry.listStyles"><code class="xref py py-obj docutils literal notranslate"><span class="pre">listStyles</span></code></a></p></td>
+<td><p>Lists stored layer styles in the provider defined by <cite>providerKey</cite> and <cite>uri</cite></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.loadStoredStyle" title="qgis.core.QgsProviderRegistry.loadStoredStyle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">loadStoredStyle</span></code></a></p></td>
+<td><p>Loads a layer style from the provider storage, reporting its name.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.loadStyle" title="qgis.core.QgsProviderRegistry.loadStyle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">loadStyle</span></code></a></p></td>
+<td><p>Loads a layer style defined by <cite>uri</cite></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.pluginList" title="qgis.core.QgsProviderRegistry.pluginList"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pluginList</span></code></a></p></td>
+<td><p>Returns list of provider plugins found</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.preferredProvidersForUri" title="qgis.core.QgsProviderRegistry.preferredProvidersForUri"><code class="xref py py-obj docutils literal notranslate"><span class="pre">preferredProvidersForUri</span></code></a></p></td>
+<td><p>Returns the details for the preferred provider(s) for opening the specified <cite>uri</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.protocolDrivers" title="qgis.core.QgsProviderRegistry.protocolDrivers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">protocolDrivers</span></code></a></p></td>
+<td><p>Returns a string containing the available protocol drivers</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.providerCapabilities" title="qgis.core.QgsProviderRegistry.providerCapabilities"><code class="xref py py-obj docutils literal notranslate"><span class="pre">providerCapabilities</span></code></a></p></td>
+<td><p>Returns the provider capabilities</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.providerList" title="qgis.core.QgsProviderRegistry.providerList"><code class="xref py py-obj docutils literal notranslate"><span class="pre">providerList</span></code></a></p></td>
+<td><p>Returns list of available providers by their keys</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.providerMetadata" title="qgis.core.QgsProviderRegistry.providerMetadata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">providerMetadata</span></code></a></p></td>
+<td><p>Returns metadata of the provider or <code class="docutils literal notranslate"><span class="pre">None</span></code> if not found</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.providersForLayerType" title="qgis.core.QgsProviderRegistry.providersForLayerType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">providersForLayerType</span></code></a></p></td>
+<td><p>Returns a list of the provider keys for available providers which handle the specified layer <cite>type</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.pyramidResamplingMethods" title="qgis.core.QgsProviderRegistry.pyramidResamplingMethods"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pyramidResamplingMethods</span></code></a></p></td>
+<td><p>Returns list of raster pyramid resampling methods</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.querySublayers" title="qgis.core.QgsProviderRegistry.querySublayers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">querySublayers</span></code></a></p></td>
+<td><p>Queries the specified <cite>uri</cite> and returns a list of any valid sublayers found in the dataset which can be handled by any registered data provider.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.registerGuis" title="qgis.core.QgsProviderRegistry.registerGuis"><code class="xref py py-obj docutils literal notranslate"><span class="pre">registerGuis</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.registerProvider" title="qgis.core.QgsProviderRegistry.registerProvider"><code class="xref py py-obj docutils literal notranslate"><span class="pre">registerProvider</span></code></a></p></td>
+<td><p>register a new vector data provider from its <cite>providerMetadata</cite></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.registerUnusableUriHandler" title="qgis.core.QgsProviderRegistry.registerUnusableUriHandler"><code class="xref py py-obj docutils literal notranslate"><span class="pre">registerUnusableUriHandler</span></code></a></p></td>
+<td><p>Registers an unusable URI <cite>handler</cite>, used to handle unusable URIs which aren't handled by any registered providers, and construct user-friendly warnings as to why the URI is unusable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.relativeToAbsoluteUri" title="qgis.core.QgsProviderRegistry.relativeToAbsoluteUri"><code class="xref py py-obj docutils literal notranslate"><span class="pre">relativeToAbsoluteUri</span></code></a></p></td>
+<td><p>Converts relative path(s) to absolute path(s) in the given provider-specific URI.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.saveLayerMetadata" title="qgis.core.QgsProviderRegistry.saveLayerMetadata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">saveLayerMetadata</span></code></a></p></td>
+<td><p>Saves <cite>metadata</cite> to the layer corresponding to the specified <cite>uri</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.saveStyle" title="qgis.core.QgsProviderRegistry.saveStyle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">saveStyle</span></code></a></p></td>
+<td><p>Saves a layer style to provider</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.setLibraryDirectory" title="qgis.core.QgsProviderRegistry.setLibraryDirectory"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setLibraryDirectory</span></code></a></p></td>
+<td><p>Sets library directory where to search for plugins</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.shouldDeferUriForOtherProviders" title="qgis.core.QgsProviderRegistry.shouldDeferUriForOtherProviders"><code class="xref py py-obj docutils literal notranslate"><span class="pre">shouldDeferUriForOtherProviders</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the provider with matching <cite>providerKey</cite> should defer handling of the specified <cite>uri</cite> to another provider.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.styleExists" title="qgis.core.QgsProviderRegistry.styleExists"><code class="xref py py-obj docutils literal notranslate"><span class="pre">styleExists</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if a layer style with the specified <cite>styleId</cite> exists in the provider defined by <cite>providerKey</cite> and <cite>uri</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.uriIsBlocklisted" title="qgis.core.QgsProviderRegistry.uriIsBlocklisted"><code class="xref py py-obj docutils literal notranslate"><span class="pre">uriIsBlocklisted</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the specified <cite>uri</cite> is known by any registered provider to be something which should be blocklisted from the QGIS interface, e.g. an internal detail only.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.instance" title="qgis.core.QgsProviderRegistry.instance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">instance</span></code></a></p></td>
+<td><p>Means of accessing canonical single instance</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.Embedded" title="qgis.core.QgsProviderRegistry.Embedded"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Embedded</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.Manager" title="qgis.core.QgsProviderRegistry.Manager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Manager</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.Standalone" title="qgis.core.QgsProviderRegistry.Standalone"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Standalone</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsProviderRegistry</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L57"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.Embedded">
+<span class="sig-name descname"><span class="pre">Embedded</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.core.QgsProviderRegistry.Embedded" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.Manager">
+<span class="sig-name descname"><span class="pre">Manager</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.core.QgsProviderRegistry.Manager" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.ProviderCandidateDetails">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ProviderCandidateDetails</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L392"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.ProviderCandidateDetails" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Contains information pertaining to a candidate provider.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.</span></p>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.ProviderCandidateDetails.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QgsProviderMetadata</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layerTypes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.LayerType" title="qgis.core.Qgis.LayerType"><span class="pre">Qgis.LayerType</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsProviderRegistry.ProviderCandidateDetails.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for ProviderCandidateDetails, with the specified provider
+<code class="docutils literal notranslate"><span class="pre">metadata</span></code> and valid candidate <code class="docutils literal notranslate"><span class="pre">layerTypes</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>metadata</strong> (<em>Optional</em><em>[</em><em>QgsProviderMetadata</em><em>]</em>)</p></li>
+<li><p><strong>layerTypes</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.LayerType" title="qgis.core.Qgis.LayerType"><em>Qgis.LayerType</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsProviderRegistry.ProviderCandidateDetails" title="qgis.core.QgsProviderRegistry.ProviderCandidateDetails"><span class="pre">QgsProviderRegistry.ProviderCandidateDetails</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>a0</strong> (<a class="reference internal" href="#qgis.core.QgsProviderRegistry.ProviderCandidateDetails" title="qgis.core.QgsProviderRegistry.ProviderCandidateDetails"><em>QgsProviderRegistry.ProviderCandidateDetails</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.ProviderCandidateDetails.layerTypes">
+<span class="sig-name descname"><span class="pre">layerTypes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.LayerType" title="qgis.core.Qgis.LayerType"><span class="pre">Qgis.LayerType</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsProviderRegistry.ProviderCandidateDetails.layerTypes" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of map layer types which are valid options for opening
+the target using this candidate provider.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="Qgis.html#qgis.core.Qgis.LayerType" title="qgis.core.Qgis.LayerType">Qgis.LayerType</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.ProviderCandidateDetails.metadata">
+<span class="sig-name descname"><span class="pre">metadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QgsProviderMetadata</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L408"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.ProviderCandidateDetails.metadata" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the candidate provider metadata.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QgsProviderMetadata]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.Standalone">
+<span class="sig-name descname"><span class="pre">Standalone</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.core.QgsProviderRegistry.Standalone" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.UnusableUriDetails">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">UnusableUriDetails</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L460"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.UnusableUriDetails" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Contains information about unusable URIs which aren’t handled by any
+registered providers.</p>
+<p>For example, if a QGIS install is built without the PDAL library then
+las/laz files are unusable. This class can then be used to construct
+friendly warnings to users advising them why the las/laz files cannot be
+used on their QGIS build.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.1.</span></p>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.UnusableUriDetails.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warning</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layerTypes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.LayerType" title="qgis.core.Qgis.LayerType"><span class="pre">Qgis.LayerType</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[]</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsProviderRegistry.UnusableUriDetails.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for UnusableUriDetails for the given <code class="docutils literal notranslate"><span class="pre">uri</span></code>, with the
+specified user-friendly, translated <code class="docutils literal notranslate"><span class="pre">warning</span></code>.</p>
+<p>The optional <code class="docutils literal notranslate"><span class="pre">layerTypes</span></code> argument can be used to specify layer types
+which are usually valid options for opening the URI.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+<li><p><strong>warning</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+<li><p><strong>layerTypes</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.LayerType" title="qgis.core.Qgis.LayerType"><em>Qgis.LayerType</em></a><em>] </em><em>=</em><em> [</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsProviderRegistry.UnusableUriDetails" title="qgis.core.QgsProviderRegistry.UnusableUriDetails"><span class="pre">QgsProviderRegistry.UnusableUriDetails</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>a0</strong> (<a class="reference internal" href="#qgis.core.QgsProviderRegistry.UnusableUriDetails" title="qgis.core.QgsProviderRegistry.UnusableUriDetails"><em>QgsProviderRegistry.UnusableUriDetails</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.UnusableUriDetails.detailedWarning">
+<span class="sig-name descname"><span class="pre">detailedWarning</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#qgis.core.QgsProviderRegistry.UnusableUriDetails.detailedWarning" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.UnusableUriDetails.layerTypes">
+<span class="sig-name descname"><span class="pre">layerTypes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../server/QgsServerQueryStringParameter.html#qgis.server.QgsServerQueryStringParameter.Type.List" title="qgis.server.QgsServerQueryStringParameter.Type.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.LayerType" title="qgis.core.Qgis.LayerType"><span class="pre">Qgis.LayerType</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#qgis.core.QgsProviderRegistry.UnusableUriDetails.layerTypes" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.UnusableUriDetails.uri">
+<span class="sig-name descname"><span class="pre">uri</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#qgis.core.QgsProviderRegistry.UnusableUriDetails.uri" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.UnusableUriDetails.warning">
+<span class="sig-name descname"><span class="pre">warning</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#qgis.core.QgsProviderRegistry.UnusableUriDetails.warning" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.UnusableUriHandlerInterface">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">UnusableUriHandlerInterface</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L519"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.UnusableUriHandlerInterface" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>An interface used to handle unusable URIs which aren’t handled by any
+registered providers, and construct user-friendly warnings as to why the
+URI is unusable.</p>
+<p>For example, if a QGIS install is built without the PDAL library then
+las/laz files are unusable. This class can then be used to construct
+friendly warnings to users advising them why the las/laz files cannot be
+used on their QGIS build.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.1.</span></p>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.UnusableUriHandlerInterface.details">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">details</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsProviderRegistry.UnusableUriDetails" title="qgis.core.QgsProviderRegistry.UnusableUriDetails"><span class="pre">QgsProviderRegistry.UnusableUriDetails</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L534"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.UnusableUriHandlerInterface.details" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the details for advising the user why the <code class="docutils literal notranslate"><span class="pre">uri</span></code> is not usable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.UnusableUriDetails" title="qgis.core.QgsProviderRegistry.UnusableUriDetails">QgsProviderRegistry.UnusableUriDetails</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.UnusableUriHandlerInterface.matchesUri">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">matchesUri</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L529"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.UnusableUriHandlerInterface.matchesUri" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the handle is an unusable URI handler for the
+specified <code class="docutils literal notranslate"><span class="pre">uri</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.WidgetMode">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">WidgetMode</span></span><a class="headerlink" href="#qgis.core.QgsProviderRegistry.WidgetMode" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.absoluteToRelativeUri">
+<span class="sig-name descname"><span class="pre">absoluteToRelativeUri</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L221"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.absoluteToRelativeUri" title="Link to this definition">¶</a></dt>
+<dd><p>Converts absolute path(s) to relative path(s) in the given
+provider-specific URI. and returns modified URI according to the context
+object’s configuration. This is commonly used when writing project
+files. If a provider does not work with paths, unmodified URI will be
+returned.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>modified URI with relative path(s)</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>this function may not be supported by all providers. The default
+implementation uses <a class="reference internal" href="QgsPathResolver.html#qgis.core.QgsPathResolver.writePath" title="qgis.core.QgsPathResolver.writePath"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsPathResolver.writePath()</span></code></a> on the whole URI.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.relativeToAbsoluteUri" title="qgis.core.QgsProviderRegistry.relativeToAbsoluteUri"><code class="xref py py-func docutils literal notranslate"><span class="pre">relativeToAbsoluteUri()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.30.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.createDb">
+<span class="sig-name descname"><span class="pre">createDb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dbPath</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errCause</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L340"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.createDb" title="Link to this definition">¶</a></dt>
+<dd><p>Creates database by the provider on the path</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>dbPath</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>errCause</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.createProvider">
+<span class="sig-name descname"><span class="pre">createProvider</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataSource</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsDataProvider.html#qgis.core.QgsDataProvider.ProviderOptions" title="qgis.core.QgsDataProvider.ProviderOptions"><span class="pre">QgsDataProvider.ProviderOptions</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsDataProvider.ProviderOptions()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flags</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.DataProviderReadFlags" title="qgis.core.Qgis.DataProviderReadFlags"><span class="pre">Qgis.DataProviderReadFlags</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.DataProviderReadFlag" title="qgis.core.Qgis.DataProviderReadFlag"><span class="pre">Qgis.DataProviderReadFlag</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qgis.DataProviderReadFlags()</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsDataProvider.html#qgis.core.QgsDataProvider" title="qgis.core.QgsDataProvider"><span class="pre">QgsDataProvider</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L144"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.createProvider" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a new instance of a provider.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – identifier of the provider</p></li>
+<li><p><strong>dataSource</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – string containing data source for the provider</p></li>
+<li><p><strong>options</strong> (<em>QgsDataProvider.ProviderOptions = QgsDataProvider.ProviderOptions</em><em>(</em><em>)</em>) – provider options</p></li>
+<li><p><strong>flags</strong> (<em>Union</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.DataProviderReadFlags" title="qgis.core.Qgis.DataProviderReadFlags"><em>Qgis.DataProviderReadFlags</em></a><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.DataProviderReadFlag" title="qgis.core.Qgis.DataProviderReadFlag"><em>Qgis.DataProviderReadFlag</em></a><em>] </em><em>= Qgis.DataProviderReadFlags</em><em>(</em><em>)</em>) – provider flags since QGIS 3.16</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="QgsDataProvider.html#qgis.core.QgsDataProvider" title="qgis.core.QgsDataProvider">QgsDataProvider</a>]</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>new instance of provider or <code class="docutils literal notranslate"><span class="pre">None</span></code> on error</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.createRasterDataProvider" title="qgis.core.QgsProviderRegistry.createRasterDataProvider"><code class="xref py py-func docutils literal notranslate"><span class="pre">createRasterDataProvider()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.createProviderLibrary">
+<span class="sig-name descname"><span class="pre">createProviderLibrary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QLibrary</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L369"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.createProviderLibrary" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a new QLibrary for the specified <code class="docutils literal notranslate"><span class="pre">providerKey</span></code>. Ownership of
+the returned object is transferred to the caller and the caller is
+responsible for deleting it.</p>
+<p>If the provider uses direct provider function pointers instead of a
+library <code class="docutils literal notranslate"><span class="pre">None</span></code> will be returned.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.10: </span>Providers may not need to be loaded from a library.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[QLibrary]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.createRasterDataProvider">
+<span class="sig-name descname"><span class="pre">createRasterDataProvider</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nBands</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.DataType" title="qgis.core.Qgis.DataType"><span class="pre">Qgis.DataType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">crs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">createOptions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[]</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L171"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.createRasterDataProvider" title="Link to this definition">¶</a></dt>
+<dd><p>Creates new instance of raster data provider</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.createProvider" title="qgis.core.QgsProviderRegistry.createProvider"><code class="xref py py-func docutils literal notranslate"><span class="pre">createProvider()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>format</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>nBands</strong> (<em>int</em>)</p></li>
+<li><p><strong>type</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.DataType" title="qgis.core.Qgis.DataType"><em>Qgis.DataType</em></a>)</p></li>
+<li><p><strong>width</strong> (<em>int</em>)</p></li>
+<li><p><strong>height</strong> (<em>int</em>)</p></li>
+<li><p><strong>crs</strong> (<a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><em>QgsCoordinateReferenceSystem</em></a>)</p></li>
+<li><p><strong>createOptions</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>] </em><em>=</em><em> [</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(Optional[<a class="reference internal" href="QgsRasterDataProvider.html#qgis.core.QgsRasterDataProvider" title="qgis.core.QgsRasterDataProvider">QgsRasterDataProvider</a>], Optional[float])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.createSelectionWidget">
+<span class="sig-name descname"><span class="pre">createSelectionWidget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fl</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Qt.WindowFlags</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.WindowType</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qt.WindowFlags()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">widgetMode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsProviderRegistry.WidgetMode" title="qgis.core.QgsProviderRegistry.WidgetMode"><span class="pre">QgsProviderRegistry.WidgetMode</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsProviderRegistry.WidgetMode.Standalone</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L242"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.createSelectionWidget" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a new widget for selecting layers from a provider. Either the
+<code class="docutils literal notranslate"><span class="pre">parent</span></code> widget must be set or the caller becomes responsible for
+deleting the returned widget.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.10: </span>Use <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsGui.sourceSelectProviderRegistry()</span></code>-&gt;:py:func:<cite>~QgsProviderRegistry.createDataSourceWidget</cite> instead.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>parent</strong> (<em>Optional</em><em>[</em><em>QWidget</em><em>] </em><em>= None</em>)</p></li>
+<li><p><strong>fl</strong> (<em>Union</em><em>[</em><em>Qt.WindowFlags</em><em>, </em><em>Qt.WindowType</em><em>] </em><em>= Qt.WindowFlags</em><em>(</em><em>)</em>)</p></li>
+<li><p><strong>widgetMode</strong> (<em>QgsProviderRegistry.WidgetMode = QgsProviderRegistry.WidgetMode.Standalone</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[QWidget]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.createTransaction">
+<span class="sig-name descname"><span class="pre">createTransaction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">connString</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsTransaction.html#qgis.core.QgsTransaction" title="qgis.core.QgsTransaction"><span class="pre">QgsTransaction</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L346"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.createTransaction" title="Link to this definition">¶</a></dt>
+<dd><p>Returns new instance of transaction. Ownership is transferred to the
+caller</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>connString</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="QgsTransaction.html#qgis.core.QgsTransaction" title="qgis.core.QgsTransaction">QgsTransaction</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.dataItemProviders">
+<span class="sig-name descname"><span class="pre">dataItemProviders</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsDataItemProvider.html#qgis.core.QgsDataItemProvider" title="qgis.core.QgsDataItemProvider"><span class="pre">QgsDataItemProvider</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsProviderRegistry.dataItemProviders" title="Link to this definition">¶</a></dt>
+<dd><p>Returns list of data item providers of the provider</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Ownership of created data item providers is passed to the caller.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsDataItemProvider.html#qgis.core.QgsDataItemProvider" title="qgis.core.QgsDataItemProvider">QgsDataItemProvider</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.databaseDrivers">
+<span class="sig-name descname"><span class="pre">databaseDrivers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L729"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.databaseDrivers" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a string containing the available database drivers</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.decodeUri">
+<span class="sig-name descname"><span class="pre">decodeUri</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L197"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.decodeUri" title="Link to this definition">¶</a></dt>
+<dd><p>Breaks a provider data source URI into its component paths (e.g. file
+path, layer name).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – identifier of the provider</p></li>
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – uri string</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict[str, <a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a>]</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>map containing components. Standard components include “path”,
+“layerName”, “url”.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>this function may not be supported by all providers, an empty map will be returned in such case</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.deleteStyleById">
+<span class="sig-name descname"><span class="pre">deleteStyleById</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">styleId</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errCause</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L290"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.deleteStyleById" title="Link to this definition">¶</a></dt>
+<dd><p>Deletes a layer style defined by <code class="docutils literal notranslate"><span class="pre">styleId</span></code></p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>styleId</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>errCause</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.directoryDrivers">
+<span class="sig-name descname"><span class="pre">directoryDrivers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L731"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.directoryDrivers" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a string containing the available directory drivers</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.encodeUri">
+<span class="sig-name descname"><span class="pre">encodeUri</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L208"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.encodeUri" title="Link to this definition">¶</a></dt>
+<dd><p>Reassembles a provider data source URI from its component paths (e.g.
+file path, layer name).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – identifier of the provider</p></li>
+<li><p><strong>parts</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>) – parts as returned by decodeUri</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>datasource uri string</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>this function may not be supported by all providers, an empty string will be returned in such case</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.decodeUri" title="qgis.core.QgsProviderRegistry.decodeUri"><code class="xref py py-func docutils literal notranslate"><span class="pre">decodeUri()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.fileMeshDatasetFilters">
+<span class="sig-name descname"><span class="pre">fileMeshDatasetFilters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L678"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.fileMeshDatasetFilters" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a file filter string for supported mesh dataset files.</p>
+<p>Returns a string suitable for a QFileDialog of mesh datasets file
+formats supported by all data providers.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileMeshFilters" title="qgis.core.QgsProviderRegistry.fileMeshFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileMeshFilters()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.6.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.fileMeshFilters">
+<span class="sig-name descname"><span class="pre">fileMeshFilters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L666"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.fileMeshFilters" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a file filter string for supported mesh files.</p>
+<p>Returns a string suitable for a QFileDialog of mesh file formats
+supported by all data providers.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileMeshDatasetFilters" title="qgis.core.QgsProviderRegistry.fileMeshDatasetFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileMeshDatasetFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileRasterFilters" title="qgis.core.QgsProviderRegistry.fileRasterFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileRasterFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileVectorFilters" title="qgis.core.QgsProviderRegistry.fileVectorFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileVectorFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.filePointCloudFilters" title="qgis.core.QgsProviderRegistry.filePointCloudFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">filePointCloudFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileVectorTileFilters" title="qgis.core.QgsProviderRegistry.fileVectorTileFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileVectorTileFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileTiledSceneFilters" title="qgis.core.QgsProviderRegistry.fileTiledSceneFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileTiledSceneFilters()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.6.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.filePointCloudFilters">
+<span class="sig-name descname"><span class="pre">filePointCloudFilters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L694"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.filePointCloudFilters" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a file filter string for supported point clouds.</p>
+<p>Returns a string suitable for a QFileDialog of point cloud file formats
+supported by all data providers.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileMeshFilters" title="qgis.core.QgsProviderRegistry.fileMeshFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileMeshFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileRasterFilters" title="qgis.core.QgsProviderRegistry.fileRasterFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileRasterFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileVectorFilters" title="qgis.core.QgsProviderRegistry.fileVectorFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileVectorFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileVectorTileFilters" title="qgis.core.QgsProviderRegistry.fileVectorTileFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileVectorTileFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileTiledSceneFilters" title="qgis.core.QgsProviderRegistry.fileTiledSceneFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileTiledSceneFilters()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.fileRasterFilters">
+<span class="sig-name descname"><span class="pre">fileRasterFilters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L649"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.fileRasterFilters" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a file filter string for supported raster files.</p>
+<p>Returns a string suitable for a QFileDialog of raster file formats
+supported by all data providers.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This replaces <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsRasterLayer.buildSupportedRasterFileFilter()</span></code></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileVectorFilters" title="qgis.core.QgsProviderRegistry.fileVectorFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileVectorFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileMeshFilters" title="qgis.core.QgsProviderRegistry.fileMeshFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileMeshFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.filePointCloudFilters" title="qgis.core.QgsProviderRegistry.filePointCloudFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">filePointCloudFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileVectorTileFilters" title="qgis.core.QgsProviderRegistry.fileVectorTileFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileVectorTileFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileTiledSceneFilters" title="qgis.core.QgsProviderRegistry.fileTiledSceneFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileTiledSceneFilters()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.fileTiledSceneFilters">
+<span class="sig-name descname"><span class="pre">fileTiledSceneFilters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L726"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.fileTiledSceneFilters" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a file filter string for supported tiled scene files.</p>
+<p>Returns a string suitable for a QFileDialog of tiled scene file formats
+supported by all data providers.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileMeshFilters" title="qgis.core.QgsProviderRegistry.fileMeshFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileMeshFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileRasterFilters" title="qgis.core.QgsProviderRegistry.fileRasterFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileRasterFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileVectorFilters" title="qgis.core.QgsProviderRegistry.fileVectorFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileVectorFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.filePointCloudFilters" title="qgis.core.QgsProviderRegistry.filePointCloudFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">filePointCloudFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileVectorTileFilters" title="qgis.core.QgsProviderRegistry.fileVectorTileFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileVectorTileFilters()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.34.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.fileVectorFilters">
+<span class="sig-name descname"><span class="pre">fileVectorFilters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L633"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.fileVectorFilters" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a file filter string for supported vector files.</p>
+<p>Returns a string suitable for a QFileDialog of vector file formats
+supported by all data providers.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileRasterFilters" title="qgis.core.QgsProviderRegistry.fileRasterFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileRasterFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileMeshFilters" title="qgis.core.QgsProviderRegistry.fileMeshFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileMeshFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.filePointCloudFilters" title="qgis.core.QgsProviderRegistry.filePointCloudFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">filePointCloudFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileVectorTileFilters" title="qgis.core.QgsProviderRegistry.fileVectorTileFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileVectorTileFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileTiledSceneFilters" title="qgis.core.QgsProviderRegistry.fileTiledSceneFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileTiledSceneFilters()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.fileVectorTileFilters">
+<span class="sig-name descname"><span class="pre">fileVectorTileFilters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L710"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.fileVectorTileFilters" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a file filter string for supported vector tile files.</p>
+<p>Returns a string suitable for a QFileDialog of vector tile file formats
+supported by all data providers.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileMeshFilters" title="qgis.core.QgsProviderRegistry.fileMeshFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileMeshFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileRasterFilters" title="qgis.core.QgsProviderRegistry.fileRasterFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileRasterFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileVectorFilters" title="qgis.core.QgsProviderRegistry.fileVectorFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileVectorFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.filePointCloudFilters" title="qgis.core.QgsProviderRegistry.filePointCloudFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">filePointCloudFilters()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.fileTiledSceneFilters" title="qgis.core.QgsProviderRegistry.fileTiledSceneFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">fileTiledSceneFilters()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.32.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.function">
+<span class="sig-name descname"><span class="pre">function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">functionName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">PyQt5.sip.voidptr</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L358"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.function" title="Link to this definition">¶</a></dt>
+<dd><p>Gets pointer to provider function</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – identifier of the provider</p></li>
+<li><p><strong>functionName</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – name of function</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[PyQt5.sip.voidptr]</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pointer to function or <code class="docutils literal notranslate"><span class="pre">None</span></code> on error. If the provider uses
+direct provider function pointers instead of a library <code class="docutils literal notranslate"><span class="pre">None</span></code>
+will be returned.</p>
+</dd>
+</dl>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.10: </span>Any provider functionality should be accessed through <code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProviderMetadata</span></code>.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.getStyleById">
+<span class="sig-name descname"><span class="pre">getStyleById</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">styleId</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errCause</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L284"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.getStyleById" title="Link to this definition">¶</a></dt>
+<dd><p>Gets a layer style defined by <code class="docutils literal notranslate"><span class="pre">styleId</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.styleExists" title="qgis.core.QgsProviderRegistry.styleExists"><code class="xref py py-func docutils literal notranslate"><span class="pre">styleExists()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>styleId</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>errCause</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.handleUnusableUri">
+<span class="sig-name descname"><span class="pre">handleUnusableUri</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L573"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.handleUnusableUri" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the specified <code class="docutils literal notranslate"><span class="pre">uri</span></code> can potentially be handled by
+QGIS, if additional dependencies or build-time requirements are present.</p>
+<p>This can be used to show user-friendly warning messages advising them
+why a particular <code class="docutils literal notranslate"><span class="pre">uri</span></code> cannot be opened on their QGIS install. For
+example, if a QGIS install is built without the PDAL library then
+las/laz files are unusable, and this method can be used to retrieve a
+user-friendly warning as to why the las/laz files cannot be used on
+their QGIS build.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This method does not perform the test to actually determine if the given <code class="docutils literal notranslate"><span class="pre">uri</span></code>
+can be handled by any registered provider. It is assumed that prior to calling this method
+the caller has already determined in advance that the <code class="docutils literal notranslate"><span class="pre">uri</span></code> could not be handled.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – URI to test</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, <a class="reference internal" href="#qgis.core.QgsProviderRegistry.UnusableUriDetails" title="qgis.core.QgsProviderRegistry.UnusableUriDetails">QgsProviderRegistry.UnusableUriDetails</a>)</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the <code class="docutils literal notranslate"><span class="pre">uri</span></code> was matched to a registered
+QgsProviderRegistry.UnusableUriHandlerInterface.</p></li>
+<li><p>details: will be populated with details allowing construction
+of a user-friendly warning message</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.registerUnusableUriHandler" title="qgis.core.QgsProviderRegistry.registerUnusableUriHandler"><code class="xref py py-func docutils literal notranslate"><span class="pre">registerUnusableUriHandler()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.1.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.instance">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">instance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pluginPath</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsProviderRegistry" title="qgis.core.QgsProviderRegistry"><span class="pre">QgsProviderRegistry</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L92"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.instance" title="Link to this definition">¶</a></dt>
+<dd><p>Means of accessing canonical single instance</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pluginPath</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="#qgis.core.QgsProviderRegistry" title="qgis.core.QgsProviderRegistry">QgsProviderRegistry</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.library">
+<span class="sig-name descname"><span class="pre">library</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L104"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.library" title="Link to this definition">¶</a></dt>
+<dd><p>Returns path for the library of the provider.</p>
+<p>If the provider uses direct provider function pointers instead of a
+library an empty string will be returned.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.10: </span>Providers may not need to be loaded from a library (empty string returned).</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.libraryDirectory">
+<span class="sig-name descname"><span class="pre">libraryDirectory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QDir</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L112"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.libraryDirectory" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the library directory where plugins are found.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QDir</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.listStyles">
+<span class="sig-name descname"><span class="pre">listStyles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">descriptions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errCause</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L256"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.listStyles" title="Link to this definition">¶</a></dt>
+<dd><p>Lists stored layer styles in the provider defined by <code class="docutils literal notranslate"><span class="pre">providerKey</span></code> and
+<code class="docutils literal notranslate"><span class="pre">uri</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">-1</span></code> if not implemented by provider, otherwise number of
+styles stored</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>ids</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em>)</p></li>
+<li><p><strong>names</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em>)</p></li>
+<li><p><strong>descriptions</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em>)</p></li>
+<li><p><strong>errCause</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.loadStoredStyle">
+<span class="sig-name descname"><span class="pre">loadStoredStyle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">styleName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errCause</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L317"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.loadStoredStyle" title="Link to this definition">¶</a></dt>
+<dd><p>Loads a layer style from the provider storage, reporting its name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – name of the data provider</p></li>
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – data source uri</p></li>
+<li><p><strong>styleName</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – the name of the style if available, empty otherwise</p></li>
+<li><p><strong>errCause</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – report errors</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the style QML (XML)</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.30.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.loadStyle">
+<span class="sig-name descname"><span class="pre">loadStyle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errCause</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L306"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.loadStyle" title="Link to this definition">¶</a></dt>
+<dd><p>Loads a layer style defined by <code class="docutils literal notranslate"><span class="pre">uri</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the style QML (XML)</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>errCause</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.pluginList">
+<span class="sig-name descname"><span class="pre">pluginList</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">asHtml</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L107"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.pluginList" title="Link to this definition">¶</a></dt>
+<dd><p>Returns list of provider plugins found</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>asHtml</strong> (<em>bool = False</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.preferredProvidersForUri">
+<span class="sig-name descname"><span class="pre">preferredProvidersForUri</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#qgis.core.QgsProviderRegistry.ProviderCandidateDetails" title="qgis.core.QgsProviderRegistry.ProviderCandidateDetails"><span class="pre">QgsProviderRegistry.ProviderCandidateDetails</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsProviderRegistry.preferredProvidersForUri" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the details for the preferred provider(s) for opening the
+specified <code class="docutils literal notranslate"><span class="pre">uri</span></code>.</p>
+<p>The preferred provider is determined by comparing the priority returned
+by <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsProviderMetadata.priorityForUri()</span></code> for all registered
+providers, and selecting the provider with the largest non-zero
+priority.</p>
+<p>An empty list may be returned, which indicates that no providers are
+available which returned a non-zero priority for the specified URI.</p>
+<p>In the case that multiple providers returned the same priority for the
+URI then all of these providers will be returned.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.shouldDeferUriForOtherProviders" title="qgis.core.QgsProviderRegistry.shouldDeferUriForOtherProviders"><code class="xref py py-func docutils literal notranslate"><span class="pre">shouldDeferUriForOtherProviders()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="#qgis.core.QgsProviderRegistry.ProviderCandidateDetails" title="qgis.core.QgsProviderRegistry.ProviderCandidateDetails">QgsProviderRegistry.ProviderCandidateDetails</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.protocolDrivers">
+<span class="sig-name descname"><span class="pre">protocolDrivers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L733"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.protocolDrivers" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a string containing the available protocol drivers</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.providerCapabilities">
+<span class="sig-name descname"><span class="pre">providerCapabilities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.DataItemProviderCapabilities" title="qgis.core.Qgis.DataItemProviderCapabilities"><span class="pre">Qgis.DataItemProviderCapabilities</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L154"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.providerCapabilities" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the provider capabilities</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – identifier of the provider</p>
+</dd>
+</dl>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.10: </span>Use instead <code class="xref py py-func docutils literal notranslate"><span class="pre">capabilities()</span></code> method of individual data item provider.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.DataItemProviderCapabilities" title="qgis.core.Qgis.DataItemProviderCapabilities">Qgis.DataItemProviderCapabilities</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.providerList">
+<span class="sig-name descname"><span class="pre">providerList</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L372"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.providerList" title="Link to this definition">¶</a></dt>
+<dd><p>Returns list of available providers by their keys</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.providerMetadata">
+<span class="sig-name descname"><span class="pre">providerMetadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QgsProviderMetadata</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L375"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.providerMetadata" title="Link to this definition">¶</a></dt>
+<dd><p>Returns metadata of the provider or <code class="docutils literal notranslate"><span class="pre">None</span></code> if not found</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[QgsProviderMetadata]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.providersForLayerType">
+<span class="sig-name descname"><span class="pre">providersForLayerType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.LayerType" title="qgis.core.Qgis.LayerType"><span class="pre">Qgis.LayerType</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsProviderRegistry.providersForLayerType" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of the provider keys for available providers which handle
+the specified layer <code class="docutils literal notranslate"><span class="pre">type</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>type</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.LayerType" title="qgis.core.Qgis.LayerType"><em>Qgis.LayerType</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>set[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.pyramidResamplingMethods">
+<span class="sig-name descname"><span class="pre">pyramidResamplingMethods</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsProviderRegistry.pyramidResamplingMethods" title="Link to this definition">¶</a></dt>
+<dd><p>Returns list of raster pyramid resampling methods</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[tuple[str, str]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.querySublayers">
+<span class="sig-name descname"><span class="pre">querySublayers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flags</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SublayerQueryFlags" title="qgis.core.Qgis.SublayerQueryFlags"><span class="pre">Qgis.SublayerQueryFlags</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SublayerQueryFlag" title="qgis.core.Qgis.SublayerQueryFlag"><span class="pre">Qgis.SublayerQueryFlag</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qgis.SublayerQueryFlags()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feedback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><span class="pre">QgsFeedback</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsProviderSublayerDetails.html#qgis.core.QgsProviderSublayerDetails" title="qgis.core.QgsProviderSublayerDetails"><span class="pre">QgsProviderSublayerDetails</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsProviderRegistry.querySublayers" title="Link to this definition">¶</a></dt>
+<dd><p>Queries the specified <code class="docutils literal notranslate"><span class="pre">uri</span></code> and returns a list of any valid sublayers
+found in the dataset which can be handled by any registered data
+provider.</p>
+<p>This method iteratively queries each registered data provider and
+returns the complete collated list of all valid sublayers found in the
+dataset which can be opened by the data providers.</p>
+<p>The optional <code class="docutils literal notranslate"><span class="pre">flags</span></code> argument can be used to control the behavior of
+the query.</p>
+<p>The optional <code class="docutils literal notranslate"><span class="pre">feedback</span></code> argument can be used to provide cancellation
+support for long-running queries.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>flags</strong> (<em>Union</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SublayerQueryFlags" title="qgis.core.Qgis.SublayerQueryFlags"><em>Qgis.SublayerQueryFlags</em></a><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SublayerQueryFlag" title="qgis.core.Qgis.SublayerQueryFlag"><em>Qgis.SublayerQueryFlag</em></a><em>] </em><em>= Qgis.SublayerQueryFlags</em><em>(</em><em>)</em>)</p></li>
+<li><p><strong>feedback</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><em>QgsFeedback</em></a><em>] </em><em>= None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsProviderSublayerDetails.html#qgis.core.QgsProviderSublayerDetails" title="qgis.core.QgsProviderSublayerDetails">QgsProviderSublayerDetails</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.registerGuis">
+<span class="sig-name descname"><span class="pre">registerGuis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">widget</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L738"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.registerGuis" title="Link to this definition">¶</a></dt>
+<dd><div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.10.</span></p>
+</div>
+<p>Does nothing - use <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsGui.providerGuiRegistry()</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>widget</strong> (<em>Optional</em><em>[</em><em>QWidget</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.registerProvider">
+<span class="sig-name descname"><span class="pre">registerProvider</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerMetadata</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QgsProviderMetadata</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L746"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.registerProvider" title="Link to this definition">¶</a></dt>
+<dd><p>register a new vector data provider from its <code class="docutils literal notranslate"><span class="pre">providerMetadata</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> on success, <code class="docutils literal notranslate"><span class="pre">False</span></code> if a provider with the same key
+was already registered</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>ownership of the <code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProviderMetadata</span></code> instance is transferred to the registry</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>providerMetadata</strong> (<em>Optional</em><em>[</em><em>QgsProviderMetadata</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.registerUnusableUriHandler">
+<span class="sig-name descname"><span class="pre">registerUnusableUriHandler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">handler</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsProviderRegistry.UnusableUriHandlerInterface" title="qgis.core.QgsProviderRegistry.UnusableUriHandlerInterface"><span class="pre">QgsProviderRegistry.UnusableUriHandlerInterface</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L548"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.registerUnusableUriHandler" title="Link to this definition">¶</a></dt>
+<dd><p>Registers an unusable URI <code class="docutils literal notranslate"><span class="pre">handler</span></code>, used to handle unusable URIs
+which aren’t handled by any registered providers, and construct
+user-friendly warnings as to why the URI is unusable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> on success</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>ownership of the UnusableUriHandlerInterface instance is transferred to the registry</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.1.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>handler</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="#qgis.core.QgsProviderRegistry.UnusableUriHandlerInterface" title="qgis.core.QgsProviderRegistry.UnusableUriHandlerInterface"><em>QgsProviderRegistry.UnusableUriHandlerInterface</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.relativeToAbsoluteUri">
+<span class="sig-name descname"><span class="pre">relativeToAbsoluteUri</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L234"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.relativeToAbsoluteUri" title="Link to this definition">¶</a></dt>
+<dd><p>Converts relative path(s) to absolute path(s) in the given
+provider-specific URI. and returns modified URI according to the context
+object’s configuration. This is commonly used when reading project
+files. If a provider does not work with paths, unmodified URI will be
+returned.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>modified URI with absolute path(s)</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>this function may not be supported by all providers. The default
+implementation uses <a class="reference internal" href="QgsPathResolver.html#qgis.core.QgsPathResolver.readPath" title="qgis.core.QgsPathResolver.readPath"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsPathResolver.readPath()</span></code></a> on the whole URI.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.absoluteToRelativeUri" title="qgis.core.QgsProviderRegistry.absoluteToRelativeUri"><code class="xref py py-func docutils literal notranslate"><span class="pre">absoluteToRelativeUri()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.30.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.saveLayerMetadata">
+<span class="sig-name descname"><span class="pre">saveLayerMetadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLayerMetadata.html#qgis.core.QgsLayerMetadata" title="qgis.core.QgsLayerMetadata"><span class="pre">QgsLayerMetadata</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L334"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.saveLayerMetadata" title="Link to this definition">¶</a></dt>
+<dd><p>Saves <code class="docutils literal notranslate"><span class="pre">metadata</span></code> to the layer corresponding to the specified <code class="docutils literal notranslate"><span class="pre">uri</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – identifier of the provider</p></li>
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – uri of layer to store metadata for</p></li>
+<li><p><strong>metadata</strong> (<a class="reference internal" href="QgsLayerMetadata.html#qgis.core.QgsLayerMetadata" title="qgis.core.QgsLayerMetadata"><em>QgsLayerMetadata</em></a>) – layer metadata</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, str)</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the metadata was successfully saved.</p></li>
+<li><p>errorMessage: descriptive string of error if encountered</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the provider does not support
+saving layer metadata for the
+specified <code class="docutils literal notranslate"><span class="pre">uri</span></code>.</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.saveStyle">
+<span class="sig-name descname"><span class="pre">saveStyle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">qmlStyle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sldStyle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">styleName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">styleDescription</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uiFileContent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">useAsDefault</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errCause</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L297"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.saveStyle" title="Link to this definition">¶</a></dt>
+<dd><p>Saves a layer style to provider</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>qmlStyle</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>sldStyle</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>styleName</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>styleDescription</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>uiFileContent</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>useAsDefault</strong> (<em>bool</em>)</p></li>
+<li><p><strong>errCause</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.setLibraryDirectory">
+<span class="sig-name descname"><span class="pre">setLibraryDirectory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDir</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L115"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.setLibraryDirectory" title="Link to this definition">¶</a></dt>
+<dd><p>Sets library directory where to search for plugins</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>QDir</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.shouldDeferUriForOtherProviders">
+<span class="sig-name descname"><span class="pre">shouldDeferUriForOtherProviders</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L591"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.shouldDeferUriForOtherProviders" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the provider with matching <code class="docutils literal notranslate"><span class="pre">providerKey</span></code> should
+defer handling of the specified <code class="docutils literal notranslate"><span class="pre">uri</span></code> to another provider.</p>
+<p>This method tests whether any providers are listed as the preferred
+provider for <code class="docutils literal notranslate"><span class="pre">uri</span></code> (see
+<a class="reference internal" href="#qgis.core.QgsProviderRegistry.preferredProvidersForUri" title="qgis.core.QgsProviderRegistry.preferredProvidersForUri"><code class="xref py py-func docutils literal notranslate"><span class="pre">preferredProvidersForUri()</span></code></a>), and if so
+tests whether the specified provider is included in that preferred
+providers list. Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> only if the specified provider is
+calculated as one of the preferred providers for the URI.</p>
+<p>In the case that there is no registered preferred provider for the URI
+then <code class="docutils literal notranslate"><span class="pre">False</span></code> will be returned, and the provider must use another
+metric to determine whether it should handle the URI.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.preferredProvidersForUri" title="qgis.core.QgsProviderRegistry.preferredProvidersForUri"><code class="xref py py-func docutils literal notranslate"><span class="pre">preferredProvidersForUri()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.styleExists">
+<span class="sig-name descname"><span class="pre">styleExists</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">styleId</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L275"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.styleExists" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if a layer style with the specified <code class="docutils literal notranslate"><span class="pre">styleId</span></code> exists
+in the provider defined by <code class="docutils literal notranslate"><span class="pre">providerKey</span></code> and <code class="docutils literal notranslate"><span class="pre">uri</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – provider key</p></li>
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – provider URI</p></li>
+<li><p><strong>styleId</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – style ID to test for</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, str)</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the layer style already exists</p></li>
+<li><p>errorCause: a descriptive error message, if an error occurs
+while checking if the style exists</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderRegistry.getStyleById" title="qgis.core.QgsProviderRegistry.getStyleById"><code class="xref py py-func docutils literal notranslate"><span class="pre">getStyleById()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.24.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderRegistry.uriIsBlocklisted">
+<span class="sig-name descname"><span class="pre">uriIsBlocklisted</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsproviderregistry.h#L606"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderRegistry.uriIsBlocklisted" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the specified <code class="docutils literal notranslate"><span class="pre">uri</span></code> is known by any registered
+provider to be something which should be blocklisted from the QGIS
+interface, e.g. an internal detail only.</p>
+<p>Specifically, this method can be utilized by the browser panel to hide
+noisy internal details for URIs which are known to be sidecar files
+only, such as “.aux.xml” files or “.shp.xml” files, or the
+“ept-build.json” files which sit alongside Entwine “ept.json” point
+cloud sources.</p>
+<p>This method tests whether any of the registered providers return
+<code class="docutils literal notranslate"><span class="pre">True</span></code> for the their <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsProviderMetadata.uriIsBlocklisted()</span></code>
+implementation for the specified URI.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

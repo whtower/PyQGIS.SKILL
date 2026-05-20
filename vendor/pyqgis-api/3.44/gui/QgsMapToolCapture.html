@@ -1,0 +1,929 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsMapToolCapture</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestgui/QgsMapToolCapture.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsMapToolCaptureLayerGeometry" href="QgsMapToolCaptureLayerGeometry.html" />
+    <link rel="prev" title="Class: QgsMapToolAdvancedDigitizing" href="QgsMapToolAdvancedDigitizing.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../core/index.html">core</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">gui</a></li>
+      <li class="breadcrumb-item active">Class: QgsMapToolCapture</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsMapToolCapture">
+<span id="class-qgsmaptoolcapture"></span><h1>Class: QgsMapToolCapture<a class="headerlink" href="#module-QgsMapToolCapture" title="Link to this heading">¶</a></h1>
+<p>Base class for map tools capable of capturing point, lines and polygons.</p>
+<p>The tool supports different techniques: straight segments, curves,
+streaming and shapes Once the the geometry is captured the virtual
+private handler geometryCaptured is called as well as a more specific
+handler (pointCaptured, lineCaptured or polygonCaptured)</p>
+<p><a class="reference external" href="QgsMapToolCapture-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-96f5fa5a8fbe847822c03e891f3637d9ffc00c02.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.gui.QgsMapToolCapture</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsMapToolAdvancedDigitizing.html#qgis.gui.QgsMapToolAdvancedDigitizing" title="qgis.gui.QgsMapToolAdvancedDigitizing"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapToolAdvancedDigitizing</span></code></a></p></td>
+<td><p>A <a class="reference internal" href="QgsMapTool.html#module-QgsMapTool" title="QgsMapTool"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapTool</span></code></a> which gives events directly in map coordinates and allows filtering of events.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsMapToolEdit.html#qgis.gui.QgsMapToolEdit" title="qgis.gui.QgsMapToolEdit"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapToolEdit</span></code></a></p></td>
+<td><p>Base class for map tools that edit vector geometry.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsMapTool.html#qgis.gui.QgsMapTool" title="qgis.gui.QgsMapTool"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapTool</span></code></a></p></td>
+<td><p>Abstract base class for all map tools.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsMapToolCaptureLayerGeometry.html#qgis.gui.QgsMapToolCaptureLayerGeometry" title="qgis.gui.QgsMapToolCaptureLayerGeometry"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapToolCaptureLayerGeometry</span></code></a></p></td>
+<td><p>Base class for map tools digitizing layer geometries.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.__init__" title="qgis.gui.QgsMapToolCapture.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.Capabilities" title="qgis.gui.QgsMapToolCapture.Capabilities"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Capabilities</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.Capability" title="qgis.gui.QgsMapToolCapture.Capability"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Capability</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.CaptureMode" title="qgis.gui.QgsMapToolCapture.CaptureMode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CaptureMode</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.addCurve" title="qgis.gui.QgsMapToolCapture.addCurve"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addCurve</span></code></a></p></td>
+<td><p>Adds a whole curve (e.g. circularstring) to the captured geometry.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.addVertex" title="qgis.gui.QgsMapToolCapture.addVertex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addVertex</span></code></a></p></td>
+<td><p>Adds a point to the rubber band (in map coordinates) and to the capture list (in layer coordinates)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.captureCurve" title="qgis.gui.QgsMapToolCapture.captureCurve"><code class="xref py py-obj docutils literal notranslate"><span class="pre">captureCurve</span></code></a></p></td>
+<td><p>Gets the capture curve</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.clearCurve" title="qgis.gui.QgsMapToolCapture.clearCurve"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clearCurve</span></code></a></p></td>
+<td><p>Clear capture curve.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.closePolygon" title="qgis.gui.QgsMapToolCapture.closePolygon"><code class="xref py py-obj docutils literal notranslate"><span class="pre">closePolygon</span></code></a></p></td>
+<td><p>Close an open polygon</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.currentCaptureTechnique" title="qgis.gui.QgsMapToolCapture.currentCaptureTechnique"><code class="xref py py-obj docutils literal notranslate"><span class="pre">currentCaptureTechnique</span></code></a></p></td>
+<td><p>Returns the active capture technique</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.deleteTempRubberBand" title="qgis.gui.QgsMapToolCapture.deleteTempRubberBand"><code class="xref py py-obj docutils literal notranslate"><span class="pre">deleteTempRubberBand</span></code></a></p></td>
+<td><p>Clean a temporary rubberband</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.fetchLayerPoint" title="qgis.gui.QgsMapToolCapture.fetchLayerPoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fetchLayerPoint</span></code></a></p></td>
+<td><p>Fetches the original point from the source layer if it has the same CRS as the current layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.isCapturing" title="qgis.gui.QgsMapToolCapture.isCapturing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isCapturing</span></code></a></p></td>
+<td><p>Are we currently capturing?</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.mapPoint" title="qgis.gui.QgsMapToolCapture.mapPoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mapPoint</span></code></a></p></td>
+<td><p>Creates a <a class="reference internal" href="../core/QgsPoint.html#module-QgsPoint" title="QgsPoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPoint</span></code></a> with ZM support if necessary (according to the WkbType of the current layer).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.mode" title="qgis.gui.QgsMapToolCapture.mode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mode</span></code></a></p></td>
+<td><p>The capture mode</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.nextPoint" title="qgis.gui.QgsMapToolCapture.nextPoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">nextPoint</span></code></a></p></td>
+<td><p>Converts a map point to layer coordinates</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.points" title="qgis.gui.QgsMapToolCapture.points"><code class="xref py py-obj docutils literal notranslate"><span class="pre">points</span></code></a></p></td>
+<td><p>List of digitized points</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.pointsZM" title="qgis.gui.QgsMapToolCapture.pointsZM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pointsZM</span></code></a></p></td>
+<td><p>List of digitized points</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.setCircularDigitizingEnabled" title="qgis.gui.QgsMapToolCapture.setCircularDigitizingEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setCircularDigitizingEnabled</span></code></a></p></td>
+<td><p>Enable the digitizing with curve</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.setCurrentCaptureTechnique" title="qgis.gui.QgsMapToolCapture.setCurrentCaptureTechnique"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setCurrentCaptureTechnique</span></code></a></p></td>
+<td><p>Sets the current capture if it is supported by the map tool</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.setPoints" title="qgis.gui.QgsMapToolCapture.setPoints"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setPoints</span></code></a></p></td>
+<td><p>Set the points on which to work</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.setStreamDigitizingEnabled" title="qgis.gui.QgsMapToolCapture.setStreamDigitizingEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setStreamDigitizingEnabled</span></code></a></p></td>
+<td><p>Toggles the stream digitizing mode.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.size" title="qgis.gui.QgsMapToolCapture.size"><code class="xref py py-obj docutils literal notranslate"><span class="pre">size</span></code></a></p></td>
+<td><p>Number of points digitized</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.snappingMatches" title="qgis.gui.QgsMapToolCapture.snappingMatches"><code class="xref py py-obj docutils literal notranslate"><span class="pre">snappingMatches</span></code></a></p></td>
+<td><p>Returns a list of matches for each point on the captureCurve.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.startCapturing" title="qgis.gui.QgsMapToolCapture.startCapturing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">startCapturing</span></code></a></p></td>
+<td><p>Start capturing</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.stopCapturing" title="qgis.gui.QgsMapToolCapture.stopCapturing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stopCapturing</span></code></a></p></td>
+<td><p>Stop capturing</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.takeRubberBand" title="qgis.gui.QgsMapToolCapture.takeRubberBand"><code class="xref py py-obj docutils literal notranslate"><span class="pre">takeRubberBand</span></code></a></p></td>
+<td><p>Returns the rubberBand currently owned by this map tool and transfers ownership to the caller.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.undo" title="qgis.gui.QgsMapToolCapture.undo"><code class="xref py py-obj docutils literal notranslate"><span class="pre">undo</span></code></a></p></td>
+<td><p>Removes the last vertex from mRubberBand and mCaptureList.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsMapToolCapture. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.capabilities" title="qgis.gui.QgsMapToolCapture.capabilities"><code class="xref py py-obj docutils literal notranslate"><span class="pre">capabilities</span></code></a></p></td>
+<td><p>Returns flags containing the supported capabilities</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.geometryCaptured" title="qgis.gui.QgsMapToolCapture.geometryCaptured"><code class="xref py py-obj docutils literal notranslate"><span class="pre">geometryCaptured</span></code></a></p></td>
+<td><p>Called when the geometry is captured.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.keyPressEvent" title="qgis.gui.QgsMapToolCapture.keyPressEvent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">keyPressEvent</span></code></a></p></td>
+<td><p>Intercept key events like Esc or Del to delete the last point</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.lineCaptured" title="qgis.gui.QgsMapToolCapture.lineCaptured"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lineCaptured</span></code></a></p></td>
+<td><p>Called when a line is captured</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.pointCaptured" title="qgis.gui.QgsMapToolCapture.pointCaptured"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pointCaptured</span></code></a></p></td>
+<td><p>Called when a point is captured.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.polygonCaptured" title="qgis.gui.QgsMapToolCapture.polygonCaptured"><code class="xref py py-obj docutils literal notranslate"><span class="pre">polygonCaptured</span></code></a></p></td>
+<td><p>Called when a polygon is captured.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.supportsTechnique" title="qgis.gui.QgsMapToolCapture.supportsTechnique"><code class="xref py py-obj docutils literal notranslate"><span class="pre">supportsTechnique</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the tool supports the specified capture <cite>technique</cite>.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.CaptureLine" title="qgis.gui.QgsMapToolCapture.CaptureLine"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CaptureLine</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.CaptureNone" title="qgis.gui.QgsMapToolCapture.CaptureNone"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CaptureNone</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.CapturePoint" title="qgis.gui.QgsMapToolCapture.CapturePoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CapturePoint</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.CapturePolygon" title="qgis.gui.QgsMapToolCapture.CapturePolygon"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CapturePolygon</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.NoCapabilities" title="qgis.gui.QgsMapToolCapture.NoCapabilities"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NoCapabilities</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.SupportsCurves" title="qgis.gui.QgsMapToolCapture.SupportsCurves"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SupportsCurves</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.ValidateGeometries" title="qgis.gui.QgsMapToolCapture.ValidateGeometries"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ValidateGeometries</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.gui.</span></span><span class="sig-name descname"><span class="pre">QgsMapToolCapture</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L49"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="QgsMapToolAdvancedDigitizing.html#qgis.gui.QgsMapToolAdvancedDigitizing" title="qgis._gui.QgsMapToolAdvancedDigitizing"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapToolAdvancedDigitizing</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">canvas</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><span class="pre">QgsMapCanvas</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cadDockWidget</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsAdvancedDigitizingDockWidget.html#qgis.gui.QgsAdvancedDigitizingDockWidget" title="qgis.gui.QgsAdvancedDigitizingDockWidget"><span class="pre">QgsAdvancedDigitizingDockWidget</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.CaptureMode" title="qgis.gui.QgsMapToolCapture.CaptureMode"><span class="pre">QgsMapToolCapture.CaptureMode</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>constructor</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>canvas</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><em>QgsMapCanvas</em></a><em>]</em>)</p></li>
+<li><p><strong>cadDockWidget</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsAdvancedDigitizingDockWidget.html#qgis.gui.QgsAdvancedDigitizingDockWidget" title="qgis.gui.QgsAdvancedDigitizingDockWidget"><em>QgsAdvancedDigitizingDockWidget</em></a><em>]</em>)</p></li>
+<li><p><strong>mode</strong> (<a class="reference internal" href="#qgis.gui.QgsMapToolCapture.CaptureMode" title="qgis.gui.QgsMapToolCapture.CaptureMode"><em>QgsMapToolCapture.CaptureMode</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.Capabilities">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Capabilities</span></span><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.Capabilities" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Capabilities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.Capabilities" title="qgis.gui.QgsMapToolCapture.Capabilities"><span class="pre">QgsMapToolCapture.Capabilities</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.Capability" title="qgis.gui.QgsMapToolCapture.Capability"><span class="pre">QgsMapToolCapture.Capability</span></a></span></em><span class="sig-paren">)</span></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Capabilities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.Capabilities" title="qgis.gui.QgsMapToolCapture.Capabilities"><span class="pre">QgsMapToolCapture.Capabilities</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.Capability">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Capability</span></span><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.Capability" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.CaptureLine">
+<span class="sig-name descname"><span class="pre">CaptureLine</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.CaptureLine" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.CaptureMode">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CaptureMode</span></span><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.CaptureMode" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.CaptureNone">
+<span class="sig-name descname"><span class="pre">CaptureNone</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.CaptureNone" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.CapturePoint">
+<span class="sig-name descname"><span class="pre">CapturePoint</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.CapturePoint" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.CapturePolygon">
+<span class="sig-name descname"><span class="pre">CapturePolygon</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.CapturePolygon" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.CaptureTechnique">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CaptureTechnique</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.CaptureTechnique" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>Capture technique.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">StraightSegments</span></code>: Default capture mode - capture occurs with straight line segments</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CircularString</span></code>: Capture in circular strings</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Streaming</span></code>: Streaming points digitizing mode (points are automatically added as the mouse cursor moves).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Shape</span></code>: Digitize shapes.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.NoCapabilities">
+<span class="sig-name descname"><span class="pre">NoCapabilities</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.NoCapabilities" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.SupportsCurves">
+<span class="sig-name descname"><span class="pre">SupportsCurves</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.SupportsCurves" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.ValidateGeometries">
+<span class="sig-name descname"><span class="pre">ValidateGeometries</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.ValidateGeometries" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.addCurve">
+<span class="sig-name descname"><span class="pre">addCurve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsCurve.html#qgis.core.QgsCurve" title="qgis.core.QgsCurve"><span class="pre">QgsCurve</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L120"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.addCurve" title="Link to this definition">¶</a></dt>
+<dd><p>Adds a whole curve (e.g. circularstring) to the captured geometry. Curve
+must be in map CRS</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>c</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsCurve.html#qgis.core.QgsCurve" title="qgis.core.QgsCurve"><em>QgsCurve</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.addVertex">
+<span class="sig-name descname"><span class="pre">addVertex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L267"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.addVertex" title="Link to this definition">¶</a></dt>
+<dd><p>Adds a point to the rubber band (in map coordinates) and to the capture
+list (in layer coordinates)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>0 in case of success, 2 if coordinate transformation failed</p>
+</dd>
+</dl>
+<p>addVertex(self, mapPoint: <a class="reference internal" href="../core/QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointXY</span></code></a>, match: QgsPointLocator.Match) -&gt; int
+Variant to supply more information in the case of snapping</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mapPoint</strong> – The vertex to add in map coordinates</p></li>
+<li><p><strong>match</strong> – Data about the snapping match. Can be an invalid match, if
+point not snapped.</p></li>
+<li><p><strong>point</strong> (<a class="reference internal" href="../core/QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><em>QgsPointXY</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.capabilities">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">capabilities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.Capabilities" title="qgis.gui.QgsMapToolCapture.Capabilities"><span class="pre">QgsMapToolCapture.Capabilities</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L81"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.capabilities" title="Link to this definition">¶</a></dt>
+<dd><p>Returns flags containing the supported capabilities</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.Capabilities" title="qgis.gui.QgsMapToolCapture.Capabilities">QgsMapToolCapture.Capabilities</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.captureCurve">
+<span class="sig-name descname"><span class="pre">captureCurve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/QgsCompoundCurve.html#qgis.core.QgsCompoundCurve" title="qgis.core.QgsCompoundCurve"><span class="pre">QgsCompoundCurve</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L133"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.captureCurve" title="Link to this definition">¶</a></dt>
+<dd><p>Gets the capture curve</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="../core/QgsCompoundCurve.html#qgis.core.QgsCompoundCurve" title="qgis.core.QgsCompoundCurve">QgsCompoundCurve</a>]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Capture curve</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.clearCurve">
+<span class="sig-name descname"><span class="pre">clearCurve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L126"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.clearCurve" title="Link to this definition">¶</a></dt>
+<dd><p>Clear capture curve.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.closePolygon">
+<span class="sig-name descname"><span class="pre">closePolygon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L331"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.closePolygon" title="Link to this definition">¶</a></dt>
+<dd><p>Close an open polygon</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.currentCaptureTechnique">
+<span class="sig-name descname"><span class="pre">currentCaptureTechnique</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.CaptureTechnique" title="qgis.core.Qgis.CaptureTechnique"><span class="pre">Qgis.CaptureTechnique</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L100"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.currentCaptureTechnique" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the active capture technique</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.32.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.CaptureTechnique" title="qgis.core.Qgis.CaptureTechnique">Qgis.CaptureTechnique</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.deleteTempRubberBand">
+<span class="sig-name descname"><span class="pre">deleteTempRubberBand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L153"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.deleteTempRubberBand" title="Link to this definition">¶</a></dt>
+<dd><p>Clean a temporary rubberband</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.fetchLayerPoint">
+<span class="sig-name descname"><span class="pre">fetchLayerPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">match</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsPointLocator.html#qgis.core.QgsPointLocator.Match" title="qgis.core.QgsPointLocator.Match"><span class="pre">QgsPointLocator.Match</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">layerPoint</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsPoint.html#qgis.core.QgsPoint" title="qgis.core.QgsPoint"><span class="pre">QgsPoint</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L254"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.fetchLayerPoint" title="Link to this definition">¶</a></dt>
+<dd><p>Fetches the original point from the source layer if it has the same CRS
+as the current layer. If topological editing is activated, the points
+are projected to the current layer CRS.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>0 in case of success 1 if not applicable (CRS mismatch /
+invalid layer) 2 in case of failure</p>
+</dd>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>match</strong> (<a class="reference internal" href="../core/QgsPointLocator.html#qgis.core.QgsPointLocator.Match" title="qgis.core.QgsPointLocator.Match"><em>QgsPointLocator.Match</em></a>)</p></li>
+<li><p><strong>layerPoint</strong> (<a class="reference internal" href="../core/QgsPoint.html#qgis.core.QgsPoint" title="qgis.core.QgsPoint"><em>QgsPoint</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.geometryCaptured">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">geometryCaptured</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><span class="pre">QgsGeometry</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L340"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.geometryCaptured" title="Link to this definition">¶</a></dt>
+<dd><p>Called when the geometry is captured.</p>
+<p>A more specific handler is also called afterwards
+(<a class="reference internal" href="#qgis.gui.QgsMapToolCapture.pointCaptured" title="qgis.gui.QgsMapToolCapture.pointCaptured"><code class="xref py py-func docutils literal notranslate"><span class="pre">pointCaptured()</span></code></a>,
+<a class="reference internal" href="#qgis.gui.QgsMapToolCapture.lineCaptured" title="qgis.gui.QgsMapToolCapture.lineCaptured"><code class="xref py py-func docutils literal notranslate"><span class="pre">lineCaptured()</span></code></a> or
+<a class="reference internal" href="#qgis.gui.QgsMapToolCapture.polygonCaptured" title="qgis.gui.QgsMapToolCapture.polygonCaptured"><code class="xref py py-func docutils literal notranslate"><span class="pre">polygonCaptured()</span></code></a>).</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>geometry</strong> (<a class="reference internal" href="../core/QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><em>QgsGeometry</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.isCapturing">
+<span class="sig-name descname"><span class="pre">isCapturing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L287"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.isCapturing" title="Link to this definition">¶</a></dt>
+<dd><p>Are we currently capturing?</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Is the tool in capture mode?</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.keyPressEvent">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">keyPressEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">e</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QKeyEvent</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L148"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.keyPressEvent" title="Link to this definition">¶</a></dt>
+<dd><p>Intercept key events like Esc or Del to delete the last point</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>e</strong> (<em>Optional</em><em>[</em><em>QKeyEvent</em><em>]</em>) – key event</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.lineCaptured">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">lineCaptured</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsCurve.html#qgis.core.QgsCurve" title="qgis.core.QgsCurve"><span class="pre">QgsCurve</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L358"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.lineCaptured" title="Link to this definition">¶</a></dt>
+<dd><p>Called when a line is captured</p>
+<p>The generic <a class="reference internal" href="#qgis.gui.QgsMapToolCapture.geometryCaptured" title="qgis.gui.QgsMapToolCapture.geometryCaptured"><code class="xref py py-func docutils literal notranslate"><span class="pre">geometryCaptured()</span></code></a> method will
+be called immediately before this line-specific method.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>line</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsCurve.html#qgis.core.QgsCurve" title="qgis.core.QgsCurve"><em>QgsCurve</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.mapPoint">
+<span class="sig-name descname"><span class="pre">mapPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">e</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapMouseEvent.html#qgis.gui.QgsMapMouseEvent" title="qgis.gui.QgsMapMouseEvent"><span class="pre">QgsMapMouseEvent</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/QgsPoint.html#qgis.core.QgsPoint" title="qgis.core.QgsPoint"><span class="pre">QgsPoint</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L189"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.mapPoint" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a <a class="reference internal" href="../core/QgsPoint.html#module-QgsPoint" title="QgsPoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPoint</span></code></a> with ZM support if necessary (according
+to the WkbType of the current layer). If the point is snapped, then the
+Z value is derived from the snapped point.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>e</strong> (<a class="reference internal" href="QgsMapMouseEvent.html#qgis.gui.QgsMapMouseEvent" title="qgis.gui.QgsMapMouseEvent"><em>QgsMapMouseEvent</em></a>) – A mouse event</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>a point with ZM support if necessary</p>
+</dd>
+</dl>
+<p>mapPoint(self, point: <a class="reference internal" href="../core/QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointXY</span></code></a>) -&gt; QgsPoint
+Creates a <a class="reference internal" href="../core/QgsPoint.html#module-QgsPoint" title="QgsPoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPoint</span></code></a> with ZM support if necessary (according
+to the WkbType of the current layer).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>point</strong> – A point in 2D</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../core/QgsPoint.html#qgis.core.QgsPoint" title="qgis.core.QgsPoint">QgsPoint</a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>a point with ZM support if necessary</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.mode">
+<span class="sig-name descname"><span class="pre">mode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.CaptureMode" title="qgis.gui.QgsMapToolCapture.CaptureMode"><span class="pre">QgsMapToolCapture.CaptureMode</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L117"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.mode" title="Link to this definition">¶</a></dt>
+<dd><p>The capture mode</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#qgis.gui.QgsMapToolCapture.CaptureMode" title="qgis.gui.QgsMapToolCapture.CaptureMode">QgsMapToolCapture.CaptureMode</a></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Capture mode</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.nextPoint">
+<span class="sig-name descname"><span class="pre">nextPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapPoint</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsPoint.html#qgis.core.QgsPoint" title="qgis.core.QgsPoint"><span class="pre">QgsPoint</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">layerPoint</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsPoint.html#qgis.core.QgsPoint" title="qgis.core.QgsPoint"><span class="pre">QgsPoint</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L240"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.nextPoint" title="Link to this definition">¶</a></dt>
+<dd><p>Converts a map point to layer coordinates</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mapPoint</strong> (<a class="reference internal" href="../core/QgsPoint.html#qgis.core.QgsPoint" title="qgis.core.QgsPoint"><em>QgsPoint</em></a>) – the point in map coordinates</p></li>
+<li><p><strong>layerPoint</strong> (<a class="reference internal" href="../core/QgsPoint.html#qgis.core.QgsPoint" title="qgis.core.QgsPoint"><em>QgsPoint</em></a>) – the point in layer coordinates</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>0 in case of success 1 if the current layer is <code class="docutils literal notranslate"><span class="pre">None</span></code> 2 if
+the transformation failed</p>
+</dd>
+</dl>
+<p>nextPoint(self, p: QPoint, layerPoint: <a class="reference internal" href="../core/QgsPoint.html#qgis.core.QgsPoint" title="qgis.core.QgsPoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPoint</span></code></a>, mapPoint: <a class="reference internal" href="../core/QgsPoint.html#qgis.core.QgsPoint" title="qgis.core.QgsPoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPoint</span></code></a>) -&gt; int
+Converts a point to map coordinates and layer coordinates</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p</strong> – the input point</p></li>
+<li><p><strong>layerPoint</strong> – the point in layer coordinates</p></li>
+<li><p><strong>mapPoint</strong> – the point in map coordinates</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>0 in case of success 1 if the current layer is <code class="docutils literal notranslate"><span class="pre">None</span></code> or not
+a vector layer 2 if the transformation failed</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.pointCaptured">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">pointCaptured</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsPoint.html#qgis.core.QgsPoint" title="qgis.core.QgsPoint"><span class="pre">QgsPoint</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L349"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.pointCaptured" title="Link to this definition">¶</a></dt>
+<dd><p>Called when a point is captured.</p>
+<p>The generic <a class="reference internal" href="#qgis.gui.QgsMapToolCapture.geometryCaptured" title="qgis.gui.QgsMapToolCapture.geometryCaptured"><code class="xref py py-func docutils literal notranslate"><span class="pre">geometryCaptured()</span></code></a> method will
+be called immediately before this point-specific method.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>point</strong> (<a class="reference internal" href="../core/QgsPoint.html#qgis.core.QgsPoint" title="qgis.core.QgsPoint"><em>QgsPoint</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.points">
+<span class="sig-name descname"><span class="pre">points</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../core/QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.points" title="Link to this definition">¶</a></dt>
+<dd><p>List of digitized points</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="../core/QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY">QgsPointXY</a>]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>List of points</p>
+</dd>
+</dl>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.12: </span>Will be removed in QGIS 4.0. Use the variant returns <a class="reference internal" href="../core/QgsPoint.html#module-QgsPoint" title="QgsPoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPoint</span></code></a> objects instead of <a class="reference internal" href="../core/QgsPointXY.html#module-QgsPointXY" title="QgsPointXY"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointXY</span></code></a>.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.pointsZM">
+<span class="sig-name descname"><span class="pre">pointsZM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../core/QgsPoint.html#qgis.core.QgsPoint" title="qgis.core.QgsPoint"><span class="pre">QgsPoint</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L310"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.pointsZM" title="Link to this definition">¶</a></dt>
+<dd><p>List of digitized points</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="../core/QgsPoint.html#qgis.core.QgsPoint" title="qgis.core.QgsPoint">QgsPoint</a>]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>List of points</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.polygonCaptured">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">polygonCaptured</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">polygon</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsCurvePolygon.html#qgis.core.QgsCurvePolygon" title="qgis.core.QgsCurvePolygon"><span class="pre">QgsCurvePolygon</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L367"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.polygonCaptured" title="Link to this definition">¶</a></dt>
+<dd><p>Called when a polygon is captured.</p>
+<p>The generic <a class="reference internal" href="#qgis.gui.QgsMapToolCapture.geometryCaptured" title="qgis.gui.QgsMapToolCapture.geometryCaptured"><code class="xref py py-func docutils literal notranslate"><span class="pre">geometryCaptured()</span></code></a> method will
+be called immediately before this polygon-specific method.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>polygon</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsCurvePolygon.html#qgis.core.QgsCurvePolygon" title="qgis.core.QgsCurvePolygon"><em>QgsCurvePolygon</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.setCircularDigitizingEnabled">
+<span class="sig-name descname"><span class="pre">setCircularDigitizingEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enable</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L199"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.setCircularDigitizingEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Enable the digitizing with curve</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.26: </span>Use <a class="reference internal" href="#qgis.gui.QgsMapToolCapture.setCurrentCaptureTechnique" title="qgis.gui.QgsMapToolCapture.setCurrentCaptureTechnique"><code class="xref py py-func docutils literal notranslate"><span class="pre">setCurrentCaptureTechnique()</span></code></a> instead.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enable</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.setCurrentCaptureTechnique">
+<span class="sig-name descname"><span class="pre">setCurrentCaptureTechnique</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">technique</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.CaptureTechnique" title="qgis.core.Qgis.CaptureTechnique"><span class="pre">Qgis.CaptureTechnique</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L94"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.setCurrentCaptureTechnique" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the current capture if it is supported by the map tool</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>technique</strong> (<a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.CaptureTechnique" title="qgis.core.Qgis.CaptureTechnique"><em>Qgis.CaptureTechnique</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.setPoints">
+<span class="sig-name descname"><span class="pre">setPoints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pointList</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../core/QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L326"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.setPoints" title="Link to this definition">¶</a></dt>
+<dd><p>Set the points on which to work</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pointList</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="../core/QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><em>QgsPointXY</em></a><em>]</em>) – A list of points</p>
+</dd>
+</dl>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.12: </span>Will be removed in QGIS 4.0. Use the variant which accepts <a class="reference internal" href="../core/QgsPoint.html#module-QgsPoint" title="QgsPoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPoint</span></code></a> objects instead of <a class="reference internal" href="../core/QgsPointXY.html#module-QgsPointXY" title="QgsPointXY"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointXY</span></code></a>.</p>
+</div>
+<p>setPoints(self, pointList: Iterable[QgsPoint])
+Set the points on which to work</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pointList</strong> – A list of points</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.setStreamDigitizingEnabled">
+<span class="sig-name descname"><span class="pre">setStreamDigitizingEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enable</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L206"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.setStreamDigitizingEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Toggles the stream digitizing mode.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.26: </span>Use <a class="reference internal" href="#qgis.gui.QgsMapToolCapture.setCurrentCaptureTechnique" title="qgis.gui.QgsMapToolCapture.setCurrentCaptureTechnique"><code class="xref py py-func docutils literal notranslate"><span class="pre">setCurrentCaptureTechnique()</span></code></a> instead.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enable</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.size">
+<span class="sig-name descname"><span class="pre">size</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L294"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.size" title="Link to this definition">¶</a></dt>
+<dd><p>Number of points digitized</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Number of points</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.snappingMatches">
+<span class="sig-name descname"><span class="pre">snappingMatches</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../core/QgsPointLocator.html#qgis.core.QgsPointLocator.Match" title="qgis.core.QgsPointLocator.Match"><span class="pre">QgsPointLocator.Match</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.snappingMatches" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of matches for each point on the captureCurve.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="../core/QgsPointLocator.html#qgis.core.QgsPointLocator.Match" title="qgis.core.QgsPointLocator.Match">QgsPointLocator.Match</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.startCapturing">
+<span class="sig-name descname"><span class="pre">startCapturing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L280"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.startCapturing" title="Link to this definition">¶</a></dt>
+<dd><p>Start capturing</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.stopCapturing">
+<span class="sig-name descname"><span class="pre">stopCapturing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L374"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.stopCapturing" title="Link to this definition">¶</a></dt>
+<dd><p>Stop capturing</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.supportsTechnique">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">supportsTechnique</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">technique</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.CaptureTechnique" title="qgis.core.Qgis.CaptureTechnique"><span class="pre">Qgis.CaptureTechnique</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L88"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.supportsTechnique" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the tool supports the specified capture
+<code class="docutils literal notranslate"><span class="pre">technique</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>technique</strong> (<a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.CaptureTechnique" title="qgis.core.Qgis.CaptureTechnique"><em>Qgis.CaptureTechnique</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.takeRubberBand">
+<span class="sig-name descname"><span class="pre">takeRubberBand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsRubberBand.html#qgis.gui.QgsRubberBand" title="qgis.gui.QgsRubberBand"><span class="pre">QgsRubberBand</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L166"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.takeRubberBand" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the rubberBand currently owned by this map tool and transfers
+ownership to the caller.</p>
+<p>May be <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.8.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsRubberBand.html#qgis.gui.QgsRubberBand" title="qgis.gui.QgsRubberBand">QgsRubberBand</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolCapture.undo">
+<span class="sig-name descname"><span class="pre">undo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isAutoRepeat</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptoolcapture.h#L275"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolCapture.undo" title="Link to this definition">¶</a></dt>
+<dd><p>Removes the last vertex from mRubberBand and mCaptureList.</p>
+<p>Since QGIS 3.20, if <code class="docutils literal notranslate"><span class="pre">isAutoRepeat</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code> then the undo
+operation will be treated as a auto repeated undo as if the user has
+held down the undo key for an extended period of time.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>isAutoRepeat</strong> (<em>bool = False</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

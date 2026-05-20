@@ -1,0 +1,1327 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsRasterAttributeTable</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsRasterAttributeTable.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsRasterBandStats" href="QgsRasterBandStats.html" />
+    <link rel="prev" title="Class: QgsRaster" href="QgsRaster.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsRasterAttributeTable</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsRasterAttributeTable">
+<span id="class-qgsrasterattributetable"></span><h1>Class: QgsRasterAttributeTable<a class="headerlink" href="#module-QgsRasterAttributeTable" title="Link to this heading">¶</a></h1>
+<p>Represents a Raster Attribute Table (RAT).</p>
+<p>This class is modeled after the GDAL Raster Attribute Table
+implementation, it adds some convenience methods to handle data from
+QGIS and to import/export a Raster Attribute Table from/to a DBF VAT
+file.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.30.</span></p>
+</div>
+<p><a class="reference external" href="QgsRasterAttributeTable-all-members.html">List of all members, including inherited members</a></p>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.Field" title="qgis.core.QgsRasterAttributeTable.Field"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Field</span></code></a></p></td>
+<td><p>The Field class represents a Raster Attribute Table field, including its name, usage and type.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.MinMaxClass" title="qgis.core.QgsRasterAttributeTable.MinMaxClass"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MinMaxClass</span></code></a></p></td>
+<td><p>The Field class represents a Raster Attribute Table classification entry for a thematic Raster Attribute Table.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.UsageInformation" title="qgis.core.QgsRasterAttributeTable.UsageInformation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UsageInformation</span></code></a></p></td>
+<td><p>The UsageInformation class represents information about a field usage.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.appendField" title="qgis.core.QgsRasterAttributeTable.appendField"><code class="xref py py-obj docutils literal notranslate"><span class="pre">appendField</span></code></a></p></td>
+<td><p>Creates a new field from <cite>name</cite>, <cite>usage</cite> and <cite>type</cite> and appends it to the fields, optionally reporting any error in <cite>errorMessage</cite>, returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.appendRow" title="qgis.core.QgsRasterAttributeTable.appendRow"><code class="xref py py-obj docutils literal notranslate"><span class="pre">appendRow</span></code></a></p></td>
+<td><p>Appends a row of <cite>data</cite> to the RAT, optionally reporting any error in <cite>errorMessage</cite>, returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.color" title="qgis.core.QgsRasterAttributeTable.color"><code class="xref py py-obj docutils literal notranslate"><span class="pre">color</span></code></a></p></td>
+<td><p>Returns the color of the rat <cite>row</cite> or an invalid color if row does not exist or if there is no color definition.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.colorRamp" title="qgis.core.QgsRasterAttributeTable.colorRamp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">colorRamp</span></code></a></p></td>
+<td><p>Returns the color ramp for an athematic Raster Attribute Table setting the labels in <cite>labels</cite>, optionally generated from <cite>labelColumn</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.createRenderer" title="qgis.core.QgsRasterAttributeTable.createRenderer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createRenderer</span></code></a></p></td>
+<td><p>Creates and returns a (possibly <code class="docutils literal notranslate"><span class="pre">None</span></code>) raster renderer for the specified <cite>provider</cite> and <cite>bandNumber</cite> and optionally reclassified by <cite>classificationColumn</cite>, the default value of -1 makes the method guess the classification column based on the field usage.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.data" title="qgis.core.QgsRasterAttributeTable.data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">data</span></code></a></p></td>
+<td><p>Returns the Raster Attribute Table rows.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.fieldByName" title="qgis.core.QgsRasterAttributeTable.fieldByName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fieldByName</span></code></a></p></td>
+<td><p>Returns a field by name or a default constructed field with empty name if the field is not found.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.fields" title="qgis.core.QgsRasterAttributeTable.fields"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fields</span></code></a></p></td>
+<td><p>Returns the Raster Attribute Table fields.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.fieldsByUsage" title="qgis.core.QgsRasterAttributeTable.fieldsByUsage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fieldsByUsage</span></code></a></p></td>
+<td><p>Returns the list of fields matching <cite>fieldUsage</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.filePath" title="qgis.core.QgsRasterAttributeTable.filePath"><code class="xref py py-obj docutils literal notranslate"><span class="pre">filePath</span></code></a></p></td>
+<td><p>Returns the (possibly empty) path of the file-based RAT, the path is set when a RAT is read or written from/to a file.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.hasColor" title="qgis.core.QgsRasterAttributeTable.hasColor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hasColor</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the Raster Attribute Table has color RGBA information.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.hasRamp" title="qgis.core.QgsRasterAttributeTable.hasRamp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hasRamp</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the Raster Attribute Table has ramp RGBA information.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.insertColor" title="qgis.core.QgsRasterAttributeTable.insertColor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">insertColor</span></code></a></p></td>
+<td><p>Create RGBA fields and inserts them at <cite>position</cite>, optionally reporting any error in <cite>errorMessage</cite>, returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.insertField" title="qgis.core.QgsRasterAttributeTable.insertField"><code class="xref py py-obj docutils literal notranslate"><span class="pre">insertField</span></code></a></p></td>
+<td><p>Inserts a new <cite>field</cite> at <cite>position</cite>, optionally reporting any error in <cite>errorMessage</cite>, returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.insertRamp" title="qgis.core.QgsRasterAttributeTable.insertRamp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">insertRamp</span></code></a></p></td>
+<td><p>Create RGBA minimum and maximum fields and inserts them at <cite>position</cite>, optionally reporting any error in <cite>errorMessage</cite>, returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.insertRow" title="qgis.core.QgsRasterAttributeTable.insertRow"><code class="xref py py-obj docutils literal notranslate"><span class="pre">insertRow</span></code></a></p></td>
+<td><p>Inserts a row of <cite>rowData</cite> in the Raster Attribute Table at <cite>position</cite>, optionally reporting any error in <cite>errorMessage</cite>, returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.isDirty" title="qgis.core.QgsRasterAttributeTable.isDirty"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isDirty</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the Raster Attribute Table was modified from its last reading from the storage.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.isValid" title="qgis.core.QgsRasterAttributeTable.isValid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isValid</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the Raster Attribute Table is valid, optionally reporting validity checks results in <cite>errorMessage</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.maximumValue" title="qgis.core.QgsRasterAttributeTable.maximumValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">maximumValue</span></code></a></p></td>
+<td><p>Returns the maximum value of the MinMax (thematic) or Max (athematic) column, returns NaN on errors.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.minMaxClasses" title="qgis.core.QgsRasterAttributeTable.minMaxClasses"><code class="xref py py-obj docutils literal notranslate"><span class="pre">minMaxClasses</span></code></a></p></td>
+<td><p>Returns the classes for a thematic Raster Attribute Table, classified by <cite>classificationColumn</cite>, the default value of -1 makes the method guess the classification column based on the field usage.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.minimumValue" title="qgis.core.QgsRasterAttributeTable.minimumValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">minimumValue</span></code></a></p></td>
+<td><p>Returns the minimum value of the MinMax (thematic) or Min (athematic) column, returns NaN on errors.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.orderedRows" title="qgis.core.QgsRasterAttributeTable.orderedRows"><code class="xref py py-obj docutils literal notranslate"><span class="pre">orderedRows</span></code></a></p></td>
+<td><p>Returns the data rows ordered by the value column(s) in ascending order, if the attribute table type is athematic the middle value for each row range is considered for ordering.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.qgisFeatures" title="qgis.core.QgsRasterAttributeTable.qgisFeatures"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qgisFeatures</span></code></a></p></td>
+<td><p>Returns the Raster Attribute Table rows as a list of <a class="reference internal" href="QgsFeature.html#module-QgsFeature" title="QgsFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeature</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.qgisFields" title="qgis.core.QgsRasterAttributeTable.qgisFields"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qgisFields</span></code></a></p></td>
+<td><p>Returns the Raster Attribute Table fields as <a class="reference internal" href="QgsFields.html#module-QgsFields" title="QgsFields"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFields</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.ramp" title="qgis.core.QgsRasterAttributeTable.ramp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ramp</span></code></a></p></td>
+<td><p>Returns the gradient color ramp of the rat <cite>row</cite> or a default constructed gradient if row does not exist or if there is no color ramp definition.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.readFromFile" title="qgis.core.QgsRasterAttributeTable.readFromFile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">readFromFile</span></code></a></p></td>
+<td><p>Reads the Raster Attribute Table from a DBF file specified by <cite>path</cite>, optionally reporting any error in <cite>errorMessage</cite>, returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.removeField" title="qgis.core.QgsRasterAttributeTable.removeField"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeField</span></code></a></p></td>
+<td><p>Removes the field with <cite>name</cite>, optionally reporting any error in <cite>errorMessage</cite>, returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.removeRow" title="qgis.core.QgsRasterAttributeTable.removeRow"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeRow</span></code></a></p></td>
+<td><p>Removes the row in the Raster Attribute Table at <cite>position</cite>, optionally reporting any error in <cite>errorMessage</cite>, returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.row" title="qgis.core.QgsRasterAttributeTable.row"><code class="xref py py-obj docutils literal notranslate"><span class="pre">row</span></code></a></p></td>
+<td><p>Returns a row of data for the given <cite>matchValue</cite> or and empty row if there is not match.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.setColor" title="qgis.core.QgsRasterAttributeTable.setColor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setColor</span></code></a></p></td>
+<td><p>Sets the color for the row at <cite>rowIndex</cite> to <cite>color</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.setDirty" title="qgis.core.QgsRasterAttributeTable.setDirty"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setDirty</span></code></a></p></td>
+<td><p>Sets the Raster Attribute Table dirty state to <cite>isDirty</cite>;</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.setFieldUsage" title="qgis.core.QgsRasterAttributeTable.setFieldUsage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setFieldUsage</span></code></a></p></td>
+<td><p>Change the usage of the field at index <cite>fieldIndex</cite> to <cite>usage</cite> with checks for allowed types.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.setRamp" title="qgis.core.QgsRasterAttributeTable.setRamp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setRamp</span></code></a></p></td>
+<td><p>Sets the color ramp for the row at <cite>rowIndex</cite> to <cite>colorMin</cite> and <cite>colorMax</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.setValue" title="qgis.core.QgsRasterAttributeTable.setValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setValue</span></code></a></p></td>
+<td><p>Sets the <cite>value</cite> for <cite>row</cite> and <cite>column</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.type" title="qgis.core.QgsRasterAttributeTable.type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">type</span></code></a></p></td>
+<td><p>Returns the Raster Attribute Table type.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.usages" title="qgis.core.QgsRasterAttributeTable.usages"><code class="xref py py-obj docutils literal notranslate"><span class="pre">usages</span></code></a></p></td>
+<td><p>Returns the list of field usages.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.value" title="qgis.core.QgsRasterAttributeTable.value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">value</span></code></a></p></td>
+<td><p>Returns the <cite>value</cite> for <cite>row</cite> and <cite>column</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.writeToFile" title="qgis.core.QgsRasterAttributeTable.writeToFile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">writeToFile</span></code></a></p></td>
+<td><p>Writes the Raster Attribute Table to a DBF file specified by <cite>path</cite>, optionally reporting any error in <cite>errorMessage</cite>, returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.createFromRaster" title="qgis.core.QgsRasterAttributeTable.createFromRaster"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createFromRaster</span></code></a></p></td>
+<td><p>Creates a new Raster Attribute Table from a raster layer, the renderer must be Paletted or SingleBandPseudoColor, optionally reporting the raster band from which the attribute table was created.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.guessFieldUsage" title="qgis.core.QgsRasterAttributeTable.guessFieldUsage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">guessFieldUsage</span></code></a></p></td>
+<td><p>Try to determine the field usage from its <cite>name</cite> and <cite>type</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.usageInformation" title="qgis.core.QgsRasterAttributeTable.usageInformation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">usageInformation</span></code></a></p></td>
+<td><p>Returns information about supported Raster Attribute Table usages.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.usageName" title="qgis.core.QgsRasterAttributeTable.usageName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">usageName</span></code></a></p></td>
+<td><p>Returns the translated human readable name of <cite>fieldUsage</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.valueAndColorFieldUsages" title="qgis.core.QgsRasterAttributeTable.valueAndColorFieldUsages"><code class="xref py py-obj docutils literal notranslate"><span class="pre">valueAndColorFieldUsages</span></code></a></p></td>
+<td><p>Returns the list of field usages for colors and values.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsRasterAttributeTable</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L43"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.Field">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Field</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L89"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.Field" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>The Field class represents a Raster Attribute Table field, including its
+name, usage and type.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.30.</span></p>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.Field.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">usage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterAttributeTableFieldUsage" title="qgis.core.Qgis.RasterAttributeTableFieldUsage"><span class="pre">Qgis.RasterAttributeTableFieldUsage</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QMetaType.Type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.Field.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a new Field with <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">type</span></code> and <code class="docutils literal notranslate"><span class="pre">usage</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>usage</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterAttributeTableFieldUsage" title="qgis.core.Qgis.RasterAttributeTableFieldUsage"><em>Qgis.RasterAttributeTableFieldUsage</em></a>)</p></li>
+<li><p><strong>type</strong> (<em>QMetaType.Type</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">usage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterAttributeTableFieldUsage" title="qgis.core.Qgis.RasterAttributeTableFieldUsage"><span class="pre">Qgis.RasterAttributeTableFieldUsage</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QVariant.Type</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Creates a new Field with <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">type</span></code> and <code class="docutils literal notranslate"><span class="pre">usage</span></code>.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.38: </span>Use the method with a QMetaType.Type argument instead.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>usage</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterAttributeTableFieldUsage" title="qgis.core.Qgis.RasterAttributeTableFieldUsage"><em>Qgis.RasterAttributeTableFieldUsage</em></a>)</p></li>
+<li><p><strong>type</strong> (<em>QVariant.Type</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.Field" title="qgis.core.QgsRasterAttributeTable.Field"><span class="pre">QgsRasterAttributeTable.Field</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>a0</strong> (<a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.Field" title="qgis.core.QgsRasterAttributeTable.Field"><em>QgsRasterAttributeTable.Field</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.Field.isColor">
+<span class="sig-name descname"><span class="pre">isColor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L108"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.Field.isColor" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the field carries a color component (Red, Green,
+Blue and optionally Alpha) information.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.Field.isRamp">
+<span class="sig-name descname"><span class="pre">isRamp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L113"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.Field.isRamp" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the field carries a color ramp component information
+(RedMin/RedMax, GreenMin/GreenMax, BlueMin/BlueMax and optionally
+AlphaMin/AlphaMax) information.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.Field.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.Field.name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.Field.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.Field.type" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.Field.usage">
+<span class="sig-name descname"><span class="pre">usage</span></span><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.Field.usage" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.MinMaxClass">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MinMaxClass</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L125"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.MinMaxClass" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>The Field class represents a Raster Attribute Table classification entry
+for a thematic Raster Attribute Table.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.30.</span></p>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.MinMaxClass.color">
+<span class="sig-name descname"><span class="pre">color</span></span><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.MinMaxClass.color" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.MinMaxClass.minMaxValues">
+<span class="sig-name descname"><span class="pre">minMaxValues</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../server/QgsServerQueryStringParameter.html#qgis.server.QgsServerQueryStringParameter.Type.List" title="qgis.server.QgsServerQueryStringParameter.Type.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.MinMaxClass.minMaxValues" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.MinMaxClass.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.MinMaxClass.name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.UsageInformation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">UsageInformation</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L55"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.UsageInformation" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>The UsageInformation class represents information about a field usage.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.30.</span></p>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.UsageInformation.allowedTypes">
+<span class="sig-name descname"><span class="pre">allowedTypes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../server/QgsServerQueryStringParameter.html#qgis.server.QgsServerQueryStringParameter.Type.List" title="qgis.server.QgsServerQueryStringParameter.Type.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><span class="pre">QMetaType.Type</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.UsageInformation.allowedTypes" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.UsageInformation.description">
+<span class="sig-name descname"><span class="pre">description</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.UsageInformation.description" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.UsageInformation.isColor">
+<span class="sig-name descname"><span class="pre">isColor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.UsageInformation.isColor" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.UsageInformation.isRamp">
+<span class="sig-name descname"><span class="pre">isRamp</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.UsageInformation.isRamp" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.UsageInformation.maybeClass">
+<span class="sig-name descname"><span class="pre">maybeClass</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.UsageInformation.maybeClass" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.UsageInformation.required">
+<span class="sig-name descname"><span class="pre">required</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.UsageInformation.required" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.UsageInformation.supported">
+<span class="sig-name descname"><span class="pre">supported</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.UsageInformation.supported" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.UsageInformation.unique">
+<span class="sig-name descname"><span class="pre">unique</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.UsageInformation.unique" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.appendField">
+<span class="sig-name descname"><span class="pre">appendField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">usage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterAttributeTableFieldUsage" title="qgis.core.Qgis.RasterAttributeTableFieldUsage"><span class="pre">Qgis.RasterAttributeTableFieldUsage</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QMetaType.Type</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L292"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.appendField" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a new field from <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">usage</span></code> and <code class="docutils literal notranslate"><span class="pre">type</span></code> and appends it
+to the fields, optionally reporting any error in <code class="docutils literal notranslate"><span class="pre">errorMessage</span></code>,
+returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p>
+<p>appendField(self, name: Optional[str], usage: Qgis.RasterAttributeTableFieldUsage, type: QVariant.Type) -&gt; (bool, Optional[str])
+Creates a new field from <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">usage</span></code> and <code class="docutils literal notranslate"><span class="pre">type</span></code> and appends it
+to the fields, optionally reporting any error in <code class="docutils literal notranslate"><span class="pre">errorMessage</span></code>,
+returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p>
+<p>appendField(self, field: QgsRasterAttributeTable.Field) -&gt; (bool, Optional[str])
+Appends a new <code class="docutils literal notranslate"><span class="pre">field</span></code>, optionally reporting any error in
+<code class="docutils literal notranslate"><span class="pre">errorMessage</span></code>, returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>usage</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterAttributeTableFieldUsage" title="qgis.core.Qgis.RasterAttributeTableFieldUsage"><em>Qgis.RasterAttributeTableFieldUsage</em></a>)</p></li>
+<li><p><strong>type</strong> (<em>QMetaType.Type</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, Optional[str])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.appendRow">
+<span class="sig-name descname"><span class="pre">appendRow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L314"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.appendRow" title="Link to this definition">¶</a></dt>
+<dd><p>Appends a row of <code class="docutils literal notranslate"><span class="pre">data</span></code> to the RAT, optionally reporting any error in
+<code class="docutils literal notranslate"><span class="pre">errorMessage</span></code>, returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, Optional[str])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.color">
+<span class="sig-name descname"><span class="pre">color</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">row</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QColor</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L202"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.color" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the color of the rat <code class="docutils literal notranslate"><span class="pre">row</span></code> or an invalid color if row does not
+exist or if there is no color definition.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.hasColor" title="qgis.core.QgsRasterAttributeTable.hasColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">hasColor()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.setColor" title="qgis.core.QgsRasterAttributeTable.setColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">setColor()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.hasRamp" title="qgis.core.QgsRasterAttributeTable.hasRamp"><code class="xref py py-func docutils literal notranslate"><span class="pre">hasRamp()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.setRamp" title="qgis.core.QgsRasterAttributeTable.setRamp"><code class="xref py py-func docutils literal notranslate"><span class="pre">setRamp()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.ramp" title="qgis.core.QgsRasterAttributeTable.ramp"><code class="xref py py-func docutils literal notranslate"><span class="pre">ramp()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>row</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QColor</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.colorRamp">
+<span class="sig-name descname"><span class="pre">colorRamp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labelColumn</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L383"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.colorRamp" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the color ramp for an athematic Raster Attribute Table setting
+the labels in <code class="docutils literal notranslate"><span class="pre">labels</span></code>, optionally generated from <code class="docutils literal notranslate"><span class="pre">labelColumn</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>labelColumn</strong> (<em>int = -1</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(<a class="reference internal" href="QgsGradientColorRamp.html#qgis.core.QgsGradientColorRamp" title="qgis.core.QgsGradientColorRamp"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsGradientColorRamp</span></code></a>, list[str])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.createFromRaster">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">createFromRaster</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rasterLayer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRasterLayer.html#qgis.core.QgsRasterLayer" title="qgis.core.QgsRasterLayer"><span class="pre">QgsRasterLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L441"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.createFromRaster" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a new Raster Attribute Table from a raster layer, the renderer
+must be Paletted or SingleBandPseudoColor, optionally reporting the
+raster band from which the attribute table was created.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>rasterLayer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsRasterLayer.html#qgis.core.QgsRasterLayer" title="qgis.core.QgsRasterLayer"><em>QgsRasterLayer</em></a><em>]</em>) – raster layer</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(Optional[<a class="reference internal" href="#qgis.core.QgsRasterAttributeTable" title="qgis.core.QgsRasterAttributeTable">QgsRasterAttributeTable</a>], Optional[int])</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">None</span></code> in case of errors or unsupported renderer.</p></li>
+<li><p>bandNumber: band number</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.createRenderer">
+<span class="sig-name descname"><span class="pre">createRenderer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">provider</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRasterDataProvider.html#qgis.core.QgsRasterDataProvider" title="qgis.core.QgsRasterDataProvider"><span class="pre">QgsRasterDataProvider</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bandNumber</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">classificationColumn</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsRasterRenderer.html#qgis.core.QgsRasterRenderer" title="qgis.core.QgsRasterRenderer"><span class="pre">QgsRasterRenderer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L395"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.createRenderer" title="Link to this definition">¶</a></dt>
+<dd><p>Creates and returns a (possibly <code class="docutils literal notranslate"><span class="pre">None</span></code>) raster renderer for the
+specified <code class="docutils literal notranslate"><span class="pre">provider</span></code> and <code class="docutils literal notranslate"><span class="pre">bandNumber</span></code> and optionally reclassified by
+<code class="docutils literal notranslate"><span class="pre">classificationColumn</span></code>, the default value of -1 makes the method guess
+the classification column based on the field usage.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>athematic attribute tables with color ramps cannot be reclassified,
+the renderer will still use the <code class="docutils literal notranslate"><span class="pre">classificationColumn</span></code> for
+generating the class labels.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>provider</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsRasterDataProvider.html#qgis.core.QgsRasterDataProvider" title="qgis.core.QgsRasterDataProvider"><em>QgsRasterDataProvider</em></a><em>]</em>)</p></li>
+<li><p><strong>bandNumber</strong> (<em>int</em>)</p></li>
+<li><p><strong>classificationColumn</strong> (<em>int = -1</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="QgsRasterRenderer.html#qgis.core.QgsRasterRenderer" title="qgis.core.QgsRasterRenderer">QgsRasterRenderer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.data">
+<span class="sig-name descname"><span class="pre">data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></span><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.data" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the Raster Attribute Table rows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.fieldByName">
+<span class="sig-name descname"><span class="pre">fieldByName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L338"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.fieldByName" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a field by name or a default constructed field with empty name
+if the field is not found.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – of the field</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(<a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.Field" title="qgis.core.QgsRasterAttributeTable.Field">QgsRasterAttributeTable.Field</a>, Optional[bool])</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>the matching field or a default constructed one.</p></li>
+<li><p>ok: <code class="docutils literal notranslate"><span class="pre">True</span></code> if the field was found.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.fields">
+<span class="sig-name descname"><span class="pre">fields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.Field" title="qgis.core.QgsRasterAttributeTable.Field"><span class="pre">QgsRasterAttributeTable.Field</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.fields" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the Raster Attribute Table fields.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.qgisFields" title="qgis.core.QgsRasterAttributeTable.qgisFields"><code class="xref py py-func docutils literal notranslate"><span class="pre">qgisFields()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.Field" title="qgis.core.QgsRasterAttributeTable.Field">QgsRasterAttributeTable.Field</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.fieldsByUsage">
+<span class="sig-name descname"><span class="pre">fieldsByUsage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fieldUsage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterAttributeTableFieldUsage" title="qgis.core.Qgis.RasterAttributeTableFieldUsage"><span class="pre">Qgis.RasterAttributeTableFieldUsage</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.Field" title="qgis.core.QgsRasterAttributeTable.Field"><span class="pre">QgsRasterAttributeTable.Field</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.fieldsByUsage" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of fields matching <code class="docutils literal notranslate"><span class="pre">fieldUsage</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fieldUsage</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterAttributeTableFieldUsage" title="qgis.core.Qgis.RasterAttributeTableFieldUsage"><em>Qgis.RasterAttributeTableFieldUsage</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.Field" title="qgis.core.QgsRasterAttributeTable.Field">QgsRasterAttributeTable.Field</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.filePath">
+<span class="sig-name descname"><span class="pre">filePath</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L422"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.filePath" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the (possibly empty) path of the file-based RAT, the path is set
+when a RAT is read or written from/to a file.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.writeToFile" title="qgis.core.QgsRasterAttributeTable.writeToFile"><code class="xref py py-func docutils literal notranslate"><span class="pre">writeToFile()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.readFromFile" title="qgis.core.QgsRasterAttributeTable.readFromFile"><code class="xref py py-func docutils literal notranslate"><span class="pre">readFromFile()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.guessFieldUsage">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">guessFieldUsage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QMetaType.Type</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterAttributeTableFieldUsage" title="qgis.core.Qgis.RasterAttributeTableFieldUsage"><span class="pre">Qgis.RasterAttributeTableFieldUsage</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L414"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.guessFieldUsage" title="Link to this definition">¶</a></dt>
+<dd><p>Try to determine the field usage from its <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">type</span></code>.</p>
+<p>guessFieldUsage(name: Optional[str], type: QVariant.Type) -&gt; Qgis.RasterAttributeTableFieldUsage
+Try to determine the field usage from its <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">type</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>type</strong> (<em>QMetaType.Type</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterAttributeTableFieldUsage" title="qgis.core.Qgis.RasterAttributeTableFieldUsage">Qgis.RasterAttributeTableFieldUsage</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.hasColor">
+<span class="sig-name descname"><span class="pre">hasColor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L148"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.hasColor" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the Raster Attribute Table has color RGBA
+information.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.color" title="qgis.core.QgsRasterAttributeTable.color"><code class="xref py py-func docutils literal notranslate"><span class="pre">color()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.setColor" title="qgis.core.QgsRasterAttributeTable.setColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">setColor()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.hasRamp" title="qgis.core.QgsRasterAttributeTable.hasRamp"><code class="xref py py-func docutils literal notranslate"><span class="pre">hasRamp()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.setRamp" title="qgis.core.QgsRasterAttributeTable.setRamp"><code class="xref py py-func docutils literal notranslate"><span class="pre">setRamp()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.ramp" title="qgis.core.QgsRasterAttributeTable.ramp"><code class="xref py py-func docutils literal notranslate"><span class="pre">ramp()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.hasRamp">
+<span class="sig-name descname"><span class="pre">hasRamp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L168"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.hasRamp" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the Raster Attribute Table has ramp RGBA
+information.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.setRamp" title="qgis.core.QgsRasterAttributeTable.setRamp"><code class="xref py py-func docutils literal notranslate"><span class="pre">setRamp()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.ramp" title="qgis.core.QgsRasterAttributeTable.ramp"><code class="xref py py-func docutils literal notranslate"><span class="pre">ramp()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.hasColor" title="qgis.core.QgsRasterAttributeTable.hasColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">hasColor()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.setColor" title="qgis.core.QgsRasterAttributeTable.setColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">setColor()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.insertColor">
+<span class="sig-name descname"><span class="pre">insertColor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L266"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.insertColor" title="Link to this definition">¶</a></dt>
+<dd><p>Create RGBA fields and inserts them at <code class="docutils literal notranslate"><span class="pre">position</span></code>, optionally
+reporting any error in <code class="docutils literal notranslate"><span class="pre">errorMessage</span></code>, returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>position</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, Optional[str])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.insertField">
+<span class="sig-name descname"><span class="pre">insertField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.Field" title="qgis.core.QgsRasterAttributeTable.Field"><span class="pre">QgsRasterAttributeTable.Field</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L261"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.insertField" title="Link to this definition">¶</a></dt>
+<dd><p>Inserts a new <code class="docutils literal notranslate"><span class="pre">field</span></code> at <code class="docutils literal notranslate"><span class="pre">position</span></code>, optionally reporting any error
+in <code class="docutils literal notranslate"><span class="pre">errorMessage</span></code>, returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Out of range position is automatically clamped to a valid value.</p>
+</div>
+<p>insertField(self, position: int, name: Optional[str], usage: Qgis.RasterAttributeTableFieldUsage, type: QMetaType.Type) -&gt; (bool, Optional[str])
+Creates a new field from <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">usage</span></code> and <code class="docutils literal notranslate"><span class="pre">type</span></code> and inserts it
+at <code class="docutils literal notranslate"><span class="pre">position</span></code>, optionally reporting any error in <code class="docutils literal notranslate"><span class="pre">errorMessage</span></code>,
+returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p>
+<p>insertField(self, position: int, name: Optional[str], usage: Qgis.RasterAttributeTableFieldUsage, type: QVariant.Type) -&gt; (bool, Optional[str])
+Creates a new field from <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">usage</span></code> and <code class="docutils literal notranslate"><span class="pre">type</span></code> and inserts it
+at <code class="docutils literal notranslate"><span class="pre">position</span></code>, optionally reporting any error in <code class="docutils literal notranslate"><span class="pre">errorMessage</span></code>,
+returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.38: </span>Use the method with a QMetaType.Type argument instead.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position</strong> (<em>int</em>)</p></li>
+<li><p><strong>field</strong> (<a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.Field" title="qgis.core.QgsRasterAttributeTable.Field"><em>QgsRasterAttributeTable.Field</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, Optional[str])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.insertRamp">
+<span class="sig-name descname"><span class="pre">insertRamp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L277"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.insertRamp" title="Link to this definition">¶</a></dt>
+<dd><p>Create RGBA minimum and maximum fields and inserts them at <code class="docutils literal notranslate"><span class="pre">position</span></code>,
+optionally reporting any error in <code class="docutils literal notranslate"><span class="pre">errorMessage</span></code>, returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on
+success.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>position</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, Optional[str])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.insertRow">
+<span class="sig-name descname"><span class="pre">insertRow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rowData</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L303"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.insertRow" title="Link to this definition">¶</a></dt>
+<dd><p>Inserts a row of <code class="docutils literal notranslate"><span class="pre">rowData</span></code> in the Raster Attribute Table at
+<code class="docutils literal notranslate"><span class="pre">position</span></code>, optionally reporting any error in <code class="docutils literal notranslate"><span class="pre">errorMessage</span></code>,
+returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Out of range position is automatically clamped to a valid value.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position</strong> (<em>int</em>)</p></li>
+<li><p><strong>rowData</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, Optional[str])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.isDirty">
+<span class="sig-name descname"><span class="pre">isDirty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L234"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.isDirty" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the Raster Attribute Table was modified from its
+last reading from the storage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.isValid">
+<span class="sig-name descname"><span class="pre">isValid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L244"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.isValid" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the Raster Attribute Table is valid, optionally
+reporting validity checks results in <code class="docutils literal notranslate"><span class="pre">errorMessage</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(bool, Optional[str])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.maximumValue">
+<span class="sig-name descname"><span class="pre">maximumValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L364"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.maximumValue" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the maximum value of the MinMax (thematic) or Max (athematic)
+column, returns NaN on errors.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.minMaxClasses">
+<span class="sig-name descname"><span class="pre">minMaxClasses</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">classificationColumn</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.MinMaxClass" title="qgis.core.QgsRasterAttributeTable.MinMaxClass"><span class="pre">QgsRasterAttributeTable.MinMaxClass</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.minMaxClasses" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the classes for a thematic Raster Attribute Table, classified by
+<code class="docutils literal notranslate"><span class="pre">classificationColumn</span></code>, the default value of -1 makes the method guess
+the classification column based on the field usage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>classificationColumn</strong> (<em>int = -1</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.MinMaxClass" title="qgis.core.QgsRasterAttributeTable.MinMaxClass">QgsRasterAttributeTable.MinMaxClass</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.minimumValue">
+<span class="sig-name descname"><span class="pre">minimumValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L359"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.minimumValue" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the minimum value of the MinMax (thematic) or Min (athematic)
+column, returns NaN on errors.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.orderedRows">
+<span class="sig-name descname"><span class="pre">orderedRows</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></span><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.orderedRows" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the data rows ordered by the value column(s) in ascending order,
+if the attribute table type is athematic the middle value for each row
+range is considered for ordering. If the attribute table does not have
+any value field (and hence is not valid), the current data are returned
+without any change.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.qgisFeatures">
+<span class="sig-name descname"><span class="pre">qgisFeatures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><span class="pre">QgsFeature</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L229"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.qgisFeatures" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the Raster Attribute Table rows as a list of
+<a class="reference internal" href="QgsFeature.html#module-QgsFeature" title="QgsFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeature</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature">QgsFeature</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.qgisFields">
+<span class="sig-name descname"><span class="pre">qgisFields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><span class="pre">QgsFields</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L224"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.qgisFields" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the Raster Attribute Table fields as <a class="reference internal" href="QgsFields.html#module-QgsFields" title="QgsFields"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFields</span></code></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.fields" title="qgis.core.QgsRasterAttributeTable.fields"><code class="xref py py-func docutils literal notranslate"><span class="pre">fields()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields">QgsFields</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.ramp">
+<span class="sig-name descname"><span class="pre">ramp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">row</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsGradientColorRamp.html#qgis.core.QgsGradientColorRamp" title="qgis.core.QgsGradientColorRamp"><span class="pre">QgsGradientColorRamp</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L212"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.ramp" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the gradient color ramp of the rat <code class="docutils literal notranslate"><span class="pre">row</span></code> or a default
+constructed gradient if row does not exist or if there is no color ramp
+definition.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.hasRamp" title="qgis.core.QgsRasterAttributeTable.hasRamp"><code class="xref py py-func docutils literal notranslate"><span class="pre">hasRamp()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.setRamp" title="qgis.core.QgsRasterAttributeTable.setRamp"><code class="xref py py-func docutils literal notranslate"><span class="pre">setRamp()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.hasColor" title="qgis.core.QgsRasterAttributeTable.hasColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">hasColor()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.setColor" title="qgis.core.QgsRasterAttributeTable.setColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">setColor()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.color" title="qgis.core.QgsRasterAttributeTable.color"><code class="xref py py-func docutils literal notranslate"><span class="pre">color()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>row</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsGradientColorRamp.html#qgis.core.QgsGradientColorRamp" title="qgis.core.QgsGradientColorRamp">QgsGradientColorRamp</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.readFromFile">
+<span class="sig-name descname"><span class="pre">readFromFile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L325"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.readFromFile" title="Link to this definition">¶</a></dt>
+<dd><p>Reads the Raster Attribute Table from a DBF file specified by <code class="docutils literal notranslate"><span class="pre">path</span></code>,
+optionally reporting any error in <code class="docutils literal notranslate"><span class="pre">errorMessage</span></code>, returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on
+success.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, Optional[str])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.removeField">
+<span class="sig-name descname"><span class="pre">removeField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L297"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.removeField" title="Link to this definition">¶</a></dt>
+<dd><p>Removes the field with <code class="docutils literal notranslate"><span class="pre">name</span></code>, optionally reporting any error in
+<code class="docutils literal notranslate"><span class="pre">errorMessage</span></code>, returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, Optional[str])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.removeRow">
+<span class="sig-name descname"><span class="pre">removeRow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L309"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.removeRow" title="Link to this definition">¶</a></dt>
+<dd><p>Removes the row in the Raster Attribute Table at <code class="docutils literal notranslate"><span class="pre">position</span></code>,
+optionally reporting any error in <code class="docutils literal notranslate"><span class="pre">errorMessage</span></code>, returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on
+success.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>position must be a valid position.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>position</strong> (<em>int = 0</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, Optional[str])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.row">
+<span class="sig-name descname"><span class="pre">row</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">matchValue</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L370"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.row" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a row of data for the given <code class="docutils literal notranslate"><span class="pre">matchValue</span></code> or and empty row if
+there is not match.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>matchValue</strong> (<em>float</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.setColor">
+<span class="sig-name descname"><span class="pre">setColor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">row</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.GlobalColor</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L159"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.setColor" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the color for the row at <code class="docutils literal notranslate"><span class="pre">rowIndex</span></code> to <code class="docutils literal notranslate"><span class="pre">color</span></code>. <code class="docutils literal notranslate"><span class="pre">returns</span></code>
+<code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.hasColor" title="qgis.core.QgsRasterAttributeTable.hasColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">hasColor()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.setColor" title="qgis.core.QgsRasterAttributeTable.setColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">setColor()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.hasRamp" title="qgis.core.QgsRasterAttributeTable.hasRamp"><code class="xref py py-func docutils literal notranslate"><span class="pre">hasRamp()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.setRamp" title="qgis.core.QgsRasterAttributeTable.setRamp"><code class="xref py py-func docutils literal notranslate"><span class="pre">setRamp()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.ramp" title="qgis.core.QgsRasterAttributeTable.ramp"><code class="xref py py-func docutils literal notranslate"><span class="pre">ramp()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>row</strong> (<em>int</em>)</p></li>
+<li><p><strong>color</strong> (<em>Union</em><em>[</em><em>QColor</em><em>, </em><em>Qt.GlobalColor</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.setDirty">
+<span class="sig-name descname"><span class="pre">setDirty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isDirty</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L239"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.setDirty" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the Raster Attribute Table dirty state to <code class="docutils literal notranslate"><span class="pre">isDirty</span></code>;</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>isDirty</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.setFieldUsage">
+<span class="sig-name descname"><span class="pre">setFieldUsage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fieldIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">usage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterAttributeTableFieldUsage" title="qgis.core.Qgis.RasterAttributeTableFieldUsage"><span class="pre">Qgis.RasterAttributeTableFieldUsage</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L272"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.setFieldUsage" title="Link to this definition">¶</a></dt>
+<dd><p>Change the usage of the field at index <code class="docutils literal notranslate"><span class="pre">fieldIndex</span></code> to <code class="docutils literal notranslate"><span class="pre">usage</span></code> with
+checks for allowed types.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p>
+</dd>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fieldIndex</strong> (<em>int</em>)</p></li>
+<li><p><strong>usage</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterAttributeTableFieldUsage" title="qgis.core.Qgis.RasterAttributeTableFieldUsage"><em>Qgis.RasterAttributeTableFieldUsage</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.setRamp">
+<span class="sig-name descname"><span class="pre">setRamp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">row</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colorMin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.GlobalColor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colorMax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.GlobalColor</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L178"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.setRamp" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the color ramp for the row at <code class="docutils literal notranslate"><span class="pre">rowIndex</span></code> to <code class="docutils literal notranslate"><span class="pre">colorMin</span></code> and
+<code class="docutils literal notranslate"><span class="pre">colorMax</span></code>. <code class="docutils literal notranslate"><span class="pre">returns</span></code> <code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.hasRamp" title="qgis.core.QgsRasterAttributeTable.hasRamp"><code class="xref py py-func docutils literal notranslate"><span class="pre">hasRamp()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.ramp" title="qgis.core.QgsRasterAttributeTable.ramp"><code class="xref py py-func docutils literal notranslate"><span class="pre">ramp()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.hasColor" title="qgis.core.QgsRasterAttributeTable.hasColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">hasColor()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.setColor" title="qgis.core.QgsRasterAttributeTable.setColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">setColor()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>row</strong> (<em>int</em>)</p></li>
+<li><p><strong>colorMin</strong> (<em>Union</em><em>[</em><em>QColor</em><em>, </em><em>Qt.GlobalColor</em><em>]</em>)</p></li>
+<li><p><strong>colorMax</strong> (<em>Union</em><em>[</em><em>QColor</em><em>, </em><em>Qt.GlobalColor</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.setValue">
+<span class="sig-name descname"><span class="pre">setValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">row</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">column</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L349"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.setValue" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the <code class="docutils literal notranslate"><span class="pre">value</span></code> for <code class="docutils literal notranslate"><span class="pre">row</span></code> and <code class="docutils literal notranslate"><span class="pre">column</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> on success.</p>
+</dd>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>row</strong> (<em>int</em>)</p></li>
+<li><p><strong>column</strong> (<em>int</em>)</p></li>
+<li><p><strong>value</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.type">
+<span class="sig-name descname"><span class="pre">type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterAttributeTableType" title="qgis.core.Qgis.RasterAttributeTableType"><span class="pre">Qgis.RasterAttributeTableType</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L138"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.type" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the Raster Attribute Table type.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterAttributeTableType" title="qgis.core.Qgis.RasterAttributeTableType">Qgis.RasterAttributeTableType</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.usageInformation">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">usageInformation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.UsageInformation" title="qgis.core.QgsRasterAttributeTable.UsageInformation"><span class="pre">QgsRasterAttributeTable.UsageInformation</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.usageInformation" title="Link to this definition">¶</a></dt>
+<dd><p>Returns information about supported Raster Attribute Table usages.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.usageName" title="qgis.core.QgsRasterAttributeTable.usageName"><code class="xref py py-func docutils literal notranslate"><span class="pre">usageName()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[int, <a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.UsageInformation" title="qgis.core.QgsRasterAttributeTable.UsageInformation">QgsRasterAttributeTable.UsageInformation</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.usageName">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">usageName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fieldusage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterAttributeTableFieldUsage" title="qgis.core.Qgis.RasterAttributeTableFieldUsage"><span class="pre">Qgis.RasterAttributeTableFieldUsage</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L428"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.usageName" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the translated human readable name of <code class="docutils literal notranslate"><span class="pre">fieldUsage</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterAttributeTable.usageInformation" title="qgis.core.QgsRasterAttributeTable.usageInformation"><code class="xref py py-func docutils literal notranslate"><span class="pre">usageInformation()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fieldusage</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterAttributeTableFieldUsage" title="qgis.core.Qgis.RasterAttributeTableFieldUsage"><em>Qgis.RasterAttributeTableFieldUsage</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.usages">
+<span class="sig-name descname"><span class="pre">usages</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.usages" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of field usages.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.value">
+<span class="sig-name descname"><span class="pre">value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">row</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">column</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L354"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.value" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the <code class="docutils literal notranslate"><span class="pre">value</span></code> for <code class="docutils literal notranslate"><span class="pre">row</span></code> and <code class="docutils literal notranslate"><span class="pre">column</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>row</strong> (<em>int</em>)</p></li>
+<li><p><strong>column</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.valueAndColorFieldUsages">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">valueAndColorFieldUsages</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterAttributeTableFieldUsage" title="qgis.core.Qgis.RasterAttributeTableFieldUsage"><span class="pre">Qgis.RasterAttributeTableFieldUsage</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.valueAndColorFieldUsages" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of field usages for colors and values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterAttributeTableFieldUsage" title="qgis.core.Qgis.RasterAttributeTableFieldUsage">Qgis.RasterAttributeTableFieldUsage</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterAttributeTable.writeToFile">
+<span class="sig-name descname"><span class="pre">writeToFile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterattributetable.h#L320"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterAttributeTable.writeToFile" title="Link to this definition">¶</a></dt>
+<dd><p>Writes the Raster Attribute Table to a DBF file specified by <code class="docutils literal notranslate"><span class="pre">path</span></code>,
+optionally reporting any error in <code class="docutils literal notranslate"><span class="pre">errorMessage</span></code>, returns <code class="docutils literal notranslate"><span class="pre">True</span></code> on
+success.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>“.vat.dbf” extension is automatically added to the file path if not present.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, Optional[str])</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

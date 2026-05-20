@@ -1,0 +1,1354 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsMapBoxGlStyleConverter</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsMapBoxGlStyleConverter.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsMapBoxGlStyleRasterSource" href="QgsMapBoxGlStyleRasterSource.html" />
+    <link rel="prev" title="Class: QgsMapBoxGlStyleConversionContext" href="QgsMapBoxGlStyleConversionContext.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsMapBoxGlStyleConverter</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsMapBoxGlStyleConverter">
+<span id="class-qgsmapboxglstyleconverter"></span><h1>Class: QgsMapBoxGlStyleConverter<a class="headerlink" href="#module-QgsMapBoxGlStyleConverter" title="Link to this heading">¶</a></h1>
+<p>Handles conversion of MapBox GL styles to QGIS vector tile renderers and
+labeling settings.</p>
+<p>Conversions are performed by calling <a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.convert" title="qgis.core.QgsMapBoxGlStyleConverter.convert"><code class="xref py py-func docutils literal notranslate"><span class="pre">convert()</span></code></a> with either a
+JSON map or JSON string value, and then retrieving the results by
+calling <a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.renderer" title="qgis.core.QgsMapBoxGlStyleConverter.renderer"><code class="xref py py-func docutils literal notranslate"><span class="pre">renderer()</span></code></a> or <a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.labeling" title="qgis.core.QgsMapBoxGlStyleConverter.labeling"><code class="xref py py-func docutils literal notranslate"><span class="pre">labeling()</span></code></a> respectively.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+<p><a class="reference external" href="QgsMapBoxGlStyleConverter-all-members.html">List of all members, including inherited members</a></p>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.__init__" title="qgis.core.QgsMapBoxGlStyleConverter.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.Result" title="qgis.core.QgsMapBoxGlStyleConverter.Result"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Result</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Enums</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.PropertyType" title="qgis.core.QgsMapBoxGlStyleConverter.PropertyType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PropertyType</span></code></a></p></td>
+<td><p>Property types, for interpolated value conversion</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.convert" title="qgis.core.QgsMapBoxGlStyleConverter.convert"><code class="xref py py-obj docutils literal notranslate"><span class="pre">convert</span></code></a></p></td>
+<td><p>Converts a JSON <cite>style</cite> map, and returns the resultant status of the conversion.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.createSubLayers" title="qgis.core.QgsMapBoxGlStyleConverter.createSubLayers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createSubLayers</span></code></a></p></td>
+<td><p>Returns a list of new map layers corresponding to sublayers of the style, e.g. raster layers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.errorMessage" title="qgis.core.QgsMapBoxGlStyleConverter.errorMessage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">errorMessage</span></code></a></p></td>
+<td><p>Returns a descriptive error message if an error was encountered during the style conversion, or an empty string if no error was encountered.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.labeling" title="qgis.core.QgsMapBoxGlStyleConverter.labeling"><code class="xref py py-obj docutils literal notranslate"><span class="pre">labeling</span></code></a></p></td>
+<td><p>Returns a new instance of a vector tile labeling representing the converted style, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if the style could not be converted successfully.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseLayers" title="qgis.core.QgsMapBoxGlStyleConverter.parseLayers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseLayers</span></code></a></p></td>
+<td><p>Parse list of <cite>layers</cite> from JSON.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseRasterSource" title="qgis.core.QgsMapBoxGlStyleConverter.parseRasterSource"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseRasterSource</span></code></a></p></td>
+<td><p>Parse a raster <cite>source</cite> from JSON.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseSources" title="qgis.core.QgsMapBoxGlStyleConverter.parseSources"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseSources</span></code></a></p></td>
+<td><p>Parse list of <cite>sources</cite> from JSON.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.rasterSubLayers" title="qgis.core.QgsMapBoxGlStyleConverter.rasterSubLayers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rasterSubLayers</span></code></a></p></td>
+<td><p>Returns a list of raster sub layers contained in the style.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.renderer" title="qgis.core.QgsMapBoxGlStyleConverter.renderer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">renderer</span></code></a></p></td>
+<td><p>Returns a new instance of a vector tile renderer representing the converted style, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if the style could not be converted successfully.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.sources" title="qgis.core.QgsMapBoxGlStyleConverter.sources"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sources</span></code></a></p></td>
+<td><p>Returns the list of converted sources.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.warnings" title="qgis.core.QgsMapBoxGlStyleConverter.warnings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">warnings</span></code></a></p></td>
+<td><p>Returns a list of user-friendly warnings generated during the conversion, e.g. as a result of MapBox GL style settings which cannot be translated to QGIS styles.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.colorAsHslaComponents" title="qgis.core.QgsMapBoxGlStyleConverter.colorAsHslaComponents"><code class="xref py py-obj docutils literal notranslate"><span class="pre">colorAsHslaComponents</span></code></a></p></td>
+<td><p>Takes a QColor object and returns HSLA components in required format for QGIS <code class="xref py py-func docutils literal notranslate"><span class="pre">color_hsla()</span></code> expression function.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.interpolateExpression" title="qgis.core.QgsMapBoxGlStyleConverter.interpolateExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">interpolateExpression</span></code></a></p></td>
+<td><p>Generates an interpolation for values between <cite>valueMin</cite> and <cite>valueMax</cite>, scaled between the ranges <cite>zoomMin</cite> to <cite>zoomMax</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseArrayStops" title="qgis.core.QgsMapBoxGlStyleConverter.parseArrayStops"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseArrayStops</span></code></a></p></td>
+<td><p>Takes numerical arrays from stops.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseCapStyle" title="qgis.core.QgsMapBoxGlStyleConverter.parseCapStyle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseCapStyle</span></code></a></p></td>
+<td><p>Converts a value to Qt.PenCapStyle enum from JSON value.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseCircleLayer" title="qgis.core.QgsMapBoxGlStyleConverter.parseCircleLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseCircleLayer</span></code></a></p></td>
+<td><p>Parses a circle layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseColor" title="qgis.core.QgsMapBoxGlStyleConverter.parseColor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseColor</span></code></a></p></td>
+<td><p>Parses a <cite>color</cite> in one of these supported formats:</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseColorExpression" title="qgis.core.QgsMapBoxGlStyleConverter.parseColorExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseColorExpression</span></code></a></p></td>
+<td><p>Converts an expression representing a color to a string (can be color string or an expression where a color is expected)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseExpression" title="qgis.core.QgsMapBoxGlStyleConverter.parseExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseExpression</span></code></a></p></td>
+<td><p>Converts a MapBox GL expression to a QGIS expression.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseFillLayer" title="qgis.core.QgsMapBoxGlStyleConverter.parseFillLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseFillLayer</span></code></a></p></td>
+<td><p>Parses a fill layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseInterpolateByZoom" title="qgis.core.QgsMapBoxGlStyleConverter.parseInterpolateByZoom"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseInterpolateByZoom</span></code></a></p></td>
+<td><p>Parses a numeric value which is interpolated by zoom range.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseInterpolateColorByZoom" title="qgis.core.QgsMapBoxGlStyleConverter.parseInterpolateColorByZoom"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseInterpolateColorByZoom</span></code></a></p></td>
+<td><p>Parses a color value which is interpolated by zoom range.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseInterpolateListByZoom" title="qgis.core.QgsMapBoxGlStyleConverter.parseInterpolateListByZoom"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseInterpolateListByZoom</span></code></a></p></td>
+<td><p>Interpolates a list which starts with the interpolate function.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseInterpolateOpacityByZoom" title="qgis.core.QgsMapBoxGlStyleConverter.parseInterpolateOpacityByZoom"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseInterpolateOpacityByZoom</span></code></a></p></td>
+<td><p>Interpolates opacity with either <code class="xref py py-func docutils literal notranslate"><span class="pre">scale_linear()</span></code> or <code class="xref py py-func docutils literal notranslate"><span class="pre">scale_exp()</span></code> (depending on base value).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseInterpolatePointByZoom" title="qgis.core.QgsMapBoxGlStyleConverter.parseInterpolatePointByZoom"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseInterpolatePointByZoom</span></code></a></p></td>
+<td><p>Interpolates a point/offset with either <code class="xref py py-func docutils literal notranslate"><span class="pre">scale_linear()</span></code> or <code class="xref py py-func docutils literal notranslate"><span class="pre">scale_exp()</span></code> (depending on base value).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseInterpolateStringByZoom" title="qgis.core.QgsMapBoxGlStyleConverter.parseInterpolateStringByZoom"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseInterpolateStringByZoom</span></code></a></p></td>
+<td><p>Interpolates a string by zoom.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseJoinStyle" title="qgis.core.QgsMapBoxGlStyleConverter.parseJoinStyle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseJoinStyle</span></code></a></p></td>
+<td><p>Converts a value to Qt.PenJoinStyle enum from JSON value.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseLabelStops" title="qgis.core.QgsMapBoxGlStyleConverter.parseLabelStops"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseLabelStops</span></code></a></p></td>
+<td><p>Parses a list of interpolation stops containing label values.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseLineLayer" title="qgis.core.QgsMapBoxGlStyleConverter.parseLineLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseLineLayer</span></code></a></p></td>
+<td><p>Parses a line layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseMatchList" title="qgis.core.QgsMapBoxGlStyleConverter.parseMatchList"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseMatchList</span></code></a></p></td>
+<td><p>Parses and converts a match function value list.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseOpacityStops" title="qgis.core.QgsMapBoxGlStyleConverter.parseOpacityStops"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseOpacityStops</span></code></a></p></td>
+<td><p>Takes values from stops and uses either <code class="xref py py-func docutils literal notranslate"><span class="pre">scale_linear()</span></code> or <code class="xref py py-func docutils literal notranslate"><span class="pre">scale_exp()</span></code> functions to interpolate alpha component of color.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parsePointStops" title="qgis.core.QgsMapBoxGlStyleConverter.parsePointStops"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parsePointStops</span></code></a></p></td>
+<td><p>Takes values from stops and uses either <code class="xref py py-func docutils literal notranslate"><span class="pre">scale_linear()</span></code> or <code class="xref py py-func docutils literal notranslate"><span class="pre">scale_exp()</span></code> functions to interpolate point/offset values.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseStepList" title="qgis.core.QgsMapBoxGlStyleConverter.parseStepList"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseStepList</span></code></a></p></td>
+<td><p>Parses and converts a match function value list.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseStops" title="qgis.core.QgsMapBoxGlStyleConverter.parseStops"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseStops</span></code></a></p></td>
+<td><p>Parses a list of interpolation stops</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseStringStops" title="qgis.core.QgsMapBoxGlStyleConverter.parseStringStops"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseStringStops</span></code></a></p></td>
+<td><p>Parses a list of interpolation stops containing string values.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseSymbolLayer" title="qgis.core.QgsMapBoxGlStyleConverter.parseSymbolLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseSymbolLayer</span></code></a></p></td>
+<td><p>Parses a symbol layer as renderer or labeling.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseSymbolLayerAsRenderer" title="qgis.core.QgsMapBoxGlStyleConverter.parseSymbolLayerAsRenderer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseSymbolLayerAsRenderer</span></code></a></p></td>
+<td><p>Parses a symbol layer as a renderer</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseValueList" title="qgis.core.QgsMapBoxGlStyleConverter.parseValueList"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parseValueList</span></code></a></p></td>
+<td><p>Parses and converts a value list (e.g. an interpolate list).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.retrieveSprite" title="qgis.core.QgsMapBoxGlStyleConverter.retrieveSprite"><code class="xref py py-obj docutils literal notranslate"><span class="pre">retrieveSprite</span></code></a></p></td>
+<td><p>Retrieves the sprite image with the specified <cite>name</cite>, taken from the specified <cite>context</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.retrieveSpriteAsBase64" title="qgis.core.QgsMapBoxGlStyleConverter.retrieveSpriteAsBase64"><code class="xref py py-obj docutils literal notranslate"><span class="pre">retrieveSpriteAsBase64</span></code></a></p></td>
+<td><p>Retrieves the sprite image with the specified <cite>name</cite>, taken from the specified <cite>context</cite> as a base64 encoded value</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.retrieveSpriteAsBase64WithProperties" title="qgis.core.QgsMapBoxGlStyleConverter.retrieveSpriteAsBase64WithProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">retrieveSpriteAsBase64WithProperties</span></code></a></p></td>
+<td><p>Retrieves the sprite image with the specified <cite>name</cite>, taken from the specified <cite>context</cite> as a base64 encoded value</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.NoLayerList" title="qgis.core.QgsMapBoxGlStyleConverter.NoLayerList"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NoLayerList</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.Success" title="qgis.core.QgsMapBoxGlStyleConverter.Success"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Success</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsMapBoxGlStyleConverter</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L351"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for QgsMapBoxGlStyleConverter.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.NoLayerList">
+<span class="sig-name descname"><span class="pre">NoLayerList</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.NoLayerList" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.PropertyType">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PropertyType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.PropertyType" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>Property types, for interpolated value conversion</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Color</span></code>: Color property</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Numeric</span></code>: Numeric property (e.g. line width, text size)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Opacity</span></code>: Opacity property</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Point</span></code>: Point/offset property</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NumericArray</span></code>: Numeric array for dash arrays or such</p></li>
+</ul>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.PropertyType.Color">
+<span class="sig-name descname"><span class="pre">Color</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.PropertyType.Color" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.PropertyType.Numeric">
+<span class="sig-name descname"><span class="pre">Numeric</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.PropertyType.Numeric" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.PropertyType.NumericArray">
+<span class="sig-name descname"><span class="pre">NumericArray</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.PropertyType.NumericArray" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.PropertyType.Opacity">
+<span class="sig-name descname"><span class="pre">Opacity</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.PropertyType.Opacity" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.PropertyType.Point">
+<span class="sig-name descname"><span class="pre">Point</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.PropertyType.Point" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.Result">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Result</span></span><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.Result" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.Success">
+<span class="sig-name descname"><span class="pre">Success</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.Success" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.colorAsHslaComponents">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">colorAsHslaComponents</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.GlobalColor</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L733"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.colorAsHslaComponents" title="Link to this definition">¶</a></dt>
+<dd><p>Takes a QColor object and returns HSLA components in required format for
+QGIS <code class="xref py py-func docutils literal notranslate"><span class="pre">color_hsla()</span></code> expression
+function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>color</strong> (<em>Union</em><em>[</em><em>QColor</em><em>, </em><em>Qt.GlobalColor</em><em>]</em>) – input color</p></li>
+<li><p><strong>hue</strong> – an integer value from 0 to 360</p></li>
+<li><p><strong>saturation</strong> – an integer value from 0 to 100</p></li>
+<li><p><strong>lightness</strong> – an integer value from 0 to 100</p></li>
+<li><p><strong>alpha</strong> – an integer value from 0 (completely transparent) to 255
+(opaque).</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(int, int, int, int)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.convert">
+<span class="sig-name descname"><span class="pre">convert</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.Result" title="qgis.core.QgsMapBoxGlStyleConverter.Result"><span class="pre">QgsMapBoxGlStyleConverter.Result</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L412"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.convert" title="Link to this definition">¶</a></dt>
+<dd><p>Converts a JSON <code class="docutils literal notranslate"><span class="pre">style</span></code> map, and returns the resultant status of the
+conversion.</p>
+<p>If an error occurs during conversion then a descriptive error message
+can be retrieved by calling
+<a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.errorMessage" title="qgis.core.QgsMapBoxGlStyleConverter.errorMessage"><code class="xref py py-func docutils literal notranslate"><span class="pre">errorMessage()</span></code></a>.</p>
+<p>After conversion, the resultant labeling and style rules can be
+retrieved by calling <a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.renderer" title="qgis.core.QgsMapBoxGlStyleConverter.renderer"><code class="xref py py-func docutils literal notranslate"><span class="pre">renderer()</span></code></a> or
+<a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.labeling" title="qgis.core.QgsMapBoxGlStyleConverter.labeling"><code class="xref py py-func docutils literal notranslate"><span class="pre">labeling()</span></code></a> respectively.</p>
+<p>The optional <code class="docutils literal notranslate"><span class="pre">context</span></code> argument can be set to use a specific context
+during the conversion.</p>
+<p>convert(self, style: Optional[str], context: Optional[QgsMapBoxGlStyleConversionContext] = None) -&gt; QgsMapBoxGlStyleConverter.Result
+Converts a JSON <code class="docutils literal notranslate"><span class="pre">style</span></code> string, and returns the resultant status of
+the conversion.</p>
+<p>If an error occurs during conversion then a descriptive error message
+can be retrieved by calling
+<a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.errorMessage" title="qgis.core.QgsMapBoxGlStyleConverter.errorMessage"><code class="xref py py-func docutils literal notranslate"><span class="pre">errorMessage()</span></code></a>.</p>
+<p>After conversion, the resultant labeling and style rules can be
+retrieved by calling <a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.renderer" title="qgis.core.QgsMapBoxGlStyleConverter.renderer"><code class="xref py py-func docutils literal notranslate"><span class="pre">renderer()</span></code></a> or
+<a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.labeling" title="qgis.core.QgsMapBoxGlStyleConverter.labeling"><code class="xref py py-func docutils literal notranslate"><span class="pre">labeling()</span></code></a> respectively.</p>
+<p>The optional <code class="docutils literal notranslate"><span class="pre">context</span></code> argument can be set to use a specific context
+during the conversion.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>style</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a><em>] </em><em>= None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.Result" title="qgis.core.QgsMapBoxGlStyleConverter.Result">QgsMapBoxGlStyleConverter.Result</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.createSubLayers">
+<span class="sig-name descname"><span class="pre">createSubLayers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.createSubLayers" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of new map layers corresponding to sublayers of the
+style, e.g. raster layers.</p>
+<p>The caller takes ownership of the returned layers.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer">QgsMapLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.errorMessage">
+<span class="sig-name descname"><span class="pre">errorMessage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L420"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.errorMessage" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a descriptive error message if an error was encountered during
+the style conversion, or an empty string if no error was encountered.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.warnings" title="qgis.core.QgsMapBoxGlStyleConverter.warnings"><code class="xref py py-func docutils literal notranslate"><span class="pre">warnings()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.interpolateExpression">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">interpolateExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">zoomMin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zoomMax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valueMin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">valueMax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">base</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multiplier</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">contextPtr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L741"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.interpolateExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Generates an interpolation for values between <code class="docutils literal notranslate"><span class="pre">valueMin</span></code> and
+<code class="docutils literal notranslate"><span class="pre">valueMax</span></code>, scaled between the ranges <code class="docutils literal notranslate"><span class="pre">zoomMin</span></code> to <code class="docutils literal notranslate"><span class="pre">zoomMax</span></code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>zoomMin</strong> (<em>float</em>)</p></li>
+<li><p><strong>zoomMax</strong> (<em>float</em>)</p></li>
+<li><p><strong>valueMin</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>)</p></li>
+<li><p><strong>valueMax</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>)</p></li>
+<li><p><strong>base</strong> (<em>float</em>)</p></li>
+<li><p><strong>multiplier</strong> (<em>float = 1</em>)</p></li>
+<li><p><strong>contextPtr</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a><em>] </em><em>= None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.labeling">
+<span class="sig-name descname"><span class="pre">labeling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsVectorTileLabeling.html#qgis.core.QgsVectorTileLabeling" title="qgis.core.QgsVectorTileLabeling"><span class="pre">QgsVectorTileLabeling</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L440"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.labeling" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a new instance of a vector tile labeling representing the
+converted style, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if the style could not be converted
+successfully.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsVectorTileLabeling.html#qgis.core.QgsVectorTileLabeling" title="qgis.core.QgsVectorTileLabeling">QgsVectorTileLabeling</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseArrayStops">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseArrayStops</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stops</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">multiplier</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L629"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseArrayStops" title="Link to this definition">¶</a></dt>
+<dd><p>Takes numerical arrays from stops.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stops</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>)</p></li>
+<li><p><strong>multiplier</strong> (<em>float = 1</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseCapStyle">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseCapStyle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">style</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Qt.PenCapStyle</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L748"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseCapStyle" title="Link to this definition">¶</a></dt>
+<dd><p>Converts a value to Qt.PenCapStyle enum from JSON value.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>style</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Qt.PenCapStyle</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseCircleLayer">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseCircleLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">jsonLayer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L524"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseCircleLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Parses a circle layer.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>jsonLayer</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>) – circle layer to parse</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>) – conversion context</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, <a class="reference internal" href="QgsVectorTileBasicRendererStyle.html#qgis.core.QgsVectorTileBasicRendererStyle" title="qgis.core.QgsVectorTileBasicRendererStyle"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorTileBasicRendererStyle</span></code></a>)</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the layer was successfully parsed.</p></li>
+<li><p>style: generated QGIS vector tile style</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseColor">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseColor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QColor</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L721"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseColor" title="Link to this definition">¶</a></dt>
+<dd><p>Parses a <code class="docutils literal notranslate"><span class="pre">color</span></code> in one of these supported formats:</p>
+<ul class="simple">
+<li><p>c #fff or c #ffffff</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hsl(30,</span> <span class="pre">19%,</span> <span class="pre">90%)</span></code> or <code class="docutils literal notranslate"><span class="pre">hsla(30,</span> <span class="pre">19%,</span> <span class="pre">90%,</span> <span class="pre">0.4)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rgb(10,</span> <span class="pre">20,</span> <span class="pre">30)</span></code> or <code class="docutils literal notranslate"><span class="pre">rgba(10,</span> <span class="pre">20,</span> <span class="pre">30,</span> <span class="pre">0.5)</span></code></p></li>
+</ul>
+<p>Returns an invalid color if the color could not be parsed.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>color</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QColor</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseColorExpression">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseColorExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">colorExpression</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L708"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseColorExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Converts an expression representing a color to a string (can be color
+string or an expression where a color is expected)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>colorExpression</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>) – the color expression</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>) – the style conversion context</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the QGIS expression string</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseExpression">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expression</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">colorExpected</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L762"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Converts a MapBox GL expression to a QGIS expression.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>expression</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>)</p></li>
+<li><p><strong>colorExpected</strong> (<em>bool = False</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseFillLayer">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseFillLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">jsonLayer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">isBackgroundStyle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L500"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseFillLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Parses a fill layer.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>jsonLayer</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>) – fill layer to parse</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>) – conversion context</p></li>
+<li><p><strong>isBackgroundStyle</strong> (<em>bool = False</em>) – set to <code class="docutils literal notranslate"><span class="pre">True</span></code> if the layer should be parsed
+as background layer</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, <a class="reference internal" href="QgsVectorTileBasicRendererStyle.html#qgis.core.QgsVectorTileBasicRendererStyle" title="qgis.core.QgsVectorTileBasicRendererStyle"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorTileBasicRendererStyle</span></code></a>)</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the layer was successfully parsed.</p></li>
+<li><p>style: generated QGIS vector tile style</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseInterpolateByZoom">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseInterpolateByZoom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">json</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">multiplier</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L579"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseInterpolateByZoom" title="Link to this definition">¶</a></dt>
+<dd><p>Parses a numeric value which is interpolated by zoom range.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>json</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>) – definition of interpolation</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>) – conversion context</p></li>
+<li><p><strong>multiplier</strong> (<em>float = 1</em>) – optional multiplication factor</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(<a class="reference internal" href="QgsProperty.html#qgis.core.QgsProperty" title="qgis.core.QgsProperty"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProperty</span></code></a>, Optional[float])</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><a class="reference internal" href="QgsProperty.html#module-QgsProperty" title="QgsProperty"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProperty</span></code></a> representing interpolation settings</p></li>
+<li><p>defaultNumber: a reasonable “default” number representing the
+overall property.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseInterpolateColorByZoom">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseInterpolateColorByZoom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">json</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L567"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseInterpolateColorByZoom" title="Link to this definition">¶</a></dt>
+<dd><p>Parses a color value which is interpolated by zoom range.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>json</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>) – definition of color interpolation</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>) – conversion context</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(<a class="reference internal" href="QgsProperty.html#qgis.core.QgsProperty" title="qgis.core.QgsProperty"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProperty</span></code></a>, Optional[QColor])</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><a class="reference internal" href="QgsProperty.html#module-QgsProperty" title="QgsProperty"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProperty</span></code></a> representing interpolation settings</p></li>
+<li><p>defaultColor: a reasonable “default” color representing the
+overall property.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseInterpolateListByZoom">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseInterpolateListByZoom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">json</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.PropertyType" title="qgis.core.QgsMapBoxGlStyleConverter.PropertyType"><span class="pre">QgsMapBoxGlStyleConverter.PropertyType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">multiplier</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxOpacity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">255</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L698"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseInterpolateListByZoom" title="Link to this definition">¶</a></dt>
+<dd><p>Interpolates a list which starts with the interpolate function.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.40.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>json</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+<li><p><strong>type</strong> (<a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.PropertyType" title="qgis.core.QgsMapBoxGlStyleConverter.PropertyType"><em>QgsMapBoxGlStyleConverter.PropertyType</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>)</p></li>
+<li><p><strong>multiplier</strong> (<em>float = 1</em>)</p></li>
+<li><p><strong>maxOpacity</strong> (<em>int = 255</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(<a class="reference internal" href="QgsProperty.html#qgis.core.QgsProperty" title="qgis.core.QgsProperty"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProperty</span></code></a>, Optional[QColor], Optional[float])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseInterpolateOpacityByZoom">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseInterpolateOpacityByZoom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">json</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxOpacity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">contextPtr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsProperty.html#qgis.core.QgsProperty" title="qgis.core.QgsProperty"><span class="pre">QgsProperty</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L588"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseInterpolateOpacityByZoom" title="Link to this definition">¶</a></dt>
+<dd><p>Interpolates opacity with either
+<code class="xref py py-func docutils literal notranslate"><span class="pre">scale_linear()</span></code> or
+<code class="xref py py-func docutils literal notranslate"><span class="pre">scale_exp()</span></code> (depending on base
+value). For <code class="docutils literal notranslate"><span class="pre">json</span></code> with intermediate stops it uses
+<a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseOpacityStops" title="qgis.core.QgsMapBoxGlStyleConverter.parseOpacityStops"><code class="xref py py-func docutils literal notranslate"><span class="pre">parseOpacityStops()</span></code></a> function. It
+uses QGIS <code class="xref py py-func docutils literal notranslate"><span class="pre">set_color_part()</span></code> function
+to set alpha component of color.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>json</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+<li><p><strong>maxOpacity</strong> (<em>int</em>)</p></li>
+<li><p><strong>contextPtr</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a><em>] </em><em>= None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsProperty.html#qgis.core.QgsProperty" title="qgis.core.QgsProperty">QgsProperty</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseInterpolatePointByZoom">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseInterpolatePointByZoom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">json</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">multiplier</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L604"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseInterpolatePointByZoom" title="Link to this definition">¶</a></dt>
+<dd><p>Interpolates a point/offset with either
+<code class="xref py py-func docutils literal notranslate"><span class="pre">scale_linear()</span></code> or
+<code class="xref py py-func docutils literal notranslate"><span class="pre">scale_exp()</span></code> (depending on base
+value). For <code class="docutils literal notranslate"><span class="pre">json</span></code> with intermediate stops it uses
+<a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parsePointStops" title="qgis.core.QgsMapBoxGlStyleConverter.parsePointStops"><code class="xref py py-func docutils literal notranslate"><span class="pre">parsePointStops()</span></code></a> function.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>json</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>)</p></li>
+<li><p><strong>multiplier</strong> (<em>float = 1</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(<a class="reference internal" href="QgsProperty.html#qgis.core.QgsProperty" title="qgis.core.QgsProperty"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProperty</span></code></a>, Optional[QPointF])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseInterpolateStringByZoom">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseInterpolateStringByZoom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">json</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">conversionMap</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L612"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseInterpolateStringByZoom" title="Link to this definition">¶</a></dt>
+<dd><p>Interpolates a string by zoom. For <code class="docutils literal notranslate"><span class="pre">json</span></code> with intermediate stops it
+uses <a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.parseStringStops" title="qgis.core.QgsMapBoxGlStyleConverter.parseStringStops"><code class="xref py py-func docutils literal notranslate"><span class="pre">parseStringStops()</span></code></a> function.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>json</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>)</p></li>
+<li><p><strong>conversionMap</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(<a class="reference internal" href="QgsProperty.html#qgis.core.QgsProperty" title="qgis.core.QgsProperty"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProperty</span></code></a>, Optional[str])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseJoinStyle">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseJoinStyle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">style</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Qt.PenJoinStyle</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L755"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseJoinStyle" title="Link to this definition">¶</a></dt>
+<dd><p>Converts a value to Qt.PenJoinStyle enum from JSON value.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>style</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Qt.PenJoinStyle</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseLabelStops">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseLabelStops</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stops</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L664"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseLabelStops" title="Link to this definition">¶</a></dt>
+<dd><p>Parses a list of interpolation stops containing label values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stops</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>) – definition of interpolation stops</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>) – conversion context</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>converted expression</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseLayers">
+<span class="sig-name descname"><span class="pre">parseLayers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L487"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseLayers" title="Link to this definition">¶</a></dt>
+<dd><p>Parse list of <code class="docutils literal notranslate"><span class="pre">layers</span></code> from JSON.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>layers</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a><em>] </em><em>= None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseLineLayer">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseLineLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">jsonLayer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L512"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseLineLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Parses a line layer.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>jsonLayer</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>) – line layer to parse</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>) – conversion context</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, <a class="reference internal" href="QgsVectorTileBasicRendererStyle.html#qgis.core.QgsVectorTileBasicRendererStyle" title="qgis.core.QgsVectorTileBasicRendererStyle"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorTileBasicRendererStyle</span></code></a>)</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the layer was successfully parsed.</p></li>
+<li><p>style: generated QGIS vector tile style</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseMatchList">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseMatchList</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">json</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.PropertyType" title="qgis.core.QgsMapBoxGlStyleConverter.PropertyType"><span class="pre">QgsMapBoxGlStyleConverter.PropertyType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">multiplier</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxOpacity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">255</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L680"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseMatchList" title="Link to this definition">¶</a></dt>
+<dd><p>Parses and converts a match function value list.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>json</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+<li><p><strong>type</strong> (<a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.PropertyType" title="qgis.core.QgsMapBoxGlStyleConverter.PropertyType"><em>QgsMapBoxGlStyleConverter.PropertyType</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>)</p></li>
+<li><p><strong>multiplier</strong> (<em>float = 1</em>)</p></li>
+<li><p><strong>maxOpacity</strong> (<em>int = 255</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(<a class="reference internal" href="QgsProperty.html#qgis.core.QgsProperty" title="qgis.core.QgsProperty"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProperty</span></code></a>, Optional[QColor], Optional[float])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseOpacityStops">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseOpacityStops</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stops</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxOpacity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L596"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseOpacityStops" title="Link to this definition">¶</a></dt>
+<dd><p>Takes values from stops and uses either
+<code class="xref py py-func docutils literal notranslate"><span class="pre">scale_linear()</span></code> or
+<code class="xref py py-func docutils literal notranslate"><span class="pre">scale_exp()</span></code> functions to interpolate
+alpha component of color.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>base</strong> (<em>float</em>)</p></li>
+<li><p><strong>stops</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+<li><p><strong>maxOpacity</strong> (<em>int</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parsePointStops">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parsePointStops</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stops</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">multiplier</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L622"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parsePointStops" title="Link to this definition">¶</a></dt>
+<dd><p>Takes values from stops and uses either
+<code class="xref py py-func docutils literal notranslate"><span class="pre">scale_linear()</span></code> or
+<code class="xref py py-func docutils literal notranslate"><span class="pre">scale_exp()</span></code> functions to interpolate
+point/offset values.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>base</strong> (<em>float</em>)</p></li>
+<li><p><strong>stops</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>)</p></li>
+<li><p><strong>multiplier</strong> (<em>float = 1</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseRasterSource">
+<span class="sig-name descname"><span class="pre">parseRasterSource</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L481"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseRasterSource" title="Link to this definition">¶</a></dt>
+<dd><p>Parse a raster <code class="docutils literal notranslate"><span class="pre">source</span></code> from JSON.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>source</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+<li><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a><em>] </em><em>= None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseSources">
+<span class="sig-name descname"><span class="pre">parseSources</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sources</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L473"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseSources" title="Link to this definition">¶</a></dt>
+<dd><p>Parse list of <code class="docutils literal notranslate"><span class="pre">sources</span></code> from JSON.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sources</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a><em>] </em><em>= None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseStepList">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseStepList</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">json</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.PropertyType" title="qgis.core.QgsMapBoxGlStyleConverter.PropertyType"><span class="pre">QgsMapBoxGlStyleConverter.PropertyType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">multiplier</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxOpacity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">255</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L688"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseStepList" title="Link to this definition">¶</a></dt>
+<dd><p>Parses and converts a match function value list.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>json</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+<li><p><strong>type</strong> (<a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.PropertyType" title="qgis.core.QgsMapBoxGlStyleConverter.PropertyType"><em>QgsMapBoxGlStyleConverter.PropertyType</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>)</p></li>
+<li><p><strong>multiplier</strong> (<em>float = 1</em>)</p></li>
+<li><p><strong>maxOpacity</strong> (<em>int = 255</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(<a class="reference internal" href="QgsProperty.html#qgis.core.QgsProperty" title="qgis.core.QgsProperty"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProperty</span></code></a>, Optional[QColor], Optional[float])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseStops">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseStops</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stops</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multiplier</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L639"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseStops" title="Link to this definition">¶</a></dt>
+<dd><p>Parses a list of interpolation stops</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>base</strong> (<em>float</em>) – interpolation exponent base</p></li>
+<li><p><strong>stops</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>) – definition of interpolation stops</p></li>
+<li><p><strong>multiplier</strong> (<em>float</em>) – optional multiplication factor</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>) – conversion context</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseStringStops">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseStringStops</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stops</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">conversionMap</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L651"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseStringStops" title="Link to this definition">¶</a></dt>
+<dd><p>Parses a list of interpolation stops containing string values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stops</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>) – definition of interpolation stops</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>) – conversion context</p></li>
+<li><p><strong>conversionMap</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>) – map of input string to output expression value</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(str, Optional[str])</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>converted expression</p></li>
+<li><p>defaultString: reasonable default value taken from stops</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseSymbolLayer">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseSymbolLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">jsonLayer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L538"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseSymbolLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Parses a symbol layer as renderer or labeling.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>jsonLayer</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>) – symbol layer to parse</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>) – conversion context</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(<a class="reference internal" href="QgsVectorTileBasicRendererStyle.html#qgis.core.QgsVectorTileBasicRendererStyle" title="qgis.core.QgsVectorTileBasicRendererStyle"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorTileBasicRendererStyle</span></code></a>, bool, <a class="reference internal" href="QgsVectorTileBasicLabelingStyle.html#qgis.core.QgsVectorTileBasicLabelingStyle" title="qgis.core.QgsVectorTileBasicLabelingStyle"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorTileBasicLabelingStyle</span></code></a>, bool)</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>rendererStyle: generated QGIS vector tile style</p></li>
+<li><p>hasRenderer: <code class="docutils literal notranslate"><span class="pre">True</span></code> if symbol layer generated a renderer
+style</p></li>
+<li><p>labelingStyle: generated QGIS vector tile labeling</p></li>
+<li><p>hasLabeling: <code class="docutils literal notranslate"><span class="pre">True</span></code> if symbol layer generated a labeling
+style</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseSymbolLayerAsRenderer">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseSymbolLayerAsRenderer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">jsonLayer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L555"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseSymbolLayerAsRenderer" title="Link to this definition">¶</a></dt>
+<dd><p>Parses a symbol layer as a renderer</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>jsonLayer</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>) – fill layer to parse</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>) – conversion context</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, <a class="reference internal" href="QgsVectorTileBasicRendererStyle.html#qgis.core.QgsVectorTileBasicRendererStyle" title="qgis.core.QgsVectorTileBasicRendererStyle"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorTileBasicRendererStyle</span></code></a>)</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if symbol layer was converted to renderer</p></li>
+<li><p>rendererStyle: generated QGIS vector tile style</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.parseValueList">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parseValueList</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">json</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.PropertyType" title="qgis.core.QgsMapBoxGlStyleConverter.PropertyType"><span class="pre">QgsMapBoxGlStyleConverter.PropertyType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">multiplier</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxOpacity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">255</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L671"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.parseValueList" title="Link to this definition">¶</a></dt>
+<dd><p>Parses and converts a value list (e.g. an interpolate list).</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is private API only, and may change in future QGIS versions</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>json</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+<li><p><strong>type</strong> (<a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.PropertyType" title="qgis.core.QgsMapBoxGlStyleConverter.PropertyType"><em>QgsMapBoxGlStyleConverter.PropertyType</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>)</p></li>
+<li><p><strong>multiplier</strong> (<em>float = 1</em>)</p></li>
+<li><p><strong>maxOpacity</strong> (<em>int = 255</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(<a class="reference internal" href="QgsProperty.html#qgis.core.QgsProperty" title="qgis.core.QgsProperty"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProperty</span></code></a>, Optional[QColor], Optional[float])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.rasterSubLayers">
+<span class="sig-name descname"><span class="pre">rasterSubLayers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsMapBoxGlStyleRasterSubLayer.html#qgis.core.QgsMapBoxGlStyleRasterSubLayer" title="qgis.core.QgsMapBoxGlStyleRasterSubLayer"><span class="pre">QgsMapBoxGlStyleRasterSubLayer</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.rasterSubLayers" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of raster sub layers contained in the style.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="QgsMapBoxGlStyleRasterSubLayer.html#qgis.core.QgsMapBoxGlStyleRasterSubLayer" title="qgis.core.QgsMapBoxGlStyleRasterSubLayer">QgsMapBoxGlStyleRasterSubLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.renderer">
+<span class="sig-name descname"><span class="pre">renderer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsVectorTileRenderer.html#qgis.core.QgsVectorTileRenderer" title="qgis.core.QgsVectorTileRenderer"><span class="pre">QgsVectorTileRenderer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L434"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.renderer" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a new instance of a vector tile renderer representing the
+converted style, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if the style could not be converted
+successfully.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsVectorTileRenderer.html#qgis.core.QgsVectorTileRenderer" title="qgis.core.QgsVectorTileRenderer">QgsVectorTileRenderer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.retrieveSprite">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">retrieveSprite</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">spriteSize</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QSize</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QImage</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L770"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.retrieveSprite" title="Link to this definition">¶</a></dt>
+<dd><p>Retrieves the sprite image with the specified <code class="docutils literal notranslate"><span class="pre">name</span></code>, taken from the
+specified <code class="docutils literal notranslate"><span class="pre">context</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">context</span></code> must have valid sprite definitions and images set via
+<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext.setSprites" title="qgis.core.QgsMapBoxGlStyleConversionContext.setSprites"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMapBoxGlStyleConversionContext.setSprites()</span></code></a> prior to
+conversion.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>)</p></li>
+<li><p><strong>spriteSize</strong> (<em>QSize</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QImage</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.retrieveSpriteAsBase64">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">retrieveSpriteAsBase64</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L784"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.retrieveSpriteAsBase64" title="Link to this definition">¶</a></dt>
+<dd><p>Retrieves the sprite image with the specified <code class="docutils literal notranslate"><span class="pre">name</span></code>, taken from the
+specified <code class="docutils literal notranslate"><span class="pre">context</span></code> as a base64 encoded value</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">context</span></code> must have valid sprite definitions and images set via
+<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext.setSprites" title="qgis.core.QgsMapBoxGlStyleConversionContext.setSprites"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMapBoxGlStyleConversionContext.setSprites()</span></code></a> prior to
+conversion.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.retrieveSpriteAsBase64WithProperties">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">retrieveSpriteAsBase64WithProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><span class="pre">QgsMapBoxGlStyleConversionContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L794"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.retrieveSpriteAsBase64WithProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Retrieves the sprite image with the specified <code class="docutils literal notranslate"><span class="pre">name</span></code>, taken from the
+specified <code class="docutils literal notranslate"><span class="pre">context</span></code> as a base64 encoded value</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">context</span></code> must have valid sprite definitions and images set via
+<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext.setSprites" title="qgis.core.QgsMapBoxGlStyleConversionContext.setSprites"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMapBoxGlStyleConversionContext.setSprites()</span></code></a> prior to
+conversion.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.40.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsMapBoxGlStyleConversionContext.html#qgis.core.QgsMapBoxGlStyleConversionContext" title="qgis.core.QgsMapBoxGlStyleConversionContext"><em>QgsMapBoxGlStyleConversionContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(str, QSize, str, str)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.sources">
+<span class="sig-name descname"><span class="pre">sources</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsMapBoxGlStyleAbstractSource.html#qgis.core.QgsMapBoxGlStyleAbstractSource" title="qgis.core.QgsMapBoxGlStyleAbstractSource"><span class="pre">QgsMapBoxGlStyleAbstractSource</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.sources" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of converted sources.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="QgsMapBoxGlStyleAbstractSource.html#qgis.core.QgsMapBoxGlStyleAbstractSource" title="qgis.core.QgsMapBoxGlStyleAbstractSource">QgsMapBoxGlStyleAbstractSource</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMapBoxGlStyleConverter.warnings">
+<span class="sig-name descname"><span class="pre">warnings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsmapboxglstyleconverter.h#L428"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMapBoxGlStyleConverter.warnings" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of user-friendly warnings generated during the
+conversion, e.g. as a result of MapBox GL style settings which cannot be
+translated to QGIS styles.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMapBoxGlStyleConverter.errorMessage" title="qgis.core.QgsMapBoxGlStyleConverter.errorMessage"><code class="xref py py-func docutils literal notranslate"><span class="pre">errorMessage()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

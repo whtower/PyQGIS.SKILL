@@ -1,0 +1,1506 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsProcessingUtils</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsProcessingUtils.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsProfileExporter" href="QgsProfileExporter.html" />
+    <link rel="prev" title="Class: QgsProcessingRegistry" href="QgsProcessingRegistry.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsProcessingUtils</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsProcessingUtils">
+<span id="class-qgsprocessingutils"></span><h1>Class: QgsProcessingUtils<a class="headerlink" href="#module-QgsProcessingUtils" title="Link to this heading">¶</a></h1>
+<p>Utility functions for use with processing classes.</p>
+<p><a class="reference external" href="QgsProcessingUtils-all-members.html">List of all members, including inherited members</a></p>
+<p class="rubric">Enums</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.LayerHint" title="qgis.core.QgsProcessingUtils.LayerHint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LayerHint</span></code></a></p></td>
+<td><p>Layer type hints.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.combineFields" title="qgis.core.QgsProcessingUtils.combineFields"><code class="xref py py-obj docutils literal notranslate"><span class="pre">combineFields</span></code></a></p></td>
+<td><p>Combines two field lists, avoiding duplicate field names (in a case-insensitive manner).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.combineLayerExtents" title="qgis.core.QgsProcessingUtils.combineLayerExtents"><code class="xref py py-obj docutils literal notranslate"><span class="pre">combineLayerExtents</span></code></a></p></td>
+<td><p>Combines the extent of several map <cite>layers</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleAnnotationLayers" title="qgis.core.QgsProcessingUtils.compatibleAnnotationLayers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compatibleAnnotationLayers</span></code></a></p></td>
+<td><p>Returns a list of annotation layers from a <cite>project</cite> which are compatible with the processing framework.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleLayers" title="qgis.core.QgsProcessingUtils.compatibleLayers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compatibleLayers</span></code></a></p></td>
+<td><p>Returns a list of map layers from a <cite>project</cite> which are compatible with the processing framework.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleMeshLayers" title="qgis.core.QgsProcessingUtils.compatibleMeshLayers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compatibleMeshLayers</span></code></a></p></td>
+<td><p>Returns a list of mesh layers from a <cite>project</cite> which are compatible with the processing framework.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatiblePluginLayers" title="qgis.core.QgsProcessingUtils.compatiblePluginLayers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compatiblePluginLayers</span></code></a></p></td>
+<td><p>Returns a list of plugin layers from a <cite>project</cite> which are compatible with the processing framework.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatiblePointCloudLayers" title="qgis.core.QgsProcessingUtils.compatiblePointCloudLayers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compatiblePointCloudLayers</span></code></a></p></td>
+<td><p>Returns a list of point cloud layers from a <cite>project</cite> which are compatible with the processing framework.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleRasterLayers" title="qgis.core.QgsProcessingUtils.compatibleRasterLayers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compatibleRasterLayers</span></code></a></p></td>
+<td><p>Returns a list of raster layers from a <cite>project</cite> which are compatible with the processing framework.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleTiledSceneLayers" title="qgis.core.QgsProcessingUtils.compatibleTiledSceneLayers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compatibleTiledSceneLayers</span></code></a></p></td>
+<td><p>Returns a list of tiled scene layers from a <cite>project</cite> which are compatible with the processing framework.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleVectorLayers" title="qgis.core.QgsProcessingUtils.compatibleVectorLayers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compatibleVectorLayers</span></code></a></p></td>
+<td><p>Returns a list of vector layers from a <cite>project</cite> which are compatible with the processing framework.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleVectorTileLayers" title="qgis.core.QgsProcessingUtils.compatibleVectorTileLayers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compatibleVectorTileLayers</span></code></a></p></td>
+<td><p>Returns a list of vector tile layers from a <cite>project</cite> which are compatible with the processing framework.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.convertToCompatibleFormat" title="qgis.core.QgsProcessingUtils.convertToCompatibleFormat"><code class="xref py py-obj docutils literal notranslate"><span class="pre">convertToCompatibleFormat</span></code></a></p></td>
+<td><p>Converts a source vector <cite>layer</cite> to a file path of a vector layer of compatible format.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.convertToCompatibleFormatAndLayerName" title="qgis.core.QgsProcessingUtils.convertToCompatibleFormatAndLayerName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">convertToCompatibleFormatAndLayerName</span></code></a></p></td>
+<td><p>Converts a source vector <cite>layer</cite> to a file path and layer name of a vector layer of compatible format.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.createFeatureSink" title="qgis.core.QgsProcessingUtils.createFeatureSink"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createFeatureSink</span></code></a></p></td>
+<td><p>Creates a feature sink ready for adding features.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.decodeProviderKeyAndUri" title="qgis.core.QgsProcessingUtils.decodeProviderKeyAndUri"><code class="xref py py-obj docutils literal notranslate"><span class="pre">decodeProviderKeyAndUri</span></code></a></p></td>
+<td><p>Decodes a provider key and layer <cite>uri</cite> from an encoded string, for use with <code class="xref py py-func docutils literal notranslate"><span class="pre">encodeProviderKeyAndUri()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.defaultPointCloudExtension" title="qgis.core.QgsProcessingUtils.defaultPointCloudExtension"><code class="xref py py-obj docutils literal notranslate"><span class="pre">defaultPointCloudExtension</span></code></a></p></td>
+<td><p>Returns the default point cloud extension to use, in the absence of all other constraints (e.g. provider based support for extensions).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.defaultRasterExtension" title="qgis.core.QgsProcessingUtils.defaultRasterExtension"><code class="xref py py-obj docutils literal notranslate"><span class="pre">defaultRasterExtension</span></code></a></p></td>
+<td><p>Returns the default raster extension to use, in the absence of all other constraints (e.g. provider based support for extensions).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.defaultVectorExtension" title="qgis.core.QgsProcessingUtils.defaultVectorExtension"><code class="xref py py-obj docutils literal notranslate"><span class="pre">defaultVectorExtension</span></code></a></p></td>
+<td><p>Returns the default vector extension to use, in the absence of all other constraints (e.g. provider based support for extensions).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.defaultVectorTileExtension" title="qgis.core.QgsProcessingUtils.defaultVectorTileExtension"><code class="xref py py-obj docutils literal notranslate"><span class="pre">defaultVectorTileExtension</span></code></a></p></td>
+<td><p>Returns the default vector tile extension to use, in the absence of all other constraints (e.g. provider based support for extensions).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.encodeProviderKeyAndUri" title="qgis.core.QgsProcessingUtils.encodeProviderKeyAndUri"><code class="xref py py-obj docutils literal notranslate"><span class="pre">encodeProviderKeyAndUri</span></code></a></p></td>
+<td><p>Encodes a provider key and layer <cite>uri</cite> to a single string, for use with <code class="xref py py-func docutils literal notranslate"><span class="pre">decodeProviderKeyAndUri()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.fieldNamesToIndices" title="qgis.core.QgsProcessingUtils.fieldNamesToIndices"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fieldNamesToIndices</span></code></a></p></td>
+<td><p>Returns a list of field indices parsed from the given list of field names.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.formatHelpMapAsHtml" title="qgis.core.QgsProcessingUtils.formatHelpMapAsHtml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">formatHelpMapAsHtml</span></code></a></p></td>
+<td><p>Returns a HTML formatted version of the help text encoded in a variant <cite>map</cite> for a specified <cite>algorithm</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.generateIteratingDestination" title="qgis.core.QgsProcessingUtils.generateIteratingDestination"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generateIteratingDestination</span></code></a></p></td>
+<td><p>Converts an <cite>input</cite> parameter value for use in source iterating mode, where one individual sink is created per input feature.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.generateTempFilename" title="qgis.core.QgsProcessingUtils.generateTempFilename"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generateTempFilename</span></code></a></p></td>
+<td><p>Returns a temporary filename for a given file, putting it into a temporary folder (creating that folder in the process), but not changing the <cite>basename</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.indicesToFields" title="qgis.core.QgsProcessingUtils.indicesToFields"><code class="xref py py-obj docutils literal notranslate"><span class="pre">indicesToFields</span></code></a></p></td>
+<td><p>Returns a subset of fields based on the indices of desired fields.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.layerToStringIdentifier" title="qgis.core.QgsProcessingUtils.layerToStringIdentifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">layerToStringIdentifier</span></code></a></p></td>
+<td><p>Returns a string representation of the source for a <cite>layer</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.mapLayerFromString" title="qgis.core.QgsProcessingUtils.mapLayerFromString"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mapLayerFromString</span></code></a></p></td>
+<td><p>Interprets a string as a map layer within the supplied <cite>context</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.normalizeLayerSource" title="qgis.core.QgsProcessingUtils.normalizeLayerSource"><code class="xref py py-obj docutils literal notranslate"><span class="pre">normalizeLayerSource</span></code></a></p></td>
+<td><p>Normalizes a layer <cite>source</cite> string for safe comparison across different operating system environments.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.outputDefinitionIndex" title="qgis.core.QgsProcessingUtils.outputDefinitionIndex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">outputDefinitionIndex</span></code></a></p></td>
+<td><p>Returns the index of the output matching <cite>name</cite> for a specified <cite>algorithm</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.preprocessQgisProcessParameters" title="qgis.core.QgsProcessingUtils.preprocessQgisProcessParameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">preprocessQgisProcessParameters</span></code></a></p></td>
+<td><p>Pre-processes a set of <cite>parameter</cite> values for the qgis_process command.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.removePointerValuesFromMap" title="qgis.core.QgsProcessingUtils.removePointerValuesFromMap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removePointerValuesFromMap</span></code></a></p></td>
+<td><p>Removes any raw pointer values from an input <cite>map</cite>, replacing them with appropriate string values where possible.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.resolveDefaultEncoding" title="qgis.core.QgsProcessingUtils.resolveDefaultEncoding"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resolveDefaultEncoding</span></code></a></p></td>
+<td><p>Returns the default encoding.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.stringToPythonLiteral" title="qgis.core.QgsProcessingUtils.stringToPythonLiteral"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stringToPythonLiteral</span></code></a></p></td>
+<td><p>Converts a string to a Python string literal.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.tempFolder" title="qgis.core.QgsProcessingUtils.tempFolder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tempFolder</span></code></a></p></td>
+<td><p>Returns a session specific processing temporary folder for use in processing algorithms.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.variantToCrs" title="qgis.core.QgsProcessingUtils.variantToCrs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">variantToCrs</span></code></a></p></td>
+<td><p>Converts a variant <cite>value</cite> to a coordinate reference system.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.variantToPythonLiteral" title="qgis.core.QgsProcessingUtils.variantToPythonLiteral"><code class="xref py py-obj docutils literal notranslate"><span class="pre">variantToPythonLiteral</span></code></a></p></td>
+<td><p>Converts a variant to a Python literal.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.variantToSource" title="qgis.core.QgsProcessingUtils.variantToSource"><code class="xref py py-obj docutils literal notranslate"><span class="pre">variantToSource</span></code></a></p></td>
+<td><p>Converts a variant <cite>value</cite> to a new feature source.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsProcessingUtils</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L52"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.LayerHint">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">LayerHint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsProcessingUtils.LayerHint" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>Layer type hints.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">UnknownType</span></code>: Unknown layer type</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Vector</span></code>: Vector layer type</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Raster</span></code>: Raster layer type</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Mesh</span></code>: Mesh layer type, since QGIS 3.6</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PointCloud</span></code>: Point cloud layer type, since QGIS 3.22</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Annotation</span></code>: Annotation layer type, since QGIS 3.22</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">VectorTile</span></code>: Vector tile layer type, since QGIS 3.32</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TiledScene</span></code>: Tiled scene layer type, since QGIS 3.34</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.combineFields">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">combineFields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fieldsA</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><span class="pre">QgsFields</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fieldsB</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><span class="pre">QgsFields</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fieldsBPrefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><span class="pre">QgsFields</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L524"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.combineFields" title="Link to this definition">¶</a></dt>
+<dd><p>Combines two field lists, avoiding duplicate field names (in a
+case-insensitive manner).</p>
+<p>Duplicate field names will be altered to “name_2”, “name_3”, etc,
+finding the first non-duplicate name.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Some output file formats (e.g. shapefiles) have restrictions on the maximum
+length of field names, so be aware that the results of calling this method may
+be truncated when saving to these formats.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fieldsA</strong> (<a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><em>QgsFields</em></a>)</p></li>
+<li><p><strong>fieldsB</strong> (<a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><em>QgsFields</em></a>)</p></li>
+<li><p><strong>fieldsBPrefix</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields">QgsFields</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.combineLayerExtents">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">combineLayerExtents</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">crs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><span class="pre">QgsProcessingContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><span class="pre">QgsRectangle</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L400"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.combineLayerExtents" title="Link to this definition">¶</a></dt>
+<dd><p>Combines the extent of several map <code class="docutils literal notranslate"><span class="pre">layers</span></code>. If specified, the target
+<code class="docutils literal notranslate"><span class="pre">crs</span></code> will be used to transform the layer’s extent to the desired
+output reference system using the specified <code class="docutils literal notranslate"><span class="pre">context</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.8.</span></p>
+</div>
+<p>combineLayerExtents(layers: Iterable[QgsMapLayer], crs: <a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCoordinateReferenceSystem</span></code></a> = QgsCoordinateReferenceSystem()) -&gt; QgsRectangle
+Combines the extent of several map <code class="docutils literal notranslate"><span class="pre">layers</span></code>. If specified, the target
+<code class="docutils literal notranslate"><span class="pre">crs</span></code> will be used to transform the layer’s extent to the desired
+output reference system.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.40: </span>Use version with <a class="reference internal" href="QgsProcessingContext.html#module-QgsProcessingContext" title="QgsProcessingContext"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProcessingContext</span></code></a> argument instead.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>layers</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><em>QgsMapLayer</em></a><em>]</em>)</p></li>
+<li><p><strong>crs</strong> (<a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><em>QgsCoordinateReferenceSystem</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><em>QgsProcessingContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle">QgsRectangle</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.compatibleAnnotationLayers">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">compatibleAnnotationLayers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><span class="pre">QgsProject</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsAnnotationLayer.html#qgis.core.QgsAnnotationLayer" title="qgis.core.QgsAnnotationLayer"><span class="pre">QgsAnnotationLayer</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsProcessingUtils.compatibleAnnotationLayers" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of annotation layers from a <code class="docutils literal notranslate"><span class="pre">project</span></code> which are
+compatible with the processing framework.</p>
+<p>If the <code class="docutils literal notranslate"><span class="pre">sort</span></code> argument is <code class="docutils literal notranslate"><span class="pre">True</span></code> then the layers will be sorted by
+their <a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer.name" title="qgis.core.QgsMapLayer.name"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMapLayer.name()</span></code></a> value.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleRasterLayers" title="qgis.core.QgsProcessingUtils.compatibleRasterLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleRasterLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleVectorLayers" title="qgis.core.QgsProcessingUtils.compatibleVectorLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleVectorLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleMeshLayers" title="qgis.core.QgsProcessingUtils.compatibleMeshLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleMeshLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatiblePluginLayers" title="qgis.core.QgsProcessingUtils.compatiblePluginLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatiblePluginLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatiblePointCloudLayers" title="qgis.core.QgsProcessingUtils.compatiblePointCloudLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatiblePointCloudLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleVectorTileLayers" title="qgis.core.QgsProcessingUtils.compatibleVectorTileLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleVectorTileLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleTiledSceneLayers" title="qgis.core.QgsProcessingUtils.compatibleTiledSceneLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleTiledSceneLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleLayers" title="qgis.core.QgsProcessingUtils.compatibleLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleLayers()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>project</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><em>QgsProject</em></a><em>]</em>)</p></li>
+<li><p><strong>sort</strong> (<em>bool = True</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsAnnotationLayer.html#qgis.core.QgsAnnotationLayer" title="qgis.core.QgsAnnotationLayer">QgsAnnotationLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.compatibleLayers">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">compatibleLayers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><span class="pre">QgsProject</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsProcessingUtils.compatibleLayers" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of map layers from a <code class="docutils literal notranslate"><span class="pre">project</span></code> which are compatible
+with the processing framework.</p>
+<p>If the <code class="docutils literal notranslate"><span class="pre">sort</span></code> argument is <code class="docutils literal notranslate"><span class="pre">True</span></code> then the layers will be sorted by
+their <a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer.name" title="qgis.core.QgsMapLayer.name"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMapLayer.name()</span></code></a> value.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleRasterLayers" title="qgis.core.QgsProcessingUtils.compatibleRasterLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleRasterLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleVectorLayers" title="qgis.core.QgsProcessingUtils.compatibleVectorLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleVectorLayers()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>project</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><em>QgsProject</em></a><em>]</em>)</p></li>
+<li><p><strong>sort</strong> (<em>bool = True</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer">QgsMapLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.compatibleMeshLayers">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">compatibleMeshLayers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><span class="pre">QgsProject</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsMeshLayer.html#qgis.core.QgsMeshLayer" title="qgis.core.QgsMeshLayer"><span class="pre">QgsMeshLayer</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsProcessingUtils.compatibleMeshLayers" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of mesh layers from a <code class="docutils literal notranslate"><span class="pre">project</span></code> which are compatible
+with the processing framework.</p>
+<p>If the <code class="docutils literal notranslate"><span class="pre">sort</span></code> argument is <code class="docutils literal notranslate"><span class="pre">True</span></code> then the layers will be sorted by
+their <a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer.name" title="qgis.core.QgsMapLayer.name"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMapLayer.name()</span></code></a> value.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleRasterLayers" title="qgis.core.QgsProcessingUtils.compatibleRasterLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleRasterLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleVectorLayers" title="qgis.core.QgsProcessingUtils.compatibleVectorLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleVectorLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatiblePluginLayers" title="qgis.core.QgsProcessingUtils.compatiblePluginLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatiblePluginLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatiblePointCloudLayers" title="qgis.core.QgsProcessingUtils.compatiblePointCloudLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatiblePointCloudLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleAnnotationLayers" title="qgis.core.QgsProcessingUtils.compatibleAnnotationLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleAnnotationLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleVectorTileLayers" title="qgis.core.QgsProcessingUtils.compatibleVectorTileLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleVectorTileLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleTiledSceneLayers" title="qgis.core.QgsProcessingUtils.compatibleTiledSceneLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleTiledSceneLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleLayers" title="qgis.core.QgsProcessingUtils.compatibleLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleLayers()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.6.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>project</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><em>QgsProject</em></a><em>]</em>)</p></li>
+<li><p><strong>sort</strong> (<em>bool = True</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsMeshLayer.html#qgis.core.QgsMeshLayer" title="qgis.core.QgsMeshLayer">QgsMeshLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.compatiblePluginLayers">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">compatiblePluginLayers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><span class="pre">QgsProject</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsPluginLayer.html#qgis.core.QgsPluginLayer" title="qgis.core.QgsPluginLayer"><span class="pre">QgsPluginLayer</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsProcessingUtils.compatiblePluginLayers" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of plugin layers from a <code class="docutils literal notranslate"><span class="pre">project</span></code> which are compatible
+with the processing framework.</p>
+<p>If the <code class="docutils literal notranslate"><span class="pre">sort</span></code> argument is <code class="docutils literal notranslate"><span class="pre">True</span></code> then the layers will be sorted by
+their <a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer.name" title="qgis.core.QgsMapLayer.name"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMapLayer.name()</span></code></a> value.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleRasterLayers" title="qgis.core.QgsProcessingUtils.compatibleRasterLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleRasterLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleVectorLayers" title="qgis.core.QgsProcessingUtils.compatibleVectorLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleVectorLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleMeshLayers" title="qgis.core.QgsProcessingUtils.compatibleMeshLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleMeshLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatiblePointCloudLayers" title="qgis.core.QgsProcessingUtils.compatiblePointCloudLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatiblePointCloudLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleAnnotationLayers" title="qgis.core.QgsProcessingUtils.compatibleAnnotationLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleAnnotationLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleVectorTileLayers" title="qgis.core.QgsProcessingUtils.compatibleVectorTileLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleVectorTileLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleTiledSceneLayers" title="qgis.core.QgsProcessingUtils.compatibleTiledSceneLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleTiledSceneLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleLayers" title="qgis.core.QgsProcessingUtils.compatibleLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleLayers()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>project</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><em>QgsProject</em></a><em>]</em>)</p></li>
+<li><p><strong>sort</strong> (<em>bool = True</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsPluginLayer.html#qgis.core.QgsPluginLayer" title="qgis.core.QgsPluginLayer">QgsPluginLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.compatiblePointCloudLayers">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">compatiblePointCloudLayers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><span class="pre">QgsProject</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsPointCloudLayer.html#qgis.core.QgsPointCloudLayer" title="qgis.core.QgsPointCloudLayer"><span class="pre">QgsPointCloudLayer</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsProcessingUtils.compatiblePointCloudLayers" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of point cloud layers from a <code class="docutils literal notranslate"><span class="pre">project</span></code> which are
+compatible with the processing framework.</p>
+<p>If the <code class="docutils literal notranslate"><span class="pre">sort</span></code> argument is <code class="docutils literal notranslate"><span class="pre">True</span></code> then the layers will be sorted by
+their <a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer.name" title="qgis.core.QgsMapLayer.name"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMapLayer.name()</span></code></a> value.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleRasterLayers" title="qgis.core.QgsProcessingUtils.compatibleRasterLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleRasterLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleVectorLayers" title="qgis.core.QgsProcessingUtils.compatibleVectorLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleVectorLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleMeshLayers" title="qgis.core.QgsProcessingUtils.compatibleMeshLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleMeshLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatiblePluginLayers" title="qgis.core.QgsProcessingUtils.compatiblePluginLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatiblePluginLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleAnnotationLayers" title="qgis.core.QgsProcessingUtils.compatibleAnnotationLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleAnnotationLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleVectorTileLayers" title="qgis.core.QgsProcessingUtils.compatibleVectorTileLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleVectorTileLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleTiledSceneLayers" title="qgis.core.QgsProcessingUtils.compatibleTiledSceneLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleTiledSceneLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleLayers" title="qgis.core.QgsProcessingUtils.compatibleLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleLayers()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>project</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><em>QgsProject</em></a><em>]</em>)</p></li>
+<li><p><strong>sort</strong> (<em>bool = True</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsPointCloudLayer.html#qgis.core.QgsPointCloudLayer" title="qgis.core.QgsPointCloudLayer">QgsPointCloudLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.compatibleRasterLayers">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">compatibleRasterLayers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><span class="pre">QgsProject</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsRasterLayer.html#qgis.core.QgsRasterLayer" title="qgis.core.QgsRasterLayer"><span class="pre">QgsRasterLayer</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsProcessingUtils.compatibleRasterLayers" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of raster layers from a <code class="docutils literal notranslate"><span class="pre">project</span></code> which are compatible
+with the processing framework.</p>
+<p>If the <code class="docutils literal notranslate"><span class="pre">sort</span></code> argument is <code class="docutils literal notranslate"><span class="pre">True</span></code> then the layers will be sorted by
+their <a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer.name" title="qgis.core.QgsMapLayer.name"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMapLayer.name()</span></code></a> value.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleVectorLayers" title="qgis.core.QgsProcessingUtils.compatibleVectorLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleVectorLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleMeshLayers" title="qgis.core.QgsProcessingUtils.compatibleMeshLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleMeshLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatiblePluginLayers" title="qgis.core.QgsProcessingUtils.compatiblePluginLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatiblePluginLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatiblePointCloudLayers" title="qgis.core.QgsProcessingUtils.compatiblePointCloudLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatiblePointCloudLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleAnnotationLayers" title="qgis.core.QgsProcessingUtils.compatibleAnnotationLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleAnnotationLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleVectorTileLayers" title="qgis.core.QgsProcessingUtils.compatibleVectorTileLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleVectorTileLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleTiledSceneLayers" title="qgis.core.QgsProcessingUtils.compatibleTiledSceneLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleTiledSceneLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleLayers" title="qgis.core.QgsProcessingUtils.compatibleLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleLayers()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>project</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><em>QgsProject</em></a><em>]</em>)</p></li>
+<li><p><strong>sort</strong> (<em>bool = True</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsRasterLayer.html#qgis.core.QgsRasterLayer" title="qgis.core.QgsRasterLayer">QgsRasterLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.compatibleTiledSceneLayers">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">compatibleTiledSceneLayers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><span class="pre">QgsProject</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsTiledSceneLayer.html#qgis.core.QgsTiledSceneLayer" title="qgis.core.QgsTiledSceneLayer"><span class="pre">QgsTiledSceneLayer</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsProcessingUtils.compatibleTiledSceneLayers" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of tiled scene layers from a <code class="docutils literal notranslate"><span class="pre">project</span></code> which are
+compatible with the processing framework.</p>
+<p>If the <code class="docutils literal notranslate"><span class="pre">sort</span></code> argument is <code class="docutils literal notranslate"><span class="pre">True</span></code> then the layers will be sorted by
+their <a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer.name" title="qgis.core.QgsMapLayer.name"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMapLayer.name()</span></code></a> value.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleRasterLayers" title="qgis.core.QgsProcessingUtils.compatibleRasterLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleRasterLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleVectorLayers" title="qgis.core.QgsProcessingUtils.compatibleVectorLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleVectorLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleMeshLayers" title="qgis.core.QgsProcessingUtils.compatibleMeshLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleMeshLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatiblePluginLayers" title="qgis.core.QgsProcessingUtils.compatiblePluginLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatiblePluginLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatiblePointCloudLayers" title="qgis.core.QgsProcessingUtils.compatiblePointCloudLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatiblePointCloudLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleAnnotationLayers" title="qgis.core.QgsProcessingUtils.compatibleAnnotationLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleAnnotationLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleVectorTileLayers" title="qgis.core.QgsProcessingUtils.compatibleVectorTileLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleVectorTileLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleLayers" title="qgis.core.QgsProcessingUtils.compatibleLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleLayers()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.34.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>project</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><em>QgsProject</em></a><em>]</em>)</p></li>
+<li><p><strong>sort</strong> (<em>bool = True</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsTiledSceneLayer.html#qgis.core.QgsTiledSceneLayer" title="qgis.core.QgsTiledSceneLayer">QgsTiledSceneLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.compatibleVectorLayers">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">compatibleVectorLayers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><span class="pre">QgsProject</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sourceTypes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsProcessingUtils.compatibleVectorLayers" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of vector layers from a <code class="docutils literal notranslate"><span class="pre">project</span></code> which are compatible
+with the processing framework.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">sourceTypes</span></code> list should be filled with a list of
+<a class="reference internal" href="QgsProcessing.html#module-QgsProcessing" title="QgsProcessing"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProcessing</span></code></a>.SourceType values. If the <code class="docutils literal notranslate"><span class="pre">sourceTypes</span></code> list
+is non-empty then the layers will be sorted so that only layers with the
+specified source type included in the list will be returned. Leaving the
+<code class="docutils literal notranslate"><span class="pre">sourceTypes</span></code> list empty will cause all vector layers, regardless of
+their geometry type, to be returned.</p>
+<p>If the <code class="docutils literal notranslate"><span class="pre">sort</span></code> argument is <code class="docutils literal notranslate"><span class="pre">True</span></code> then the layers will be sorted by
+their <a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer.name" title="qgis.core.QgsMapLayer.name"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMapLayer.name()</span></code></a> value.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleRasterLayers" title="qgis.core.QgsProcessingUtils.compatibleRasterLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleRasterLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleMeshLayers" title="qgis.core.QgsProcessingUtils.compatibleMeshLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleMeshLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatiblePluginLayers" title="qgis.core.QgsProcessingUtils.compatiblePluginLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatiblePluginLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatiblePointCloudLayers" title="qgis.core.QgsProcessingUtils.compatiblePointCloudLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatiblePointCloudLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleAnnotationLayers" title="qgis.core.QgsProcessingUtils.compatibleAnnotationLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleAnnotationLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleVectorTileLayers" title="qgis.core.QgsProcessingUtils.compatibleVectorTileLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleVectorTileLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleTiledSceneLayers" title="qgis.core.QgsProcessingUtils.compatibleTiledSceneLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleTiledSceneLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleLayers" title="qgis.core.QgsProcessingUtils.compatibleLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleLayers()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>project</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><em>QgsProject</em></a><em>]</em>)</p></li>
+<li><p><strong>sourceTypes</strong> (<em>Iterable</em><em>[</em><em>int</em><em>] </em><em>=</em><em> [</em><em>]</em>)</p></li>
+<li><p><strong>sort</strong> (<em>bool = True</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer">QgsVectorLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.compatibleVectorTileLayers">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">compatibleVectorTileLayers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><span class="pre">QgsProject</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsVectorTileLayer.html#qgis.core.QgsVectorTileLayer" title="qgis.core.QgsVectorTileLayer"><span class="pre">QgsVectorTileLayer</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsProcessingUtils.compatibleVectorTileLayers" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of vector tile layers from a <code class="docutils literal notranslate"><span class="pre">project</span></code> which are
+compatible with the processing framework.</p>
+<p>If the <code class="docutils literal notranslate"><span class="pre">sort</span></code> argument is <code class="docutils literal notranslate"><span class="pre">True</span></code> then the layers will be sorted by
+their <a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer.name" title="qgis.core.QgsMapLayer.name"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMapLayer.name()</span></code></a> value.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleRasterLayers" title="qgis.core.QgsProcessingUtils.compatibleRasterLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleRasterLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleVectorLayers" title="qgis.core.QgsProcessingUtils.compatibleVectorLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleVectorLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleMeshLayers" title="qgis.core.QgsProcessingUtils.compatibleMeshLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleMeshLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatiblePluginLayers" title="qgis.core.QgsProcessingUtils.compatiblePluginLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatiblePluginLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatiblePointCloudLayers" title="qgis.core.QgsProcessingUtils.compatiblePointCloudLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatiblePointCloudLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleAnnotationLayers" title="qgis.core.QgsProcessingUtils.compatibleAnnotationLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleAnnotationLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleTiledSceneLayers" title="qgis.core.QgsProcessingUtils.compatibleTiledSceneLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleTiledSceneLayers()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.compatibleLayers" title="qgis.core.QgsProcessingUtils.compatibleLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleLayers()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.32.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>project</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><em>QgsProject</em></a><em>]</em>)</p></li>
+<li><p><strong>sort</strong> (<em>bool = True</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsVectorTileLayer.html#qgis.core.QgsVectorTileLayer" title="qgis.core.QgsVectorTileLayer">QgsVectorTileLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.convertToCompatibleFormat">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">convertToCompatibleFormat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">selectedFeaturesOnly</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">baseName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compatibleFormats</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">preferredFormat</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><span class="pre">QgsProcessingContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">feedback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProcessingFeedback.html#qgis.core.QgsProcessingFeedback" title="qgis.core.QgsProcessingFeedback"><span class="pre">QgsProcessingFeedback</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">featureLimit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filterExpression</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L459"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.convertToCompatibleFormat" title="Link to this definition">¶</a></dt>
+<dd><p>Converts a source vector <code class="docutils literal notranslate"><span class="pre">layer</span></code> to a file path of a vector layer of
+compatible format.</p>
+<p>If the specified <code class="docutils literal notranslate"><span class="pre">layer</span></code> is not of the format listed in the
+<code class="docutils literal notranslate"><span class="pre">compatibleFormats</span></code> argument, then the layer will first be exported to
+a compatible format in a temporary location using <code class="docutils literal notranslate"><span class="pre">baseName</span></code>. The
+function will then return the path to that temporary file.</p>
+<p><code class="docutils literal notranslate"><span class="pre">compatibleFormats</span></code> should consist entirely of lowercase file
+extensions, e.g. ‘shp’.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">preferredFormat</span></code> argument is used to specify to desired file
+extension to use when a temporary layer export is required. This
+defaults to shapefiles.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">featureLimit</span></code> argument can be used to specify a limit on the
+number of features read from the layer.</p>
+<p>Since QGIS 3.32, the optional <code class="docutils literal notranslate"><span class="pre">filterExpression</span></code> argument can be used
+to specify a expression to use to filter the features read from the
+layer.</p>
+<p>When an algorithm is capable of handling multi-layer input files (such
+as Geopackage), it is preferable to use
+<a class="reference internal" href="#qgis.core.QgsProcessingUtils.convertToCompatibleFormatAndLayerName" title="qgis.core.QgsProcessingUtils.convertToCompatibleFormatAndLayerName"><code class="xref py py-func docutils literal notranslate"><span class="pre">convertToCompatibleFormatAndLayerName()</span></code></a>
+which may avoid conversion in more situations.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.convertToCompatibleFormatAndLayerName" title="qgis.core.QgsProcessingUtils.convertToCompatibleFormatAndLayerName"><code class="xref py py-func docutils literal notranslate"><span class="pre">convertToCompatibleFormatAndLayerName()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>)</p></li>
+<li><p><strong>selectedFeaturesOnly</strong> (<em>bool</em>)</p></li>
+<li><p><strong>baseName</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>compatibleFormats</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em>)</p></li>
+<li><p><strong>preferredFormat</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><em>QgsProcessingContext</em></a>)</p></li>
+<li><p><strong>feedback</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsProcessingFeedback.html#qgis.core.QgsProcessingFeedback" title="qgis.core.QgsProcessingFeedback"><em>QgsProcessingFeedback</em></a><em>]</em>)</p></li>
+<li><p><strong>featureLimit</strong> (<em>int = -1</em>)</p></li>
+<li><p><strong>filterExpression</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.convertToCompatibleFormatAndLayerName">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">convertToCompatibleFormatAndLayerName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">selectedFeaturesOnly</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">baseName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compatibleFormats</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">preferredFormat</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><span class="pre">QgsProcessingContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">feedback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProcessingFeedback.html#qgis.core.QgsProcessingFeedback" title="qgis.core.QgsProcessingFeedback"><span class="pre">QgsProcessingFeedback</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">featureLimit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filterExpression</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L503"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.convertToCompatibleFormatAndLayerName" title="Link to this definition">¶</a></dt>
+<dd><p>Converts a source vector <code class="docutils literal notranslate"><span class="pre">layer</span></code> to a file path and layer name of a
+vector layer of compatible format.</p>
+<p>If the specified <code class="docutils literal notranslate"><span class="pre">layer</span></code> is not of the format listed in the
+<code class="docutils literal notranslate"><span class="pre">compatibleFormats</span></code> argument, then the layer will first be exported to
+a compatible format in a temporary location using <code class="docutils literal notranslate"><span class="pre">baseName</span></code>. The
+function will then return the path to that temporary file.</p>
+<p><code class="docutils literal notranslate"><span class="pre">compatibleFormats</span></code> should consist entirely of lowercase file
+extensions, e.g. ‘shp’.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">featureLimit</span></code> argument can be used to specify a limit on the
+number of features read from the layer.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">preferredFormat</span></code> argument is used to specify to desired file
+extension to use when a temporary layer export is required. This
+defaults to shapefiles.</p>
+<p>This method should be preferred over
+<a class="reference internal" href="#qgis.core.QgsProcessingUtils.convertToCompatibleFormat" title="qgis.core.QgsProcessingUtils.convertToCompatibleFormat"><code class="xref py py-func docutils literal notranslate"><span class="pre">convertToCompatibleFormat()</span></code></a> when an
+algorithm is able to correctly handle files with multiple layers. Unlike
+<a class="reference internal" href="#qgis.core.QgsProcessingUtils.convertToCompatibleFormat" title="qgis.core.QgsProcessingUtils.convertToCompatibleFormat"><code class="xref py py-func docutils literal notranslate"><span class="pre">convertToCompatibleFormat()</span></code></a>, it will not
+force a conversion in this case and will return the target layer name in
+the <code class="docutils literal notranslate"><span class="pre">layerName</span></code> argument.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>) – source layer to convert (if required)</p></li>
+<li><p><strong>selectedFeaturesOnly</strong> (<em>bool</em>) – <code class="docutils literal notranslate"><span class="pre">True</span></code> if only selected features from the
+layer should be used</p></li>
+<li><p><strong>baseName</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – base file name for converted layer, if required</p></li>
+<li><p><strong>compatibleFormats</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em>) – a list of lowercase file extensions compatible
+with the algorithm</p></li>
+<li><p><strong>preferredFormat</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – preferred format extension to use if conversion
+if required</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><em>QgsProcessingContext</em></a>) – processing context</p></li>
+<li><p><strong>feedback</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsProcessingFeedback.html#qgis.core.QgsProcessingFeedback" title="qgis.core.QgsProcessingFeedback"><em>QgsProcessingFeedback</em></a><em>]</em>) – feedback object</p></li>
+<li><p><strong>featureLimit</strong> (<em>int = -1</em>) – can be used to place a limit on the maximum number
+of features read from the layer</p></li>
+<li><p><strong>filterExpression</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>) – optional expression for filtering features read
+from the layer (since QGIS 3.32)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(str, str)</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>path to source layer, or nearly converted compatible layer</p></li>
+<li><p>layerName: the target layer name for multi-layer sources
+(e.g. Geopackage)</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.convertToCompatibleFormat" title="qgis.core.QgsProcessingUtils.convertToCompatibleFormat"><code class="xref py py-func docutils literal notranslate"><span class="pre">convertToCompatibleFormat()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.createFeatureSink">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">createFeatureSink</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">destination</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><span class="pre">QgsProcessingContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><span class="pre">QgsFields</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">geometryType</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.WkbType" title="qgis.core.Qgis.WkbType"><span class="pre">Qgis.WkbType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">crs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">createOptions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">{}</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsProcessingUtils.createFeatureSink" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a feature sink ready for adding features. The <code class="docutils literal notranslate"><span class="pre">destination</span></code>
+specifies a destination URI for the resultant layer. It may be updated
+in place to reflect the actual destination for the layer.</p>
+<p>Sink parameters such as desired <code class="docutils literal notranslate"><span class="pre">fields</span></code>, <code class="docutils literal notranslate"><span class="pre">geometryType</span></code> and <code class="docutils literal notranslate"><span class="pre">crs</span></code>
+must be specified.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">createOptions</span></code> map can be used to specify additional sink
+creation options, which are passed to the underlying provider when
+creating new layers. Known options also include ‘fileEncoding’, which is
+used to specify a file encoding to use for created files. If
+‘fileEncoding’ is not specified, the default encoding from the
+<code class="docutils literal notranslate"><span class="pre">context</span></code> will be used.</p>
+<p>If a layer is created for the feature sink, the layer will automatically
+be added to the <code class="docutils literal notranslate"><span class="pre">context</span></code>’s temporary layer store.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>this version of the <a class="reference internal" href="#qgis.core.QgsProcessingUtils.createFeatureSink" title="qgis.core.QgsProcessingUtils.createFeatureSink"><code class="xref py py-func docutils literal notranslate"><span class="pre">createFeatureSink()</span></code></a> function has an API designed around use from the
+SIP bindings. c++ code should call the other <a class="reference internal" href="#qgis.core.QgsProcessingUtils.createFeatureSink" title="qgis.core.QgsProcessingUtils.createFeatureSink"><code class="xref py py-func docutils literal notranslate"><span class="pre">createFeatureSink()</span></code></a> version.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>destination</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><em>QgsProcessingContext</em></a>)</p></li>
+<li><p><strong>fields</strong> (<a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><em>QgsFields</em></a>)</p></li>
+<li><p><strong>geometryType</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.WkbType" title="qgis.core.Qgis.WkbType"><em>Qgis.WkbType</em></a>)</p></li>
+<li><p><strong>crs</strong> (<a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><em>QgsCoordinateReferenceSystem</em></a>)</p></li>
+<li><p><strong>createOptions</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>] </em><em>= {}</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(Optional[<a class="reference internal" href="QgsFeatureSink.html#qgis.core.QgsFeatureSink" title="qgis.core.QgsFeatureSink">QgsFeatureSink</a>], str)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.decodeProviderKeyAndUri">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">decodeProviderKeyAndUri</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L249"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.decodeProviderKeyAndUri" title="Link to this definition">¶</a></dt>
+<dd><p>Decodes a provider key and layer <code class="docutils literal notranslate"><span class="pre">uri</span></code> from an encoded string, for use
+with <a class="reference internal" href="#qgis.core.QgsProcessingUtils.encodeProviderKeyAndUri" title="qgis.core.QgsProcessingUtils.encodeProviderKeyAndUri"><code class="xref py py-func docutils literal notranslate"><span class="pre">encodeProviderKeyAndUri()</span></code></a></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>string</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – encoded string, as returned by
+<a class="reference internal" href="#qgis.core.QgsProcessingUtils.encodeProviderKeyAndUri" title="qgis.core.QgsProcessingUtils.encodeProviderKeyAndUri"><code class="xref py py-func docutils literal notranslate"><span class="pre">encodeProviderKeyAndUri()</span></code></a></p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, str, str)</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if <code class="docutils literal notranslate"><span class="pre">string</span></code> was successfully decoded</p></li>
+<li><p>providerKey: ID key for corresponding data provider</p></li>
+<li><p>uri: decoded layer uri</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.defaultPointCloudExtension">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">defaultPointCloudExtension</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L578"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.defaultPointCloudExtension" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the default point cloud extension to use, in the absence of all
+other constraints (e.g. provider based support for extensions).</p>
+<p>This method returns a fallback value of “las”.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.defaultVectorExtension" title="qgis.core.QgsProcessingUtils.defaultVectorExtension"><code class="xref py py-func docutils literal notranslate"><span class="pre">defaultVectorExtension()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.defaultRasterExtension" title="qgis.core.QgsProcessingUtils.defaultRasterExtension"><code class="xref py py-func docutils literal notranslate"><span class="pre">defaultRasterExtension()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.defaultVectorTileExtension" title="qgis.core.QgsProcessingUtils.defaultVectorTileExtension"><code class="xref py py-func docutils literal notranslate"><span class="pre">defaultVectorTileExtension()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.24.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.defaultRasterExtension">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">defaultRasterExtension</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L565"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.defaultRasterExtension" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the default raster extension to use, in the absence of all other
+constraints (e.g. provider based support for extensions).</p>
+<p>This method returns the user-set default extension from the processing
+settings, or a fallback value of “tif”.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.defaultVectorExtension" title="qgis.core.QgsProcessingUtils.defaultVectorExtension"><code class="xref py py-func docutils literal notranslate"><span class="pre">defaultVectorExtension()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.defaultPointCloudExtension" title="qgis.core.QgsProcessingUtils.defaultPointCloudExtension"><code class="xref py py-func docutils literal notranslate"><span class="pre">defaultPointCloudExtension()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.defaultVectorTileExtension" title="qgis.core.QgsProcessingUtils.defaultVectorTileExtension"><code class="xref py py-func docutils literal notranslate"><span class="pre">defaultVectorTileExtension()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.defaultVectorExtension">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">defaultVectorExtension</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L551"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.defaultVectorExtension" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the default vector extension to use, in the absence of all other
+constraints (e.g. provider based support for extensions).</p>
+<p>This method returns the user-set default extension from the processing
+settings, or a fallback value of “gpkg”.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.defaultRasterExtension" title="qgis.core.QgsProcessingUtils.defaultRasterExtension"><code class="xref py py-func docutils literal notranslate"><span class="pre">defaultRasterExtension()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.defaultPointCloudExtension" title="qgis.core.QgsProcessingUtils.defaultPointCloudExtension"><code class="xref py py-func docutils literal notranslate"><span class="pre">defaultPointCloudExtension()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.defaultVectorTileExtension" title="qgis.core.QgsProcessingUtils.defaultVectorTileExtension"><code class="xref py py-func docutils literal notranslate"><span class="pre">defaultVectorTileExtension()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.defaultVectorTileExtension">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">defaultVectorTileExtension</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L591"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.defaultVectorTileExtension" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the default vector tile extension to use, in the absence of all
+other constraints (e.g. provider based support for extensions).</p>
+<p>This method returns a fallback value of “mbtiles”.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.defaultVectorExtension" title="qgis.core.QgsProcessingUtils.defaultVectorExtension"><code class="xref py py-func docutils literal notranslate"><span class="pre">defaultVectorExtension()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.defaultRasterExtension" title="qgis.core.QgsProcessingUtils.defaultRasterExtension"><code class="xref py py-func docutils literal notranslate"><span class="pre">defaultRasterExtension()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.defaultPointCloudExtension" title="qgis.core.QgsProcessingUtils.defaultPointCloudExtension"><code class="xref py py-func docutils literal notranslate"><span class="pre">defaultPointCloudExtension()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.32.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.encodeProviderKeyAndUri">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">encodeProviderKeyAndUri</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L236"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.encodeProviderKeyAndUri" title="Link to this definition">¶</a></dt>
+<dd><p>Encodes a provider key and layer <code class="docutils literal notranslate"><span class="pre">uri</span></code> to a single string, for use
+with <a class="reference internal" href="#qgis.core.QgsProcessingUtils.decodeProviderKeyAndUri" title="qgis.core.QgsProcessingUtils.decodeProviderKeyAndUri"><code class="xref py py-func docutils literal notranslate"><span class="pre">decodeProviderKeyAndUri()</span></code></a></p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.fieldNamesToIndices">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fieldNamesToIndices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fieldNames</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><span class="pre">QgsFields</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsProcessingUtils.fieldNamesToIndices" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of field indices parsed from the given list of field
+names. Unknown field names are ignored. If the list of field names is
+empty, it is assumed that all fields are required.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fieldNames</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em>)</p></li>
+<li><p><strong>fields</strong> (<a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><em>QgsFields</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.formatHelpMapAsHtml">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">formatHelpMapAsHtml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">algorithm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProcessingAlgorithm.html#qgis.core.QgsProcessingAlgorithm" title="qgis.core.QgsProcessingAlgorithm"><span class="pre">QgsProcessingAlgorithm</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L428"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.formatHelpMapAsHtml" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a HTML formatted version of the help text encoded in a variant
+<code class="docutils literal notranslate"><span class="pre">map</span></code> for a specified <code class="docutils literal notranslate"><span class="pre">algorithm</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>map</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+<li><p><strong>algorithm</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsProcessingAlgorithm.html#qgis.core.QgsProcessingAlgorithm" title="qgis.core.QgsProcessingAlgorithm"><em>QgsProcessingAlgorithm</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.generateIteratingDestination">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">generateIteratingDestination</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><span class="pre">QgsProcessingContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L408"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.generateIteratingDestination" title="Link to this definition">¶</a></dt>
+<dd><p>Converts an <code class="docutils literal notranslate"><span class="pre">input</span></code> parameter value for use in source iterating mode,
+where one individual sink is created per input feature. The <code class="docutils literal notranslate"><span class="pre">id</span></code>
+parameter represents the unique ID for this output, which is embedded
+into the resulting parameter value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>input</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>)</p></li>
+<li><p><strong>id</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><em>QgsProcessingContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.generateTempFilename">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">generateTempFilename</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">basename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><span class="pre">QgsProcessingContext</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L422"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.generateTempFilename" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a temporary filename for a given file, putting it into a
+temporary folder (creating that folder in the process), but not changing
+the <code class="docutils literal notranslate"><span class="pre">basename</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.tempFolder" title="qgis.core.QgsProcessingUtils.tempFolder"><code class="xref py py-func docutils literal notranslate"><span class="pre">tempFolder()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>basename</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><em>QgsProcessingContext</em></a><em>] </em><em>= None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.indicesToFields">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">indicesToFields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">indices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><span class="pre">QgsFields</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><span class="pre">QgsFields</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L537"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.indicesToFields" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a subset of fields based on the indices of desired fields.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>indices</strong> (<em>Iterable</em><em>[</em><em>int</em><em>]</em>)</p></li>
+<li><p><strong>fields</strong> (<a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><em>QgsFields</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields">QgsFields</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.layerToStringIdentifier">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">layerToStringIdentifier</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layerName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L318"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.layerToStringIdentifier" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a string representation of the source for a <code class="docutils literal notranslate"><span class="pre">layer</span></code>. The
+returned value is suitable for storage for subsequent executions of an
+algorithm using the same layer source.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.34.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><em>QgsMapLayer</em></a><em>]</em>)</p></li>
+<li><p><strong>layerName</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.mapLayerFromString">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">mapLayerFromString</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><span class="pre">QgsProcessingContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">allowLoadingNewLayers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">typeHint</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsProcessingUtils.LayerHint" title="qgis.core.QgsProcessingUtils.LayerHint"><span class="pre">QgsProcessingUtils.LayerHint</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsProcessingUtils.LayerHint.UnknownType</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flags</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProcessing.html#qgis.core.QgsProcessing.LayerOptionsFlags" title="qgis.core.QgsProcessing.LayerOptionsFlags"><span class="pre">QgsProcessing.LayerOptionsFlags</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="QgsProcessing.html#qgis.core.QgsProcessing.LayerOptionsFlag" title="qgis.core.QgsProcessing.LayerOptionsFlag"><span class="pre">QgsProcessing.LayerOptionsFlag</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsProcessing.LayerOptionsFlags()</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L280"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.mapLayerFromString" title="Link to this definition">¶</a></dt>
+<dd><p>Interprets a string as a map layer within the supplied <code class="docutils literal notranslate"><span class="pre">context</span></code>.</p>
+<p>The method will attempt to load a layer matching the passed <code class="docutils literal notranslate"><span class="pre">string</span></code>.
+E.g. if the string matches a layer ID or name within the context’s
+project or temporary layer store then this layer will be returned. If
+the string is a file path and <code class="docutils literal notranslate"><span class="pre">allowLoadingNewLayers</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>,
+then the layer at this file path will be loaded and added to the
+context’s temporary layer store. Ownership of the layer remains with the
+<code class="docutils literal notranslate"><span class="pre">context</span></code> or the context’s current project.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">typeHint</span></code> can be used to dictate the type of map layer expected.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>string</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><em>QgsProcessingContext</em></a>)</p></li>
+<li><p><strong>allowLoadingNewLayers</strong> (<em>bool = True</em>)</p></li>
+<li><p><strong>typeHint</strong> (<em>QgsProcessingUtils.LayerHint = QgsProcessingUtils.LayerHint.UnknownType</em>)</p></li>
+<li><p><strong>flags</strong> (<em>Union</em><em>[</em><a class="reference internal" href="QgsProcessing.html#qgis.core.QgsProcessing.LayerOptionsFlags" title="qgis.core.QgsProcessing.LayerOptionsFlags"><em>QgsProcessing.LayerOptionsFlags</em></a><em>, </em><a class="reference internal" href="QgsProcessing.html#qgis.core.QgsProcessing.LayerOptionsFlag" title="qgis.core.QgsProcessing.LayerOptionsFlag"><em>QgsProcessing.LayerOptionsFlag</em></a><em>] </em><em>= QgsProcessing.LayerOptionsFlags</em><em>(</em><em>)</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer">QgsMapLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.normalizeLayerSource">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">normalizeLayerSource</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L309"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.normalizeLayerSource" title="Link to this definition">¶</a></dt>
+<dd><p>Normalizes a layer <code class="docutils literal notranslate"><span class="pre">source</span></code> string for safe comparison across
+different operating system environments.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>source</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.outputDefinitionIndex">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">outputDefinitionIndex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">algorithm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProcessingAlgorithm.html#qgis.core.QgsProcessingAlgorithm" title="qgis.core.QgsProcessingAlgorithm"><span class="pre">QgsProcessingAlgorithm</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L435"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.outputDefinitionIndex" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the index of the output matching <code class="docutils literal notranslate"><span class="pre">name</span></code> for a specified
+<code class="docutils literal notranslate"><span class="pre">algorithm</span></code>. Matching is done in a case-insensitive manner.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.44.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>algorithm</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsProcessingAlgorithm.html#qgis.core.QgsProcessingAlgorithm" title="qgis.core.QgsProcessingAlgorithm"><em>QgsProcessingAlgorithm</em></a><em>]</em>)</p></li>
+<li><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.preprocessQgisProcessParameters">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">preprocessQgisProcessParameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parameters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L608"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.preprocessQgisProcessParameters" title="Link to this definition">¶</a></dt>
+<dd><p>Pre-processes a set of <code class="docutils literal notranslate"><span class="pre">parameter</span></code> values for the qgis_process
+command.</p>
+<p>In particular, this function upgrades encoded data defined values to
+<a class="reference internal" href="QgsProperty.html#module-QgsProperty" title="QgsProperty"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProperty</span></code></a> objects.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.30.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parameters</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+<li><p><strong>error</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(dict[str, <a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a>], bool)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.removePointerValuesFromMap">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">removePointerValuesFromMap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L599"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.removePointerValuesFromMap" title="Link to this definition">¶</a></dt>
+<dd><p>Removes any raw pointer values from an input <code class="docutils literal notranslate"><span class="pre">map</span></code>, replacing them
+with appropriate string values where possible.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>map</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict[str, <a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.resolveDefaultEncoding">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">resolveDefaultEncoding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">defaultEncoding</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L618"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.resolveDefaultEncoding" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the default encoding.</p>
+<p>The default encoding could be the one from “/Processing/encoding” or
+when it’s not an allowed encoding name like “System”, the default
+encoding system (mostly UTF-8 on Unix-like, windows-1252 on Windows).</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.32.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>defaultEncoding</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.stringToPythonLiteral">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">stringToPythonLiteral</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L333"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.stringToPythonLiteral" title="Link to this definition">¶</a></dt>
+<dd><p>Converts a string to a Python string literal. E.g. by replacing ‘ with
+'.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.variantToPythonLiteral" title="qgis.core.QgsProcessingUtils.variantToPythonLiteral"><code class="xref py py-func docutils literal notranslate"><span class="pre">variantToPythonLiteral()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>string</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.tempFolder">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">tempFolder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><span class="pre">QgsProcessingContext</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L414"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.tempFolder" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a session specific processing temporary folder for use in
+processing algorithms.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.generateTempFilename" title="qgis.core.QgsProcessingUtils.generateTempFilename"><code class="xref py py-func docutils literal notranslate"><span class="pre">generateTempFilename()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><em>QgsProcessingContext</em></a><em>] </em><em>= None</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.variantToCrs">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">variantToCrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><span class="pre">QgsProcessingContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fallbackValue</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L303"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.variantToCrs" title="Link to this definition">¶</a></dt>
+<dd><p>Converts a variant <code class="docutils literal notranslate"><span class="pre">value</span></code> to a coordinate reference system.</p>
+<p>The optional <code class="docutils literal notranslate"><span class="pre">fallbackValue</span></code> can be used to specify a “default” value
+which is used if <code class="docutils literal notranslate"><span class="pre">value</span></code> cannot be successfully converted to a CRS.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><em>QgsProcessingContext</em></a>)</p></li>
+<li><p><strong>fallbackValue</strong> (<em>Any = None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem">QgsCoordinateReferenceSystem</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.variantToPythonLiteral">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">variantToPythonLiteral</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L326"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.variantToPythonLiteral" title="Link to this definition">¶</a></dt>
+<dd><p>Converts a variant to a Python literal.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProcessingUtils.stringToPythonLiteral" title="qgis.core.QgsProcessingUtils.stringToPythonLiteral"><code class="xref py py-func docutils literal notranslate"><span class="pre">stringToPythonLiteral()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.6.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingUtils.variantToSource">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">variantToSource</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><span class="pre">QgsProcessingContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fallbackValue</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsProcessingFeatureSource.html#qgis.core.QgsProcessingFeatureSource" title="qgis.core.QgsProcessingFeatureSource"><span class="pre">QgsProcessingFeatureSource</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingutils.h#L293"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingUtils.variantToSource" title="Link to this definition">¶</a></dt>
+<dd><p>Converts a variant <code class="docutils literal notranslate"><span class="pre">value</span></code> to a new feature source.</p>
+<p>Sources will either be taken from <code class="docutils literal notranslate"><span class="pre">context</span></code>’s active project, or
+loaded from external sources and stored temporarily in the <code class="docutils literal notranslate"><span class="pre">context</span></code>.</p>
+<p>The optional <code class="docutils literal notranslate"><span class="pre">fallbackValue</span></code> can be used to specify a “default” value
+which is used if <code class="docutils literal notranslate"><span class="pre">value</span></code> cannot be successfully converted to a source.</p>
+<p>This function creates a new object and the caller takes responsibility
+for deleting the returned object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><em>QgsProcessingContext</em></a>)</p></li>
+<li><p><strong>fallbackValue</strong> (<em>Any = None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="QgsProcessingFeatureSource.html#qgis.core.QgsProcessingFeatureSource" title="qgis.core.QgsProcessingFeatureSource">QgsProcessingFeatureSource</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

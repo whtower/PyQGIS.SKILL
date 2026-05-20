@@ -1,0 +1,567 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsMapToolAdvancedDigitizing</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestgui/QgsMapToolAdvancedDigitizing.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsMapToolCapture" href="QgsMapToolCapture.html" />
+    <link rel="prev" title="Class: QgsMapTool" href="QgsMapTool.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../core/index.html">core</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">gui</a></li>
+      <li class="breadcrumb-item active">Class: QgsMapToolAdvancedDigitizing</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsMapToolAdvancedDigitizing">
+<span id="class-qgsmaptooladvanceddigitizing"></span><h1>Class: QgsMapToolAdvancedDigitizing<a class="headerlink" href="#module-QgsMapToolAdvancedDigitizing" title="Link to this heading">¶</a></h1>
+<p>A <a class="reference internal" href="QgsMapTool.html#module-QgsMapTool" title="QgsMapTool"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapTool</span></code></a> which gives events directly in map coordinates
+and allows filtering of events.</p>
+<p>Events from <a class="reference internal" href="QgsMapTool.html#module-QgsMapTool" title="QgsMapTool"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapTool</span></code></a> are caught and their QMouseEvent are
+transformed into <a class="reference internal" href="QgsMapMouseEvent.html#module-QgsMapMouseEvent" title="QgsMapMouseEvent"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapMouseEvent</span></code></a> (with map coordinates).
+Events are then forwarded to corresponding virtual methods which can be
+reimplemented in subclasses. An event filter can be set on the map tool
+to filter and modify the events in map coordinates
+(<code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapToolMapEventFilter</span></code>).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>at the moment, the event filter is used by the CAD tools (<code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCadDocWidget</span></code>).</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>the event filter definition is not exposed in Python API to avoid any unexpected behavior.</p>
+</div>
+<p><a class="reference external" href="QgsMapToolAdvancedDigitizing-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-b6324466f8d9aedb2febd1d31b1b43e96c17d50b.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.gui.QgsMapToolAdvancedDigitizing</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsMapToolEdit.html#qgis.gui.QgsMapToolEdit" title="qgis.gui.QgsMapToolEdit"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapToolEdit</span></code></a></p></td>
+<td><p>Base class for map tools that edit vector geometry.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsMapTool.html#qgis.gui.QgsMapTool" title="qgis.gui.QgsMapTool"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapTool</span></code></a></p></td>
+<td><p>Abstract base class for all map tools.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsMapToolCapture.html#qgis.gui.QgsMapToolCapture" title="qgis.gui.QgsMapToolCapture"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapToolCapture</span></code></a></p></td>
+<td><p>Base class for map tools capable of capturing point, lines and polygons.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.__init__" title="qgis.gui.QgsMapToolAdvancedDigitizing.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.cadDockWidget" title="qgis.gui.QgsMapToolAdvancedDigitizing.cadDockWidget"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cadDockWidget</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.isAdvancedDigitizingAllowed" title="qgis.gui.QgsMapToolAdvancedDigitizing.isAdvancedDigitizingAllowed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isAdvancedDigitizingAllowed</span></code></a></p></td>
+<td><p>Returns whether functionality of advanced digitizing dock widget is currently allowed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.isAutoSnapEnabled" title="qgis.gui.QgsMapToolAdvancedDigitizing.isAutoSnapEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isAutoSnapEnabled</span></code></a></p></td>
+<td><p>Returns whether mouse events (press/move/release) should automatically try to snap mouse position (according to the snapping configuration of map canvas) before passing the mouse coordinates to the tool.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.setAdvancedDigitizingAllowed" title="qgis.gui.QgsMapToolAdvancedDigitizing.setAdvancedDigitizingAllowed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setAdvancedDigitizingAllowed</span></code></a></p></td>
+<td><p>Sets whether functionality of advanced digitizing dock widget is currently allowed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.setAutoSnapEnabled" title="qgis.gui.QgsMapToolAdvancedDigitizing.setAutoSnapEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setAutoSnapEnabled</span></code></a></p></td>
+<td><p>Sets whether mouse events (press/move/release) should automatically try to snap mouse position This method is protected because it should be a decision of the map tool and not from elsewhere.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.setSnapToLayerGridEnabled" title="qgis.gui.QgsMapToolAdvancedDigitizing.setSnapToLayerGridEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setSnapToLayerGridEnabled</span></code></a></p></td>
+<td><p>Enables or disables snap to grid of mouse events.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.setUseSnappingIndicator" title="qgis.gui.QgsMapToolAdvancedDigitizing.setUseSnappingIndicator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setUseSnappingIndicator</span></code></a></p></td>
+<td><p>Sets whether a snapping indicator should automatically be used.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.snapToLayerGridEnabled" title="qgis.gui.QgsMapToolAdvancedDigitizing.snapToLayerGridEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">snapToLayerGridEnabled</span></code></a></p></td>
+<td><p>Enables or disables snap to grid of mouse events.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.useSnappingIndicator" title="qgis.gui.QgsMapToolAdvancedDigitizing.useSnappingIndicator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">useSnappingIndicator</span></code></a></p></td>
+<td><p>Returns whether the snapping indicator should automatically be used.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsMapToolAdvancedDigitizing. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.activate" title="qgis.gui.QgsMapToolAdvancedDigitizing.activate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">activate</span></code></a></p></td>
+<td><p>Registers this maptool with the cad dock widget</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.cadCanvasMoveEvent" title="qgis.gui.QgsMapToolAdvancedDigitizing.cadCanvasMoveEvent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cadCanvasMoveEvent</span></code></a></p></td>
+<td><p>Override this method when subclassing this class.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.cadCanvasPressEvent" title="qgis.gui.QgsMapToolAdvancedDigitizing.cadCanvasPressEvent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cadCanvasPressEvent</span></code></a></p></td>
+<td><p>Override this method when subclassing this class.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.cadCanvasReleaseEvent" title="qgis.gui.QgsMapToolAdvancedDigitizing.cadCanvasReleaseEvent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cadCanvasReleaseEvent</span></code></a></p></td>
+<td><p>Override this method when subclassing this class.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.canvasMoveEvent" title="qgis.gui.QgsMapToolAdvancedDigitizing.canvasMoveEvent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">canvasMoveEvent</span></code></a></p></td>
+<td><p>Catch the mouse move event, filters it, transforms it to map coordinates and send it to virtual method</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.canvasPressEvent" title="qgis.gui.QgsMapToolAdvancedDigitizing.canvasPressEvent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">canvasPressEvent</span></code></a></p></td>
+<td><p>Catch the mouse press event, filters it, transforms it to map coordinates and send it to virtual method</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.canvasReleaseEvent" title="qgis.gui.QgsMapToolAdvancedDigitizing.canvasReleaseEvent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">canvasReleaseEvent</span></code></a></p></td>
+<td><p>Catch the mouse release event, filters it, transforms it to map coordinates and send it to virtual method</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.deactivate" title="qgis.gui.QgsMapToolAdvancedDigitizing.deactivate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">deactivate</span></code></a></p></td>
+<td><p>Unregisters this maptool from the cad dock widget</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.layer" title="qgis.gui.QgsMapToolAdvancedDigitizing.layer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">layer</span></code></a></p></td>
+<td><p>Returns the layer associated with the map tool.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolAdvancedDigitizing">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.gui.</span></span><span class="sig-name descname"><span class="pre">QgsMapToolAdvancedDigitizing</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptooladvanceddigitizing.h#L39"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolAdvancedDigitizing" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="QgsMapToolEdit.html#qgis.gui.QgsMapToolEdit" title="qgis._gui.QgsMapToolEdit"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapToolEdit</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolAdvancedDigitizing.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">canvas</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><span class="pre">QgsMapCanvas</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cadDockWidget</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsAdvancedDigitizingDockWidget.html#qgis.gui.QgsAdvancedDigitizingDockWidget" title="qgis.gui.QgsAdvancedDigitizingDockWidget"><span class="pre">QgsAdvancedDigitizingDockWidget</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.gui.QgsMapToolAdvancedDigitizing.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Creates an advanced digitizing maptool</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>canvas</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><em>QgsMapCanvas</em></a><em>]</em>) – The map canvas on which the tool works</p></li>
+<li><p><strong>cadDockWidget</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsAdvancedDigitizingDockWidget.html#qgis.gui.QgsAdvancedDigitizingDockWidget" title="qgis.gui.QgsAdvancedDigitizingDockWidget"><em>QgsAdvancedDigitizingDockWidget</em></a><em>]</em>) – The cad dock widget which will be used to adjust
+mouse events</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolAdvancedDigitizing.activate">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptooladvanceddigitizing.h#L61"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolAdvancedDigitizing.activate" title="Link to this definition">¶</a></dt>
+<dd><p>Registers this maptool with the cad dock widget</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolAdvancedDigitizing.cadCanvasMoveEvent">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">cadCanvasMoveEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">e</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapMouseEvent.html#qgis.gui.QgsMapMouseEvent" title="qgis.gui.QgsMapMouseEvent"><span class="pre">QgsMapMouseEvent</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptooladvanceddigitizing.h#L183"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolAdvancedDigitizing.cadCanvasMoveEvent" title="Link to this definition">¶</a></dt>
+<dd><p>Override this method when subclassing this class. This will receive
+adapted events from the cad system whenever a canvasMoveEvent is
+triggered and it’s not hidden by the cad’s construction mode.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>e</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapMouseEvent.html#qgis.gui.QgsMapMouseEvent" title="qgis.gui.QgsMapMouseEvent"><em>QgsMapMouseEvent</em></a><em>]</em>) – Mouse events prepared by the cad system</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolAdvancedDigitizing.cadCanvasPressEvent">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">cadCanvasPressEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">e</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapMouseEvent.html#qgis.gui.QgsMapMouseEvent" title="qgis.gui.QgsMapMouseEvent"><span class="pre">QgsMapMouseEvent</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptooladvanceddigitizing.h#L161"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolAdvancedDigitizing.cadCanvasPressEvent" title="Link to this definition">¶</a></dt>
+<dd><p>Override this method when subclassing this class. This will receive
+adapted events from the cad system whenever a canvasPressEvent is
+triggered and it’s not hidden by the cad’s construction mode.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>e</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapMouseEvent.html#qgis.gui.QgsMapMouseEvent" title="qgis.gui.QgsMapMouseEvent"><em>QgsMapMouseEvent</em></a><em>]</em>) – Mouse events prepared by the cad system</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolAdvancedDigitizing.cadCanvasReleaseEvent">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">cadCanvasReleaseEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">e</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapMouseEvent.html#qgis.gui.QgsMapMouseEvent" title="qgis.gui.QgsMapMouseEvent"><span class="pre">QgsMapMouseEvent</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptooladvanceddigitizing.h#L172"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolAdvancedDigitizing.cadCanvasReleaseEvent" title="Link to this definition">¶</a></dt>
+<dd><p>Override this method when subclassing this class. This will receive
+adapted events from the cad system whenever a canvasReleaseEvent is
+triggered and it’s not hidden by the cad’s construction mode.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>e</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapMouseEvent.html#qgis.gui.QgsMapMouseEvent" title="qgis.gui.QgsMapMouseEvent"><em>QgsMapMouseEvent</em></a><em>]</em>) – Mouse events prepared by the cad system</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolAdvancedDigitizing.cadDockWidget">
+<span class="sig-name descname"><span class="pre">cadDockWidget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsAdvancedDigitizingDockWidget.html#qgis.gui.QgsAdvancedDigitizingDockWidget" title="qgis.gui.QgsAdvancedDigitizingDockWidget"><span class="pre">QgsAdvancedDigitizingDockWidget</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptooladvanceddigitizing.h#L68"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolAdvancedDigitizing.cadDockWidget" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsAdvancedDigitizingDockWidget.html#qgis.gui.QgsAdvancedDigitizingDockWidget" title="qgis.gui.QgsAdvancedDigitizingDockWidget">QgsAdvancedDigitizingDockWidget</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolAdvancedDigitizing.canvasMoveEvent">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">canvasMoveEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">e</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapMouseEvent.html#qgis.gui.QgsMapMouseEvent" title="qgis.gui.QgsMapMouseEvent"><span class="pre">QgsMapMouseEvent</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptooladvanceddigitizing.h#L56"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolAdvancedDigitizing.canvasMoveEvent" title="Link to this definition">¶</a></dt>
+<dd><p>Catch the mouse move event, filters it, transforms it to map coordinates
+and send it to virtual method</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>e</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapMouseEvent.html#qgis.gui.QgsMapMouseEvent" title="qgis.gui.QgsMapMouseEvent"><em>QgsMapMouseEvent</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolAdvancedDigitizing.canvasPressEvent">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">canvasPressEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">e</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapMouseEvent.html#qgis.gui.QgsMapMouseEvent" title="qgis.gui.QgsMapMouseEvent"><span class="pre">QgsMapMouseEvent</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptooladvanceddigitizing.h#L52"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolAdvancedDigitizing.canvasPressEvent" title="Link to this definition">¶</a></dt>
+<dd><p>Catch the mouse press event, filters it, transforms it to map
+coordinates and send it to virtual method</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>e</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapMouseEvent.html#qgis.gui.QgsMapMouseEvent" title="qgis.gui.QgsMapMouseEvent"><em>QgsMapMouseEvent</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolAdvancedDigitizing.canvasReleaseEvent">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">canvasReleaseEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">e</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapMouseEvent.html#qgis.gui.QgsMapMouseEvent" title="qgis.gui.QgsMapMouseEvent"><span class="pre">QgsMapMouseEvent</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptooladvanceddigitizing.h#L54"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolAdvancedDigitizing.canvasReleaseEvent" title="Link to this definition">¶</a></dt>
+<dd><p>Catch the mouse release event, filters it, transforms it to map
+coordinates and send it to virtual method</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>e</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapMouseEvent.html#qgis.gui.QgsMapMouseEvent" title="qgis.gui.QgsMapMouseEvent"><em>QgsMapMouseEvent</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolAdvancedDigitizing.deactivate">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">deactivate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptooladvanceddigitizing.h#L66"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolAdvancedDigitizing.deactivate" title="Link to this definition">¶</a></dt>
+<dd><p>Unregisters this maptool from the cad dock widget</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolAdvancedDigitizing.isAdvancedDigitizingAllowed">
+<span class="sig-name descname"><span class="pre">isAdvancedDigitizingAllowed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptooladvanceddigitizing.h#L94"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolAdvancedDigitizing.isAdvancedDigitizingAllowed" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether functionality of advanced digitizing dock widget is
+currently allowed.</p>
+<p>Tools may decide to switch this support on/off based on the current
+state of the map tool. For example, in vertex tool before user picks a
+vertex to move, advanced digitizing dock widget should be disabled and
+only enabled once a vertex is being moved. Other map tools may keep
+advanced digitizing allowed all the time.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">True</span></code> is returned, that does not mean that advanced digitizing is
+actually active, because it is up to the user to enable/disable it when
+it is allowed.</p>
+<p>The default is that advanced digitizing is allowed.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.setAdvancedDigitizingAllowed" title="qgis.gui.QgsMapToolAdvancedDigitizing.setAdvancedDigitizingAllowed"><code class="xref py py-func docutils literal notranslate"><span class="pre">setAdvancedDigitizingAllowed()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolAdvancedDigitizing.isAutoSnapEnabled">
+<span class="sig-name descname"><span class="pre">isAutoSnapEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptooladvanceddigitizing.h#L106"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolAdvancedDigitizing.isAutoSnapEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether mouse events (press/move/release) should automatically
+try to snap mouse position (according to the snapping configuration of
+map canvas) before passing the mouse coordinates to the tool. This may
+be desirable default behavior for some map tools, but not for other map
+tools. It is therefore possible to configure the behavior by the map
+tool.</p>
+<p>The default is that auto snapping is enabled.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.isAutoSnapEnabled" title="qgis.gui.QgsMapToolAdvancedDigitizing.isAutoSnapEnabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">isAutoSnapEnabled()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolAdvancedDigitizing.layer">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">layer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptooladvanceddigitizing.h#L77"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolAdvancedDigitizing.layer" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the layer associated with the map tool.</p>
+<p>By default this returns the map canvas’
+<a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas.currentLayer" title="qgis.gui.QgsMapCanvas.currentLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMapCanvas.currentLayer()</span></code></a>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer">QgsMapLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolAdvancedDigitizing.setAdvancedDigitizingAllowed">
+<span class="sig-name descname"><span class="pre">setAdvancedDigitizingAllowed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allowed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptooladvanceddigitizing.h#L127"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolAdvancedDigitizing.setAdvancedDigitizingAllowed" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether functionality of advanced digitizing dock widget is
+currently allowed. This method is protected because it should be a
+decision of the map tool and not from elsewhere.</p>
+<p>The default is that advanced digitizing is allowed.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.isAdvancedDigitizingAllowed" title="qgis.gui.QgsMapToolAdvancedDigitizing.isAdvancedDigitizingAllowed"><code class="xref py py-func docutils literal notranslate"><span class="pre">isAdvancedDigitizingAllowed()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>allowed</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolAdvancedDigitizing.setAutoSnapEnabled">
+<span class="sig-name descname"><span class="pre">setAutoSnapEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptooladvanceddigitizing.h#L137"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolAdvancedDigitizing.setAutoSnapEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether mouse events (press/move/release) should automatically try
+to snap mouse position This method is protected because it should be a
+decision of the map tool and not from elsewhere.</p>
+<p>The default is that auto snapping is enabled.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.isAutoSnapEnabled" title="qgis.gui.QgsMapToolAdvancedDigitizing.isAutoSnapEnabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">isAutoSnapEnabled()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolAdvancedDigitizing.setSnapToLayerGridEnabled">
+<span class="sig-name descname"><span class="pre">setSnapToLayerGridEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">snapToLayerGridEnabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptooladvanceddigitizing.h#L199"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolAdvancedDigitizing.setSnapToLayerGridEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Enables or disables snap to grid of mouse events. The snapping will
+occur in the layer’s CRS.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>snapToLayerGridEnabled</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolAdvancedDigitizing.setUseSnappingIndicator">
+<span class="sig-name descname"><span class="pre">setUseSnappingIndicator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptooladvanceddigitizing.h#L147"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolAdvancedDigitizing.setUseSnappingIndicator" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether a snapping indicator should automatically be used.</p>
+<p>The default is that a snap indicator is not used.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.useSnappingIndicator" title="qgis.gui.QgsMapToolAdvancedDigitizing.useSnappingIndicator"><code class="xref py py-func docutils literal notranslate"><span class="pre">useSnappingIndicator()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.40.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolAdvancedDigitizing.snapToLayerGridEnabled">
+<span class="sig-name descname"><span class="pre">snapToLayerGridEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptooladvanceddigitizing.h#L191"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolAdvancedDigitizing.snapToLayerGridEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Enables or disables snap to grid of mouse events. The snapping will
+occur in the layer’s CRS.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapToolAdvancedDigitizing.useSnappingIndicator">
+<span class="sig-name descname"><span class="pre">useSnappingIndicator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/maptools/qgsmaptooladvanceddigitizing.h#L116"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapToolAdvancedDigitizing.useSnappingIndicator" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether the snapping indicator should automatically be used.</p>
+<p>The default is that a snap indicator is not used.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsMapToolAdvancedDigitizing.setUseSnappingIndicator" title="qgis.gui.QgsMapToolAdvancedDigitizing.setUseSnappingIndicator"><code class="xref py py-func docutils literal notranslate"><span class="pre">setUseSnappingIndicator()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.40.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

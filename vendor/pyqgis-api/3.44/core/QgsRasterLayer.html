@@ -1,0 +1,1171 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsRasterLayer</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsRasterLayer.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsRasterLayerElevationProperties" href="QgsRasterLayerElevationProperties.html" />
+    <link rel="prev" title="Class: QgsRasterIterator" href="QgsRasterIterator.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsRasterLayer</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsRasterLayer">
+<span id="class-qgsrasterlayer"></span><h1>Class: QgsRasterLayer<a class="headerlink" href="#module-QgsRasterLayer" title="Link to this heading">¶</a></h1>
+<p>Represents a raster layer.</p>
+<p>A <a class="reference internal" href="#module-QgsRasterLayer" title="QgsRasterLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRasterLayer</span></code></a> is instantiated by specifying the name of a
+data provider, such as “gdal” or “wms”, and a url defining the specific
+data set to connect to. The raster layer constructor in turn
+instantiates a <a class="reference internal" href="QgsRasterDataProvider.html#module-QgsRasterDataProvider" title="QgsRasterDataProvider"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRasterDataProvider</span></code></a> subclass corresponding
+to the provider type, and passes it the url. The data provider connects
+to the data source.</p>
+<p>Sample usage of the <a class="reference internal" href="#module-QgsRasterLayer" title="QgsRasterLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRasterLayer</span></code></a> class:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">my_raster_layer</span> <span class="o">=</span> <span class="n">QgsRasterLayer</span><span class="p">(</span><span class="s2">&quot;/path/to/file.tif&quot;</span><span class="p">,</span> <span class="s2">&quot;my layer&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><a class="reference external" href="QgsRasterLayer-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-37561a37d341428e4eed78e8401444059895653e.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsRasterLayer</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapLayer</span></code></a></p></td>
+<td><p>Base class for all map layer types.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsAbstractProfileSource.html#qgis.core.QgsAbstractProfileSource" title="qgis.core.QgsAbstractProfileSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAbstractProfileSource</span></code></a></p></td>
+<td><p>Interface for classes which can generate elevation profiles.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.__init__" title="qgis.core.QgsRasterLayer.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.LayerOptions" title="qgis.core.QgsRasterLayer.LayerOptions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LayerOptions</span></code></a></p></td>
+<td><p>Setting options for loading raster layers.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.clone" title="qgis.core.QgsRasterLayer.clone"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clone</span></code></a></p></td>
+<td><p>Returns a new instance equivalent to this one.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.as_numpy" title="qgis.core.QgsRasterLayer.as_numpy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">as_numpy</span></code></a></p></td>
+<td><p>Returns the layer data as a numpy array.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.attributeTable" title="qgis.core.QgsRasterLayer.attributeTable"><code class="xref py py-obj docutils literal notranslate"><span class="pre">attributeTable</span></code></a></p></td>
+<td><p>Returns the (possibly NULL) raster attribute table for the given band <cite>bandNumber</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.attributeTableCount" title="qgis.core.QgsRasterLayer.attributeTableCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">attributeTableCount</span></code></a></p></td>
+<td><p>Returns the number of attribute tables for the raster by counting the number of bands that have an associated attribute table.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.bandCount" title="qgis.core.QgsRasterLayer.bandCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bandCount</span></code></a></p></td>
+<td><p>Returns the number of bands in this layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.bandName" title="qgis.core.QgsRasterLayer.bandName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bandName</span></code></a></p></td>
+<td><p>Returns the name of a band given its number.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.brightnessFilter" title="qgis.core.QgsRasterLayer.brightnessFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">brightnessFilter</span></code></a></p></td>
+<td><p>Returns the raster's brightness/contrast filter.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.canCreateRasterAttributeTable" title="qgis.core.QgsRasterLayer.canCreateRasterAttributeTable"><code class="xref py py-obj docutils literal notranslate"><span class="pre">canCreateRasterAttributeTable</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the raster renderer is suitable for creation of a raster attribute table.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.constDataProvider" title="qgis.core.QgsRasterLayer.constDataProvider"><code class="xref py py-obj docutils literal notranslate"><span class="pre">constDataProvider</span></code></a></p></td>
+<td><p>Returns the source data provider.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.draw" title="qgis.core.QgsRasterLayer.draw"><code class="xref py py-obj docutils literal notranslate"><span class="pre">draw</span></code></a></p></td>
+<td><p>This is an overloaded version of the <code class="xref py py-func docutils literal notranslate"><span class="pre">draw()</span></code> function that is called by both <code class="xref py py-func docutils literal notranslate"><span class="pre">draw()</span></code> and thumbnailAsPixmap</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.height" title="qgis.core.QgsRasterLayer.height"><code class="xref py py-obj docutils literal notranslate"><span class="pre">height</span></code></a></p></td>
+<td><p>Returns the height of the (unclipped) raster.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.hueSaturationFilter" title="qgis.core.QgsRasterLayer.hueSaturationFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hueSaturationFilter</span></code></a></p></td>
+<td><p>Returns the raster's hue/saturation filter.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.ignoreExtents" title="qgis.core.QgsRasterLayer.ignoreExtents"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ignoreExtents</span></code></a></p></td>
+<td><p>If the ignoreExtent flag is set, the layer will also render outside the bounding box reported by the data provider.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.labeling" title="qgis.core.QgsRasterLayer.labeling"><code class="xref py py-obj docutils literal notranslate"><span class="pre">labeling</span></code></a></p></td>
+<td><p>Access to labeling configuration.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.labelsEnabled" title="qgis.core.QgsRasterLayer.labelsEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">labelsEnabled</span></code></a></p></td>
+<td><p>Returns whether the layer contains labels which are enabled and should be drawn.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.legendSymbologyItems" title="qgis.core.QgsRasterLayer.legendSymbologyItems"><code class="xref py py-obj docutils literal notranslate"><span class="pre">legendSymbologyItems</span></code></a></p></td>
+<td><p>Returns a list with classification items (Text and color).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.paletteAsPixmap" title="qgis.core.QgsRasterLayer.paletteAsPixmap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">paletteAsPixmap</span></code></a></p></td>
+<td><p>Returns a 100x100 pixmap of the color palette.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.pipe" title="qgis.core.QgsRasterLayer.pipe"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pipe</span></code></a></p></td>
+<td><p>Returns the raster pipe.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.previewAsImage" title="qgis.core.QgsRasterLayer.previewAsImage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">previewAsImage</span></code></a></p></td>
+<td><p>Draws a preview of the rasterlayer into a QImage</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.rasterType" title="qgis.core.QgsRasterLayer.rasterType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rasterType</span></code></a></p></td>
+<td><p>Returns the raster layer type (which is a read only property).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.rasterUnitsPerPixelX" title="qgis.core.QgsRasterLayer.rasterUnitsPerPixelX"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rasterUnitsPerPixelX</span></code></a></p></td>
+<td><p>Returns the number of raster units per each raster pixel in X axis.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.rasterUnitsPerPixelY" title="qgis.core.QgsRasterLayer.rasterUnitsPerPixelY"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rasterUnitsPerPixelY</span></code></a></p></td>
+<td><p>Returns the number of raster units per each raster pixel in Y axis.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.renderer" title="qgis.core.QgsRasterLayer.renderer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">renderer</span></code></a></p></td>
+<td><p>Returns the raster's renderer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.resampleFilter" title="qgis.core.QgsRasterLayer.resampleFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resampleFilter</span></code></a></p></td>
+<td><p>Returns the raster's resample filter.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.resamplingStage" title="qgis.core.QgsRasterLayer.resamplingStage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resamplingStage</span></code></a></p></td>
+<td><p>Returns which stage of the pipe should apply resampling.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.setContrastEnhancement" title="qgis.core.QgsRasterLayer.setContrastEnhancement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setContrastEnhancement</span></code></a></p></td>
+<td><p>Set contrast enhancement algorithm</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.setDataProvider" title="qgis.core.QgsRasterLayer.setDataProvider"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setDataProvider</span></code></a></p></td>
+<td><p>Set the data provider.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.setDefaultContrastEnhancement" title="qgis.core.QgsRasterLayer.setDefaultContrastEnhancement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setDefaultContrastEnhancement</span></code></a></p></td>
+<td><p>Sets the default contrast enhancement</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.setLabeling" title="qgis.core.QgsRasterLayer.setLabeling"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setLabeling</span></code></a></p></td>
+<td><p>Sets labeling configuration.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.setLabelsEnabled" title="qgis.core.QgsRasterLayer.setLabelsEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setLabelsEnabled</span></code></a></p></td>
+<td><p>Sets whether labels should be <cite>enabled</cite> for the layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.setRenderer" title="qgis.core.QgsRasterLayer.setRenderer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setRenderer</span></code></a></p></td>
+<td><p>Sets the raster's <cite>renderer</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.setResamplingStage" title="qgis.core.QgsRasterLayer.setResamplingStage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setResamplingStage</span></code></a></p></td>
+<td><p>Select which stage of the pipe should apply resampling.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.showStatusMessage" title="qgis.core.QgsRasterLayer.showStatusMessage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">showStatusMessage</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.width" title="qgis.core.QgsRasterLayer.width"><code class="xref py py-obj docutils literal notranslate"><span class="pre">width</span></code></a></p></td>
+<td><p>Returns the width of the (unclipped) raster.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.writeSld" title="qgis.core.QgsRasterLayer.writeSld"><code class="xref py py-obj docutils literal notranslate"><span class="pre">writeSld</span></code></a></p></td>
+<td><p>Writes the symbology of the layer into the document provided in SLD 1.0.0 format</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsRasterLayer. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.dataProvider" title="qgis.core.QgsRasterLayer.dataProvider"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dataProvider</span></code></a></p></td>
+<td><p>Returns the source data provider.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.setSubsetString" title="qgis.core.QgsRasterLayer.setSubsetString"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setSubsetString</span></code></a></p></td>
+<td><p>Sets the string (typically sql) used to define a subset of the layer</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.subsetString" title="qgis.core.QgsRasterLayer.subsetString"><code class="xref py py-obj docutils literal notranslate"><span class="pre">subsetString</span></code></a></p></td>
+<td><p>Returns the string (typically sql) used to define a subset of the layer.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.isValidRasterFileName" title="qgis.core.QgsRasterLayer.isValidRasterFileName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isValidRasterFileName</span></code></a></p></td>
+<td><p>This helper checks to see whether the file name appears to be a valid raster file name.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.lastModified" title="qgis.core.QgsRasterLayer.lastModified"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lastModified</span></code></a></p></td>
+<td><p>Returns time stamp for given file name</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.subsetStringChanged" title="qgis.core.QgsRasterLayer.subsetStringChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">subsetStringChanged</span></code></a></p></td>
+<td><p>Emitted when the layer's subset string has changed.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.MULTIPLE_BAND_MULTI_BYTE_ENHANCEMENT_ALGORITHM" title="qgis.core.QgsRasterLayer.MULTIPLE_BAND_MULTI_BYTE_ENHANCEMENT_ALGORITHM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MULTIPLE_BAND_MULTI_BYTE_ENHANCEMENT_ALGORITHM</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.MULTIPLE_BAND_SINGLE_BYTE_ENHANCEMENT_ALGORITHM" title="qgis.core.QgsRasterLayer.MULTIPLE_BAND_SINGLE_BYTE_ENHANCEMENT_ALGORITHM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MULTIPLE_BAND_SINGLE_BYTE_ENHANCEMENT_ALGORITHM</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.SAMPLE_SIZE" title="qgis.core.QgsRasterLayer.SAMPLE_SIZE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SAMPLE_SIZE</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsRasterLayer.SINGLE_BAND_ENHANCEMENT_ALGORITHM" title="qgis.core.QgsRasterLayer.SINGLE_BAND_ENHANCEMENT_ALGORITHM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SINGLE_BAND_ENHANCEMENT_ALGORITHM</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsRasterLayer</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L78"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis._core.QgsMapLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapLayer</span></code></a>, <a class="reference internal" href="QgsAbstractProfileSource.html#qgis.core.QgsAbstractProfileSource" title="qgis._core.QgsAbstractProfileSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAbstractProfileSource</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsRasterLayer.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor. Provider is not set.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">baseName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerType</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsRasterLayer.LayerOptions" title="qgis.core.QgsRasterLayer.LayerOptions"><span class="pre">QgsRasterLayer.LayerOptions</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsRasterLayer.LayerOptions()</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>This is the constructor for the RasterLayer class.</p>
+<p>The main tasks carried out by the constructor are:</p>
+<ul class="simple">
+<li><p>Load the rasters default style (.qml) file if it exists</p></li>
+<li><p>Populate the RasterStatsVector with initial values for each band.</p></li>
+<li><p>Calculate the layer extents</p></li>
+<li><p>Determine whether the layer is gray, paletted or multiband.</p></li>
+<li><p>Assign sensible defaults for the red, green, blue and gray bands.</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>baseName</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+<li><p><strong>providerType</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+<li><p><strong>options</strong> (<em>QgsRasterLayer.LayerOptions = QgsRasterLayer.LayerOptions</em><em>(</em><em>)</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.LayerOptions">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">LayerOptions</span></span><a class="headerlink" href="#qgis.core.QgsRasterLayer.LayerOptions" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Setting options for loading raster layers.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.LayerOptions.skipCrsValidation">
+<span class="sig-name descname"><span class="pre">skipCrsValidation</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#qgis.core.QgsRasterLayer.LayerOptions.skipCrsValidation" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.LayerType">
+<span class="sig-name descname"><span class="pre">LayerType</span></span><a class="headerlink" href="#qgis.core.QgsRasterLayer.LayerType" title="Link to this definition">¶</a></dt>
+<dd><p>alias of <a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterLayerType" title="qgis._core.Qgis.RasterLayerType"><code class="xref py py-class docutils literal notranslate"><span class="pre">RasterLayerType</span></code></a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.MULTIPLE_BAND_MULTI_BYTE_ENHANCEMENT_ALGORITHM">
+<span class="sig-name descname"><span class="pre">MULTIPLE_BAND_MULTI_BYTE_ENHANCEMENT_ALGORITHM</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="QgsContrastEnhancement.html#qgis.core.QgsContrastEnhancement.ContrastEnhancementAlgorithm" title="qgis._core.QgsContrastEnhancement.ContrastEnhancementAlgorithm"><span class="pre">ContrastEnhancementAlgorithm</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.core.QgsRasterLayer.MULTIPLE_BAND_MULTI_BYTE_ENHANCEMENT_ALGORITHM" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.MULTIPLE_BAND_SINGLE_BYTE_ENHANCEMENT_ALGORITHM">
+<span class="sig-name descname"><span class="pre">MULTIPLE_BAND_SINGLE_BYTE_ENHANCEMENT_ALGORITHM</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="QgsContrastEnhancement.html#qgis.core.QgsContrastEnhancement.ContrastEnhancementAlgorithm" title="qgis._core.QgsContrastEnhancement.ContrastEnhancementAlgorithm"><span class="pre">ContrastEnhancementAlgorithm</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.core.QgsRasterLayer.MULTIPLE_BAND_SINGLE_BYTE_ENHANCEMENT_ALGORITHM" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.SAMPLE_SIZE">
+<span class="sig-name descname"><span class="pre">SAMPLE_SIZE</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">250000.0</span></span><a class="headerlink" href="#qgis.core.QgsRasterLayer.SAMPLE_SIZE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.SINGLE_BAND_ENHANCEMENT_ALGORITHM">
+<span class="sig-name descname"><span class="pre">SINGLE_BAND_ENHANCEMENT_ALGORITHM</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="QgsContrastEnhancement.html#qgis.core.QgsContrastEnhancement.ContrastEnhancementAlgorithm" title="qgis._core.QgsContrastEnhancement.ContrastEnhancementAlgorithm"><span class="pre">ContrastEnhancementAlgorithm</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.core.QgsRasterLayer.SINGLE_BAND_ENHANCEMENT_ALGORITHM" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.as_numpy">
+<span class="sig-name descname"><span class="pre">as_numpy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">use_masking</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bands</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">MaskedArray</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsRasterLayer.as_numpy" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the layer data as a numpy array.</p>
+<p>If <cite>use_masking</cite> is <cite>True</cite> then the returned arrays will be numpy masked arrays, masking the raster block’s nodata values.</p>
+<p>If <cite>bands</cite> is provided, only the specified bands will be included in the returned array; otherwise, all bands will be used.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if numpy is not available on the system</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.40.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.attributeTable">
+<span class="sig-name descname"><span class="pre">attributeTable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bandNumber</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsRasterAttributeTable.html#qgis.core.QgsRasterAttributeTable" title="qgis.core.QgsRasterAttributeTable"><span class="pre">QgsRasterAttributeTable</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L310"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.attributeTable" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the (possibly NULL) raster attribute table for the given band
+<code class="docutils literal notranslate"><span class="pre">bandNumber</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.30.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>bandNumber</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="QgsRasterAttributeTable.html#qgis.core.QgsRasterAttributeTable" title="qgis.core.QgsRasterAttributeTable">QgsRasterAttributeTable</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.attributeTableCount">
+<span class="sig-name descname"><span class="pre">attributeTableCount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L316"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.attributeTableCount" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the number of attribute tables for the raster by counting the
+number of bands that have an associated attribute table.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.30.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.bandCount">
+<span class="sig-name descname"><span class="pre">bandCount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L299"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.bandCount" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the number of bands in this layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.bandName">
+<span class="sig-name descname"><span class="pre">bandName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bandNoInt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L304"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.bandName" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the name of a band given its number.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>bandNoInt</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.brightnessFilter">
+<span class="sig-name descname"><span class="pre">brightnessFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsBrightnessContrastFilter.html#qgis.core.QgsBrightnessContrastFilter" title="qgis.core.QgsBrightnessContrastFilter"><span class="pre">QgsBrightnessContrastFilter</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L251"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.brightnessFilter" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the raster’s brightness/contrast filter.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterLayer.resampleFilter" title="qgis.core.QgsRasterLayer.resampleFilter"><code class="xref py py-func docutils literal notranslate"><span class="pre">resampleFilter()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterLayer.hueSaturationFilter" title="qgis.core.QgsRasterLayer.hueSaturationFilter"><code class="xref py py-func docutils literal notranslate"><span class="pre">hueSaturationFilter()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsBrightnessContrastFilter.html#qgis.core.QgsBrightnessContrastFilter" title="qgis.core.QgsBrightnessContrastFilter">QgsBrightnessContrastFilter</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.canCreateRasterAttributeTable">
+<span class="sig-name descname"><span class="pre">canCreateRasterAttributeTable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L322"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.canCreateRasterAttributeTable" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the raster renderer is suitable for creation of a
+raster attribute table. The supported renderers are
+<a class="reference internal" href="QgsPalettedRasterRenderer.html#module-QgsPalettedRasterRenderer" title="QgsPalettedRasterRenderer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPalettedRasterRenderer</span></code></a> and
+<a class="reference internal" href="QgsSingleBandPseudoColorRenderer.html#module-QgsSingleBandPseudoColorRenderer" title="QgsSingleBandPseudoColorRenderer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsSingleBandPseudoColorRenderer</span></code></a>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.30.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.clone">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">clone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsRasterLayer" title="qgis.core.QgsRasterLayer"><span class="pre">QgsRasterLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L184"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.clone" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a new instance equivalent to this one. A new provider is created
+for the same data source and renderer is cloned too.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="#qgis.core.QgsRasterLayer" title="qgis.core.QgsRasterLayer">QgsRasterLayer</a>]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>a new layer instance</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.constDataProvider">
+<span class="sig-name descname"><span class="pre">constDataProvider</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsRasterDataProvider.html#qgis.core.QgsRasterDataProvider" title="qgis.core.QgsRasterDataProvider"><span class="pre">QgsRasterDataProvider</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#qgis.core.QgsRasterLayer.constDataProvider" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the source data provider.</p>
+<p>This will be <code class="docutils literal notranslate"><span class="pre">None</span></code> if the layer is invalid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsRasterDataProvider.html#qgis.core.QgsRasterDataProvider" title="qgis.core.QgsRasterDataProvider">QgsRasterDataProvider</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.dataProvider">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dataProvider</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsRasterDataProvider.html#qgis.core.QgsRasterDataProvider" title="qgis.core.QgsRasterDataProvider"><span class="pre">QgsRasterDataProvider</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L336"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.dataProvider" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the source data provider.</p>
+<p>This will be <code class="docutils literal notranslate"><span class="pre">None</span></code> if the layer is invalid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsRasterDataProvider.html#qgis.core.QgsRasterDataProvider" title="qgis.core.QgsRasterDataProvider">QgsRasterDataProvider</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theQPainter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPainter</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">myRasterViewPort</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRasterViewPort.html#qgis.core.QgsRasterViewPort" title="qgis.core.QgsRasterViewPort"><span class="pre">QgsRasterViewPort</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">qgsMapToPixel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapToPixel.html#qgis.core.QgsMapToPixel" title="qgis.core.QgsMapToPixel"><span class="pre">QgsMapToPixel</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L342"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.draw" title="Link to this definition">¶</a></dt>
+<dd><p>This is an overloaded version of the <a class="reference internal" href="#qgis.core.QgsRasterLayer.draw" title="qgis.core.QgsRasterLayer.draw"><code class="xref py py-func docutils literal notranslate"><span class="pre">draw()</span></code></a>
+function that is called by both <a class="reference internal" href="#qgis.core.QgsRasterLayer.draw" title="qgis.core.QgsRasterLayer.draw"><code class="xref py py-func docutils literal notranslate"><span class="pre">draw()</span></code></a> and
+thumbnailAsPixmap</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>theQPainter</strong> (<em>Optional</em><em>[</em><em>QPainter</em><em>]</em>)</p></li>
+<li><p><strong>myRasterViewPort</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsRasterViewPort.html#qgis.core.QgsRasterViewPort" title="qgis.core.QgsRasterViewPort"><em>QgsRasterViewPort</em></a><em>]</em>)</p></li>
+<li><p><strong>qgsMapToPixel</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapToPixel.html#qgis.core.QgsMapToPixel" title="qgis.core.QgsMapToPixel"><em>QgsMapToPixel</em></a><em>] </em><em>= None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.height">
+<span class="sig-name descname"><span class="pre">height</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L294"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.height" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the height of the (unclipped) raster.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterLayer.width" title="qgis.core.QgsRasterLayer.width"><code class="xref py py-func docutils literal notranslate"><span class="pre">width()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.hueSaturationFilter">
+<span class="sig-name descname"><span class="pre">hueSaturationFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsHueSaturationFilter.html#qgis.core.QgsHueSaturationFilter" title="qgis.core.QgsHueSaturationFilter"><span class="pre">QgsHueSaturationFilter</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L259"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.hueSaturationFilter" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the raster’s hue/saturation filter.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterLayer.resampleFilter" title="qgis.core.QgsRasterLayer.resampleFilter"><code class="xref py py-func docutils literal notranslate"><span class="pre">resampleFilter()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterLayer.brightnessFilter" title="qgis.core.QgsRasterLayer.brightnessFilter"><code class="xref py py-func docutils literal notranslate"><span class="pre">brightnessFilter()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsHueSaturationFilter.html#qgis.core.QgsHueSaturationFilter" title="qgis.core.QgsHueSaturationFilter">QgsHueSaturationFilter</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.ignoreExtents">
+<span class="sig-name descname"><span class="pre">ignoreExtents</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L536"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.ignoreExtents" title="Link to this definition">¶</a></dt>
+<dd><p>If the ignoreExtent flag is set, the layer will also render outside the
+bounding box reported by the data provider. To be used for example for
+WMS layers with labels or symbology that happens to be drawn outside the
+data extent.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.isValidRasterFileName">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">isValidRasterFileName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fileNameQString</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">retError</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L199"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.isValidRasterFileName" title="Link to this definition">¶</a></dt>
+<dd><p>This helper checks to see whether the file name appears to be a valid
+raster file name. If the file name looks like it could be valid, but
+some sort of error occurs in processing the file, the error is returned
+in <code class="docutils literal notranslate"><span class="pre">retError</span></code>.</p>
+<p>isValidRasterFileName(fileNameQString: Optional[str]) -&gt; bool</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fileNameQString</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>retError</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.labeling">
+<span class="sig-name descname"><span class="pre">labeling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsAbstractRasterLayerLabeling.html#qgis.core.QgsAbstractRasterLayerLabeling" title="qgis.core.QgsAbstractRasterLayerLabeling"><span class="pre">QgsAbstractRasterLayerLabeling</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L496"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.labeling" title="Link to this definition">¶</a></dt>
+<dd><p>Access to labeling configuration. May be <code class="docutils literal notranslate"><span class="pre">None</span></code> if labeling is not
+used.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Labels will only be rendered if <a class="reference internal" href="#qgis.core.QgsRasterLayer.labelsEnabled" title="qgis.core.QgsRasterLayer.labelsEnabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">labelsEnabled()</span></code></a> returns <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterLayer.labelsEnabled" title="qgis.core.QgsRasterLayer.labelsEnabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">labelsEnabled()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterLayer.setLabeling" title="qgis.core.QgsRasterLayer.setLabeling"><code class="xref py py-func docutils literal notranslate"><span class="pre">setLabeling()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.42.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsAbstractRasterLayerLabeling.html#qgis.core.QgsAbstractRasterLayerLabeling" title="qgis.core.QgsAbstractRasterLayerLabeling">QgsAbstractRasterLayerLabeling</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.labelsEnabled">
+<span class="sig-name descname"><span class="pre">labelsEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L461"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.labelsEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether the layer contains labels which are enabled and should
+be drawn.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if layer contains enabled labels</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterLayer.setLabelsEnabled" title="qgis.core.QgsRasterLayer.setLabelsEnabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">setLabelsEnabled()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterLayer.labeling" title="qgis.core.QgsRasterLayer.labeling"><code class="xref py py-func docutils literal notranslate"><span class="pre">labeling()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.42.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.lastModified">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">lastModified</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QDateTime</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L202"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.lastModified" title="Link to this definition">¶</a></dt>
+<dd><p>Returns time stamp for given file name</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QDateTime</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.legendSymbologyItems">
+<span class="sig-name descname"><span class="pre">legendSymbologyItems</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">QColor</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L351"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.legendSymbologyItems" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list with classification items (Text and color).</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.40: </span>Use <a class="reference internal" href="QgsRasterRenderer.html#qgis.core.QgsRasterRenderer.createLegendNodes" title="qgis.core.QgsRasterRenderer.createLegendNodes"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsRasterRenderer.createLegendNodes()</span></code></a> instead.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[tuple[str, QColor]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.paletteAsPixmap">
+<span class="sig-name descname"><span class="pre">paletteAsPixmap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bandNumber</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QPixmap</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L362"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.paletteAsPixmap" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a 100x100 pixmap of the color palette. If the layer has no
+palette a white pixmap will be returned</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>bandNumber</strong> (<em>int = 1</em>) – the number of the band to use for generating a pixmap
+of the associated palette</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QPixmap</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.pipe">
+<span class="sig-name descname"><span class="pre">pipe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsRasterPipe.html#qgis.core.QgsRasterPipe" title="qgis.core.QgsRasterPipe"><span class="pre">QgsRasterPipe</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L282"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.pipe" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the raster pipe.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsRasterPipe.html#qgis.core.QgsRasterPipe" title="qgis.core.QgsRasterPipe">QgsRasterPipe</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.previewAsImage">
+<span class="sig-name descname"><span class="pre">previewAsImage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QSize</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bgColor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.GlobalColor</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qt.white</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QImage.Format</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QImage.Format_ARGB32_Premultiplied</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QImage</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L445"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.previewAsImage" title="Link to this definition">¶</a></dt>
+<dd><p>Draws a preview of the rasterlayer into a QImage</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>size</strong> (<em>QSize</em>)</p></li>
+<li><p><strong>bgColor</strong> (<em>Union</em><em>[</em><em>QColor</em><em>, </em><em>Qt.GlobalColor</em><em>] </em><em>= Qt.white</em>)</p></li>
+<li><p><strong>format</strong> (<em>QImage.Format = QImage.Format_ARGB32_Premultiplied</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QImage</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.rasterType">
+<span class="sig-name descname"><span class="pre">rasterType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterLayerType" title="qgis.core.Qgis.RasterLayerType"><span class="pre">Qgis.RasterLayerType</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L222"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.rasterType" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the raster layer type (which is a read only property).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterLayerType" title="qgis.core.Qgis.RasterLayerType">Qgis.RasterLayerType</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.rasterUnitsPerPixelX">
+<span class="sig-name descname"><span class="pre">rasterUnitsPerPixelX</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L375"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.rasterUnitsPerPixelX" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the number of raster units per each raster pixel in X axis.</p>
+<p>In a world file, this is normally the first row (without the sign).
+(E.g. the value reported by the GDAL geotransform[1]).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the <a class="reference internal" href="#qgis.core.QgsRasterLayer.dataProvider" title="qgis.core.QgsRasterLayer.dataProvider"><code class="xref py py-func docutils literal notranslate"><span class="pre">dataProvider()</span></code></a> does not have native size/resolution then 1 will be returned. <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsRasterDataProvider.capabilities()</span></code> can be
+used to test for the <a class="reference internal" href="Qgis.html#module-Qgis" title="Qgis"><code class="xref py py-class docutils literal notranslate"><span class="pre">Qgis</span></code></a>.RasterInterfaceCapability.Size capability in order to determine whether the data provider has a native size/resolution.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterLayer.rasterUnitsPerPixelY" title="qgis.core.QgsRasterLayer.rasterUnitsPerPixelY"><code class="xref py py-func docutils literal notranslate"><span class="pre">rasterUnitsPerPixelY()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.rasterUnitsPerPixelY">
+<span class="sig-name descname"><span class="pre">rasterUnitsPerPixelY</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L387"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.rasterUnitsPerPixelY" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the number of raster units per each raster pixel in Y axis.</p>
+<p>In a world file, this is normally the first row (without the sign).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the <a class="reference internal" href="#qgis.core.QgsRasterLayer.dataProvider" title="qgis.core.QgsRasterLayer.dataProvider"><code class="xref py py-func docutils literal notranslate"><span class="pre">dataProvider()</span></code></a> does not have native size/resolution then 1 will be returned. <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsRasterDataProvider.capabilities()</span></code> can be
+used to test for the <a class="reference internal" href="Qgis.html#module-Qgis" title="Qgis"><code class="xref py py-class docutils literal notranslate"><span class="pre">Qgis</span></code></a>.RasterInterfaceCapability.Size capability in order to determine whether the data provider has a native size/resolution.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterLayer.rasterUnitsPerPixelX" title="qgis.core.QgsRasterLayer.rasterUnitsPerPixelX"><code class="xref py py-func docutils literal notranslate"><span class="pre">rasterUnitsPerPixelX()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.renderer">
+<span class="sig-name descname"><span class="pre">renderer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsRasterRenderer.html#qgis.core.QgsRasterRenderer" title="qgis.core.QgsRasterRenderer"><span class="pre">QgsRasterRenderer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L235"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.renderer" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the raster’s renderer.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterLayer.setRenderer" title="qgis.core.QgsRasterLayer.setRenderer"><code class="xref py py-func docutils literal notranslate"><span class="pre">setRenderer()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsRasterRenderer.html#qgis.core.QgsRasterRenderer" title="qgis.core.QgsRasterRenderer">QgsRasterRenderer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.resampleFilter">
+<span class="sig-name descname"><span class="pre">resampleFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsRasterResampleFilter.html#qgis.core.QgsRasterResampleFilter" title="qgis.core.QgsRasterResampleFilter"><span class="pre">QgsRasterResampleFilter</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L243"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.resampleFilter" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the raster’s resample filter.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterLayer.brightnessFilter" title="qgis.core.QgsRasterLayer.brightnessFilter"><code class="xref py py-func docutils literal notranslate"><span class="pre">brightnessFilter()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterLayer.hueSaturationFilter" title="qgis.core.QgsRasterLayer.hueSaturationFilter"><code class="xref py py-func docutils literal notranslate"><span class="pre">hueSaturationFilter()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsRasterResampleFilter.html#qgis.core.QgsRasterResampleFilter" title="qgis.core.QgsRasterResampleFilter">QgsRasterResampleFilter</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.resamplingStage">
+<span class="sig-name descname"><span class="pre">resamplingStage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterResamplingStage" title="qgis.core.Qgis.RasterResamplingStage"><span class="pre">Qgis.RasterResamplingStage</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L277"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.resamplingStage" title="Link to this definition">¶</a></dt>
+<dd><p>Returns which stage of the pipe should apply resampling.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="QgsRasterPipe.html#qgis.core.QgsRasterPipe.resamplingStage" title="qgis.core.QgsRasterPipe.resamplingStage"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsRasterPipe.resamplingStage()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterResamplingStage" title="qgis.core.Qgis.RasterResamplingStage">Qgis.RasterResamplingStage</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.setContrastEnhancement">
+<span class="sig-name descname"><span class="pre">setContrastEnhancement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">algorithm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsContrastEnhancement.html#qgis.core.QgsContrastEnhancement.ContrastEnhancementAlgorithm" title="qgis.core.QgsContrastEnhancement.ContrastEnhancementAlgorithm"><span class="pre">QgsContrastEnhancement.ContrastEnhancementAlgorithm</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterRangeLimit" title="qgis.core.Qgis.RasterRangeLimit"><span class="pre">Qgis.RasterRangeLimit</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qgis.RasterRangeLimit.MinimumMaximum</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><span class="pre">QgsRectangle</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsRectangle()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sampleSize</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsRasterLayer.SAMPLE_SIZE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generateLookupTableFlag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L400"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.setContrastEnhancement" title="Link to this definition">¶</a></dt>
+<dd><p>Set contrast enhancement algorithm</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>algorithm</strong> (<a class="reference internal" href="QgsContrastEnhancement.html#qgis.core.QgsContrastEnhancement.ContrastEnhancementAlgorithm" title="qgis.core.QgsContrastEnhancement.ContrastEnhancementAlgorithm"><em>QgsContrastEnhancement.ContrastEnhancementAlgorithm</em></a>) – Contrast enhancement algorithm</p></li>
+<li><p><strong>limits</strong> (<em>Qgis.RasterRangeLimit = Qgis.RasterRangeLimit.MinimumMaximum</em>) – Limits</p></li>
+<li><p><strong>extent</strong> (<a class="reference internal" href="QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRectangle</span></code></a> = QgsRectangle()) – Extent used to calculate limits, if empty, use full layer
+extent</p></li>
+<li><p><strong>sampleSize</strong> (<em>int = QgsRasterLayer.SAMPLE_SIZE</em>) – Size of data sample to calculate limits, if 0, use
+full resolution</p></li>
+<li><p><strong>generateLookupTableFlag</strong> (<em>bool = True</em>) – Generate lookup table.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.setDataProvider">
+<span class="sig-name descname"><span class="pre">setDataProvider</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">provider</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L217"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.setDataProvider" title="Link to this definition">¶</a></dt>
+<dd><p>Set the data provider.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.40: </span>Use the version with ProviderOptions instead.</p>
+</div>
+<p>setDataProvider(self, provider: Optional[str], options: QgsDataProvider.ProviderOptions, flags: Union[Qgis.DataProviderReadFlags, Qgis.DataProviderReadFlag] = Qgis.DataProviderReadFlags())
+Set the data provider.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>provider</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – provider key string, must match a valid
+<a class="reference internal" href="QgsRasterDataProvider.html#module-QgsRasterDataProvider" title="QgsRasterDataProvider"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRasterDataProvider</span></code></a> key. E.g. “gdal”,
+“wms”, etc.</p></li>
+<li><p><strong>options</strong> – provider options</p></li>
+<li><p><strong>flags</strong> – provider flags since QGIS 3.16</p></li>
+</ul>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.setDefaultContrastEnhancement">
+<span class="sig-name descname"><span class="pre">setDefaultContrastEnhancement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L438"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.setDefaultContrastEnhancement" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the default contrast enhancement</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.setLabeling">
+<span class="sig-name descname"><span class="pre">setLabeling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labeling</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsAbstractRasterLayerLabeling.html#qgis.core.QgsAbstractRasterLayerLabeling" title="qgis.core.QgsAbstractRasterLayerLabeling"><span class="pre">QgsAbstractRasterLayerLabeling</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L505"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.setLabeling" title="Link to this definition">¶</a></dt>
+<dd><p>Sets labeling configuration. Takes ownership of the object.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterLayer.labeling" title="qgis.core.QgsRasterLayer.labeling"><code class="xref py py-func docutils literal notranslate"><span class="pre">labeling()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.42.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>labeling</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsAbstractRasterLayerLabeling.html#qgis.core.QgsAbstractRasterLayerLabeling" title="qgis.core.QgsAbstractRasterLayerLabeling"><em>QgsAbstractRasterLayerLabeling</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.setLabelsEnabled">
+<span class="sig-name descname"><span class="pre">setLabelsEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L473"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.setLabelsEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether labels should be <code class="docutils literal notranslate"><span class="pre">enabled</span></code> for the layer.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Labels will only be rendered if <a class="reference internal" href="#qgis.core.QgsRasterLayer.labelsEnabled" title="qgis.core.QgsRasterLayer.labelsEnabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">labelsEnabled()</span></code></a> is <code class="docutils literal notranslate"><span class="pre">True</span></code> and a labeling
+object is returned by <a class="reference internal" href="#qgis.core.QgsRasterLayer.labeling" title="qgis.core.QgsRasterLayer.labeling"><code class="xref py py-func docutils literal notranslate"><span class="pre">labeling()</span></code></a>.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterLayer.labelsEnabled" title="qgis.core.QgsRasterLayer.labelsEnabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">labelsEnabled()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterLayer.labeling" title="qgis.core.QgsRasterLayer.labeling"><code class="xref py py-func docutils literal notranslate"><span class="pre">labeling()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.42.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.setRenderer">
+<span class="sig-name descname"><span class="pre">setRenderer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">renderer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRasterRenderer.html#qgis.core.QgsRasterRenderer" title="qgis.core.QgsRasterRenderer"><span class="pre">QgsRasterRenderer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L228"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.setRenderer" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the raster’s <code class="docutils literal notranslate"><span class="pre">renderer</span></code>. Takes ownership of the renderer object.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterLayer.renderer" title="qgis.core.QgsRasterLayer.renderer"><code class="xref py py-func docutils literal notranslate"><span class="pre">renderer()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>renderer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsRasterRenderer.html#qgis.core.QgsRasterRenderer" title="qgis.core.QgsRasterRenderer"><em>QgsRasterRenderer</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.setResamplingStage">
+<span class="sig-name descname"><span class="pre">setResamplingStage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterResamplingStage" title="qgis.core.Qgis.RasterResamplingStage"><span class="pre">Qgis.RasterResamplingStage</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L268"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.setResamplingStage" title="Link to this definition">¶</a></dt>
+<dd><p>Select which stage of the pipe should apply resampling.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="QgsRasterPipe.html#qgis.core.QgsRasterPipe.setResamplingStage" title="qgis.core.QgsRasterPipe.setResamplingStage"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsRasterPipe.setResamplingStage()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>stage</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.RasterResamplingStage" title="qgis.core.Qgis.RasterResamplingStage"><em>Qgis.RasterResamplingStage</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.setSubsetString">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setSubsetString</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L427"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.setSubsetString" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the string (typically sql) used to define a subset of the layer</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>subset</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – The subset string. This may be the where clause of a sql
+statement or other definition string specific to the
+underlying dataprovider and data store.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code>, when setting the subset string was successful,
+<code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.showStatusMessage">
+<span class="sig-name descname"><span class="pre">showStatusMessage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L556"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.showStatusMessage" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>message</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.subsetString">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">subsetString</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L417"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.subsetString" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the string (typically sql) used to define a subset of the layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The subset string or an empty string if not implemented by the
+provider</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.subsetStringChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">subsetStringChanged</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L571"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.subsetStringChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the layer’s subset string has changed.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.width">
+<span class="sig-name descname"><span class="pre">width</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L288"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.width" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the width of the (unclipped) raster.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsRasterLayer.height" title="qgis.core.QgsRasterLayer.height"><code class="xref py py-func docutils literal notranslate"><span class="pre">height()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsRasterLayer.writeSld">
+<span class="sig-name descname"><span class="pre">writeSld</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomNode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomDocument</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errorMessage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">props</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">{}</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/raster/qgsrasterlayer.h#L526"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsRasterLayer.writeSld" title="Link to this definition">¶</a></dt>
+<dd><p>Writes the symbology of the layer into the document provided in SLD
+1.0.0 format</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>node</strong> (<em>QDomNode</em>) – the node that will have the style element added to it.</p></li>
+<li><p><strong>doc</strong> (<em>QDomDocument</em>) – the document that will have the QDomNode added.</p></li>
+<li><p><strong>errorMessage</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – reference to string that will be updated with any
+error messages</p></li>
+<li><p><strong>props</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>] </em><em>= {}</em>) – a open ended set of properties that can drive/inform the
+SLD encoding</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> in case of success</p>
+</dd>
+</dl>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.44: </span>Use the version with <a class="reference internal" href="QgsSldExportContext.html#module-QgsSldExportContext" title="QgsSldExportContext"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsSldExportContext</span></code></a> instead.</p>
+</div>
+<p>writeSld(self, node: QDomNode, doc: QDomDocument, context: <a class="reference internal" href="QgsSldExportContext.html#qgis.core.QgsSldExportContext" title="qgis.core.QgsSldExportContext"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsSldExportContext</span></code></a>) -&gt; bool
+Writes the symbology of the layer into the document provided in SLD 1.1
+format</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>node</strong> – the node that will have the style element added to it.</p></li>
+<li><p><strong>doc</strong> – the document that will have the QDomNode added.</p></li>
+<li><p><strong>context</strong> – export context. Errors and warnings may be retrieved
+from this context.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> in case of success</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.44.</span></p>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

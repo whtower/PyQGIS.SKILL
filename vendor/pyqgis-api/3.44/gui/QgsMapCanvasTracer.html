@@ -1,0 +1,342 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsMapCanvasTracer</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestgui/QgsMapCanvasTracer.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsMapCanvasUtils" href="QgsMapCanvasUtils.html" />
+    <link rel="prev" title="Class: QgsMapCanvasSnappingUtils" href="QgsMapCanvasSnappingUtils.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../core/index.html">core</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">gui</a></li>
+      <li class="breadcrumb-item active">Class: QgsMapCanvasTracer</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsMapCanvasTracer">
+<span id="class-qgsmapcanvastracer"></span><h1>Class: QgsMapCanvasTracer<a class="headerlink" href="#module-QgsMapCanvasTracer" title="Link to this heading">¶</a></h1>
+<p>Extension of <a class="reference internal" href="../core/QgsTracer.html#module-QgsTracer" title="QgsTracer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTracer</span></code></a> that provides extra functionality.</p>
+<p>This tracer subclass adds:</p>
+<ul class="simple">
+<li><p>automatic updates of own configuration based on canvas settings</p></li>
+<li><p>reporting of issues to the user via message bar</p></li>
+<li><p>determines whether tracing is currently enabled by the user</p></li>
+</ul>
+<p>A simple registry of tracer instances associated to map canvas instances
+is kept for convenience. (Map tools do not need to create their local
+tracer instances and map canvas API is not “polluted” by this optional
+functionality).</p>
+<p><a class="reference external" href="QgsMapCanvasTracer-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-95d280b4dc80fa20b0de29b924c9b6caa1e56a18.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.gui.QgsMapCanvasTracer</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="../core/QgsTracer.html#qgis.core.QgsTracer" title="qgis.core.QgsTracer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTracer</span></code></a></p></td>
+<td><p>Utility class that constructs a planar graph from the input vector layers and provides shortest path search for tracing of existing features.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapCanvasTracer.__init__" title="qgis.gui.QgsMapCanvasTracer.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapCanvasTracer.actionEnableSnapping" title="qgis.gui.QgsMapCanvasTracer.actionEnableSnapping"><code class="xref py py-obj docutils literal notranslate"><span class="pre">actionEnableSnapping</span></code></a></p></td>
+<td><p>Access to action that user may use to toggle snapping on/off.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapCanvasTracer.actionEnableTracing" title="qgis.gui.QgsMapCanvasTracer.actionEnableTracing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">actionEnableTracing</span></code></a></p></td>
+<td><p>Access to action that user may use to toggle tracing on/off.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapCanvasTracer.reportError" title="qgis.gui.QgsMapCanvasTracer.reportError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reportError</span></code></a></p></td>
+<td><p>Report a path finding error to the user</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapCanvasTracer.setActionEnableSnapping" title="qgis.gui.QgsMapCanvasTracer.setActionEnableSnapping"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setActionEnableSnapping</span></code></a></p></td>
+<td><p>Assign &quot;enable snapping&quot; checkable action to the tracer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapCanvasTracer.setActionEnableTracing" title="qgis.gui.QgsMapCanvasTracer.setActionEnableTracing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setActionEnableTracing</span></code></a></p></td>
+<td><p>Assign &quot;enable tracing&quot; checkable action to the tracer.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsMapCanvasTracer. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapCanvasTracer.configure" title="qgis.gui.QgsMapCanvasTracer.configure"><code class="xref py py-obj docutils literal notranslate"><span class="pre">configure</span></code></a></p></td>
+<td><p>Sets configuration from current snapping settings and canvas settings</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapCanvasTracer.tracerForCanvas" title="qgis.gui.QgsMapCanvasTracer.tracerForCanvas"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tracerForCanvas</span></code></a></p></td>
+<td><p>Retrieve instance of this class associated with given canvas (if any).</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapCanvasTracer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.gui.</span></span><span class="sig-name descname"><span class="pre">QgsMapCanvasTracer</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmapcanvastracer.h#L42"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapCanvasTracer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="../core/QgsTracer.html#qgis.core.QgsTracer" title="qgis._core.QgsTracer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTracer</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapCanvasTracer.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">canvas</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><span class="pre">QgsMapCanvas</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">messageBar</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMessageBar.html#qgis.gui.QgsMessageBar" title="qgis.gui.QgsMessageBar"><span class="pre">QgsMessageBar</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.gui.QgsMapCanvasTracer.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Create tracer associated with a particular map canvas, optionally
+message bar for reporting</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>canvas</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><em>QgsMapCanvas</em></a><em>]</em>)</p></li>
+<li><p><strong>messageBar</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMessageBar.html#qgis.gui.QgsMessageBar" title="qgis.gui.QgsMessageBar"><em>QgsMessageBar</em></a><em>] </em><em>= None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapCanvasTracer.actionEnableSnapping">
+<span class="sig-name descname"><span class="pre">actionEnableSnapping</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QAction</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmapcanvastracer.h#L63"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapCanvasTracer.actionEnableSnapping" title="Link to this definition">¶</a></dt>
+<dd><p>Access to action that user may use to toggle snapping on/off. May be
+<code class="docutils literal notranslate"><span class="pre">None</span></code> if no action was associated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QAction]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapCanvasTracer.actionEnableTracing">
+<span class="sig-name descname"><span class="pre">actionEnableTracing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QAction</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmapcanvastracer.h#L52"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapCanvasTracer.actionEnableTracing" title="Link to this definition">¶</a></dt>
+<dd><p>Access to action that user may use to toggle tracing on/off. May be
+<code class="docutils literal notranslate"><span class="pre">None</span></code> if no action was associated</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QAction]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapCanvasTracer.configure">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">configure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmapcanvastracer.h#L83"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapCanvasTracer.configure" title="Link to this definition">¶</a></dt>
+<dd><p>Sets configuration from current snapping settings and canvas settings</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapCanvasTracer.reportError">
+<span class="sig-name descname"><span class="pre">reportError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">err</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsTracer.html#qgis.core.QgsTracer.PathError" title="qgis.core.QgsTracer.PathError"><span class="pre">QgsTracer.PathError</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">addingVertex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmapcanvastracer.h#L79"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapCanvasTracer.reportError" title="Link to this definition">¶</a></dt>
+<dd><p>Report a path finding error to the user</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>err</strong> (<a class="reference internal" href="../core/QgsTracer.html#qgis.core.QgsTracer.PathError" title="qgis.core.QgsTracer.PathError"><em>QgsTracer.PathError</em></a>)</p></li>
+<li><p><strong>addingVertex</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapCanvasTracer.setActionEnableSnapping">
+<span class="sig-name descname"><span class="pre">setActionEnableSnapping</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QAction</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmapcanvastracer.h#L69"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapCanvasTracer.setActionEnableSnapping" title="Link to this definition">¶</a></dt>
+<dd><p>Assign “enable snapping” checkable action to the tracer. The action is
+used to determine whether snapping is currently enabled by the user.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>action</strong> (<em>Optional</em><em>[</em><em>QAction</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapCanvasTracer.setActionEnableTracing">
+<span class="sig-name descname"><span class="pre">setActionEnableTracing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QAction</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmapcanvastracer.h#L58"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapCanvasTracer.setActionEnableTracing" title="Link to this definition">¶</a></dt>
+<dd><p>Assign “enable tracing” checkable action to the tracer. The action is
+used to determine whether tracing is currently enabled by the user</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>action</strong> (<em>Optional</em><em>[</em><em>QAction</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapCanvasTracer.tracerForCanvas">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">tracerForCanvas</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">canvas</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><span class="pre">QgsMapCanvas</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.gui.QgsMapCanvasTracer" title="qgis.gui.QgsMapCanvasTracer"><span class="pre">QgsMapCanvasTracer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmapcanvastracer.h#L76"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapCanvasTracer.tracerForCanvas" title="Link to this definition">¶</a></dt>
+<dd><p>Retrieve instance of this class associated with given canvas (if any).
+The class keeps a simple registry of tracers associated with map canvas
+instances for easier access to the common tracer by various map tools</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>canvas</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><em>QgsMapCanvas</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="#qgis.gui.QgsMapCanvasTracer" title="qgis.gui.QgsMapCanvasTracer">QgsMapCanvasTracer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

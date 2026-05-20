@@ -1,0 +1,895 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsLocatorFilter</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsLocatorFilter.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsLocatorModel" href="QgsLocatorModel.html" />
+    <link rel="prev" title="Class: QgsLocatorContext" href="QgsLocatorContext.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsLocatorFilter</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsLocatorFilter">
+<span id="class-qgslocatorfilter"></span><h1>Class: QgsLocatorFilter<a class="headerlink" href="#module-QgsLocatorFilter" title="Link to this heading">¶</a></h1>
+<p>Abstract base class for filters which collect locator results.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the configuration of the filter is changed outside of the main application settings,
+one needs to invalidate current results of the locator widget: see QgisInterface.invalidateLocatorResults</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="#qgis.core.QgsLocatorFilter.clone" title="qgis.core.QgsLocatorFilter.clone"><code class="xref py py-func docutils literal notranslate"><span class="pre">clone()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsLocatorFilter.displayName" title="qgis.core.QgsLocatorFilter.displayName"><code class="xref py py-func docutils literal notranslate"><span class="pre">displayName()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsLocatorFilter.fetchResults" title="qgis.core.QgsLocatorFilter.fetchResults"><code class="xref py py-func docutils literal notranslate"><span class="pre">fetchResults()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsLocatorFilter.name" title="qgis.core.QgsLocatorFilter.name"><code class="xref py py-func docutils literal notranslate"><span class="pre">name()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsLocatorFilter.triggerResult" title="qgis.core.QgsLocatorFilter.triggerResult"><code class="xref py py-func docutils literal notranslate"><span class="pre">triggerResult()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsLocatorFilter-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-c949d539decf925f7c40e01edf774e9d8d99e1f4.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsLocatorFilter</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsAbstractGeocoderLocatorFilter.html#qgis.core.QgsAbstractGeocoderLocatorFilter" title="qgis.core.QgsAbstractGeocoderLocatorFilter"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAbstractGeocoderLocatorFilter</span></code></a></p></td>
+<td><p>An abstract base class which implements a locator filter populated from a <a class="reference internal" href="QgsGeocoderInterface.html#module-QgsGeocoderInterface" title="QgsGeocoderInterface"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsGeocoderInterface</span></code></a>.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.__init__" title="qgis.core.QgsLocatorFilter.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.Flag" title="qgis.core.QgsLocatorFilter.Flag"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Flag</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.Flags" title="qgis.core.QgsLocatorFilter.Flags"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Flags</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.Priority" title="qgis.core.QgsLocatorFilter.Priority"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Priority</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.clone" title="qgis.core.QgsLocatorFilter.clone"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clone</span></code></a></p></td>
+<td><p>Creates a clone of the filter.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.displayName" title="qgis.core.QgsLocatorFilter.displayName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">displayName</span></code></a></p></td>
+<td><p>Returns a translated, user-friendly name for the filter.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.fetchResults" title="qgis.core.QgsLocatorFilter.fetchResults"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fetchResults</span></code></a></p></td>
+<td><p>Retrieves the filter results for a specified search <cite>string</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.name" title="qgis.core.QgsLocatorFilter.name"><code class="xref py py-obj docutils literal notranslate"><span class="pre">name</span></code></a></p></td>
+<td><p>Returns the unique name for the filter.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.triggerResult" title="qgis.core.QgsLocatorFilter.triggerResult"><code class="xref py py-obj docutils literal notranslate"><span class="pre">triggerResult</span></code></a></p></td>
+<td><p>Triggers a filter <cite>result</cite> from this filter.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.activePrefix" title="qgis.core.QgsLocatorFilter.activePrefix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">activePrefix</span></code></a></p></td>
+<td><p>Returns the prefix in use in the locator is entered.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.enabled" title="qgis.core.QgsLocatorFilter.enabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">enabled</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the filter is enabled.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.fetchResultsDelay" title="qgis.core.QgsLocatorFilter.fetchResultsDelay"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fetchResultsDelay</span></code></a></p></td>
+<td><p>Returns the delay (in milliseconds) for the filter to wait prior to fetching results.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.logMessage" title="qgis.core.QgsLocatorFilter.logMessage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">logMessage</span></code></a></p></td>
+<td><p>Logs a <cite>message</cite> to the log panel</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.setEnabled" title="qgis.core.QgsLocatorFilter.setEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setEnabled</span></code></a></p></td>
+<td><p>Sets whether the filter is <cite>enabled</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.setFetchResultsDelay" title="qgis.core.QgsLocatorFilter.setFetchResultsDelay"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setFetchResultsDelay</span></code></a></p></td>
+<td><p>Sets a <cite>delay</cite> (in milliseconds) for the filter to wait prior to fetching results.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.setUseWithoutPrefix" title="qgis.core.QgsLocatorFilter.setUseWithoutPrefix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setUseWithoutPrefix</span></code></a></p></td>
+<td><p>Sets whether the filter should be used when no prefix is entered.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.useWithoutPrefix" title="qgis.core.QgsLocatorFilter.useWithoutPrefix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">useWithoutPrefix</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the filter should be used when no prefix is entered.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsLocatorFilter. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.clearPreviousResults" title="qgis.core.QgsLocatorFilter.clearPreviousResults"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clearPreviousResults</span></code></a></p></td>
+<td><p>This method will be called on main thread on the original filter (not a clone) before fetching results or before triggering a result to clear any change made by a former call to triggerResult.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.description" title="qgis.core.QgsLocatorFilter.description"><code class="xref py py-obj docutils literal notranslate"><span class="pre">description</span></code></a></p></td>
+<td><p>Returns a translated, description for the filter.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.flags" title="qgis.core.QgsLocatorFilter.flags"><code class="xref py py-obj docutils literal notranslate"><span class="pre">flags</span></code></a></p></td>
+<td><p>Returns flags which specify the filter's behavior.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.hasConfigWidget" title="qgis.core.QgsLocatorFilter.hasConfigWidget"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hasConfigWidget</span></code></a></p></td>
+<td><p>Should return <code class="docutils literal notranslate"><span class="pre">True</span></code> if the filter has a configuration widget.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.openConfigWidget" title="qgis.core.QgsLocatorFilter.openConfigWidget"><code class="xref py py-obj docutils literal notranslate"><span class="pre">openConfigWidget</span></code></a></p></td>
+<td><p>Opens the configuration widget for the filter (if it has one), with the specified <cite>parent</cite> widget.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.prefix" title="qgis.core.QgsLocatorFilter.prefix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prefix</span></code></a></p></td>
+<td><p>Returns the search prefix character(s) for this filter.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.prepare" title="qgis.core.QgsLocatorFilter.prepare"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prepare</span></code></a></p></td>
+<td><p>Prepares the filter instance for an upcoming search for the specified <cite>string</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.priority" title="qgis.core.QgsLocatorFilter.priority"><code class="xref py py-obj docutils literal notranslate"><span class="pre">priority</span></code></a></p></td>
+<td><p>Returns the priority for the filter, which controls how results are ordered in the locator.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.resultDeselected" title="qgis.core.QgsLocatorFilter.resultDeselected"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resultDeselected</span></code></a></p></td>
+<td><p>This is called when a <cite>result</cite> is deselected.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.resultSelected" title="qgis.core.QgsLocatorFilter.resultSelected"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resultSelected</span></code></a></p></td>
+<td><p>This is called when the <cite>result</cite> is selected by the user.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.triggerResultFromAction" title="qgis.core.QgsLocatorFilter.triggerResultFromAction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">triggerResultFromAction</span></code></a></p></td>
+<td><p>Triggers a filter <cite>result</cite> from this filter for an entry in the context menu.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.fuzzyScore" title="qgis.core.QgsLocatorFilter.fuzzyScore"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fuzzyScore</span></code></a></p></td>
+<td><p>Tests a <cite>candidate</cite> string to see how likely it is a match for a specified <cite>search</cite> string.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.stringMatches" title="qgis.core.QgsLocatorFilter.stringMatches"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stringMatches</span></code></a></p></td>
+<td><p>Tests a <cite>candidate</cite> string to see if it should be considered a match for a specified <cite>search</cite> string.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.finished" title="qgis.core.QgsLocatorFilter.finished"><code class="xref py py-obj docutils literal notranslate"><span class="pre">finished</span></code></a></p></td>
+<td><p>Emitted when the filter finishes fetching results.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.resultFetched" title="qgis.core.QgsLocatorFilter.resultFetched"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resultFetched</span></code></a></p></td>
+<td><p>Should be emitted by filters whenever they encounter a matching result during within their <code class="xref py py-func docutils literal notranslate"><span class="pre">fetchResults()</span></code> implementation.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.FlagFast" title="qgis.core.QgsLocatorFilter.FlagFast"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FlagFast</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.High" title="qgis.core.QgsLocatorFilter.High"><code class="xref py py-obj docutils literal notranslate"><span class="pre">High</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.Highest" title="qgis.core.QgsLocatorFilter.Highest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Highest</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.Low" title="qgis.core.QgsLocatorFilter.Low"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Low</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.Lowest" title="qgis.core.QgsLocatorFilter.Lowest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Lowest</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.Medium" title="qgis.core.QgsLocatorFilter.Medium"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Medium</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsLocatorFilter</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L176"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QObject</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QObject</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsLocatorFilter.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for QgsLocatorFilter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> (<em>Optional</em><em>[</em><em>QObject</em><em>] </em><em>= None</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.Flag">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Flag</span></span><a class="headerlink" href="#qgis.core.QgsLocatorFilter.Flag" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.FlagFast">
+<span class="sig-name descname"><span class="pre">FlagFast</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.core.QgsLocatorFilter.FlagFast" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.Flags">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Flags</span></span><a class="headerlink" href="#qgis.core.QgsLocatorFilter.Flags" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Flags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsLocatorFilter.Flags" title="qgis.core.QgsLocatorFilter.Flags"><span class="pre">QgsLocatorFilter.Flags</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#qgis.core.QgsLocatorFilter.Flag" title="qgis.core.QgsLocatorFilter.Flag"><span class="pre">QgsLocatorFilter.Flag</span></a></span></em><span class="sig-paren">)</span></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Flags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsLocatorFilter.Flags" title="qgis.core.QgsLocatorFilter.Flags"><span class="pre">QgsLocatorFilter.Flags</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.High">
+<span class="sig-name descname"><span class="pre">High</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.core.QgsLocatorFilter.High" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.Highest">
+<span class="sig-name descname"><span class="pre">Highest</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.core.QgsLocatorFilter.Highest" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.Low">
+<span class="sig-name descname"><span class="pre">Low</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#qgis.core.QgsLocatorFilter.Low" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.Lowest">
+<span class="sig-name descname"><span class="pre">Lowest</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#qgis.core.QgsLocatorFilter.Lowest" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.Medium">
+<span class="sig-name descname"><span class="pre">Medium</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.core.QgsLocatorFilter.Medium" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.Priority">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Priority</span></span><a class="headerlink" href="#qgis.core.QgsLocatorFilter.Priority" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.activePrefix">
+<span class="sig-name descname"><span class="pre">activePrefix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L347"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.activePrefix" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the prefix in use in the locator is entered.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><code class="xref py py-func docutils literal notranslate"><span class="pre">setActivePrefix()</span></code></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.clearPreviousResults">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">clearPreviousResults</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L325"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.clearPreviousResults" title="Link to this definition">¶</a></dt>
+<dd><p>This method will be called on main thread on the original filter (not a
+clone) before fetching results or before triggering a result to clear
+any change made by a former call to triggerResult. For instance, this
+can be used to remove any on-canvas rubber bands which have been created
+when a previous search result was triggered.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.clone">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">clone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsLocatorFilter" title="qgis.core.QgsLocatorFilter"><span class="pre">QgsLocatorFilter</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L213"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.clone" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a clone of the filter. New requests are always executed in a
+clone of the original filter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="#qgis.core.QgsLocatorFilter" title="qgis.core.QgsLocatorFilter">QgsLocatorFilter</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.description">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">description</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L231"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.description" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a translated, description for the filter.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.displayName">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">displayName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L225"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.displayName" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a translated, user-friendly name for the filter.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.name" title="qgis.core.QgsLocatorFilter.name"><code class="xref py py-func docutils literal notranslate"><span class="pre">name()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.enabled">
+<span class="sig-name descname"><span class="pre">enabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L376"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.enabled" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the filter is enabled.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.setEnabled" title="qgis.core.QgsLocatorFilter.setEnabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">setEnabled()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.fetchResults">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fetchResults</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLocatorContext.html#qgis.core.QgsLocatorContext" title="qgis.core.QgsLocatorContext"><span class="pre">QgsLocatorContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">feedback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><span class="pre">QgsFeedback</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L281"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.fetchResults" title="Link to this definition">¶</a></dt>
+<dd><p>Retrieves the filter results for a specified search <code class="docutils literal notranslate"><span class="pre">string</span></code>. The
+<code class="docutils literal notranslate"><span class="pre">context</span></code> argument encapsulates the context relating to the search
+(such as a map extent to prioritize).</p>
+<p>Implementations of <a class="reference internal" href="#qgis.core.QgsLocatorFilter.fetchResults" title="qgis.core.QgsLocatorFilter.fetchResults"><code class="xref py py-func docutils literal notranslate"><span class="pre">fetchResults()</span></code></a> should emit
+the <a class="reference internal" href="#qgis.core.QgsLocatorFilter.resultFetched" title="qgis.core.QgsLocatorFilter.resultFetched"><code class="xref py py-func docutils literal notranslate"><span class="pre">resultFetched()</span></code></a> signal whenever they
+encounter a matching result.</p>
+<p>Subclasses should periodically check the <code class="docutils literal notranslate"><span class="pre">feedback</span></code> object to
+determine whether the query has been canceled. If so, the subclass
+should return from this method as soon as possible.</p>
+<p>This will be called from a background thread unless
+<a class="reference internal" href="#qgis.core.QgsLocatorFilter.flags" title="qgis.core.QgsLocatorFilter.flags"><code class="xref py py-func docutils literal notranslate"><span class="pre">flags()</span></code></a> returns the QgsLocatorFilter.FlagFast
+flag.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>string</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsLocatorContext.html#qgis.core.QgsLocatorContext" title="qgis.core.QgsLocatorContext"><em>QgsLocatorContext</em></a>)</p></li>
+<li><p><strong>feedback</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><em>QgsFeedback</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.fetchResultsDelay">
+<span class="sig-name descname"><span class="pre">fetchResultsDelay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L411"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.fetchResultsDelay" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the delay (in milliseconds) for the filter to wait prior to
+fetching results.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.setFetchResultsDelay" title="qgis.core.QgsLocatorFilter.setFetchResultsDelay"><code class="xref py py-func docutils literal notranslate"><span class="pre">setFetchResultsDelay()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.finished">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">finished</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L426"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.finished" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the filter finishes fetching results.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.flags">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">flags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsLocatorFilter.Flags" title="qgis.core.QgsLocatorFilter.Flags"><span class="pre">QgsLocatorFilter.Flags</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L236"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.flags" title="Link to this definition">¶</a></dt>
+<dd><p>Returns flags which specify the filter’s behavior.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.Flags" title="qgis.core.QgsLocatorFilter.Flags">QgsLocatorFilter.Flags</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.fuzzyScore">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fuzzyScore</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">candidate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">search</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L370"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.fuzzyScore" title="Link to this definition">¶</a></dt>
+<dd><p>Tests a <code class="docutils literal notranslate"><span class="pre">candidate</span></code> string to see how likely it is a match for a
+specified <code class="docutils literal notranslate"><span class="pre">search</span></code> string.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>candidate</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>search</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.hasConfigWidget">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">hasConfigWidget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L388"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.hasConfigWidget" title="Link to this definition">¶</a></dt>
+<dd><p>Should return <code class="docutils literal notranslate"><span class="pre">True</span></code> if the filter has a configuration widget.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.openConfigWidget" title="qgis.core.QgsLocatorFilter.openConfigWidget"><code class="xref py py-func docutils literal notranslate"><span class="pre">openConfigWidget()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.logMessage">
+<span class="sig-name descname"><span class="pre">logMessage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.MessageLevel" title="qgis.core.Qgis.MessageLevel"><span class="pre">Qgis.MessageLevel</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qgis.MessageLevel.Info</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L404"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.logMessage" title="Link to this definition">¶</a></dt>
+<dd><p>Logs a <code class="docutils literal notranslate"><span class="pre">message</span></code> to the log panel</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>in Python, do not use <code class="xref py py-func docutils literal notranslate"><span class="pre">print()</span></code> method as it might result in crashes
+since fetching results does not happen in the main thread.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>message</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>level</strong> (<em>Qgis.MessageLevel = Qgis.MessageLevel.Info</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.name">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L219"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.name" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the unique name for the filter. This should be an untranslated
+string identifying the filter.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.displayName" title="qgis.core.QgsLocatorFilter.displayName"><code class="xref py py-func docutils literal notranslate"><span class="pre">displayName()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.openConfigWidget">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">openConfigWidget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L396"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.openConfigWidget" title="Link to this definition">¶</a></dt>
+<dd><p>Opens the configuration widget for the filter (if it has one), with the
+specified <code class="docutils literal notranslate"><span class="pre">parent</span></code> widget. The base class implementation does nothing.
+Subclasses can override this to show their own custom configuration
+widget.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.hasConfigWidget" title="qgis.core.QgsLocatorFilter.hasConfigWidget"><code class="xref py py-func docutils literal notranslate"><span class="pre">hasConfigWidget()</span></code></a> must return <code class="docutils literal notranslate"><span class="pre">True</span></code> to indicate that the filter supports configuration.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> (<em>Optional</em><em>[</em><em>QWidget</em><em>] </em><em>= None</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.prefix">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">prefix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L255"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.prefix" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the search prefix character(s) for this filter. Prefix a search
+with these characters will restrict the locator search to only include
+results from this filter.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Plugins are not permitted to utilize prefixes with &lt; 3 characters,
+as these are reserved for core QGIS functions. If a plugin registers
+a filter with a prefix shorter than 3 characters then the prefix will
+be ignored.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Prefixes might be overridden by user preferences.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.activePrefix" title="qgis.core.QgsLocatorFilter.activePrefix"><code class="xref py py-func docutils literal notranslate"><span class="pre">activePrefix()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.prepare">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">prepare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">string</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLocatorContext.html#qgis.core.QgsLocatorContext" title="qgis.core.QgsLocatorContext"><span class="pre">QgsLocatorContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L264"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.prepare" title="Link to this definition">¶</a></dt>
+<dd><p>Prepares the filter instance for an upcoming search for the specified
+<code class="docutils literal notranslate"><span class="pre">string</span></code>. This method is always called from the main thread, and
+individual filter subclasses should perform whatever tasks are required
+in order to allow a subsequent search to safely execute on a background
+thread. The method returns an autocompletion list</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>string</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsLocatorContext.html#qgis.core.QgsLocatorContext" title="qgis.core.QgsLocatorContext"><em>QgsLocatorContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.priority">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">priority</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsLocatorFilter.Priority" title="qgis.core.QgsLocatorFilter.Priority"><span class="pre">QgsLocatorFilter.Priority</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L242"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.priority" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the priority for the filter, which controls how results are
+ordered in the locator.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.Priority" title="qgis.core.QgsLocatorFilter.Priority">QgsLocatorFilter.Priority</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.resultDeselected">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">resultDeselected</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">result</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLocatorResult.html#qgis.core.QgsLocatorResult" title="qgis.core.QgsLocatorResult"><span class="pre">QgsLocatorResult</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L307"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.resultDeselected" title="Link to this definition">¶</a></dt>
+<dd><p>This is called when a <code class="docutils literal notranslate"><span class="pre">result</span></code> is deselected. The filter subclass can
+implement logic here.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.40.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>result</strong> (<a class="reference internal" href="QgsLocatorResult.html#qgis.core.QgsLocatorResult" title="qgis.core.QgsLocatorResult"><em>QgsLocatorResult</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.resultFetched">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">resultFetched</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLocatorResult.html#qgis.core.QgsLocatorResult" title="qgis.core.QgsLocatorResult"><span class="pre">QgsLocatorResult</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L432"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.resultFetched" title="Link to this definition">¶</a></dt>
+<dd><p>Should be emitted by filters whenever they encounter a matching result
+during within their <a class="reference internal" href="#qgis.core.QgsLocatorFilter.fetchResults" title="qgis.core.QgsLocatorFilter.fetchResults"><code class="xref py py-func docutils literal notranslate"><span class="pre">fetchResults()</span></code></a>
+implementation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>result</strong> (<a class="reference internal" href="QgsLocatorResult.html#qgis.core.QgsLocatorResult" title="qgis.core.QgsLocatorResult"><em>QgsLocatorResult</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.resultSelected">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">resultSelected</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">result</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLocatorResult.html#qgis.core.QgsLocatorResult" title="qgis.core.QgsLocatorResult"><span class="pre">QgsLocatorResult</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L299"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.resultSelected" title="Link to this definition">¶</a></dt>
+<dd><p>This is called when the <code class="docutils literal notranslate"><span class="pre">result</span></code> is selected by the user. The filter
+subclass can implement logic here.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.40.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>result</strong> (<a class="reference internal" href="QgsLocatorResult.html#qgis.core.QgsLocatorResult" title="qgis.core.QgsLocatorResult"><em>QgsLocatorResult</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.setEnabled">
+<span class="sig-name descname"><span class="pre">setEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L382"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.setEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether the filter is <code class="docutils literal notranslate"><span class="pre">enabled</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.enabled" title="qgis.core.QgsLocatorFilter.enabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">enabled()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.setFetchResultsDelay">
+<span class="sig-name descname"><span class="pre">setFetchResultsDelay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L419"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.setFetchResultsDelay" title="Link to this definition">¶</a></dt>
+<dd><p>Sets a <code class="docutils literal notranslate"><span class="pre">delay</span></code> (in milliseconds) for the filter to wait prior to
+fetching results.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.fetchResultsDelay" title="qgis.core.QgsLocatorFilter.fetchResultsDelay"><code class="xref py py-func docutils literal notranslate"><span class="pre">fetchResultsDelay()</span></code></a></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the locator filter has a FastFlag, this value is ignored.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>delay</strong> (<em>int</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.setUseWithoutPrefix">
+<span class="sig-name descname"><span class="pre">setUseWithoutPrefix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">useWithoutPrefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L339"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.setUseWithoutPrefix" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether the filter should be used when no prefix is entered.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.useWithoutPrefix" title="qgis.core.QgsLocatorFilter.useWithoutPrefix"><code class="xref py py-func docutils literal notranslate"><span class="pre">useWithoutPrefix()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>useWithoutPrefix</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.stringMatches">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">stringMatches</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">candidate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">search</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L363"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.stringMatches" title="Link to this definition">¶</a></dt>
+<dd><p>Tests a <code class="docutils literal notranslate"><span class="pre">candidate</span></code> string to see if it should be considered a match
+for a specified <code class="docutils literal notranslate"><span class="pre">search</span></code> string. Filter subclasses should use this
+method when comparing strings instead of directly using
+QString.contains() or Python ‘in’ checks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>candidate</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>search</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.triggerResult">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">triggerResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">result</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLocatorResult.html#qgis.core.QgsLocatorResult" title="qgis.core.QgsLocatorResult"><span class="pre">QgsLocatorResult</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L291"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.triggerResult" title="Link to this definition">¶</a></dt>
+<dd><p>Triggers a filter <code class="docutils literal notranslate"><span class="pre">result</span></code> from this filter. This is called when one
+of the results obtained by a call to
+<a class="reference internal" href="#qgis.core.QgsLocatorFilter.fetchResults" title="qgis.core.QgsLocatorFilter.fetchResults"><code class="xref py py-func docutils literal notranslate"><span class="pre">fetchResults()</span></code></a> is triggered by a user. The
+filter subclass must implement logic here to perform the desired
+operation for the search result. E.g. a file search filter would open
+file associated with the triggered result.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>result</strong> (<a class="reference internal" href="QgsLocatorResult.html#qgis.core.QgsLocatorResult" title="qgis.core.QgsLocatorResult"><em>QgsLocatorResult</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.triggerResultFromAction">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">triggerResultFromAction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">result</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLocatorResult.html#qgis.core.QgsLocatorResult" title="qgis.core.QgsLocatorResult"><span class="pre">QgsLocatorResult</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">actionId</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L315"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.triggerResultFromAction" title="Link to this definition">¶</a></dt>
+<dd><p>Triggers a filter <code class="docutils literal notranslate"><span class="pre">result</span></code> from this filter for an entry in the
+context menu. The entry is identified by its <code class="docutils literal notranslate"><span class="pre">actionId</span></code> as specified
+in the result of this filter.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.triggerResult" title="qgis.core.QgsLocatorFilter.triggerResult"><code class="xref py py-func docutils literal notranslate"><span class="pre">triggerResult()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.6.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>result</strong> (<a class="reference internal" href="QgsLocatorResult.html#qgis.core.QgsLocatorResult" title="qgis.core.QgsLocatorResult"><em>QgsLocatorResult</em></a>)</p></li>
+<li><p><strong>actionId</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLocatorFilter.useWithoutPrefix">
+<span class="sig-name descname"><span class="pre">useWithoutPrefix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/locator/qgslocatorfilter.h#L332"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLocatorFilter.useWithoutPrefix" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the filter should be used when no prefix is entered.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLocatorFilter.setUseWithoutPrefix" title="qgis.core.QgsLocatorFilter.setUseWithoutPrefix"><code class="xref py py-func docutils literal notranslate"><span class="pre">setUseWithoutPrefix()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

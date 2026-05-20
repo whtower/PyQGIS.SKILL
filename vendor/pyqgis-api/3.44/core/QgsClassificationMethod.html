@@ -1,0 +1,944 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsClassificationMethod</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsClassificationMethod.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsClassificationMethodRegistry" href="QgsClassificationMethodRegistry.html" />
+    <link rel="prev" title="Class: QgsClassificationLogarithmic" href="QgsClassificationLogarithmic.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsClassificationMethod</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsClassificationMethod">
+<span id="class-qgsclassificationmethod"></span><h1>Class: QgsClassificationMethod<a class="headerlink" href="#module-QgsClassificationMethod" title="Link to this heading">¶</a></h1>
+<p>An abstract class for implementations of classification methods.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="QgsClassificationMethodRegistry.html#module-QgsClassificationMethodRegistry" title="QgsClassificationMethodRegistry"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsClassificationMethodRegistry</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="#qgis.core.QgsClassificationMethod.clone" title="qgis.core.QgsClassificationMethod.clone"><code class="xref py py-func docutils literal notranslate"><span class="pre">clone()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsClassificationMethod.id" title="qgis.core.QgsClassificationMethod.id"><code class="xref py py-func docutils literal notranslate"><span class="pre">id()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsClassificationMethod.name" title="qgis.core.QgsClassificationMethod.name"><code class="xref py py-func docutils literal notranslate"><span class="pre">name()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsClassificationMethod-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-5e21ac9eb1d488c43dac77d2cc96a4c5f0ca34ce.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsClassificationMethod</p></object></div>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsClassificationCustom.html#qgis.core.QgsClassificationCustom" title="qgis.core.QgsClassificationCustom"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsClassificationCustom</span></code></a></p></td>
+<td><p>A dummy implementation class method which does not compute any breaks.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsClassificationEqualInterval.html#qgis.core.QgsClassificationEqualInterval" title="qgis.core.QgsClassificationEqualInterval"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsClassificationEqualInterval</span></code></a></p></td>
+<td><p>A classification method which uses equal width intervals.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsClassificationFixedInterval.html#qgis.core.QgsClassificationFixedInterval" title="qgis.core.QgsClassificationFixedInterval"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsClassificationFixedInterval</span></code></a></p></td>
+<td><p>Implementation of a fixed interval classification.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsClassificationJenks.html#qgis.core.QgsClassificationJenks" title="qgis.core.QgsClassificationJenks"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsClassificationJenks</span></code></a></p></td>
+<td><p>A classification method for natural breaks, based on Jenks method.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsClassificationLogarithmic.html#qgis.core.QgsClassificationLogarithmic" title="qgis.core.QgsClassificationLogarithmic"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsClassificationLogarithmic</span></code></a></p></td>
+<td><p>Implementation of a logarithmic scale method for classification.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsClassificationPrettyBreaks.html#qgis.core.QgsClassificationPrettyBreaks" title="qgis.core.QgsClassificationPrettyBreaks"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsClassificationPrettyBreaks</span></code></a></p></td>
+<td><p>A classification method which applies pretty breaks to data.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsClassificationQuantile.html#qgis.core.QgsClassificationQuantile" title="qgis.core.QgsClassificationQuantile"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsClassificationQuantile</span></code></a></p></td>
+<td><p>A classification method which creates classes based on quantiles.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsClassificationStandardDeviation.html#qgis.core.QgsClassificationStandardDeviation" title="qgis.core.QgsClassificationStandardDeviation"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsClassificationStandardDeviation</span></code></a></p></td>
+<td><p>A classification method which classifies based on standard deviation of values.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.__init__" title="qgis.core.QgsClassificationMethod.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.ClassPosition" title="qgis.core.QgsClassificationMethod.ClassPosition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ClassPosition</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.MethodProperties" title="qgis.core.QgsClassificationMethod.MethodProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MethodProperties</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.MethodProperty" title="qgis.core.QgsClassificationMethod.MethodProperty"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MethodProperty</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.clone" title="qgis.core.QgsClassificationMethod.clone"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clone</span></code></a></p></td>
+<td><p>Returns a clone of the method.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.id" title="qgis.core.QgsClassificationMethod.id"><code class="xref py py-obj docutils literal notranslate"><span class="pre">id</span></code></a></p></td>
+<td><p>The id of the method as saved in the project, must be unique in registry</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.name" title="qgis.core.QgsClassificationMethod.name"><code class="xref py py-obj docutils literal notranslate"><span class="pre">name</span></code></a></p></td>
+<td><p>The readable and translate name of the method</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.classes" title="qgis.core.QgsClassificationMethod.classes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">classes</span></code></a></p></td>
+<td><p>This will calculate the classes for a given layer to define the classes.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.classesV2" title="qgis.core.QgsClassificationMethod.classesV2"><code class="xref py py-obj docutils literal notranslate"><span class="pre">classesV2</span></code></a></p></td>
+<td><p>This will calculate the classes for a given layer to define the classes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.codeComplexity" title="qgis.core.QgsClassificationMethod.codeComplexity"><code class="xref py py-obj docutils literal notranslate"><span class="pre">codeComplexity</span></code></a></p></td>
+<td><p>Code complexity as the exponent in Big O notation</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.flags" title="qgis.core.QgsClassificationMethod.flags"><code class="xref py py-obj docutils literal notranslate"><span class="pre">flags</span></code></a></p></td>
+<td><p>Returns the classification flags.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.labelForRange" title="qgis.core.QgsClassificationMethod.labelForRange"><code class="xref py py-obj docutils literal notranslate"><span class="pre">labelForRange</span></code></a></p></td>
+<td><p>Returns the label for a range</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.labelFormat" title="qgis.core.QgsClassificationMethod.labelFormat"><code class="xref py py-obj docutils literal notranslate"><span class="pre">labelFormat</span></code></a></p></td>
+<td><p>Returns the format of the label for the classes</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.labelPrecision" title="qgis.core.QgsClassificationMethod.labelPrecision"><code class="xref py py-obj docutils literal notranslate"><span class="pre">labelPrecision</span></code></a></p></td>
+<td><p>Returns the precision for the formatting of the labels</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.labelTrimTrailingZeroes" title="qgis.core.QgsClassificationMethod.labelTrimTrailingZeroes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">labelTrimTrailingZeroes</span></code></a></p></td>
+<td><p>Returns if the trailing 0 are trimmed in the label</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.parameterDefinition" title="qgis.core.QgsClassificationMethod.parameterDefinition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parameterDefinition</span></code></a></p></td>
+<td><p>Returns the parameter from its name</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.parameterDefinitions" title="qgis.core.QgsClassificationMethod.parameterDefinitions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parameterDefinitions</span></code></a></p></td>
+<td><p>Returns the list of parameters</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.parameterValues" title="qgis.core.QgsClassificationMethod.parameterValues"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parameterValues</span></code></a></p></td>
+<td><p>Returns the values of the processing parameters.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.save" title="qgis.core.QgsClassificationMethod.save"><code class="xref py py-obj docutils literal notranslate"><span class="pre">save</span></code></a></p></td>
+<td><p>Saves the method to a DOM element and return it</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.setLabelFormat" title="qgis.core.QgsClassificationMethod.setLabelFormat"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setLabelFormat</span></code></a></p></td>
+<td><p>Defines the format of the labels for the classes, using %1 and %2 for the bounds</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.setLabelPrecision" title="qgis.core.QgsClassificationMethod.setLabelPrecision"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setLabelPrecision</span></code></a></p></td>
+<td><p>Defines the precision for the formatting of the labels</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.setLabelTrimTrailingZeroes" title="qgis.core.QgsClassificationMethod.setLabelTrimTrailingZeroes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setLabelTrimTrailingZeroes</span></code></a></p></td>
+<td><p>Defines if the trailing 0 are trimmed in the label</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.setParameterValues" title="qgis.core.QgsClassificationMethod.setParameterValues"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setParameterValues</span></code></a></p></td>
+<td><p>Defines the values of the additional parameters</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.setSymmetricMode" title="qgis.core.QgsClassificationMethod.setSymmetricMode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setSymmetricMode</span></code></a></p></td>
+<td><p>Defines if the symmetric mode is enables and configures its parameters.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.symmetricModeAvailable" title="qgis.core.QgsClassificationMethod.symmetricModeAvailable"><code class="xref py py-obj docutils literal notranslate"><span class="pre">symmetricModeAvailable</span></code></a></p></td>
+<td><p>Returns if the method supports symmetric calculation</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.symmetricModeEnabled" title="qgis.core.QgsClassificationMethod.symmetricModeEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">symmetricModeEnabled</span></code></a></p></td>
+<td><p>Returns if the symmetric mode is enabled</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.symmetryAstride" title="qgis.core.QgsClassificationMethod.symmetryAstride"><code class="xref py py-obj docutils literal notranslate"><span class="pre">symmetryAstride</span></code></a></p></td>
+<td><p>Returns if the symmetric mode is astride if <code class="docutils literal notranslate"><span class="pre">True</span></code>, it will remove the symmetry point break so that the 2 classes form only one</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.symmetryPoint" title="qgis.core.QgsClassificationMethod.symmetryPoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">symmetryPoint</span></code></a></p></td>
+<td><p>Returns the symmetry point for symmetric mode</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsClassificationMethod. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.icon" title="qgis.core.QgsClassificationMethod.icon"><code class="xref py py-obj docutils literal notranslate"><span class="pre">icon</span></code></a></p></td>
+<td><p>The icon of the method</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.readXml" title="qgis.core.QgsClassificationMethod.readXml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">readXml</span></code></a></p></td>
+<td><p>Reads extra information to apply it to the method</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.valuesRequired" title="qgis.core.QgsClassificationMethod.valuesRequired"><code class="xref py py-obj docutils literal notranslate"><span class="pre">valuesRequired</span></code></a></p></td>
+<td><p>Returns if the method requires values to calculate the classes If not, bounds are sufficient</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.writeXml" title="qgis.core.QgsClassificationMethod.writeXml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">writeXml</span></code></a></p></td>
+<td><p>Writes extra information about the method</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.create" title="qgis.core.QgsClassificationMethod.create"><code class="xref py py-obj docutils literal notranslate"><span class="pre">create</span></code></a></p></td>
+<td><p>Reads the DOM element and return a new classification method from it</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.makeBreaksSymmetric" title="qgis.core.QgsClassificationMethod.makeBreaksSymmetric"><code class="xref py py-obj docutils literal notranslate"><span class="pre">makeBreaksSymmetric</span></code></a></p></td>
+<td><p>Remove the breaks that are above the existing opposite sign classes to keep colors symmetrically balanced around symmetryPoint Does not put a break on the symmetryPoint.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.rangesToBreaks" title="qgis.core.QgsClassificationMethod.rangesToBreaks"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rangesToBreaks</span></code></a></p></td>
+<td><p>Transforms a list of classes to a list of breaks</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.IgnoresClassCount" title="qgis.core.QgsClassificationMethod.IgnoresClassCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IgnoresClassCount</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.Inner" title="qgis.core.QgsClassificationMethod.Inner"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Inner</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.LowerBound" title="qgis.core.QgsClassificationMethod.LowerBound"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LowerBound</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.MAX_PRECISION" title="qgis.core.QgsClassificationMethod.MAX_PRECISION"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MAX_PRECISION</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.MIN_PRECISION" title="qgis.core.QgsClassificationMethod.MIN_PRECISION"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MIN_PRECISION</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.NoFlag" title="qgis.core.QgsClassificationMethod.NoFlag"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NoFlag</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.SymmetricModeAvailable" title="qgis.core.QgsClassificationMethod.SymmetricModeAvailable"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SymmetricModeAvailable</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.UpperBound" title="qgis.core.QgsClassificationMethod.UpperBound"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UpperBound</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.ValuesNotRequired" title="qgis.core.QgsClassificationMethod.ValuesNotRequired"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ValuesNotRequired</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsClassificationMethod</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L88"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">properties</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsClassificationMethod.MethodProperties" title="qgis.core.QgsClassificationMethod.MethodProperties"><span class="pre">QgsClassificationMethod.MethodProperties</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#qgis.core.QgsClassificationMethod.MethodProperty" title="qgis.core.QgsClassificationMethod.MethodProperty"><span class="pre">QgsClassificationMethod.MethodProperty</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsClassificationMethod.NoFlag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">codeComplexity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsClassificationMethod.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a classification method.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>properties</strong> (<em>Union</em><em>[</em><a class="reference internal" href="#qgis.core.QgsClassificationMethod.MethodProperties" title="qgis.core.QgsClassificationMethod.MethodProperties"><em>QgsClassificationMethod.MethodProperties</em></a><em>, </em><a class="reference internal" href="#qgis.core.QgsClassificationMethod.MethodProperty" title="qgis.core.QgsClassificationMethod.MethodProperty"><em>QgsClassificationMethod.MethodProperty</em></a><em>] </em><em>= QgsClassificationMethod.NoFlag</em>) – The properties of the implemented method</p></li>
+<li><p><strong>codeComplexity</strong> (<em>int = 1</em>) – as the exponent in the big O notation</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsClassificationMethod" title="qgis.core.QgsClassificationMethod"><span class="pre">QgsClassificationMethod</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>a0</strong> (<a class="reference internal" href="#qgis.core.QgsClassificationMethod" title="qgis.core.QgsClassificationMethod"><em>QgsClassificationMethod</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.ClassPosition">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ClassPosition</span></span><a class="headerlink" href="#qgis.core.QgsClassificationMethod.ClassPosition" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.IgnoresClassCount">
+<span class="sig-name descname"><span class="pre">IgnoresClassCount</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#qgis.core.QgsClassificationMethod.IgnoresClassCount" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.Inner">
+<span class="sig-name descname"><span class="pre">Inner</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.core.QgsClassificationMethod.Inner" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.LowerBound">
+<span class="sig-name descname"><span class="pre">LowerBound</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.core.QgsClassificationMethod.LowerBound" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.MAX_PRECISION">
+<span class="sig-name descname"><span class="pre">MAX_PRECISION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">15</span></span><a class="headerlink" href="#qgis.core.QgsClassificationMethod.MAX_PRECISION" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.MIN_PRECISION">
+<span class="sig-name descname"><span class="pre">MIN_PRECISION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">-6</span></span><a class="headerlink" href="#qgis.core.QgsClassificationMethod.MIN_PRECISION" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.MethodProperties">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MethodProperties</span></span><a class="headerlink" href="#qgis.core.QgsClassificationMethod.MethodProperties" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MethodProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsClassificationMethod.MethodProperties" title="qgis.core.QgsClassificationMethod.MethodProperties"><span class="pre">QgsClassificationMethod.MethodProperties</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#qgis.core.QgsClassificationMethod.MethodProperty" title="qgis.core.QgsClassificationMethod.MethodProperty"><span class="pre">QgsClassificationMethod.MethodProperty</span></a></span></em><span class="sig-paren">)</span></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MethodProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsClassificationMethod.MethodProperties" title="qgis.core.QgsClassificationMethod.MethodProperties"><span class="pre">QgsClassificationMethod.MethodProperties</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.MethodProperty">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MethodProperty</span></span><a class="headerlink" href="#qgis.core.QgsClassificationMethod.MethodProperty" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.NoFlag">
+<span class="sig-name descname"><span class="pre">NoFlag</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.core.QgsClassificationMethod.NoFlag" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.SymmetricModeAvailable">
+<span class="sig-name descname"><span class="pre">SymmetricModeAvailable</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#qgis.core.QgsClassificationMethod.SymmetricModeAvailable" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.UpperBound">
+<span class="sig-name descname"><span class="pre">UpperBound</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.core.QgsClassificationMethod.UpperBound" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.ValuesNotRequired">
+<span class="sig-name descname"><span class="pre">ValuesNotRequired</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.core.QgsClassificationMethod.ValuesNotRequired" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.classes">
+<span class="sig-name descname"><span class="pre">classes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expression</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nclasses</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsClassificationRange.html#qgis.core.QgsClassificationRange" title="qgis.core.QgsClassificationRange"><span class="pre">QgsClassificationRange</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsClassificationMethod.classes" title="Link to this definition">¶</a></dt>
+<dd><p>This will calculate the classes for a given layer to define the classes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>) – The vector layer</p></li>
+<li><p><strong>expression</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – The name of the field on which the classes are
+calculated</p></li>
+<li><p><strong>nclasses</strong> (<em>int</em>) – The number of classes to be returned</p></li>
+</ul>
+</dd>
+</dl>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.38: </span>Use <a class="reference internal" href="#qgis.core.QgsClassificationMethod.classesV2" title="qgis.core.QgsClassificationMethod.classesV2"><code class="xref py py-func docutils literal notranslate"><span class="pre">classesV2()</span></code></a> instead.</p>
+</div>
+<p>classes(self, values: Iterable[float], nclasses: int) -&gt; list[QgsClassificationRange]
+This will calculate the classes for a list of values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>values</strong> – The list of values</p></li>
+<li><p><strong>nclasses</strong> – The number of classes to be returned</p></li>
+</ul>
+</dd>
+</dl>
+<p>classes(self, minimum: float, maximum: float, nclasses: int) -&gt; list[QgsClassificationRange]
+This will calculate the classes for defined bounds without any values.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If the method implementation requires values, this will return an empty list.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>minimum</strong> – The minimum value for the breaks</p></li>
+<li><p><strong>maximum</strong> – The maximum value for the breaks</p></li>
+<li><p><strong>nclasses</strong> – The number of classes to be returned</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsClassificationRange.html#qgis.core.QgsClassificationRange" title="qgis.core.QgsClassificationRange">QgsClassificationRange</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.classesV2">
+<span class="sig-name descname"><span class="pre">classesV2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expression</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nclasses</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsClassificationMethod.classesV2" title="Link to this definition">¶</a></dt>
+<dd><p>This will calculate the classes for a given layer to define the classes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>) – The vector layer</p></li>
+<li><p><strong>expression</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – The name of the field on which the classes are
+calculated</p></li>
+<li><p><strong>nclasses</strong> (<em>int</em>) – The number of classes to be returned</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(list[<a class="reference internal" href="QgsClassificationRange.html#qgis.core.QgsClassificationRange" title="qgis.core.QgsClassificationRange">QgsClassificationRange</a>], str)</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>list of generated classes</p></li>
+<li><p>error: error string if an error occurred while generating the
+classes</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.38.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.clone">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">clone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsClassificationMethod" title="qgis.core.QgsClassificationMethod"><span class="pre">QgsClassificationMethod</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#qgis.core.QgsClassificationMethod.clone" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a clone of the method. Implementation can take advantage of
+copyBase method which copies the parameters of the base class</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="#qgis.core.QgsClassificationMethod" title="qgis.core.QgsClassificationMethod">QgsClassificationMethod</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.codeComplexity">
+<span class="sig-name descname"><span class="pre">codeComplexity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L184"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.codeComplexity" title="Link to this definition">¶</a></dt>
+<dd><p>Code complexity as the exponent in Big O notation</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.create">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomElement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsClassificationMethod" title="qgis.core.QgsClassificationMethod"><span class="pre">QgsClassificationMethod</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#qgis.core.QgsClassificationMethod.create" title="Link to this definition">¶</a></dt>
+<dd><p>Reads the DOM element and return a new classification method from it</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>element</strong> (<em>QDomElement</em>) – the DOM element</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>) – the read/write context</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="#qgis.core.QgsClassificationMethod" title="qgis.core.QgsClassificationMethod">QgsClassificationMethod</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.flags">
+<span class="sig-name descname"><span class="pre">flags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsClassificationMethod.MethodProperties" title="qgis.core.QgsClassificationMethod.MethodProperties"><span class="pre">QgsClassificationMethod.MethodProperties</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L160"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.flags" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the classification flags.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#qgis.core.QgsClassificationMethod.MethodProperties" title="qgis.core.QgsClassificationMethod.MethodProperties">QgsClassificationMethod.MethodProperties</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.icon">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">icon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QIcon</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L153"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.icon" title="Link to this definition">¶</a></dt>
+<dd><p>The icon of the method</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QIcon</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.id">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L150"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.id" title="Link to this definition">¶</a></dt>
+<dd><p>The id of the method as saved in the project, must be unique in registry</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.labelForRange">
+<span class="sig-name descname"><span class="pre">labelForRange</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lowerValue</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upperValue</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsClassificationMethod.ClassPosition" title="qgis.core.QgsClassificationMethod.ClassPosition"><span class="pre">QgsClassificationMethod.ClassPosition</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsClassificationMethod.Inner</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L299"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.labelForRange" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the label for a range</p>
+<p>labelForRange(self, range: <a class="reference internal" href="QgsRendererRange.html#qgis.core.QgsRendererRange" title="qgis.core.QgsRendererRange"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRendererRange</span></code></a>, position: QgsClassificationMethod.ClassPosition = QgsClassificationMethod.Inner) -&gt; str
+Returns the label for a range</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lowerValue</strong> (<em>float</em>)</p></li>
+<li><p><strong>upperValue</strong> (<em>float</em>)</p></li>
+<li><p><strong>position</strong> (<em>QgsClassificationMethod.ClassPosition = QgsClassificationMethod.Inner</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.labelFormat">
+<span class="sig-name descname"><span class="pre">labelFormat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L218"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.labelFormat" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the format of the label for the classes</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.labelPrecision">
+<span class="sig-name descname"><span class="pre">labelPrecision</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L222"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.labelPrecision" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the precision for the formatting of the labels</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.labelTrimTrailingZeroes">
+<span class="sig-name descname"><span class="pre">labelTrimTrailingZeroes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L226"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.labelTrimTrailingZeroes" title="Link to this definition">¶</a></dt>
+<dd><p>Returns if the trailing 0 are trimmed in the label</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.makeBreaksSymmetric">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">makeBreaksSymmetric</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">breaks</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">symmetryPoint</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">astride</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L294"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.makeBreaksSymmetric" title="Link to this definition">¶</a></dt>
+<dd><p>Remove the breaks that are above the existing opposite sign classes to
+keep colors symmetrically balanced around symmetryPoint Does not put a
+break on the symmetryPoint. This is done before.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>breaks</strong> (<em>Iterable</em><em>[</em><em>float</em><em>]</em>) – The breaks of an already-done classification</p></li>
+<li><p><strong>symmetryPoint</strong> (<em>float</em>) – The point around which we want a symmetry</p></li>
+<li><p><strong>astride</strong> (<em>bool</em>) – A bool indicating if the symmetry is made astride the
+symmetryPoint or not ( [-1,1] vs. [-1,0][0,1] )</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[float]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.name">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L147"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.name" title="Link to this definition">¶</a></dt>
+<dd><p>The readable and translate name of the method</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.parameterDefinition">
+<span class="sig-name descname"><span class="pre">parameterDefinition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameterName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsProcessingParameterDefinition.html#qgis.core.QgsProcessingParameterDefinition" title="qgis.core.QgsProcessingParameterDefinition"><span class="pre">QgsProcessingParameterDefinition</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L305"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.parameterDefinition" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the parameter from its name</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parameterName</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="QgsProcessingParameterDefinition.html#qgis.core.QgsProcessingParameterDefinition" title="qgis.core.QgsProcessingParameterDefinition">QgsProcessingParameterDefinition</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.parameterDefinitions">
+<span class="sig-name descname"><span class="pre">parameterDefinitions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsProcessingParameterDefinition.html#qgis.core.QgsProcessingParameterDefinition" title="qgis.core.QgsProcessingParameterDefinition"><span class="pre">QgsProcessingParameterDefinition</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L311"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.parameterDefinitions" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of parameters</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="QgsProcessingParameterDefinition.html#qgis.core.QgsProcessingParameterDefinition" title="qgis.core.QgsProcessingParameterDefinition">QgsProcessingParameterDefinition</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.parameterValues">
+<span class="sig-name descname"><span class="pre">parameterValues</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L324"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.parameterValues" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the values of the processing parameters. One could use
+<a class="reference internal" href="QgsProcessingParameters.html#module-QgsProcessingParameters" title="QgsProcessingParameters"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProcessingParameters</span></code></a>.parameterAsXxxx to retrieve the
+actual value of a parameter.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, <a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.rangesToBreaks">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rangesToBreaks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">classes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsClassificationRange.html#qgis.core.QgsClassificationRange" title="qgis.core.QgsClassificationRange"><span class="pre">QgsClassificationRange</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsClassificationMethod.rangesToBreaks" title="Link to this definition">¶</a></dt>
+<dd><p>Transforms a list of classes to a list of breaks</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>classes</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="QgsClassificationRange.html#qgis.core.QgsClassificationRange" title="qgis.core.QgsClassificationRange"><em>QgsClassificationRange</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[float]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.readXml">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">readXml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomElement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L171"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.readXml" title="Link to this definition">¶</a></dt>
+<dd><p>Reads extra information to apply it to the method</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>element</strong> (<em>QDomElement</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.save">
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomDocument</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QDomElement</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L278"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.save" title="Link to this definition">¶</a></dt>
+<dd><p>Saves the method to a DOM element and return it</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>doc</strong> (<em>QDomDocument</em>) – the DOM document</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>) – the read/write context</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QDomElement</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.setLabelFormat">
+<span class="sig-name descname"><span class="pre">setLabelFormat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L220"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.setLabelFormat" title="Link to this definition">¶</a></dt>
+<dd><p>Defines the format of the labels for the classes, using %1 and %2 for
+the bounds</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>format</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.setLabelPrecision">
+<span class="sig-name descname"><span class="pre">setLabelPrecision</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labelPrecision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L224"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.setLabelPrecision" title="Link to this definition">¶</a></dt>
+<dd><p>Defines the precision for the formatting of the labels</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>labelPrecision</strong> (<em>int</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.setLabelTrimTrailingZeroes">
+<span class="sig-name descname"><span class="pre">setLabelTrimTrailingZeroes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trimTrailingZeroes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L228"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.setLabelTrimTrailingZeroes" title="Link to this definition">¶</a></dt>
+<dd><p>Defines if the trailing 0 are trimmed in the label</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>trimTrailingZeroes</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.setParameterValues">
+<span class="sig-name descname"><span class="pre">setParameterValues</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L317"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.setParameterValues" title="Link to this definition">¶</a></dt>
+<dd><p>Defines the values of the additional parameters</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>values</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.setSymmetricMode">
+<span class="sig-name descname"><span class="pre">setSymmetricMode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">symmetryPoint</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">symmetryAstride</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L214"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.setSymmetricMode" title="Link to this definition">¶</a></dt>
+<dd><p>Defines if the symmetric mode is enables and configures its parameters.
+If the symmetric mode is not available in the current implementation,
+calling this method has no effect.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>enabled</strong> (<em>bool</em>) – if the symmetric mode is enabled</p></li>
+<li><p><strong>symmetryPoint</strong> (<em>float = 0</em>) – the value of the symmetry point</p></li>
+<li><p><strong>symmetryAstride</strong> (<em>bool = False</em>) – if <code class="docutils literal notranslate"><span class="pre">True</span></code>, it will remove the symmetry point
+break so that the 2 classes form only one</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.symmetricModeAvailable">
+<span class="sig-name descname"><span class="pre">symmetricModeAvailable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L189"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.symmetricModeAvailable" title="Link to this definition">¶</a></dt>
+<dd><p>Returns if the method supports symmetric calculation</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.symmetricModeEnabled">
+<span class="sig-name descname"><span class="pre">symmetricModeEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L194"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.symmetricModeEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Returns if the symmetric mode is enabled</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.symmetryAstride">
+<span class="sig-name descname"><span class="pre">symmetryAstride</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L205"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.symmetryAstride" title="Link to this definition">¶</a></dt>
+<dd><p>Returns if the symmetric mode is astride if <code class="docutils literal notranslate"><span class="pre">True</span></code>, it will remove the
+symmetry point break so that the 2 classes form only one</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.symmetryPoint">
+<span class="sig-name descname"><span class="pre">symmetryPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L199"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.symmetryPoint" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the symmetry point for symmetric mode</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.valuesRequired">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">valuesRequired</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L177"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.valuesRequired" title="Link to this definition">¶</a></dt>
+<dd><p>Returns if the method requires values to calculate the classes If not,
+bounds are sufficient</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsClassificationMethod.writeXml">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">writeXml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomElement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/classification/qgsclassificationmethod.h#L169"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsClassificationMethod.writeXml" title="Link to this definition">¶</a></dt>
+<dd><p>Writes extra information about the method</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>element</strong> (<em>QDomElement</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

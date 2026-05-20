@@ -1,0 +1,995 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsTopologicalMesh</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsTopologicalMesh.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsTopologyPreservingSimplifier" href="QgsTopologyPreservingSimplifier.html" />
+    <link rel="prev" title="Class: QgsTolerance" href="QgsTolerance.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsTopologicalMesh</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsTopologicalMesh">
+<span id="class-qgstopologicalmesh"></span><h1>Class: QgsTopologicalMesh<a class="headerlink" href="#module-QgsTopologicalMesh" title="Link to this heading">¶</a></h1>
+<p>Wraps a <a class="reference internal" href="QgsMesh.html#module-QgsMesh" title="QgsMesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMesh</span></code></a> to ensure the consistency of the mesh during
+editing and helps to access elements from other elements.</p>
+<p>A topological face must:</p>
+<ul class="simple">
+<li><p>be convex</p></li>
+<li><p>be oriented counter-clockwise</p></li>
+<li><p>not share a unique vertex with another face</p></li>
+</ul>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<p><a class="reference external" href="QgsTopologicalMesh-all-members.html">List of all members, including inherited members</a></p>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Changes</span></code></a></p></td>
+<td><p>Contains topological differences between two states of a topological mesh, only accessible from the <a class="reference internal" href="#qgis.core.QgsTopologicalMesh" title="qgis.core.QgsTopologicalMesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTopologicalMesh</span></code></a> class.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.TopologicalFaces" title="qgis.core.QgsTopologicalMesh.TopologicalFaces"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TopologicalFaces</span></code></a></p></td>
+<td><p>Contains independent faces and topological information about these faces.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.addFaces" title="qgis.core.QgsTopologicalMesh.addFaces"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addFaces</span></code></a></p></td>
+<td><p>Adds faces <cite>topologicFaces</cite> to the topologic mesh.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.addFreeVertex" title="qgis.core.QgsTopologicalMesh.addFreeVertex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addFreeVertex</span></code></a></p></td>
+<td><p>Adds a free <cite>vertex</cite> in the face, that is a vertex that is not included or linked with any faces.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.addVertexInFace" title="qgis.core.QgsTopologicalMesh.addVertexInFace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addVertexInFace</span></code></a></p></td>
+<td><p>Adds a <cite>vertex</cite> in the face with index <cite>faceIndex</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.applyChanges" title="qgis.core.QgsTopologicalMesh.applyChanges"><code class="xref py py-obj docutils literal notranslate"><span class="pre">applyChanges</span></code></a></p></td>
+<td><p>Applies the changes</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.canBeMerged" title="qgis.core.QgsTopologicalMesh.canBeMerged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">canBeMerged</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if faces separated by vertices with indexes <cite>vertexIndex1</cite> and <cite>vertexIndex2</cite> can be merged</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.canBeSplit" title="qgis.core.QgsTopologicalMesh.canBeSplit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">canBeSplit</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if face with index <cite>faceIndex</cite> can be split</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.changeXYValue" title="qgis.core.QgsTopologicalMesh.changeXYValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">changeXYValue</span></code></a></p></td>
+<td><p>Changes the (X,Y) values of the vertices with indexes in <cite>vertices</cite> indexes with the values in <cite>newValues</cite></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.changeZValue" title="qgis.core.QgsTopologicalMesh.changeZValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">changeZValue</span></code></a></p></td>
+<td><p>Changes the Z values of the vertices with indexes in <cite>vertices</cite> indexes with the values in <cite>newValues</cite></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.checkConsistency" title="qgis.core.QgsTopologicalMesh.checkConsistency"><code class="xref py py-obj docutils literal notranslate"><span class="pre">checkConsistency</span></code></a></p></td>
+<td><p>Checks the consistency of the topological mesh and return <code class="docutils literal notranslate"><span class="pre">False</span></code> if there is a consistency issue</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.delaunayConditionForEdge" title="qgis.core.QgsTopologicalMesh.delaunayConditionForEdge"><code class="xref py py-obj docutils literal notranslate"><span class="pre">delaunayConditionForEdge</span></code></a></p></td>
+<td><p>Check if Delaunay condition holds for given edge returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if delaunay condition holds <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.edgeCanBeFlipped" title="qgis.core.QgsTopologicalMesh.edgeCanBeFlipped"><code class="xref py py-obj docutils literal notranslate"><span class="pre">edgeCanBeFlipped</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the edge can be flipped (only available for edge shared by two faces with 3 vertices)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.facesAroundVertex" title="qgis.core.QgsTopologicalMesh.facesAroundVertex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">facesAroundVertex</span></code></a></p></td>
+<td><p>Returns the indexes of faces that are around the vertex with index <cite>vertexIndex</cite></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.facesCanBeAdded" title="qgis.core.QgsTopologicalMesh.facesCanBeAdded"><code class="xref py py-obj docutils literal notranslate"><span class="pre">facesCanBeAdded</span></code></a></p></td>
+<td><p>Returns whether the faces can be added to the mesh</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.facesCanBeRemoved" title="qgis.core.QgsTopologicalMesh.facesCanBeRemoved"><code class="xref py py-obj docutils literal notranslate"><span class="pre">facesCanBeRemoved</span></code></a></p></td>
+<td><p>Returns whether faces with index in <cite>faceIndexes</cite> can be removed The method an error object with type <a class="reference internal" href="QgsMeshEditingError.html#module-QgsMeshEditingError" title="QgsMeshEditingError"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMeshEditingError</span></code></a>.NoError if the faces can be removed, otherwise returns the corresponding error</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.firstFaceLinked" title="qgis.core.QgsTopologicalMesh.firstFaceLinked"><code class="xref py py-obj docutils literal notranslate"><span class="pre">firstFaceLinked</span></code></a></p></td>
+<td><p>Returns the index of the first face linked, returns -1 if it is a free vertex or out of range index</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.flipEdge" title="qgis.core.QgsTopologicalMesh.flipEdge"><code class="xref py py-obj docutils literal notranslate"><span class="pre">flipEdge</span></code></a></p></td>
+<td><p>Flips edge (<cite>vertexIndex1</cite>, <cite>vertexIndex2</cite>) The method returns a instance of the class QgsTopologicalMesh.Change that can be used to reverse or reapply the operation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.freeVerticesIndexes" title="qgis.core.QgsTopologicalMesh.freeVerticesIndexes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">freeVerticesIndexes</span></code></a></p></td>
+<td><p>Returns a list of vertices are not linked to any faces</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.insertVertexInFacesEdge" title="qgis.core.QgsTopologicalMesh.insertVertexInFacesEdge"><code class="xref py py-obj docutils literal notranslate"><span class="pre">insertVertexInFacesEdge</span></code></a></p></td>
+<td><p>Inserts a <cite>vertex</cite> in the edge of face with index <cite>faceIndex</cite> at <cite>position</cite> .</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.isVertexFree" title="qgis.core.QgsTopologicalMesh.isVertexFree"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isVertexFree</span></code></a></p></td>
+<td><p>Returns whether the vertex is a free vertex</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.isVertexOnBoundary" title="qgis.core.QgsTopologicalMesh.isVertexOnBoundary"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isVertexOnBoundary</span></code></a></p></td>
+<td><p>Returns whether the vertex is on a boundary</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.merge" title="qgis.core.QgsTopologicalMesh.merge"><code class="xref py py-obj docutils literal notranslate"><span class="pre">merge</span></code></a></p></td>
+<td><p>Merges faces separated by vertices with indexes <cite>vertexIndex1</cite> and <cite>vertexIndex2</cite> The method returns a instance of the class QgsTopologicalMesh.Change that can be used to reverse or reapply the operation.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.mesh" title="qgis.core.QgsTopologicalMesh.mesh"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mesh</span></code></a></p></td>
+<td><p>Returns a pointer to the wrapped mesh</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.neighborsOfFace" title="qgis.core.QgsTopologicalMesh.neighborsOfFace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">neighborsOfFace</span></code></a></p></td>
+<td><p>Returns the indexes of neighbor faces of the face with index <cite>faceIndex</cite></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.reindex" title="qgis.core.QgsTopologicalMesh.reindex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reindex</span></code></a></p></td>
+<td><p>Reindexes faces and vertices, after this operation, the topological mesh can't be edited anymore and only the method mesh can be used to access to the raw mesh.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.removeFaces" title="qgis.core.QgsTopologicalMesh.removeFaces"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeFaces</span></code></a></p></td>
+<td><p>Removes faces with index in <cite>faceIndexes</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.removeVertexFillHole" title="qgis.core.QgsTopologicalMesh.removeVertexFillHole"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeVertexFillHole</span></code></a></p></td>
+<td><p>Removes the vertex with index <cite>vertexIndex</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.removeVertices" title="qgis.core.QgsTopologicalMesh.removeVertices"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeVertices</span></code></a></p></td>
+<td><p>Removes all the vertices with index in the list <cite>vertices</cite> If vertices in linked with faces, the operation leads also to remove the faces without filling holes.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.renumber" title="qgis.core.QgsTopologicalMesh.renumber"><code class="xref py py-obj docutils literal notranslate"><span class="pre">renumber</span></code></a></p></td>
+<td><p>Renumbers the indexes of vertices and faces using the Reverse CutHill McKee Algorithm</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.reverseChanges" title="qgis.core.QgsTopologicalMesh.reverseChanges"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reverseChanges</span></code></a></p></td>
+<td><p>Reverses the changes</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.splitFace" title="qgis.core.QgsTopologicalMesh.splitFace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">splitFace</span></code></a></p></td>
+<td><p>Splits face with index <cite>faceIndex</cite> The method returns a instance of the class QgsTopologicalMesh.Change that can be used to reverse or reapply the operation.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.checkTopology" title="qgis.core.QgsTopologicalMesh.checkTopology"><code class="xref py py-obj docutils literal notranslate"><span class="pre">checkTopology</span></code></a></p></td>
+<td><p>Checks the topology of the mesh <cite>mesh</cite>, if error occurs, this mesh can't be edited</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.counterClockwiseFaces" title="qgis.core.QgsTopologicalMesh.counterClockwiseFaces"><code class="xref py py-obj docutils literal notranslate"><span class="pre">counterClockwiseFaces</span></code></a></p></td>
+<td><p>Checks the topology of the face and sets it counter clockwise if necessary</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.createTopologicalMesh" title="qgis.core.QgsTopologicalMesh.createTopologicalMesh"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createTopologicalMesh</span></code></a></p></td>
+<td><p>Creates a topologicaly consistent mesh with <cite>mesh</cite>, this static method modifies <cite>mesh</cite> to be topological consistent and return a <a class="reference internal" href="#qgis.core.QgsTopologicalMesh" title="qgis.core.QgsTopologicalMesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTopologicalMesh</span></code></a> instance that contains and handles this mesh (does not take ownership).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.vertexPositionInFace" title="qgis.core.QgsTopologicalMesh.vertexPositionInFace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">vertexPositionInFace</span></code></a></p></td>
+<td><p>Returns vertex position in face</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsTopologicalMesh</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L45"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.Changes">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Changes</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L101"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.Changes" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Contains topological differences between two states of a topological
+mesh, only accessible from the <a class="reference internal" href="#qgis.core.QgsTopologicalMesh" title="qgis.core.QgsTopologicalMesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTopologicalMesh</span></code></a> class.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.Changes.addedVertices">
+<span class="sig-name descname"><span class="pre">addedVertices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsPoint.html#qgis.core.QgsPoint" title="qgis.core.QgsPoint"><span class="pre">QgsPoint</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.Changes.addedVertices" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the added vertices with this changes</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="QgsPoint.html#qgis.core.QgsPoint" title="qgis.core.QgsPoint">QgsPoint</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.Changes.changedCoordinatesVerticesIndexes">
+<span class="sig-name descname"><span class="pre">changedCoordinatesVerticesIndexes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.Changes.changedCoordinatesVerticesIndexes" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the indexes of vertices that have changed coordinates</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.Changes.clearChanges">
+<span class="sig-name descname"><span class="pre">clearChanges</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L174"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.Changes.clearChanges" title="Link to this definition">¶</a></dt>
+<dd><p>Clears all changes</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.Changes.isEmpty">
+<span class="sig-name descname"><span class="pre">isEmpty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L148"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.Changes.isEmpty" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether changes are empty, that there is nothing to change</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.Changes.nativeFacesIndexesGeometryChanged">
+<span class="sig-name descname"><span class="pre">nativeFacesIndexesGeometryChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.Changes.nativeFacesIndexesGeometryChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of the native face indexes that have a geometry changed</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.Changes.newVerticesXYValues">
+<span class="sig-name descname"><span class="pre">newVerticesXYValues</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.Changes.newVerticesXYValues" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the new (X,Y) values of vertices that have changed their
+coordinates</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY">QgsPointXY</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.Changes.newVerticesZValues">
+<span class="sig-name descname"><span class="pre">newVerticesZValues</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.Changes.newVerticesZValues" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the new Z values of vertices that have changed their coordinates</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[float]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.Changes.oldVerticesXYValues">
+<span class="sig-name descname"><span class="pre">oldVerticesXYValues</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.Changes.oldVerticesXYValues" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the old (X,Y) values of vertices that have changed their
+coordinates</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY">QgsPointXY</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.Changes.removedFaceIndexes">
+<span class="sig-name descname"><span class="pre">removedFaceIndexes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.Changes.removedFaceIndexes" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the indexes of the faces that are removed with this changes</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.Changes.verticesToRemoveIndexes">
+<span class="sig-name descname"><span class="pre">verticesToRemoveIndexes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.Changes.verticesToRemoveIndexes" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the indexes of vertices to remove</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.TopologicalFaces">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">TopologicalFaces</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L60"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.TopologicalFaces" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Contains independent faces and topological information about these
+faces.</p>
+<p>This class supports unique shared vertices between faces.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.TopologicalFaces.clear">
+<span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L71"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.TopologicalFaces.clear" title="Link to this definition">¶</a></dt>
+<dd><p>Clears all data contained in the instance.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.TopologicalFaces.vertexToFace">
+<span class="sig-name descname"><span class="pre">vertexToFace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertexIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L81"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.TopologicalFaces.vertexToFace" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a face linked to the vertices with index <code class="docutils literal notranslate"><span class="pre">vertexIndex</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>vertexIndex</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.addFaces">
+<span class="sig-name descname"><span class="pre">addFaces</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">topologicFaces</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.TopologicalFaces" title="qgis.core.QgsTopologicalMesh.TopologicalFaces"><span class="pre">QgsTopologicalMesh.TopologicalFaces</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes"><span class="pre">QgsTopologicalMesh.Changes</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L235"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.addFaces" title="Link to this definition">¶</a></dt>
+<dd><p>Adds faces <code class="docutils literal notranslate"><span class="pre">topologicFaces</span></code> to the topologic mesh. The method returns
+a instance of the class QgsTopologicalMesh.Change that can be used to
+reverse or reapply the operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>topologicFaces</strong> (<a class="reference internal" href="#qgis.core.QgsTopologicalMesh.TopologicalFaces" title="qgis.core.QgsTopologicalMesh.TopologicalFaces"><em>QgsTopologicalMesh.TopologicalFaces</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes">QgsTopologicalMesh.Changes</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.addFreeVertex">
+<span class="sig-name descname"><span class="pre">addFreeVertex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPoint.html#qgis.core.QgsPoint" title="qgis.core.QgsPoint"><span class="pre">QgsPoint</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes"><span class="pre">QgsTopologicalMesh.Changes</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L306"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.addFreeVertex" title="Link to this definition">¶</a></dt>
+<dd><p>Adds a free <code class="docutils literal notranslate"><span class="pre">vertex</span></code> in the face, that is a vertex that is not
+included or linked with any faces. The method returns a instance of the
+class QgsTopologicalMesh.Change that can be used to reverse or reapply
+the operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>vertex</strong> (<a class="reference internal" href="QgsPoint.html#qgis.core.QgsPoint" title="qgis.core.QgsPoint"><em>QgsPoint</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes">QgsTopologicalMesh.Changes</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.addVertexInFace">
+<span class="sig-name descname"><span class="pre">addVertexInFace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">faceIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPoint.html#qgis.core.QgsPoint" title="qgis.core.QgsPoint"><span class="pre">QgsPoint</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes"><span class="pre">QgsTopologicalMesh.Changes</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L294"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.addVertexInFace" title="Link to this definition">¶</a></dt>
+<dd><p>Adds a <code class="docutils literal notranslate"><span class="pre">vertex</span></code> in the face with index <code class="docutils literal notranslate"><span class="pre">faceIndex</span></code>. The including
+face is removed and new faces surrounding the added vertex are added.
+The method returns a instance of the class QgsTopologicalMesh.Change
+that can be used to reverse or reapply the operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>faceIndex</strong> (<em>int</em>)</p></li>
+<li><p><strong>vertex</strong> (<a class="reference internal" href="QgsPoint.html#qgis.core.QgsPoint" title="qgis.core.QgsPoint"><em>QgsPoint</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes">QgsTopologicalMesh.Changes</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.applyChanges">
+<span class="sig-name descname"><span class="pre">applyChanges</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">changes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes"><span class="pre">QgsTopologicalMesh.Changes</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L334"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.applyChanges" title="Link to this definition">¶</a></dt>
+<dd><p>Applies the changes</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>changes</strong> (<a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes"><em>QgsTopologicalMesh.Changes</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.canBeMerged">
+<span class="sig-name descname"><span class="pre">canBeMerged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertexIndex1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertexIndex2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L271"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.canBeMerged" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if faces separated by vertices with indexes
+<code class="docutils literal notranslate"><span class="pre">vertexIndex1</span></code> and <code class="docutils literal notranslate"><span class="pre">vertexIndex2</span></code> can be merged</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vertexIndex1</strong> (<em>int</em>)</p></li>
+<li><p><strong>vertexIndex2</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.canBeSplit">
+<span class="sig-name descname"><span class="pre">canBeSplit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">faceIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L282"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.canBeSplit" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if face with index <code class="docutils literal notranslate"><span class="pre">faceIndex</span></code> can be split</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>faceIndex</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.changeXYValue">
+<span class="sig-name descname"><span class="pre">changeXYValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verticesIndexes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">newValues</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes"><span class="pre">QgsTopologicalMesh.Changes</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L330"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.changeXYValue" title="Link to this definition">¶</a></dt>
+<dd><p>Changes the (X,Y) values of the vertices with indexes in <code class="docutils literal notranslate"><span class="pre">vertices</span></code>
+indexes with the values in <code class="docutils literal notranslate"><span class="pre">newValues</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>verticesIndexes</strong> (<em>Iterable</em><em>[</em><em>int</em><em>]</em>)</p></li>
+<li><p><strong>newValues</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><em>QgsPointXY</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes">QgsTopologicalMesh.Changes</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.changeZValue">
+<span class="sig-name descname"><span class="pre">changeZValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verticesIndexes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">newValues</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes"><span class="pre">QgsTopologicalMesh.Changes</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L325"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.changeZValue" title="Link to this definition">¶</a></dt>
+<dd><p>Changes the Z values of the vertices with indexes in <code class="docutils literal notranslate"><span class="pre">vertices</span></code>
+indexes with the values in <code class="docutils literal notranslate"><span class="pre">newValues</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>verticesIndexes</strong> (<em>Iterable</em><em>[</em><em>int</em><em>]</em>)</p></li>
+<li><p><strong>newValues</strong> (<em>Iterable</em><em>[</em><em>float</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes">QgsTopologicalMesh.Changes</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.checkConsistency">
+<span class="sig-name descname"><span class="pre">checkConsistency</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshEditingError.html#qgis.core.QgsMeshEditingError" title="qgis.core.QgsMeshEditingError"><span class="pre">QgsMeshEditingError</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L363"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.checkConsistency" title="Link to this definition">¶</a></dt>
+<dd><p>Checks the consistency of the topological mesh and return <code class="docutils literal notranslate"><span class="pre">False</span></code> if
+there is a consistency issue</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsMeshEditingError.html#qgis.core.QgsMeshEditingError" title="qgis.core.QgsMeshEditingError">QgsMeshEditingError</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.checkTopology">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">checkTopology</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMesh.html#qgis.core.QgsMesh" title="qgis.core.QgsMesh"><span class="pre">QgsMesh</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxVerticesPerFace</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshEditingError.html#qgis.core.QgsMeshEditingError" title="qgis.core.QgsMeshEditingError"><span class="pre">QgsMeshEditingError</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L366"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.checkTopology" title="Link to this definition">¶</a></dt>
+<dd><p>Checks the topology of the mesh <code class="docutils literal notranslate"><span class="pre">mesh</span></code>, if error occurs, this mesh
+can’t be edited</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mesh</strong> (<a class="reference internal" href="QgsMesh.html#qgis.core.QgsMesh" title="qgis.core.QgsMesh"><em>QgsMesh</em></a>)</p></li>
+<li><p><strong>maxVerticesPerFace</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsMeshEditingError.html#qgis.core.QgsMeshEditingError" title="qgis.core.QgsMeshEditingError">QgsMeshEditingError</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.counterClockwiseFaces">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">counterClockwiseFaces</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">face</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mesh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMesh.html#qgis.core.QgsMesh" title="qgis.core.QgsMesh"><span class="pre">QgsMesh</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshEditingError.html#qgis.core.QgsMeshEditingError" title="qgis.core.QgsMeshEditingError"><span class="pre">QgsMeshEditingError</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L340"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.counterClockwiseFaces" title="Link to this definition">¶</a></dt>
+<dd><p>Checks the topology of the face and sets it counter clockwise if
+necessary</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>face</strong> (<em>Iterable</em><em>[</em><em>int</em><em>]</em>)</p></li>
+<li><p><strong>mesh</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMesh.html#qgis.core.QgsMesh" title="qgis.core.QgsMesh"><em>QgsMesh</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsMeshEditingError.html#qgis.core.QgsMeshEditingError" title="qgis.core.QgsMeshEditingError">QgsMeshEditingError</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.createTopologicalMesh">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">createTopologicalMesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMesh.html#qgis.core.QgsMesh" title="qgis.core.QgsMesh"><span class="pre">QgsMesh</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxVerticesPerFace</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshEditingError.html#qgis.core.QgsMeshEditingError" title="qgis.core.QgsMeshEditingError"><span class="pre">QgsMeshEditingError</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsTopologicalMesh" title="qgis.core.QgsTopologicalMesh"><span class="pre">QgsTopologicalMesh</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L187"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.createTopologicalMesh" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a topologicaly consistent mesh with <code class="docutils literal notranslate"><span class="pre">mesh</span></code>, this static method
+modifies <code class="docutils literal notranslate"><span class="pre">mesh</span></code> to be topological consistent and return a
+<a class="reference internal" href="#qgis.core.QgsTopologicalMesh" title="qgis.core.QgsTopologicalMesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTopologicalMesh</span></code></a> instance that contains and handles this mesh (does
+not take ownership).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mesh</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMesh.html#qgis.core.QgsMesh" title="qgis.core.QgsMesh"><em>QgsMesh</em></a><em>]</em>)</p></li>
+<li><p><strong>maxVerticesPerFace</strong> (<em>int</em>)</p></li>
+<li><p><strong>error</strong> (<a class="reference internal" href="QgsMeshEditingError.html#qgis.core.QgsMeshEditingError" title="qgis.core.QgsMeshEditingError"><em>QgsMeshEditingError</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh" title="qgis.core.QgsTopologicalMesh">QgsTopologicalMesh</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.delaunayConditionForEdge">
+<span class="sig-name descname"><span class="pre">delaunayConditionForEdge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertexIndex1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertexIndex2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L266"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.delaunayConditionForEdge" title="Link to this definition">¶</a></dt>
+<dd><p>Check if Delaunay condition holds for given edge returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if
+delaunay condition holds <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.42.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vertexIndex1</strong> (<em>int</em>)</p></li>
+<li><p><strong>vertexIndex2</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.edgeCanBeFlipped">
+<span class="sig-name descname"><span class="pre">edgeCanBeFlipped</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertexIndex1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertexIndex2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L252"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.edgeCanBeFlipped" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the edge can be flipped (only available for edge
+shared by two faces with 3 vertices)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vertexIndex1</strong> (<em>int</em>)</p></li>
+<li><p><strong>vertexIndex2</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.facesAroundVertex">
+<span class="sig-name descname"><span class="pre">facesAroundVertex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertexIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.facesAroundVertex" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the indexes of faces that are around the vertex with index
+<code class="docutils literal notranslate"><span class="pre">vertexIndex</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>vertexIndex</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.facesCanBeAdded">
+<span class="sig-name descname"><span class="pre">facesCanBeAdded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">topologicalFaces</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.TopologicalFaces" title="qgis.core.QgsTopologicalMesh.TopologicalFaces"><span class="pre">QgsTopologicalMesh.TopologicalFaces</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshEditingError.html#qgis.core.QgsMeshEditingError" title="qgis.core.QgsMeshEditingError"><span class="pre">QgsMeshEditingError</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L229"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.facesCanBeAdded" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether the faces can be added to the mesh</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>topologicalFaces</strong> (<a class="reference internal" href="#qgis.core.QgsTopologicalMesh.TopologicalFaces" title="qgis.core.QgsTopologicalMesh.TopologicalFaces"><em>QgsTopologicalMesh.TopologicalFaces</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsMeshEditingError.html#qgis.core.QgsMeshEditingError" title="qgis.core.QgsMeshEditingError">QgsMeshEditingError</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.facesCanBeRemoved">
+<span class="sig-name descname"><span class="pre">facesCanBeRemoved</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">facesIndexes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshEditingError.html#qgis.core.QgsMeshEditingError" title="qgis.core.QgsMeshEditingError"><span class="pre">QgsMeshEditingError</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L241"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.facesCanBeRemoved" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether faces with index in <code class="docutils literal notranslate"><span class="pre">faceIndexes</span></code> can be removed The
+method an error object with type <a class="reference internal" href="QgsMeshEditingError.html#module-QgsMeshEditingError" title="QgsMeshEditingError"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMeshEditingError</span></code></a>.NoError
+if the faces can be removed, otherwise returns the corresponding error</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>facesIndexes</strong> (<em>Iterable</em><em>[</em><em>int</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsMeshEditingError.html#qgis.core.QgsMeshEditingError" title="qgis.core.QgsMeshEditingError">QgsMeshEditingError</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.firstFaceLinked">
+<span class="sig-name descname"><span class="pre">firstFaceLinked</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertexIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L208"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.firstFaceLinked" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the index of the first face linked, returns -1 if it is a free
+vertex or out of range index</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>vertexIndex</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.flipEdge">
+<span class="sig-name descname"><span class="pre">flipEdge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertexIndex1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertexIndex2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes"><span class="pre">QgsTopologicalMesh.Changes</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L258"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.flipEdge" title="Link to this definition">¶</a></dt>
+<dd><p>Flips edge (<code class="docutils literal notranslate"><span class="pre">vertexIndex1</span></code>, <code class="docutils literal notranslate"><span class="pre">vertexIndex2</span></code>) The method returns a
+instance of the class QgsTopologicalMesh.Change that can be used to
+reverse or reapply the operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vertexIndex1</strong> (<em>int</em>)</p></li>
+<li><p><strong>vertexIndex2</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes">QgsTopologicalMesh.Changes</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.freeVerticesIndexes">
+<span class="sig-name descname"><span class="pre">freeVerticesIndexes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.freeVerticesIndexes" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of vertices are not linked to any faces</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.insertVertexInFacesEdge">
+<span class="sig-name descname"><span class="pre">insertVertexInFacesEdge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">faceIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPoint.html#qgis.core.QgsPoint" title="qgis.core.QgsPoint"><span class="pre">QgsPoint</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes"><span class="pre">QgsTopologicalMesh.Changes</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L300"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.insertVertexInFacesEdge" title="Link to this definition">¶</a></dt>
+<dd><p>Inserts a <code class="docutils literal notranslate"><span class="pre">vertex</span></code> in the edge of face with index <code class="docutils literal notranslate"><span class="pre">faceIndex</span></code> at
+<code class="docutils literal notranslate"><span class="pre">position</span></code> . The faces that are on each side of the edge are removed
+and replaced by new faces constructed by a triangulation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>faceIndex</strong> (<em>int</em>)</p></li>
+<li><p><strong>position</strong> (<em>int</em>)</p></li>
+<li><p><strong>vertex</strong> (<a class="reference internal" href="QgsPoint.html#qgis.core.QgsPoint" title="qgis.core.QgsPoint"><em>QgsPoint</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes">QgsTopologicalMesh.Changes</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.isVertexFree">
+<span class="sig-name descname"><span class="pre">isVertexFree</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertexIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L214"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.isVertexFree" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether the vertex is a free vertex</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>vertexIndex</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.isVertexOnBoundary">
+<span class="sig-name descname"><span class="pre">isVertexOnBoundary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertexIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L211"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.isVertexOnBoundary" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether the vertex is on a boundary</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>vertexIndex</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.merge">
+<span class="sig-name descname"><span class="pre">merge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertexIndex1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertexIndex2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes"><span class="pre">QgsTopologicalMesh.Changes</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L277"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.merge" title="Link to this definition">¶</a></dt>
+<dd><p>Merges faces separated by vertices with indexes <code class="docutils literal notranslate"><span class="pre">vertexIndex1</span></code> and
+<code class="docutils literal notranslate"><span class="pre">vertexIndex2</span></code> The method returns a instance of the class
+QgsTopologicalMesh.Change that can be used to reverse or reapply the
+operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vertexIndex1</strong> (<em>int</em>)</p></li>
+<li><p><strong>vertexIndex2</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes">QgsTopologicalMesh.Changes</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.mesh">
+<span class="sig-name descname"><span class="pre">mesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMesh.html#qgis.core.QgsMesh" title="qgis.core.QgsMesh"><span class="pre">QgsMesh</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L205"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.mesh" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a pointer to the wrapped mesh</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsMesh.html#qgis.core.QgsMesh" title="qgis.core.QgsMesh">QgsMesh</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.neighborsOfFace">
+<span class="sig-name descname"><span class="pre">neighborsOfFace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">faceIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.neighborsOfFace" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the indexes of neighbor faces of the face with index
+<code class="docutils literal notranslate"><span class="pre">faceIndex</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>faceIndex</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.reindex">
+<span class="sig-name descname"><span class="pre">reindex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L355"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.reindex" title="Link to this definition">¶</a></dt>
+<dd><p>Reindexes faces and vertices, after this operation, the topological mesh
+can’t be edited anymore and only the method mesh can be used to access
+to the raw mesh.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.removeFaces">
+<span class="sig-name descname"><span class="pre">removeFaces</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">facesIndexes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes"><span class="pre">QgsTopologicalMesh.Changes</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L247"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.removeFaces" title="Link to this definition">¶</a></dt>
+<dd><p>Removes faces with index in <code class="docutils literal notranslate"><span class="pre">faceIndexes</span></code>. The method returns a
+instance of the class QgsTopologicalMesh.Change that can be used to
+reverse or reapply the operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>facesIndexes</strong> (<em>Iterable</em><em>[</em><em>int</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes">QgsTopologicalMesh.Changes</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.removeVertexFillHole">
+<span class="sig-name descname"><span class="pre">removeVertexFillHole</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertexIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes"><span class="pre">QgsTopologicalMesh.Changes</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L313"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.removeVertexFillHole" title="Link to this definition">¶</a></dt>
+<dd><p>Removes the vertex with index <code class="docutils literal notranslate"><span class="pre">vertexIndex</span></code>. If the vertex in linked
+with faces, the operation leads also to remove the faces. In this case,
+the hole is filled by a triangulation. The method returns a instance of
+the class QgsTopologicalMesh.Change that can be used to reverse or
+reapply the operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>vertexIndex</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes">QgsTopologicalMesh.Changes</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.removeVertices">
+<span class="sig-name descname"><span class="pre">removeVertices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes"><span class="pre">QgsTopologicalMesh.Changes</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L320"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.removeVertices" title="Link to this definition">¶</a></dt>
+<dd><p>Removes all the vertices with index in the list <code class="docutils literal notranslate"><span class="pre">vertices</span></code> If vertices
+in linked with faces, the operation leads also to remove the faces
+without filling holes. The method returns a instance of the class
+QgsTopologicalMesh.Change that can be used to reverse or reapply the
+operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>vertices</strong> (<em>Iterable</em><em>[</em><em>int</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes">QgsTopologicalMesh.Changes</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.renumber">
+<span class="sig-name descname"><span class="pre">renumber</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L360"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.renumber" title="Link to this definition">¶</a></dt>
+<dd><p>Renumbers the indexes of vertices and faces using the Reverse CutHill
+McKee Algorithm</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.reverseChanges">
+<span class="sig-name descname"><span class="pre">reverseChanges</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">changes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes"><span class="pre">QgsTopologicalMesh.Changes</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L337"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.reverseChanges" title="Link to this definition">¶</a></dt>
+<dd><p>Reverses the changes</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>changes</strong> (<a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes"><em>QgsTopologicalMesh.Changes</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.splitFace">
+<span class="sig-name descname"><span class="pre">splitFace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">faceIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes"><span class="pre">QgsTopologicalMesh.Changes</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L288"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.splitFace" title="Link to this definition">¶</a></dt>
+<dd><p>Splits face with index <code class="docutils literal notranslate"><span class="pre">faceIndex</span></code> The method returns a instance of
+the class QgsTopologicalMesh.Change that can be used to reverse or
+reapply the operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>faceIndex</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.core.QgsTopologicalMesh.Changes" title="qgis.core.QgsTopologicalMesh.Changes">QgsTopologicalMesh.Changes</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTopologicalMesh.vertexPositionInFace">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">vertexPositionInFace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vertexIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">face</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgstopologicalmesh.h#L375"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTopologicalMesh.vertexPositionInFace" title="Link to this definition">¶</a></dt>
+<dd><p>Returns vertex position in face</p>
+<p>vertexPositionInFace(mesh: <a class="reference internal" href="QgsMesh.html#qgis.core.QgsMesh" title="qgis.core.QgsMesh"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMesh</span></code></a>, vertexIndex: int, faceIndex: int) -&gt; int
+Returns vertex position in face</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vertexIndex</strong> (<em>int</em>)</p></li>
+<li><p><strong>face</strong> (<em>Iterable</em><em>[</em><em>int</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

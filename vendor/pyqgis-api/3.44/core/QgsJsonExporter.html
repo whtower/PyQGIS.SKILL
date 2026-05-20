@@ -1,0 +1,737 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsJsonExporter</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsJsonExporter.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsJsonUtils" href="QgsJsonUtils.html" />
+    <link rel="prev" title="Class: QgsInvertedPolygonRenderer" href="QgsInvertedPolygonRenderer.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsJsonExporter</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsJsonExporter">
+<span id="class-qgsjsonexporter"></span><h1>Class: QgsJsonExporter<a class="headerlink" href="#module-QgsJsonExporter" title="Link to this heading">¶</a></h1>
+<p>Handles exporting <a class="reference internal" href="QgsFeature.html#module-QgsFeature" title="QgsFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeature</span></code></a> features to GeoJSON features.</p>
+<p>Note that geometries will be automatically reprojected to WGS84 to match
+GeoJSON spec if either the source vector layer or source CRS is set.</p>
+<p><a class="reference external" href="QgsJsonExporter-all-members.html">List of all members, including inherited members</a></p>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.__init__" title="qgis.core.QgsJsonExporter.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.attributeDisplayName" title="qgis.core.QgsJsonExporter.attributeDisplayName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">attributeDisplayName</span></code></a></p></td>
+<td><p>Returns whether original names of attributes or aliases are printed.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.attributes" title="qgis.core.QgsJsonExporter.attributes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">attributes</span></code></a></p></td>
+<td><p>Returns the list of attributes which will be included in the JSON exports, or an empty list if all attributes will be included.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.excludedAttributes" title="qgis.core.QgsJsonExporter.excludedAttributes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">excludedAttributes</span></code></a></p></td>
+<td><p>Returns a list of attributes which will be specifically excluded from the JSON exports.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.exportFeature" title="qgis.core.QgsJsonExporter.exportFeature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">exportFeature</span></code></a></p></td>
+<td><p>Returns a GeoJSON string representation of a feature.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.exportFeatures" title="qgis.core.QgsJsonExporter.exportFeatures"><code class="xref py py-obj docutils literal notranslate"><span class="pre">exportFeatures</span></code></a></p></td>
+<td><p>Returns a GeoJSON string representation of a list of features (feature collection).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.includeAttributes" title="qgis.core.QgsJsonExporter.includeAttributes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">includeAttributes</span></code></a></p></td>
+<td><p>Returns whether attributes will be included in the JSON exports.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.includeGeometry" title="qgis.core.QgsJsonExporter.includeGeometry"><code class="xref py py-obj docutils literal notranslate"><span class="pre">includeGeometry</span></code></a></p></td>
+<td><p>Returns whether geometry will be included in the JSON exports.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.includeRelated" title="qgis.core.QgsJsonExporter.includeRelated"><code class="xref py py-obj docutils literal notranslate"><span class="pre">includeRelated</span></code></a></p></td>
+<td><p>Returns whether attributes of related (child) features will be included in the JSON exports.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.precision" title="qgis.core.QgsJsonExporter.precision"><code class="xref py py-obj docutils literal notranslate"><span class="pre">precision</span></code></a></p></td>
+<td><p>Returns the maximum number of decimal places to use in geometry coordinates.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setAttributeDisplayName" title="qgis.core.QgsJsonExporter.setAttributeDisplayName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setAttributeDisplayName</span></code></a></p></td>
+<td><p>Sets whether to print original names of attributes or aliases if defined.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setAttributes" title="qgis.core.QgsJsonExporter.setAttributes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setAttributes</span></code></a></p></td>
+<td><p>Sets the list of attributes to include in the JSON exports.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setDestinationCrs" title="qgis.core.QgsJsonExporter.setDestinationCrs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setDestinationCrs</span></code></a></p></td>
+<td><p>Set the destination CRS for feature geometry transformation to <cite>destinationCrs</cite>, this defaults to EPSG:4326 and it is only effective when the automatic geometry transformation is active (it is by default).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setExcludedAttributes" title="qgis.core.QgsJsonExporter.setExcludedAttributes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setExcludedAttributes</span></code></a></p></td>
+<td><p>Sets a list of attributes to specifically exclude from the JSON exports.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setIncludeAttributes" title="qgis.core.QgsJsonExporter.setIncludeAttributes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setIncludeAttributes</span></code></a></p></td>
+<td><p>Sets whether to include attributes in the JSON exports.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setIncludeGeometry" title="qgis.core.QgsJsonExporter.setIncludeGeometry"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setIncludeGeometry</span></code></a></p></td>
+<td><p>Sets whether to include geometry in the JSON exports.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setIncludeRelated" title="qgis.core.QgsJsonExporter.setIncludeRelated"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setIncludeRelated</span></code></a></p></td>
+<td><p>Sets whether to include attributes of features linked via references in the JSON exports.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setPrecision" title="qgis.core.QgsJsonExporter.setPrecision"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setPrecision</span></code></a></p></td>
+<td><p>Sets the maximum number of decimal places to use in geometry coordinates.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setSourceCrs" title="qgis.core.QgsJsonExporter.setSourceCrs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setSourceCrs</span></code></a></p></td>
+<td><p>Sets the source CRS for feature geometries.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setTransformGeometries" title="qgis.core.QgsJsonExporter.setTransformGeometries"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setTransformGeometries</span></code></a></p></td>
+<td><p>Sets whether geometries should be transformed in EPSG 4326 (default behavior) or just keep as it is.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setUseFieldFormatters" title="qgis.core.QgsJsonExporter.setUseFieldFormatters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setUseFieldFormatters</span></code></a></p></td>
+<td><p>Sets whether field formatters (of type KeyValue, List, ValueRelation, ValueMap) are used to export raw values as displayed values.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setVectorLayer" title="qgis.core.QgsJsonExporter.setVectorLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setVectorLayer</span></code></a></p></td>
+<td><p>Sets the associated vector layer (required for related attribute export).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.sourceCrs" title="qgis.core.QgsJsonExporter.sourceCrs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sourceCrs</span></code></a></p></td>
+<td><p>Returns the source CRS for feature geometries.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.useFieldFormatters" title="qgis.core.QgsJsonExporter.useFieldFormatters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">useFieldFormatters</span></code></a></p></td>
+<td><p>Returned whether field formatters (of type KeyValue, List, ValueRelation, ValueMap) are used to export raw values as displayed values.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsJsonExporter.vectorLayer" title="qgis.core.QgsJsonExporter.vectorLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">vectorLayer</span></code></a></p></td>
+<td><p>Returns the associated vector layer, if set.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsJsonExporter</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L44"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vectorLayer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">precision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">6</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsJsonExporter.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for QgsJsonExporter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vectorLayer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>] </em><em>= None</em>) – associated vector layer (required for related
+attribute export)</p></li>
+<li><p><strong>precision</strong> (<em>int = 6</em>) – maximum number of decimal places to use for geometry
+coordinates, the RFC 7946 GeoJSON specification
+recommends limiting coordinate precision to 6</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsJsonExporter" title="qgis.core.QgsJsonExporter"><span class="pre">QgsJsonExporter</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>a0</strong> (<a class="reference internal" href="#qgis.core.QgsJsonExporter" title="qgis.core.QgsJsonExporter"><em>QgsJsonExporter</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.attributeDisplayName">
+<span class="sig-name descname"><span class="pre">attributeDisplayName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L123"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.attributeDisplayName" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether original names of attributes or aliases are printed.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.6.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.attributes">
+<span class="sig-name descname"><span class="pre">attributes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L181"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.attributes" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of attributes which will be included in the JSON
+exports, or an empty list if all attributes will be included.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setAttributes" title="qgis.core.QgsJsonExporter.setAttributes"><code class="xref py py-func docutils literal notranslate"><span class="pre">setAttributes()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.excludedAttributes" title="qgis.core.QgsJsonExporter.excludedAttributes"><code class="xref py py-func docutils literal notranslate"><span class="pre">excludedAttributes()</span></code></a></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Attributes excluded via <a class="reference internal" href="#qgis.core.QgsJsonExporter.excludedAttributes" title="qgis.core.QgsJsonExporter.excludedAttributes"><code class="xref py py-func docutils literal notranslate"><span class="pre">excludedAttributes()</span></code></a> take precedence over
+attributes returned by this method.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.excludedAttributes">
+<span class="sig-name descname"><span class="pre">excludedAttributes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L198"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.excludedAttributes" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of attributes which will be specifically excluded from
+the JSON exports. Excluded attributes take precedence over attributes
+included via <a class="reference internal" href="#qgis.core.QgsJsonExporter.attributes" title="qgis.core.QgsJsonExporter.attributes"><code class="xref py py-func docutils literal notranslate"><span class="pre">attributes()</span></code></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setExcludedAttributes" title="qgis.core.QgsJsonExporter.setExcludedAttributes"><code class="xref py py-func docutils literal notranslate"><span class="pre">setExcludedAttributes()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.attributes" title="qgis.core.QgsJsonExporter.attributes"><code class="xref py py-func docutils literal notranslate"><span class="pre">attributes()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.exportFeature">
+<span class="sig-name descname"><span class="pre">exportFeature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><span class="pre">QgsFeature</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">extraProperties</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">{}</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L227"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.exportFeature" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a GeoJSON string representation of a feature.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>feature</strong> (<a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><em>QgsFeature</em></a>) – feature to convert</p></li>
+<li><p><strong>extraProperties</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>] </em><em>= {}</em>) – map of extra attributes to include in feature’s
+properties</p></li>
+<li><p><strong>id</strong> (<em>Any = None</em>) – optional ID to use as GeoJSON feature’s ID instead of input
+feature’s ID. If omitted, feature’s ID is used.</p></li>
+<li><p><strong>indent</strong> (<em>int = -1</em>) – number of indentation spaces for generated JSON (defaults
+to none)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>GeoJSON string</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.exportFeatures" title="qgis.core.QgsJsonExporter.exportFeatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">exportFeatures()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><code class="xref py py-func docutils literal notranslate"><span class="pre">exportFeatureToJsonObject()</span></code></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.exportFeatures">
+<span class="sig-name descname"><span class="pre">exportFeatures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">features</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><span class="pre">QgsFeature</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L253"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.exportFeatures" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a GeoJSON string representation of a list of features (feature
+collection).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>features</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><em>QgsFeature</em></a><em>]</em>) – features to convert</p></li>
+<li><p><strong>indent</strong> (<em>int = -1</em>) – number of indentation spaces for generated JSON (defaults
+to none)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>GeoJSON string</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.exportFeature" title="qgis.core.QgsJsonExporter.exportFeature"><code class="xref py py-func docutils literal notranslate"><span class="pre">exportFeature()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.includeAttributes">
+<span class="sig-name descname"><span class="pre">includeAttributes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L94"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.includeAttributes" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether attributes will be included in the JSON exports.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setIncludeAttributes" title="qgis.core.QgsJsonExporter.setIncludeAttributes"><code class="xref py py-func docutils literal notranslate"><span class="pre">setIncludeAttributes()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.includeGeometry">
+<span class="sig-name descname"><span class="pre">includeGeometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L81"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.includeGeometry" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether geometry will be included in the JSON exports.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setIncludeGeometry" title="qgis.core.QgsJsonExporter.setIncludeGeometry"><code class="xref py py-func docutils literal notranslate"><span class="pre">setIncludeGeometry()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.includeRelated">
+<span class="sig-name descname"><span class="pre">includeRelated</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L109"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.includeRelated" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether attributes of related (child) features will be included
+in the JSON exports.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setIncludeRelated" title="qgis.core.QgsJsonExporter.setIncludeRelated"><code class="xref py py-func docutils literal notranslate"><span class="pre">setIncludeRelated()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.precision">
+<span class="sig-name descname"><span class="pre">precision</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L68"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.precision" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the maximum number of decimal places to use in geometry
+coordinates.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setPrecision" title="qgis.core.QgsJsonExporter.setPrecision"><code class="xref py py-func docutils literal notranslate"><span class="pre">setPrecision()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.setAttributeDisplayName">
+<span class="sig-name descname"><span class="pre">setAttributeDisplayName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">displayName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L116"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.setAttributeDisplayName" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether to print original names of attributes or aliases if
+defined.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.6.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>displayName</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.setAttributes">
+<span class="sig-name descname"><span class="pre">setAttributes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attributes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L171"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.setAttributes" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the list of attributes to include in the JSON exports.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>attributes</strong> (<em>Iterable</em><em>[</em><em>int</em><em>]</em>) – list of attribute indexes, or an empty list to
+include all attributes</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.attributes" title="qgis.core.QgsJsonExporter.attributes"><code class="xref py py-func docutils literal notranslate"><span class="pre">attributes()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setExcludedAttributes" title="qgis.core.QgsJsonExporter.setExcludedAttributes"><code class="xref py py-func docutils literal notranslate"><span class="pre">setExcludedAttributes()</span></code></a></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Attributes excluded via <a class="reference internal" href="#qgis.core.QgsJsonExporter.setExcludedAttributes" title="qgis.core.QgsJsonExporter.setExcludedAttributes"><code class="xref py py-func docutils literal notranslate"><span class="pre">setExcludedAttributes()</span></code></a> take precedence over
+attributes specified by this method.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.setDestinationCrs">
+<span class="sig-name descname"><span class="pre">setDestinationCrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">destinationCrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L273"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.setDestinationCrs" title="Link to this definition">¶</a></dt>
+<dd><p>Set the destination CRS for feature geometry transformation to
+<code class="docutils literal notranslate"><span class="pre">destinationCrs</span></code>, this defaults to EPSG:4326 and it is only effective
+when the automatic geometry transformation is active (it is by default).</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setTransformGeometries" title="qgis.core.QgsJsonExporter.setTransformGeometries"><code class="xref py py-func docutils literal notranslate"><span class="pre">setTransformGeometries()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setSourceCrs" title="qgis.core.QgsJsonExporter.setSourceCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSourceCrs()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.30.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>destinationCrs</strong> (<a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><em>QgsCoordinateReferenceSystem</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.setExcludedAttributes">
+<span class="sig-name descname"><span class="pre">setExcludedAttributes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attributes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L190"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.setExcludedAttributes" title="Link to this definition">¶</a></dt>
+<dd><p>Sets a list of attributes to specifically exclude from the JSON exports.
+Excluded attributes take precedence over attributes included via
+<a class="reference internal" href="#qgis.core.QgsJsonExporter.setAttributes" title="qgis.core.QgsJsonExporter.setAttributes"><code class="xref py py-func docutils literal notranslate"><span class="pre">setAttributes()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>attributes</strong> (<em>Iterable</em><em>[</em><em>int</em><em>]</em>) – list of attribute indexes to exclude</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.excludedAttributes" title="qgis.core.QgsJsonExporter.excludedAttributes"><code class="xref py py-func docutils literal notranslate"><span class="pre">excludedAttributes()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setAttributes" title="qgis.core.QgsJsonExporter.setAttributes"><code class="xref py py-func docutils literal notranslate"><span class="pre">setAttributes()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.setIncludeAttributes">
+<span class="sig-name descname"><span class="pre">setIncludeAttributes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">includeAttributes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L88"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.setIncludeAttributes" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether to include attributes in the JSON exports.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>includeAttributes</strong> (<em>bool</em>) – set to <code class="docutils literal notranslate"><span class="pre">False</span></code> to prevent attribute
+inclusion</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.includeAttributes" title="qgis.core.QgsJsonExporter.includeAttributes"><code class="xref py py-func docutils literal notranslate"><span class="pre">includeAttributes()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.setIncludeGeometry">
+<span class="sig-name descname"><span class="pre">setIncludeGeometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">includeGeometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L75"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.setIncludeGeometry" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether to include geometry in the JSON exports.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>includeGeometry</strong> (<em>bool</em>) – set to <code class="docutils literal notranslate"><span class="pre">False</span></code> to prevent geometry inclusion</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.includeGeometry" title="qgis.core.QgsJsonExporter.includeGeometry"><code class="xref py py-func docutils literal notranslate"><span class="pre">includeGeometry()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.setIncludeRelated">
+<span class="sig-name descname"><span class="pre">setIncludeRelated</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">includeRelated</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L103"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.setIncludeRelated" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether to include attributes of features linked via references in
+the JSON exports.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>includeRelated</strong> (<em>bool</em>) – set to <code class="docutils literal notranslate"><span class="pre">True</span></code> to include attributes for any
+related child features within the exported
+properties element.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>associated vector layer must be set with <a class="reference internal" href="#qgis.core.QgsJsonExporter.setVectorLayer" title="qgis.core.QgsJsonExporter.setVectorLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">setVectorLayer()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.includeRelated" title="qgis.core.QgsJsonExporter.includeRelated"><code class="xref py py-func docutils literal notranslate"><span class="pre">includeRelated()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.setPrecision">
+<span class="sig-name descname"><span class="pre">setPrecision</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">precision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L62"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.setPrecision" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the maximum number of decimal places to use in geometry
+coordinates. The RFC 7946 GeoJSON specification recommends limiting
+coordinate precision to 6</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>precision</strong> (<em>int</em>) – number of decimal places</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.precision" title="qgis.core.QgsJsonExporter.precision"><code class="xref py py-func docutils literal notranslate"><span class="pre">precision()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.setSourceCrs">
+<span class="sig-name descname"><span class="pre">setSourceCrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">crs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L146"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.setSourceCrs" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the source CRS for feature geometries. The source CRS must be set
+if geometries are to be correctly automatically reprojected to WGS 84,
+to match GeoJSON specifications.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>crs</strong> (<a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><em>QgsCoordinateReferenceSystem</em></a>) – source CRS for input feature geometries</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>the source CRS will be overwritten when a vector layer is specified via <a class="reference internal" href="#qgis.core.QgsJsonExporter.setVectorLayer" title="qgis.core.QgsJsonExporter.setVectorLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">setVectorLayer()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.sourceCrs" title="qgis.core.QgsJsonExporter.sourceCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">sourceCrs()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.setTransformGeometries">
+<span class="sig-name descname"><span class="pre">setTransformGeometries</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">activate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L160"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.setTransformGeometries" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether geometries should be transformed in EPSG 4326 (default
+behavior) or just keep as it is.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>activate</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.setUseFieldFormatters">
+<span class="sig-name descname"><span class="pre">setUseFieldFormatters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">useFieldFormatters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L206"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.setUseFieldFormatters" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether field formatters (of type KeyValue, List, ValueRelation,
+ValueMap) are used to export raw values as displayed values. The default
+is true.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.40.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>useFieldFormatters</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.setVectorLayer">
+<span class="sig-name descname"><span class="pre">setVectorLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vectorLayer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L131"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.setVectorLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the associated vector layer (required for related attribute
+export). This will automatically update the
+<a class="reference internal" href="#qgis.core.QgsJsonExporter.sourceCrs" title="qgis.core.QgsJsonExporter.sourceCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">sourceCrs()</span></code></a> to match.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>vectorLayer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>) – vector layer</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.vectorLayer" title="qgis.core.QgsJsonExporter.vectorLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">vectorLayer()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.sourceCrs">
+<span class="sig-name descname"><span class="pre">sourceCrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L153"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.sourceCrs" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the source CRS for feature geometries. The source CRS must be
+set if geometries are to be correctly automatically reprojected to WGS
+84, to match GeoJSON specifications.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setSourceCrs" title="qgis.core.QgsJsonExporter.setSourceCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSourceCrs()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem">QgsCoordinateReferenceSystem</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.useFieldFormatters">
+<span class="sig-name descname"><span class="pre">useFieldFormatters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L214"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.useFieldFormatters" title="Link to this definition">¶</a></dt>
+<dd><p>Returned whether field formatters (of type KeyValue, List,
+ValueRelation, ValueMap) are used to export raw values as displayed
+values.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.40.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsJsonExporter.vectorLayer">
+<span class="sig-name descname"><span class="pre">vectorLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsjsonutils.h#L137"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsJsonExporter.vectorLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the associated vector layer, if set.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsJsonExporter.setVectorLayer" title="qgis.core.QgsJsonExporter.setVectorLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">setVectorLayer()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer">QgsVectorLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

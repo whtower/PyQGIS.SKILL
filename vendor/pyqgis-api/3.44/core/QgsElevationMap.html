@@ -1,0 +1,447 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsElevationMap</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsElevationMap.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsElevationShadingRenderer" href="QgsElevationShadingRenderer.html" />
+    <link rel="prev" title="Class: QgsEffectStack" href="QgsEffectStack.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsElevationMap</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsElevationMap">
+<span id="class-qgselevationmap"></span><h1>Class: QgsElevationMap<a class="headerlink" href="#module-QgsElevationMap" title="Link to this heading">¶</a></h1>
+<p>Stores a digital elevation model in a raster image which may get updated
+as a part of the map layer rendering process.</p>
+<p>Afterwards the elevations can be used for post-processing effects of the
+rendered color map image.</p>
+<p>Elevations are encoded as colors in QImage, thanks to this it is not
+only possible to set elevation for each pixel, but also to use QPainter
+for more complex updates of elevations. We encode elevations to 24 bits
+in range of [-7900, 8877] with precision of three decimal digits, which
+should give millimiter precision and enough range for elevation values
+in meters.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<p><a class="reference external" href="QgsElevationMap-all-members.html">List of all members, including inherited members</a></p>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsElevationMap.__init__" title="qgis.core.QgsElevationMap.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsElevationMap.applyEyeDomeLighting" title="qgis.core.QgsElevationMap.applyEyeDomeLighting"><code class="xref py py-obj docutils literal notranslate"><span class="pre">applyEyeDomeLighting</span></code></a></p></td>
+<td><p>Applies eye dome lighting effect to the given <cite>image</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsElevationMap.applyHillshading" title="qgis.core.QgsElevationMap.applyHillshading"><code class="xref py py-obj docutils literal notranslate"><span class="pre">applyHillshading</span></code></a></p></td>
+<td><p>Applies hill shading effect to the given <cite>image</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsElevationMap.combine" title="qgis.core.QgsElevationMap.combine"><code class="xref py py-obj docutils literal notranslate"><span class="pre">combine</span></code></a></p></td>
+<td><p>Combines this elevation map with <cite>otherElevationMap</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsElevationMap.isNoData" title="qgis.core.QgsElevationMap.isNoData"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isNoData</span></code></a></p></td>
+<td><p>Returns whether the encoded value is a no data value</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsElevationMap.isValid" title="qgis.core.QgsElevationMap.isValid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isValid</span></code></a></p></td>
+<td><p>Returns whether the elevation map is valid.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsElevationMap.noDataValue" title="qgis.core.QgsElevationMap.noDataValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">noDataValue</span></code></a></p></td>
+<td><p>Returns the no data value for the elevation map</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsElevationMap.painter" title="qgis.core.QgsElevationMap.painter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">painter</span></code></a></p></td>
+<td><p>Returns painter to the underlying QImage with elevations</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsElevationMap.rawElevationImage" title="qgis.core.QgsElevationMap.rawElevationImage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rawElevationImage</span></code></a></p></td>
+<td><p>Returns raw elevation image with elevations encoded as color values</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsElevationMap.decodeElevation" title="qgis.core.QgsElevationMap.decodeElevation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">decodeElevation</span></code></a></p></td>
+<td><p>Converts a color back to elevation value</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsElevationMap.encodeElevation" title="qgis.core.QgsElevationMap.encodeElevation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">encodeElevation</span></code></a></p></td>
+<td><p>Converts elevation value to an actual color</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsElevationMap">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsElevationMap</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgselevationmap.h#L44"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsElevationMap" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsElevationMap.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsElevationMap.__init__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QSize</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">devicePixelRatio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Constructs an elevation map with the given width and height</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>size</strong> (<em>QSize</em>)</p></li>
+<li><p><strong>devicePixelRatio</strong> (<em>float = 1</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Constructs an elevation map from an existing raw elevation <code class="docutils literal notranslate"><span class="pre">image</span></code>.
+The image must have ARGB32 format and obtained by the
+<a class="reference internal" href="#qgis.core.QgsElevationMap.rawElevationImage" title="qgis.core.QgsElevationMap.rawElevationImage"><code class="xref py py-func docutils literal notranslate"><span class="pre">rawElevationImage()</span></code></a> method.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsElevationMap.rawElevationImage" title="qgis.core.QgsElevationMap.rawElevationImage"><code class="xref py py-func docutils literal notranslate"><span class="pre">rawElevationImage()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.30.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>image</strong> (<em>QImage</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsElevationMap" title="qgis.core.QgsElevationMap"><span class="pre">QgsElevationMap</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>other</strong> (<a class="reference internal" href="#qgis.core.QgsElevationMap" title="qgis.core.QgsElevationMap"><em>QgsElevationMap</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsElevationMap.applyEyeDomeLighting">
+<span class="sig-name descname"><span class="pre">applyEyeDomeLighting</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strength</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rendererScale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgselevationmap.h#L79"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsElevationMap.applyEyeDomeLighting" title="Link to this definition">¶</a></dt>
+<dd><p>Applies eye dome lighting effect to the given <code class="docutils literal notranslate"><span class="pre">image</span></code>. The effect
+makes angled surfaces darker and adds silhouettes in case of larger
+differences of elevations between neighboring pixels.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">distance</span></code> parameter tells how many pixels away from the original
+pixel to sample neighboring pixels. Normally distance of 2 pixels gives
+good results.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">strength</span></code> parameter adjusts how strong the added shading will be.
+Good default for this value seems to be 1000.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">rendererScale</span></code> parameter adjusts scale of elevation values. It is
+recommended to set this to the map’s scale denominator to get similarly
+looking results at different map scales.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>image</strong> (<em>QImage</em>)</p></li>
+<li><p><strong>distance</strong> (<em>int</em>)</p></li>
+<li><p><strong>strength</strong> (<em>float</em>)</p></li>
+<li><p><strong>rendererScale</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsElevationMap.applyHillshading">
+<span class="sig-name descname"><span class="pre">applyHillshading</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multiDirectional</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">altitude</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">azimuth</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zFactor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cellSizeX</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cellSizeY</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgselevationmap.h#L99"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsElevationMap.applyHillshading" title="Link to this definition">¶</a></dt>
+<dd><p>Applies hill shading effect to the given <code class="docutils literal notranslate"><span class="pre">image</span></code>.</p>
+<p>If the <code class="docutils literal notranslate"><span class="pre">multidirectinal</span></code> parameter is <code class="docutils literal notranslate"><span class="pre">True</span></code>, the algorithm will
+considered a multi horizontal directional light to apply the shading.</p>
+<p>The parameter <code class="docutils literal notranslate"><span class="pre">altitude</span></code> (could also be named zenith) is the vertical
+direction of the light.</p>
+<p>The parameter <code class="docutils literal notranslate"><span class="pre">azimuth</span></code> is the horizontal direction of the light
+considered if <code class="docutils literal notranslate"><span class="pre">multidirectional</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<p>The parameter <code class="docutils literal notranslate"><span class="pre">zFactor</span></code> is the vertical exageration of the terrain.</p>
+<p>The parameters <code class="docutils literal notranslate"><span class="pre">cellSizeX</span></code> and <code class="docutils literal notranslate"><span class="pre">cellSizeY</span></code> are the sizes of the
+elevation map cells in unit consistent with the unit of the encoded
+elevation in this elevation map.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.30.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>image</strong> (<em>QImage</em>)</p></li>
+<li><p><strong>multiDirectional</strong> (<em>bool</em>)</p></li>
+<li><p><strong>altitude</strong> (<em>float</em>)</p></li>
+<li><p><strong>azimuth</strong> (<em>float</em>)</p></li>
+<li><p><strong>zFactor</strong> (<em>float</em>)</p></li>
+<li><p><strong>cellSizeX</strong> (<em>float</em>)</p></li>
+<li><p><strong>cellSizeY</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsElevationMap.combine">
+<span class="sig-name descname"><span class="pre">combine</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">otherElevationMap</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsElevationMap" title="qgis.core.QgsElevationMap"><span class="pre">QgsElevationMap</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.ElevationMapCombineMethod" title="qgis.core.Qgis.ElevationMapCombineMethod"><span class="pre">Qgis.ElevationMapCombineMethod</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgselevationmap.h#L125"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsElevationMap.combine" title="Link to this definition">¶</a></dt>
+<dd><p>Combines this elevation map with <code class="docutils literal notranslate"><span class="pre">otherElevationMap</span></code>. This elevation
+map keeps its size and takes elevation values of otherElevationMap that
+is not null for same row and column following the combine <code class="docutils literal notranslate"><span class="pre">method</span></code>.
+The other elevation map can have a different size, only rows and columns
+contained in this elevation map will be considered.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.30.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>otherElevationMap</strong> (<a class="reference internal" href="#qgis.core.QgsElevationMap" title="qgis.core.QgsElevationMap"><em>QgsElevationMap</em></a>)</p></li>
+<li><p><strong>method</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.ElevationMapCombineMethod" title="qgis.core.Qgis.ElevationMapCombineMethod"><em>Qgis.ElevationMapCombineMethod</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsElevationMap.decodeElevation">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">decodeElevation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">colorRaw</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgselevationmap.h#L143"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsElevationMap.decodeElevation" title="Link to this definition">¶</a></dt>
+<dd><p>Converts a color back to elevation value</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>colorRaw</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsElevationMap.encodeElevation">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">encodeElevation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgselevationmap.h#L141"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsElevationMap.encodeElevation" title="Link to this definition">¶</a></dt>
+<dd><p>Converts elevation value to an actual color</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>z</strong> (<em>float</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsElevationMap.isNoData">
+<span class="sig-name descname"><span class="pre">isNoData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colorRaw</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgselevationmap.h#L149"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsElevationMap.isNoData" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether the encoded value is a no data value</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>colorRaw</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsElevationMap.isValid">
+<span class="sig-name descname"><span class="pre">isValid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgselevationmap.h#L138"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsElevationMap.isValid" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether the elevation map is valid.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.30.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsElevationMap.noDataValue">
+<span class="sig-name descname"><span class="pre">noDataValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgselevationmap.h#L152"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsElevationMap.noDataValue" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the no data value for the elevation map</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsElevationMap.painter">
+<span class="sig-name descname"><span class="pre">painter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QPainter</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgselevationmap.h#L114"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsElevationMap.painter" title="Link to this definition">¶</a></dt>
+<dd><p>Returns painter to the underlying QImage with elevations</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QPainter]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsElevationMap.rawElevationImage">
+<span class="sig-name descname"><span class="pre">rawElevationImage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QImage</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgselevationmap.h#L102"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsElevationMap.rawElevationImage" title="Link to this definition">¶</a></dt>
+<dd><p>Returns raw elevation image with elevations encoded as color values</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QImage</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

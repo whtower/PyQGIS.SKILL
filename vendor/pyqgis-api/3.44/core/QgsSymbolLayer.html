@@ -1,0 +1,1855 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsSymbolLayer</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsSymbolLayer.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsSymbolLayerAbstractMetadata" href="QgsSymbolLayerAbstractMetadata.html" />
+    <link rel="prev" title="Class: QgsSymbolBufferSettings" href="QgsSymbolBufferSettings.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsSymbolLayer</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsSymbolLayer">
+<span id="class-qgssymbollayer"></span><h1>Class: QgsSymbolLayer<a class="headerlink" href="#module-QgsSymbolLayer" title="Link to this heading">¶</a></h1>
+<p>Abstract base class for symbol layers.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="#qgis.core.QgsSymbolLayer.clone" title="qgis.core.QgsSymbolLayer.clone"><code class="xref py py-func docutils literal notranslate"><span class="pre">clone()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsSymbolLayer.drawPreviewIcon" title="qgis.core.QgsSymbolLayer.drawPreviewIcon"><code class="xref py py-func docutils literal notranslate"><span class="pre">drawPreviewIcon()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsSymbolLayer.layerType" title="qgis.core.QgsSymbolLayer.layerType"><code class="xref py py-func docutils literal notranslate"><span class="pre">layerType()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsSymbolLayer.properties" title="qgis.core.QgsSymbolLayer.properties"><code class="xref py py-func docutils literal notranslate"><span class="pre">properties()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsSymbolLayer.startRender" title="qgis.core.QgsSymbolLayer.startRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">startRender()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsSymbolLayer.stopRender" title="qgis.core.QgsSymbolLayer.stopRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">stopRender()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsSymbolLayer-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-6bc1ad99d5ed02a57a491ecfe29a9a6861da762b.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsSymbolLayer</p></object></div>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsLineSymbolLayer.html#qgis.core.QgsLineSymbolLayer" title="qgis.core.QgsLineSymbolLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLineSymbolLayer</span></code></a></p></td>
+<td><p>Abstract base class for line symbol layers.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsMarkerSymbolLayer.html#qgis.core.QgsMarkerSymbolLayer" title="qgis.core.QgsMarkerSymbolLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMarkerSymbolLayer</span></code></a></p></td>
+<td><p>Abstract base class for marker symbol layers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsFillSymbolLayer.html#qgis.core.QgsFillSymbolLayer" title="qgis.core.QgsFillSymbolLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFillSymbolLayer</span></code></a></p></td>
+<td><p>Abstract base class for fill symbol layers.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsGeometryGeneratorSymbolLayer.html#qgis.core.QgsGeometryGeneratorSymbolLayer" title="qgis.core.QgsGeometryGeneratorSymbolLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsGeometryGeneratorSymbolLayer</span></code></a></p></td>
+<td><p>A symbol layer subclass which alters rendered feature shapes through the use of QGIS expressions.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.__init__" title="qgis.core.QgsSymbolLayer.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Enums</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.Property" title="qgis.core.QgsSymbolLayer.Property"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Property</span></code></a></p></td>
+<td><p>Data definable properties.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.clone" title="qgis.core.QgsSymbolLayer.clone"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clone</span></code></a></p></td>
+<td><p>Shall be reimplemented by subclasses to create a deep copy of the instance.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.drawPreviewIcon" title="qgis.core.QgsSymbolLayer.drawPreviewIcon"><code class="xref py py-obj docutils literal notranslate"><span class="pre">drawPreviewIcon</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.layerType" title="qgis.core.QgsSymbolLayer.layerType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">layerType</span></code></a></p></td>
+<td><p>Returns a string that represents this layer type.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.properties" title="qgis.core.QgsSymbolLayer.properties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">properties</span></code></a></p></td>
+<td><p>Should be reimplemented by subclasses to return a string map that contains the configuration information for the symbol layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.startRender" title="qgis.core.QgsSymbolLayer.startRender"><code class="xref py py-obj docutils literal notranslate"><span class="pre">startRender</span></code></a></p></td>
+<td><p>Called before a set of rendering operations commences on the supplied render <cite>context</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.stopRender" title="qgis.core.QgsSymbolLayer.stopRender"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stopRender</span></code></a></p></td>
+<td><p>Called after a set of rendering operations has finished on the supplied render <cite>context</cite>.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.copyDataDefinedProperties" title="qgis.core.QgsSymbolLayer.copyDataDefinedProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">copyDataDefinedProperties</span></code></a></p></td>
+<td><p>Copies all data defined properties of this layer to another symbol layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.copyPaintEffect" title="qgis.core.QgsSymbolLayer.copyPaintEffect"><code class="xref py py-obj docutils literal notranslate"><span class="pre">copyPaintEffect</span></code></a></p></td>
+<td><p>Copies paint effect of this layer to another symbol layer</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.dataDefinedProperties" title="qgis.core.QgsSymbolLayer.dataDefinedProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dataDefinedProperties</span></code></a></p></td>
+<td><p>Returns a reference to the symbol layer's property collection, used for data defined overrides.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.enabled" title="qgis.core.QgsSymbolLayer.enabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">enabled</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if symbol layer is enabled and will be drawn.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.id" title="qgis.core.QgsSymbolLayer.id"><code class="xref py py-obj docutils literal notranslate"><span class="pre">id</span></code></a></p></td>
+<td><p>Returns symbol layer identifier This id is unique in the whole project</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.installMasks" title="qgis.core.QgsSymbolLayer.installMasks"><code class="xref py py-obj docutils literal notranslate"><span class="pre">installMasks</span></code></a></p></td>
+<td><p>When rendering, install masks on <cite>context</cite> painter.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.isLocked" title="qgis.core.QgsSymbolLayer.isLocked"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isLocked</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the symbol layer colors are locked and the layer will ignore any symbol-level color changes.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.paintEffect" title="qgis.core.QgsSymbolLayer.paintEffect"><code class="xref py py-obj docutils literal notranslate"><span class="pre">paintEffect</span></code></a></p></td>
+<td><p>Returns the current paint effect for the layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.propertyDefinitions" title="qgis.core.QgsSymbolLayer.propertyDefinitions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">propertyDefinitions</span></code></a></p></td>
+<td><p>Returns the symbol layer property definitions.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.removeMasks" title="qgis.core.QgsSymbolLayer.removeMasks"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeMasks</span></code></a></p></td>
+<td><p>When rendering, remove previously installed masks from <cite>context</cite> painter if <cite>recursive</cite> is <code class="docutils literal notranslate"><span class="pre">True</span></code> masks are removed recursively for all children symbol layers</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.renderingPass" title="qgis.core.QgsSymbolLayer.renderingPass"><code class="xref py py-obj docutils literal notranslate"><span class="pre">renderingPass</span></code></a></p></td>
+<td><p>Specifies the rendering pass in which this symbol layer should be rendered.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.restoreOldDataDefinedProperties" title="qgis.core.QgsSymbolLayer.restoreOldDataDefinedProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">restoreOldDataDefinedProperties</span></code></a></p></td>
+<td><p>Restores older data defined properties from string map.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setDataDefinedProperties" title="qgis.core.QgsSymbolLayer.setDataDefinedProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setDataDefinedProperties</span></code></a></p></td>
+<td><p>Sets the symbol layer's property collection, used for data defined overrides.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setEnabled" title="qgis.core.QgsSymbolLayer.setEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setEnabled</span></code></a></p></td>
+<td><p>Sets whether symbol layer is enabled and should be drawn.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setId" title="qgis.core.QgsSymbolLayer.setId"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setId</span></code></a></p></td>
+<td><p>Set symbol layer identifier This id has to be unique in the whole project</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setLocked" title="qgis.core.QgsSymbolLayer.setLocked"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setLocked</span></code></a></p></td>
+<td><p>Sets whether the layer's colors are locked.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setPaintEffect" title="qgis.core.QgsSymbolLayer.setPaintEffect"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setPaintEffect</span></code></a></p></td>
+<td><p>Sets the current paint effect for the layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setRenderingPass" title="qgis.core.QgsSymbolLayer.setRenderingPass"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setRenderingPass</span></code></a></p></td>
+<td><p>Specifies the rendering pass in which this symbol layer should be rendered.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setUserFlags" title="qgis.core.QgsSymbolLayer.setUserFlags"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setUserFlags</span></code></a></p></td>
+<td><p>Sets user-controlled <cite>flags</cite> which control the symbol layer's behavior.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.shouldRenderUsingSelectionColor" title="qgis.core.QgsSymbolLayer.shouldRenderUsingSelectionColor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">shouldRenderUsingSelectionColor</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the symbol layer should be rendered using the selection color from the render context.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.type" title="qgis.core.QgsSymbolLayer.type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">type</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.userFlags" title="qgis.core.QgsSymbolLayer.userFlags"><code class="xref py py-obj docutils literal notranslate"><span class="pre">userFlags</span></code></a></p></td>
+<td><p>Returns user-controlled flags which control the symbol layer's behavior.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsSymbolLayer. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.canCauseArtifactsBetweenAdjacentTiles" title="qgis.core.QgsSymbolLayer.canCauseArtifactsBetweenAdjacentTiles"><code class="xref py py-obj docutils literal notranslate"><span class="pre">canCauseArtifactsBetweenAdjacentTiles</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the symbol layer rendering can cause visible artifacts across a single feature when the feature is rendered as a series of adjacent map tiles each containing a portion of the feature's geometry.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.color" title="qgis.core.QgsSymbolLayer.color"><code class="xref py py-obj docutils literal notranslate"><span class="pre">color</span></code></a></p></td>
+<td><p>Returns the &quot;representative&quot; color of the symbol layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.dxfAngle" title="qgis.core.QgsSymbolLayer.dxfAngle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dxfAngle</span></code></a></p></td>
+<td><p>Gets angle</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.dxfBrushColor" title="qgis.core.QgsSymbolLayer.dxfBrushColor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dxfBrushColor</span></code></a></p></td>
+<td><p>Gets brush/fill color</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.dxfBrushStyle" title="qgis.core.QgsSymbolLayer.dxfBrushStyle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dxfBrushStyle</span></code></a></p></td>
+<td><p>Gets brush/fill style</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.dxfColor" title="qgis.core.QgsSymbolLayer.dxfColor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dxfColor</span></code></a></p></td>
+<td><p>Gets color</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.dxfCustomDashPattern" title="qgis.core.QgsSymbolLayer.dxfCustomDashPattern"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dxfCustomDashPattern</span></code></a></p></td>
+<td><p>Gets dash pattern</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.dxfOffset" title="qgis.core.QgsSymbolLayer.dxfOffset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dxfOffset</span></code></a></p></td>
+<td><p>Gets offset</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.dxfPenStyle" title="qgis.core.QgsSymbolLayer.dxfPenStyle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dxfPenStyle</span></code></a></p></td>
+<td><p>Gets pen style</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.dxfSize" title="qgis.core.QgsSymbolLayer.dxfSize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dxfSize</span></code></a></p></td>
+<td><p>Gets marker size</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.dxfWidth" title="qgis.core.QgsSymbolLayer.dxfWidth"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dxfWidth</span></code></a></p></td>
+<td><p>Gets line width</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.estimateMaxBleed" title="qgis.core.QgsSymbolLayer.estimateMaxBleed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">estimateMaxBleed</span></code></a></p></td>
+<td><p>Returns the estimated maximum distance which the layer style will bleed outside the drawn shape when drawn in the specified /a context.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.fillColor" title="qgis.core.QgsSymbolLayer.fillColor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fillColor</span></code></a></p></td>
+<td><p>Returns the fill color for the symbol layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.flags" title="qgis.core.QgsSymbolLayer.flags"><code class="xref py py-obj docutils literal notranslate"><span class="pre">flags</span></code></a></p></td>
+<td><p>Returns flags which control the symbol layer's behavior.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.hasDataDefinedProperties" title="qgis.core.QgsSymbolLayer.hasDataDefinedProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hasDataDefinedProperties</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the symbol layer (or any of its sub-symbols) contains data defined properties.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.isCompatibleWithSymbol" title="qgis.core.QgsSymbolLayer.isCompatibleWithSymbol"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isCompatibleWithSymbol</span></code></a></p></td>
+<td><p>Returns if the layer can be used below the specified symbol</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.mapUnitScale" title="qgis.core.QgsSymbolLayer.mapUnitScale"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mapUnitScale</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.masks" title="qgis.core.QgsSymbolLayer.masks"><code class="xref py py-obj docutils literal notranslate"><span class="pre">masks</span></code></a></p></td>
+<td><p>Returns masks defined by this symbol layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.ogrFeatureStyle" title="qgis.core.QgsSymbolLayer.ogrFeatureStyle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ogrFeatureStyle</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.outputUnit" title="qgis.core.QgsSymbolLayer.outputUnit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">outputUnit</span></code></a></p></td>
+<td><p>Returns the units to use for sizes and widths within the symbol layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.prepareExpressions" title="qgis.core.QgsSymbolLayer.prepareExpressions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prepareExpressions</span></code></a></p></td>
+<td><p>Prepares all data defined property expressions for evaluation.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.prepareMasks" title="qgis.core.QgsSymbolLayer.prepareMasks"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prepareMasks</span></code></a></p></td>
+<td><p>Prepares all mask internal objects according to what is defined in <cite>context</cite> This should be called prior to calling <code class="xref py py-func docutils literal notranslate"><span class="pre">startRender()</span></code> method.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setColor" title="qgis.core.QgsSymbolLayer.setColor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setColor</span></code></a></p></td>
+<td><p>Sets the &quot;representative&quot; color for the symbol layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setDataDefinedProperty" title="qgis.core.QgsSymbolLayer.setDataDefinedProperty"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setDataDefinedProperty</span></code></a></p></td>
+<td><p>Sets a data defined property for the layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setFillColor" title="qgis.core.QgsSymbolLayer.setFillColor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setFillColor</span></code></a></p></td>
+<td><p>Sets the fill <cite>color</cite> for the symbol layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setMapUnitScale" title="qgis.core.QgsSymbolLayer.setMapUnitScale"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setMapUnitScale</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setOutputUnit" title="qgis.core.QgsSymbolLayer.setOutputUnit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setOutputUnit</span></code></a></p></td>
+<td><p>Sets the units to use for sizes and widths within the symbol layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setStrokeColor" title="qgis.core.QgsSymbolLayer.setStrokeColor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setStrokeColor</span></code></a></p></td>
+<td><p>Sets the stroke <cite>color</cite> for the symbol layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setSubSymbol" title="qgis.core.QgsSymbolLayer.setSubSymbol"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setSubSymbol</span></code></a></p></td>
+<td><p>Sets layer's subsymbol.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.startFeatureRender" title="qgis.core.QgsSymbolLayer.startFeatureRender"><code class="xref py py-obj docutils literal notranslate"><span class="pre">startFeatureRender</span></code></a></p></td>
+<td><p>Called before the layer will be rendered for a particular <cite>feature</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.stopFeatureRender" title="qgis.core.QgsSymbolLayer.stopFeatureRender"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stopFeatureRender</span></code></a></p></td>
+<td><p>Called after the layer has been rendered for a particular <cite>feature</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.strokeColor" title="qgis.core.QgsSymbolLayer.strokeColor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">strokeColor</span></code></a></p></td>
+<td><p>Returns the stroke color for the symbol layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.subSymbol" title="qgis.core.QgsSymbolLayer.subSymbol"><code class="xref py py-obj docutils literal notranslate"><span class="pre">subSymbol</span></code></a></p></td>
+<td><p>Returns the symbol's sub symbol, if present.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.toSld" title="qgis.core.QgsSymbolLayer.toSld"><code class="xref py py-obj docutils literal notranslate"><span class="pre">toSld</span></code></a></p></td>
+<td><p>Saves the symbol layer as SLD.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.usedAttributes" title="qgis.core.QgsSymbolLayer.usedAttributes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">usedAttributes</span></code></a></p></td>
+<td><p>Returns the set of attributes referenced by the layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.usesMapUnits" title="qgis.core.QgsSymbolLayer.usesMapUnits"><code class="xref py py-obj docutils literal notranslate"><span class="pre">usesMapUnits</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the symbol layer has any components which use map unit based sizes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.writeDxf" title="qgis.core.QgsSymbolLayer.writeDxf"><code class="xref py py-obj docutils literal notranslate"><span class="pre">writeDxf</span></code></a></p></td>
+<td><p>write as DXF</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsSymbolLayer</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L56"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SymbolType" title="qgis.core.Qgis.SymbolType"><span class="pre">Qgis.SymbolType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">locked</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsSymbolLayer.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for QgsSymbolLayer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>type</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SymbolType" title="qgis.core.Qgis.SymbolType"><em>Qgis.SymbolType</em></a>) – specifies the associated symbol type</p></li>
+<li><p><strong>locked</strong> (<em>bool = False</em>) – if <code class="docutils literal notranslate"><span class="pre">True</span></code>, then symbol layer colors will be locked and
+will ignore any symbol-level color changes.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.Property">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Property</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsSymbolLayer.Property" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>Data definable properties.</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">Size</span></code>: Symbol size</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertySize</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Angle</span></code>: Symbol angle</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyAngle</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Name</span></code>: Name, eg shape name for simple markers</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyName</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FillColor</span></code>: Fill color</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyFillColor</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">StrokeColor</span></code>: Stroke color</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyStrokeColor</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">StrokeWidth</span></code>: Stroke width</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyStrokeWidth</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">StrokeStyle</span></code>: Stroke style (eg solid, dashed)</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyStrokeStyle</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Offset</span></code>: Symbol offset</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyOffset</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Character</span></code>: Character, eg for font marker symbol layers</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyCharacter</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Width</span></code>: Symbol width</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyWidth</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Height</span></code>: Symbol height</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyHeight</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PreserveAspectRatio</span></code>: Preserve aspect ratio between width and height</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyPreserveAspectRatio</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FillStyle</span></code>: Fill style (eg solid, dots)</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyFillStyle</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">JoinStyle</span></code>: Line join style</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyJoinStyle</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SecondaryColor</span></code>: Secondary color (eg for gradient fills)</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertySecondaryColor</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LineAngle</span></code>: Line angle, or angle of hash lines for hash line symbols</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyLineAngle</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LineDistance</span></code>: Distance between lines, or length of lines for hash line symbols</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyLineDistance</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GradientType</span></code>: Gradient fill type</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyGradientType</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CoordinateMode</span></code>: Gradient coordinate mode</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyCoordinateMode</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GradientSpread</span></code>: Gradient spread mode</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyGradientSpread</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GradientReference1X</span></code>: Gradient reference point 1 x</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyGradientReference1X</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GradientReference1Y</span></code>: Gradient reference point 1 y</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyGradientReference1Y</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GradientReference2X</span></code>: Gradient reference point 2 x</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyGradientReference2X</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GradientReference2Y</span></code>: Gradient reference point 2 y</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyGradientReference2Y</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GradientReference1IsCentroid</span></code>: Gradient reference point 1 is centroid</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyGradientReference1IsCentroid</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GradientReference2IsCentroid</span></code>: Gradient reference point 2 is centroid</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyGradientReference2IsCentroid</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BlurRadius</span></code>: Shapeburst blur radius</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyBlurRadius</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ShapeburstUseWholeShape</span></code>: Shapeburst use whole shape</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyShapeburstUseWholeShape</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ShapeburstMaxDistance</span></code>: Shapeburst fill from edge distance</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyShapeburstMaxDistance</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ShapeburstIgnoreRings</span></code>: Shapeburst ignore rings</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyShapeburstIgnoreRings</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">File</span></code>: Filename, eg for svg files</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyFile</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DistanceX</span></code>: Horizontal distance between points</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyDistanceX</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DistanceY</span></code>: Vertical distance between points</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyDistanceY</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DisplacementX</span></code>: Horizontal displacement</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyDisplacementX</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DisplacementY</span></code>: Vertical displacement</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyDisplacementY</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Opacity</span></code>: Opacity</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyOpacity</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CustomDash</span></code>: Custom dash pattern</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyCustomDash</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CapStyle</span></code>: Line cap style</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyCapStyle</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Placement</span></code>: Line marker placement</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyPlacement</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Interval</span></code>: Line marker interval</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyInterval</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">OffsetAlongLine</span></code>: Offset along line</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyOffsetAlongLine</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AverageAngleLength</span></code>: Length to average symbol angles over</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyAverageAngleLength</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HorizontalAnchor</span></code>: Horizontal anchor point</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyHorizontalAnchor</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">VerticalAnchor</span></code>: Vertical anchor point</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyVerticalAnchor</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LayerEnabled</span></code>: Whether symbol layer is enabled</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyLayerEnabled</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ArrowWidth</span></code>: Arrow tail width</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyArrowWidth</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ArrowStartWidth</span></code>: Arrow tail start width</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyArrowStartWidth</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ArrowHeadLength</span></code>: Arrow head length</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyArrowHeadLength</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ArrowHeadThickness</span></code>: Arrow head thickness</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyArrowHeadThickness</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ArrowHeadType</span></code>: Arrow head type</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyArrowHeadType</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ArrowType</span></code>: Arrow type</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyArrowType</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">OffsetX</span></code>: Horizontal offset</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyOffsetX</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">OffsetY</span></code>: Vertical offset</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyOffsetY</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PointCount</span></code>: Point count</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyPointCount</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RandomSeed</span></code>: Random number seed</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyRandomSeed</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ClipPoints</span></code>: Whether markers should be clipped to polygon boundaries</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyClipPoints</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DensityArea</span></code>: Density area</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyDensityArea</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FontFamily</span></code>: Font family</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyFontFamily</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FontStyle</span></code>: Font style</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyFontStyle</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DashPatternOffset</span></code>: Dash pattern offset,</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyDashPatternOffset</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TrimStart</span></code>: Trim distance from start of line</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyTrimStart</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TrimEnd</span></code>: Trim distance from end of line</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyTrimEnd</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LineStartWidthValue</span></code>: Start line width for interpolated line renderer</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyLineStartWidthValue</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LineEndWidthValue</span></code>: End line width for interpolated line renderer</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyLineEndWidthValue</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LineStartColorValue</span></code>: Start line color for interpolated line renderer</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyLineStartColorValue</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LineEndColorValue</span></code>: End line color for interpolated line renderer</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyLineEndColorValue</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MarkerClipping</span></code>: Marker clipping mode</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.24.</span></p>
+</div>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyMarkerClipping</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RandomOffsetX</span></code>: Random offset X</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.24.</span></p>
+</div>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyRandomOffsetX</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RandomOffsetY</span></code>: Random offset Y</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.24.</span></p>
+</div>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyRandomOffsetY</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LineClipping</span></code>: Line clipping mode</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.24.</span></p>
+</div>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsSymbolLayer.PropertyLineClipping</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SkipMultiples</span></code>: Skip multiples of</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.40.</span></p>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ShowMarker</span></code>: Show markers</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.40.</span></p>
+</div>
+</li>
+</ul>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.canCauseArtifactsBetweenAdjacentTiles">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">canCauseArtifactsBetweenAdjacentTiles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L475"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.canCauseArtifactsBetweenAdjacentTiles" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the symbol layer rendering can cause visible
+artifacts across a single feature when the feature is rendered as a
+series of adjacent map tiles each containing a portion of the feature’s
+geometry.</p>
+<p>The default implementation returns <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.clone">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">clone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsSymbolLayer" title="qgis.core.QgsSymbolLayer"><span class="pre">QgsSymbolLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L425"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.clone" title="Link to this definition">¶</a></dt>
+<dd><p>Shall be reimplemented by subclasses to create a deep copy of the
+instance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="#qgis.core.QgsSymbolLayer" title="qgis.core.QgsSymbolLayer">QgsSymbolLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.color">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">color</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QColor</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L284"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.color" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the “representative” color of the symbol layer.</p>
+<p>Depending on the symbol layer type, this will have different meaning.
+For instance, a line symbol layer will generally return the stroke color
+of the layer, while a fill symbol layer will return the “fill” color
+instead of stroke.</p>
+<p>Some symbol layer types will return an invalid QColor if they have no
+representative color associated (e.g. raster image based symbol layers).</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setColor" title="qgis.core.QgsSymbolLayer.setColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">setColor()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.strokeColor" title="qgis.core.QgsSymbolLayer.strokeColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">strokeColor()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.fillColor" title="qgis.core.QgsSymbolLayer.fillColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">fillColor()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QColor</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.copyDataDefinedProperties">
+<span class="sig-name descname"><span class="pre">copyDataDefinedProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">destLayer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsSymbolLayer" title="qgis.core.QgsSymbolLayer"><span class="pre">QgsSymbolLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L734"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.copyDataDefinedProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Copies all data defined properties of this layer to another symbol
+layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>destLayer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="#qgis.core.QgsSymbolLayer" title="qgis.core.QgsSymbolLayer"><em>QgsSymbolLayer</em></a><em>]</em>) – destination layer</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.copyPaintEffect">
+<span class="sig-name descname"><span class="pre">copyPaintEffect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">destLayer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsSymbolLayer" title="qgis.core.QgsSymbolLayer"><span class="pre">QgsSymbolLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L740"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.copyPaintEffect" title="Link to this definition">¶</a></dt>
+<dd><p>Copies paint effect of this layer to another symbol layer</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>destLayer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="#qgis.core.QgsSymbolLayer" title="qgis.core.QgsSymbolLayer"><em>QgsSymbolLayer</em></a><em>]</em>) – destination layer</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.dataDefinedProperties">
+<span class="sig-name descname"><span class="pre">dataDefinedProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsPropertyCollection.html#qgis.core.QgsPropertyCollection" title="qgis.core.QgsPropertyCollection"><span class="pre">QgsPropertyCollection</span></a></span></span><a class="headerlink" href="#qgis.core.QgsSymbolLayer.dataDefinedProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a reference to the symbol layer’s property collection, used for
+data defined overrides.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setDataDefinedProperties" title="qgis.core.QgsSymbolLayer.setDataDefinedProperties"><code class="xref py py-func docutils literal notranslate"><span class="pre">setDataDefinedProperties()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Property</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsPropertyCollection.html#qgis.core.QgsPropertyCollection" title="qgis.core.QgsPropertyCollection">QgsPropertyCollection</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.drawPreviewIcon">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">drawPreviewIcon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><span class="pre">QgsSymbolRenderContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QSize</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L452"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.drawPreviewIcon" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><em>QgsSymbolRenderContext</em></a>)</p></li>
+<li><p><strong>size</strong> (<em>QSize</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.dxfAngle">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dxfAngle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><span class="pre">QgsSymbolRenderContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L578"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.dxfAngle" title="Link to this definition">¶</a></dt>
+<dd><p>Gets angle</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><em>QgsSymbolRenderContext</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.dxfBrushColor">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dxfBrushColor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><span class="pre">QgsSymbolRenderContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QColor</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L587"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.dxfBrushColor" title="Link to this definition">¶</a></dt>
+<dd><p>Gets brush/fill color</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><em>QgsSymbolRenderContext</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QColor</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.dxfBrushStyle">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dxfBrushStyle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Qt.BrushStyle</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L590"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.dxfBrushStyle" title="Link to this definition">¶</a></dt>
+<dd><p>Gets brush/fill style</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Qt.BrushStyle</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.dxfColor">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dxfColor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><span class="pre">QgsSymbolRenderContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QColor</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L575"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.dxfColor" title="Link to this definition">¶</a></dt>
+<dd><p>Gets color</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><em>QgsSymbolRenderContext</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QColor</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.dxfCustomDashPattern">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dxfCustomDashPattern</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsSymbolLayer.dxfCustomDashPattern" title="Link to this definition">¶</a></dt>
+<dd><p>Gets dash pattern</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(list[float], <a class="reference internal" href="Qgis.html#qgis.core.Qgis.RenderUnit" title="qgis.core.Qgis.RenderUnit">Qgis.RenderUnit</a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.dxfOffset">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dxfOffset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">e</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsDxfExport.html#qgis.core.QgsDxfExport" title="qgis.core.QgsDxfExport"><span class="pre">QgsDxfExport</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><span class="pre">QgsSymbolRenderContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L572"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.dxfOffset" title="Link to this definition">¶</a></dt>
+<dd><p>Gets offset</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>e</strong> (<a class="reference internal" href="QgsDxfExport.html#qgis.core.QgsDxfExport" title="qgis.core.QgsDxfExport"><em>QgsDxfExport</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><em>QgsSymbolRenderContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.dxfPenStyle">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dxfPenStyle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Qt.PenStyle</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L584"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.dxfPenStyle" title="Link to this definition">¶</a></dt>
+<dd><p>Gets pen style</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Qt.PenStyle</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.dxfSize">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dxfSize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">e</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsDxfExport.html#qgis.core.QgsDxfExport" title="qgis.core.QgsDxfExport"><span class="pre">QgsDxfExport</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><span class="pre">QgsSymbolRenderContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L569"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.dxfSize" title="Link to this definition">¶</a></dt>
+<dd><p>Gets marker size</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>e</strong> (<a class="reference internal" href="QgsDxfExport.html#qgis.core.QgsDxfExport" title="qgis.core.QgsDxfExport"><em>QgsDxfExport</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><em>QgsSymbolRenderContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.dxfWidth">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dxfWidth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">e</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsDxfExport.html#qgis.core.QgsDxfExport" title="qgis.core.QgsDxfExport"><span class="pre">QgsDxfExport</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><span class="pre">QgsSymbolRenderContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L566"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.dxfWidth" title="Link to this definition">¶</a></dt>
+<dd><p>Gets line width</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>e</strong> (<a class="reference internal" href="QgsDxfExport.html#qgis.core.QgsDxfExport" title="qgis.core.QgsDxfExport"><em>QgsDxfExport</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><em>QgsSymbolRenderContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.enabled">
+<span class="sig-name descname"><span class="pre">enabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L244"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.enabled" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if symbol layer is enabled and will be drawn.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setEnabled" title="qgis.core.QgsSymbolLayer.setEnabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">setEnabled()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.estimateMaxBleed">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">estimateMaxBleed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><span class="pre">QgsRenderContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L500"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.estimateMaxBleed" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the estimated maximum distance which the layer style will bleed
+outside the drawn shape when drawn in the specified /a context. For
+example, polygons drawn with an stroke will draw half the width of the
+stroke outside of the polygon. This amount is estimated, since it may be
+affected by data defined symbology rules.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><em>QgsRenderContext</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.fillColor">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fillColor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QColor</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L347"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.fillColor" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the fill color for the symbol layer.</p>
+<p>This property is not supported by all symbol layer types, only those
+with a fill component. Symbol layers without a fill component will
+return an invalid QColor.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setFillColor" title="qgis.core.QgsSymbolLayer.setFillColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">setFillColor()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.color" title="qgis.core.QgsSymbolLayer.color"><code class="xref py py-func docutils literal notranslate"><span class="pre">color()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.strokeColor" title="qgis.core.QgsSymbolLayer.strokeColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">strokeColor()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QColor</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.flags">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">flags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SymbolLayerFlags" title="qgis.core.Qgis.SymbolLayerFlags"><span class="pre">Qgis.SymbolLayerFlags</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L238"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.flags" title="Link to this definition">¶</a></dt>
+<dd><p>Returns flags which control the symbol layer’s behavior.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SymbolLayerFlags" title="qgis.core.Qgis.SymbolLayerFlags">Qgis.SymbolLayerFlags</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.hasDataDefinedProperties">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">hasDataDefinedProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L638"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.hasDataDefinedProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the symbol layer (or any of its sub-symbols)
+contains data defined properties.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.5.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.id">
+<span class="sig-name descname"><span class="pre">id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L668"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.id" title="Link to this definition">¶</a></dt>
+<dd><p>Returns symbol layer identifier This id is unique in the whole project</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.30.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.installMasks">
+<span class="sig-name descname"><span class="pre">installMasks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><span class="pre">QgsRenderContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">recursive</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rect</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QRectF</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QRectF()</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L685"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.installMasks" title="Link to this definition">¶</a></dt>
+<dd><p>When rendering, install masks on <code class="docutils literal notranslate"><span class="pre">context</span></code> painter.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">recursive</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> masks are installed recursively for all
+children symbol layers.</p>
+<p>Since QGIS 3.38 the <code class="docutils literal notranslate"><span class="pre">rect</span></code> argument can be used to specify a target
+bounds (in painter coordinates) for mask geometries. Only mask
+geometries which intersect <code class="docutils literal notranslate"><span class="pre">rect</span></code> will be installed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if any masks were installed (since QGIS 3.38)</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.prepareMasks" title="qgis.core.QgsSymbolLayer.prepareMasks"><code class="xref py py-func docutils literal notranslate"><span class="pre">prepareMasks()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.removeMasks" title="qgis.core.QgsSymbolLayer.removeMasks"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeMasks()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.30.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><em>QgsRenderContext</em></a>)</p></li>
+<li><p><strong>recursive</strong> (<em>bool</em>)</p></li>
+<li><p><strong>rect</strong> (<em>QRectF = QRectF</em><em>(</em><em>)</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.isCompatibleWithSymbol">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">isCompatibleWithSymbol</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">symbol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsSymbol.html#qgis.core.QgsSymbol" title="qgis.core.QgsSymbol"><span class="pre">QgsSymbol</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L465"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.isCompatibleWithSymbol" title="Link to this definition">¶</a></dt>
+<dd><p>Returns if the layer can be used below the specified symbol</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>symbol</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsSymbol.html#qgis.core.QgsSymbol" title="qgis.core.QgsSymbol"><em>QgsSymbol</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.isLocked">
+<span class="sig-name descname"><span class="pre">isLocked</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L491"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.isLocked" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the symbol layer colors are locked and the layer
+will ignore any symbol-level color changes.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setLocked" title="qgis.core.QgsSymbolLayer.setLocked"><code class="xref py py-func docutils literal notranslate"><span class="pre">setLocked()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.layerType">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">layerType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L353"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.layerType" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a string that represents this layer type. Used for
+serialization. Should match with the string used to register this symbol
+layer in the registry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.mapUnitScale">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">mapUnitScale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMapUnitScale.html#qgis.core.QgsMapUnitScale" title="qgis.core.QgsMapUnitScale"><span class="pre">QgsMapUnitScale</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L530"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.mapUnitScale" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsMapUnitScale.html#qgis.core.QgsMapUnitScale" title="qgis.core.QgsMapUnitScale">QgsMapUnitScale</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.masks">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">masks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsSymbolLayerReference.html#qgis.core.QgsSymbolLayerReference" title="qgis.core.QgsSymbolLayerReference"><span class="pre">QgsSymbolLayerReference</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsSymbolLayer.masks" title="Link to this definition">¶</a></dt>
+<dd><p>Returns masks defined by this symbol layer. This is a list of symbol
+layers of other layers that should be occluded.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="QgsSymbolLayerReference.html#qgis.core.QgsSymbolLayerReference" title="qgis.core.QgsSymbolLayerReference">QgsSymbolLayerReference</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.ogrFeatureStyle">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ogrFeatureStyle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mmScaleFactor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapUnitScaleFactor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L443"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.ogrFeatureStyle" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mmScaleFactor</strong> (<em>float</em>)</p></li>
+<li><p><strong>mapUnitScaleFactor</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.outputUnit">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">outputUnit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RenderUnit" title="qgis.core.Qgis.RenderUnit"><span class="pre">Qgis.RenderUnit</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L520"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.outputUnit" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the units to use for sizes and widths within the symbol layer.
+Individual symbol layer subclasses will interpret this in different
+ways, e.g., a marker symbol layer may use it to specify the units for
+the marker size, while a line symbol layer may use it to specify the
+units for the line width.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RenderUnit" title="qgis.core.Qgis.RenderUnit">Qgis.RenderUnit</a></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>output unit, or <a class="reference internal" href="QgsUnitTypes.html#module-QgsUnitTypes" title="QgsUnitTypes"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsUnitTypes</span></code></a>.RenderUnknownUnit if
+the symbol layer contains mixed units</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setOutputUnit" title="qgis.core.QgsSymbolLayer.setOutputUnit"><code class="xref py py-func docutils literal notranslate"><span class="pre">setOutputUnit()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.paintEffect">
+<span class="sig-name descname"><span class="pre">paintEffect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsPaintEffect.html#qgis.core.QgsPaintEffect" title="qgis.core.QgsPaintEffect"><span class="pre">QgsPaintEffect</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L597"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.paintEffect" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the current paint effect for the layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsPaintEffect.html#qgis.core.QgsPaintEffect" title="qgis.core.QgsPaintEffect">QgsPaintEffect</a>]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>paint effect</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setPaintEffect" title="qgis.core.QgsSymbolLayer.setPaintEffect"><code class="xref py py-func docutils literal notranslate"><span class="pre">setPaintEffect()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.prepareExpressions">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">prepareExpressions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><span class="pre">QgsSymbolRenderContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L611"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.prepareExpressions" title="Link to this definition">¶</a></dt>
+<dd><p>Prepares all data defined property expressions for evaluation. This
+should be called prior to evaluating data defined properties.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><em>QgsSymbolRenderContext</em></a>) – symbol render context</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.prepareMasks">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">prepareMasks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><span class="pre">QgsSymbolRenderContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L654"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.prepareMasks" title="Link to this definition">¶</a></dt>
+<dd><p>Prepares all mask internal objects according to what is defined in
+<code class="docutils literal notranslate"><span class="pre">context</span></code> This should be called prior to calling
+<a class="reference internal" href="#qgis.core.QgsSymbolLayer.startRender" title="qgis.core.QgsSymbolLayer.startRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">startRender()</span></code></a> method.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext.addSymbolLayerClipPath" title="qgis.core.QgsRenderContext.addSymbolLayerClipPath"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsRenderContext.addSymbolLayerClipPath()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext.symbolLayerClipPaths" title="qgis.core.QgsRenderContext.symbolLayerClipPaths"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsRenderContext.symbolLayerClipPaths()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><em>QgsSymbolRenderContext</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.properties">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">properties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L450"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.properties" title="Link to this definition">¶</a></dt>
+<dd><p>Should be reimplemented by subclasses to return a string map that
+contains the configuration information for the symbol layer. This is
+used to serialize a symbol layer perstistently.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, <a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.propertyDefinitions">
+<span class="sig-name descname"><span class="pre">propertyDefinitions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="QgsPropertyDefinition.html#qgis.core.QgsPropertyDefinition" title="qgis.core.QgsPropertyDefinition"><span class="pre">QgsPropertyDefinition</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsSymbolLayer.propertyDefinitions" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the symbol layer property definitions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[int, <a class="reference internal" href="QgsPropertyDefinition.html#qgis.core.QgsPropertyDefinition" title="qgis.core.QgsPropertyDefinition">QgsPropertyDefinition</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.removeMasks">
+<span class="sig-name descname"><span class="pre">removeMasks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><span class="pre">QgsRenderContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">recursive</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L749"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.removeMasks" title="Link to this definition">¶</a></dt>
+<dd><p>When rendering, remove previously installed masks from <code class="docutils literal notranslate"><span class="pre">context</span></code>
+painter if <code class="docutils literal notranslate"><span class="pre">recursive</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> masks are removed recursively for
+all children symbol layers</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.prepareMasks" title="qgis.core.QgsSymbolLayer.prepareMasks"><code class="xref py py-func docutils literal notranslate"><span class="pre">prepareMasks()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.installMasks" title="qgis.core.QgsSymbolLayer.installMasks"><code class="xref py py-func docutils literal notranslate"><span class="pre">installMasks()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.30.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><em>QgsRenderContext</em></a>)</p></li>
+<li><p><strong>recursive</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.renderingPass">
+<span class="sig-name descname"><span class="pre">renderingPass</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L546"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.renderingPass" title="Link to this definition">¶</a></dt>
+<dd><p>Specifies the rendering pass in which this symbol layer should be
+rendered. The lower the number, the lower the symbol will be rendered.
+0: first pass, 1: second pass, … Defaults to 0</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.restoreOldDataDefinedProperties">
+<span class="sig-name descname"><span class="pre">restoreOldDataDefinedProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stringMap</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L728"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.restoreOldDataDefinedProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Restores older data defined properties from string map.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>stringMap</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.setColor">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setColor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.GlobalColor</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L297"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.setColor" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the “representative” color for the symbol layer.</p>
+<p>Depending on the symbol layer type, this will have different meaning.
+For instance, a line symbol layer will generally set the stroke color of
+the layer, while a fill symbol layer will set the “fill” color instead
+of stroke.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.color" title="qgis.core.QgsSymbolLayer.color"><code class="xref py py-func docutils literal notranslate"><span class="pre">color()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setStrokeColor" title="qgis.core.QgsSymbolLayer.setStrokeColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">setStrokeColor()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setFillColor" title="qgis.core.QgsSymbolLayer.setFillColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">setFillColor()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>color</strong> (<em>Union</em><em>[</em><em>QColor</em><em>, </em><em>Qt.GlobalColor</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.setDataDefinedProperties">
+<span class="sig-name descname"><span class="pre">setDataDefinedProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">collection</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPropertyCollection.html#qgis.core.QgsPropertyCollection" title="qgis.core.QgsPropertyCollection"><span class="pre">QgsPropertyCollection</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L631"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.setDataDefinedProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the symbol layer’s property collection, used for data defined
+overrides.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>collection</strong> (<a class="reference internal" href="QgsPropertyCollection.html#qgis.core.QgsPropertyCollection" title="qgis.core.QgsPropertyCollection"><em>QgsPropertyCollection</em></a>) – property collection. Existing properties will be
+replaced.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.dataDefinedProperties" title="qgis.core.QgsSymbolLayer.dataDefinedProperties"><code class="xref py py-func docutils literal notranslate"><span class="pre">dataDefinedProperties()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.setDataDefinedProperty">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setDataDefinedProperty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsSymbolLayer.Property" title="qgis.core.QgsSymbolLayer.Property"><span class="pre">QgsSymbolLayer.Property</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">property</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProperty.html#qgis.core.QgsProperty" title="qgis.core.QgsProperty"><span class="pre">QgsProperty</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L560"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.setDataDefinedProperty" title="Link to this definition">¶</a></dt>
+<dd><p>Sets a data defined property for the layer. Any existing property with
+the same key will be overwritten.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.dataDefinedProperties" title="qgis.core.QgsSymbolLayer.dataDefinedProperties"><code class="xref py py-func docutils literal notranslate"><span class="pre">dataDefinedProperties()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Property</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>key</strong> (<a class="reference internal" href="#qgis.core.QgsSymbolLayer.Property" title="qgis.core.QgsSymbolLayer.Property"><em>QgsSymbolLayer.Property</em></a>)</p></li>
+<li><p><strong>property</strong> (<a class="reference internal" href="QgsProperty.html#qgis.core.QgsProperty" title="qgis.core.QgsProperty"><em>QgsProperty</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.setEnabled">
+<span class="sig-name descname"><span class="pre">setEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L252"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.setEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether symbol layer is enabled and should be drawn. Disabled
+layers are not drawn, but remain part of the symbol and can be
+re-enabled when desired.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.enabled" title="qgis.core.QgsSymbolLayer.enabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">enabled()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.setFillColor">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setFillColor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.GlobalColor</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L334"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.setFillColor" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the fill <code class="docutils literal notranslate"><span class="pre">color</span></code> for the symbol layer.</p>
+<p>This property is not supported by all symbol layer types, only those
+with a fill component.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.fillColor" title="qgis.core.QgsSymbolLayer.fillColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">fillColor()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setColor" title="qgis.core.QgsSymbolLayer.setColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">setColor()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setStrokeColor" title="qgis.core.QgsSymbolLayer.setStrokeColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">setStrokeColor()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>color</strong> (<em>Union</em><em>[</em><em>QColor</em><em>, </em><em>Qt.GlobalColor</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.setId">
+<span class="sig-name descname"><span class="pre">setId</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L661"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.setId" title="Link to this definition">¶</a></dt>
+<dd><p>Set symbol layer identifier This id has to be unique in the whole
+project</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.30.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>id</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.setLocked">
+<span class="sig-name descname"><span class="pre">setLocked</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">locked</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L484"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.setLocked" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether the layer’s colors are locked.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">locked</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> then the symbol layer colors are locked and
+the layer will ignore any symbol-level color changes.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.isLocked" title="qgis.core.QgsSymbolLayer.isLocked"><code class="xref py py-func docutils literal notranslate"><span class="pre">isLocked()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>locked</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.setMapUnitScale">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setMapUnitScale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapUnitScale.html#qgis.core.QgsMapUnitScale" title="qgis.core.QgsMapUnitScale"><span class="pre">QgsMapUnitScale</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L529"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.setMapUnitScale" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>scale</strong> (<a class="reference internal" href="QgsMapUnitScale.html#qgis.core.QgsMapUnitScale" title="qgis.core.QgsMapUnitScale"><em>QgsMapUnitScale</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.setOutputUnit">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setOutputUnit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RenderUnit" title="qgis.core.Qgis.RenderUnit"><span class="pre">Qgis.RenderUnit</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L510"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.setOutputUnit" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the units to use for sizes and widths within the symbol layer.
+Individual symbol layer subclasses will interpret this in different
+ways, e.g., a marker symbol layer may use it to specify the units for
+the marker size, while a line symbol layer may use it to specify the
+units for the line width.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>unit</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.RenderUnit" title="qgis.core.Qgis.RenderUnit"><em>Qgis.RenderUnit</em></a>) – output units</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.outputUnit" title="qgis.core.QgsSymbolLayer.outputUnit"><code class="xref py py-func docutils literal notranslate"><span class="pre">outputUnit()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.setPaintEffect">
+<span class="sig-name descname"><span class="pre">setPaintEffect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">effect</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPaintEffect.html#qgis.core.QgsPaintEffect" title="qgis.core.QgsPaintEffect"><span class="pre">QgsPaintEffect</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L604"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.setPaintEffect" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the current paint effect for the layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>effect</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsPaintEffect.html#qgis.core.QgsPaintEffect" title="qgis.core.QgsPaintEffect"><em>QgsPaintEffect</em></a><em>]</em>) – paint effect. Ownership is transferred to the layer.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.paintEffect" title="qgis.core.QgsSymbolLayer.paintEffect"><code class="xref py py-func docutils literal notranslate"><span class="pre">paintEffect()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.setRenderingPass">
+<span class="sig-name descname"><span class="pre">setRenderingPass</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">renderingPass</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L538"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.setRenderingPass" title="Link to this definition">¶</a></dt>
+<dd><p>Specifies the rendering pass in which this symbol layer should be
+rendered. The lower the number, the lower the symbol will be rendered.
+0: first pass, 1: second pass, … Defaults to 0</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>renderingPass</strong> (<em>int</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.setStrokeColor">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setStrokeColor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.GlobalColor</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L309"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.setStrokeColor" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the stroke <code class="docutils literal notranslate"><span class="pre">color</span></code> for the symbol layer.</p>
+<p>This property is not supported by all symbol layer types, only those
+with a stroke component.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.strokeColor" title="qgis.core.QgsSymbolLayer.strokeColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">strokeColor()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setColor" title="qgis.core.QgsSymbolLayer.setColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">setColor()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setFillColor" title="qgis.core.QgsSymbolLayer.setFillColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">setFillColor()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>color</strong> (<em>Union</em><em>[</em><em>QColor</em><em>, </em><em>Qt.GlobalColor</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.setSubSymbol">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setSubSymbol</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">symbol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsSymbol.html#qgis.core.QgsSymbol" title="qgis.core.QgsSymbol"><span class="pre">QgsSymbol</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L460"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.setSubSymbol" title="Link to this definition">¶</a></dt>
+<dd><p>Sets layer’s subsymbol. takes ownership of the passed symbol</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>symbol</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsSymbol.html#qgis.core.QgsSymbol" title="qgis.core.QgsSymbol"><em>QgsSymbol</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.setUserFlags">
+<span class="sig-name descname"><span class="pre">setUserFlags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flags</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SymbolLayerUserFlags" title="qgis.core.Qgis.SymbolLayerUserFlags"><span class="pre">Qgis.SymbolLayerUserFlags</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SymbolLayerUserFlag" title="qgis.core.Qgis.SymbolLayerUserFlag"><span class="pre">Qgis.SymbolLayerUserFlag</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L268"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.setUserFlags" title="Link to this definition">¶</a></dt>
+<dd><p>Sets user-controlled <code class="docutils literal notranslate"><span class="pre">flags</span></code> which control the symbol layer’s
+behavior.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.userFlags" title="qgis.core.QgsSymbolLayer.userFlags"><code class="xref py py-func docutils literal notranslate"><span class="pre">userFlags()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.34.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>flags</strong> (<em>Union</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SymbolLayerUserFlags" title="qgis.core.Qgis.SymbolLayerUserFlags"><em>Qgis.SymbolLayerUserFlags</em></a><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SymbolLayerUserFlag" title="qgis.core.Qgis.SymbolLayerUserFlag"><em>Qgis.SymbolLayerUserFlag</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.shouldRenderUsingSelectionColor">
+<span class="sig-name descname"><span class="pre">shouldRenderUsingSelectionColor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><span class="pre">QgsSymbolRenderContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L757"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.shouldRenderUsingSelectionColor" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the symbol layer should be rendered using the
+selection color from the render context.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.34.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><em>QgsSymbolRenderContext</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.startFeatureRender">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">startFeatureRender</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><span class="pre">QgsFeature</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><span class="pre">QgsRenderContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L400"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.startFeatureRender" title="Link to this definition">¶</a></dt>
+<dd><p>Called before the layer will be rendered for a particular <code class="docutils literal notranslate"><span class="pre">feature</span></code>.</p>
+<p>This is always followed by a call to
+<a class="reference internal" href="#qgis.core.QgsSymbolLayer.stopFeatureRender" title="qgis.core.QgsSymbolLayer.stopFeatureRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">stopFeatureRender()</span></code></a> after the feature has been
+completely rendered (i.e. all parts have been rendered).</p>
+<p>The default implementation does nothing.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In some circumstances, <a class="reference internal" href="#qgis.core.QgsSymbolLayer.startFeatureRender" title="qgis.core.QgsSymbolLayer.startFeatureRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">startFeatureRender()</span></code></a> and <a class="reference internal" href="#qgis.core.QgsSymbolLayer.stopFeatureRender" title="qgis.core.QgsSymbolLayer.stopFeatureRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">stopFeatureRender()</span></code></a> may not be called
+before a symbol layer is rendered. E.g., when a symbol layer is being rendered in isolation
+and not as a result of rendering a feature (for instance, when rendering a legend patch or other
+non-feature based shape).</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.stopFeatureRender" title="qgis.core.QgsSymbolLayer.stopFeatureRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">stopFeatureRender()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.startRender" title="qgis.core.QgsSymbolLayer.startRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">startRender()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>feature</strong> (<a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><em>QgsFeature</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><em>QgsRenderContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.startRender">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">startRender</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><span class="pre">QgsSymbolRenderContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L367"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.startRender" title="Link to this definition">¶</a></dt>
+<dd><p>Called before a set of rendering operations commences on the supplied
+render <code class="docutils literal notranslate"><span class="pre">context</span></code>.</p>
+<p>This is always followed by a call to
+<a class="reference internal" href="#qgis.core.QgsSymbolLayer.stopRender" title="qgis.core.QgsSymbolLayer.stopRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">stopRender()</span></code></a> after all rendering operations
+have been completed.</p>
+<p>Subclasses can use this method to prepare for a set of rendering
+operations, e.g. by pre-evaluating paths or images to render, and
+performing other one-time optimisations.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.startFeatureRender" title="qgis.core.QgsSymbolLayer.startFeatureRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">startFeatureRender()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.stopRender" title="qgis.core.QgsSymbolLayer.stopRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">stopRender()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><em>QgsSymbolRenderContext</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.stopFeatureRender">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">stopFeatureRender</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><span class="pre">QgsFeature</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><span class="pre">QgsRenderContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L420"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.stopFeatureRender" title="Link to this definition">¶</a></dt>
+<dd><p>Called after the layer has been rendered for a particular <code class="docutils literal notranslate"><span class="pre">feature</span></code>.</p>
+<p>This is always preceded by a call to
+<a class="reference internal" href="#qgis.core.QgsSymbolLayer.startFeatureRender" title="qgis.core.QgsSymbolLayer.startFeatureRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">startFeatureRender()</span></code></a> just before the feature
+will be rendered.</p>
+<p>The default implementation does nothing.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In some circumstances, <a class="reference internal" href="#qgis.core.QgsSymbolLayer.startFeatureRender" title="qgis.core.QgsSymbolLayer.startFeatureRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">startFeatureRender()</span></code></a> and <a class="reference internal" href="#qgis.core.QgsSymbolLayer.stopFeatureRender" title="qgis.core.QgsSymbolLayer.stopFeatureRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">stopFeatureRender()</span></code></a> may not be called
+before a symbol layer is rendered. E.g., when a symbol layer is being rendered in isolation
+and not as a result of rendering a feature (for instance, when rendering a legend patch or other
+non-feature based shape).</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.startFeatureRender" title="qgis.core.QgsSymbolLayer.startFeatureRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">startFeatureRender()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.stopRender" title="qgis.core.QgsSymbolLayer.stopRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">stopRender()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>feature</strong> (<a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><em>QgsFeature</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><em>QgsRenderContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.stopRender">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">stopRender</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><span class="pre">QgsSymbolRenderContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L380"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.stopRender" title="Link to this definition">¶</a></dt>
+<dd><p>Called after a set of rendering operations has finished on the supplied
+render <code class="docutils literal notranslate"><span class="pre">context</span></code>.</p>
+<p>This is always preceded by a call to
+<a class="reference internal" href="#qgis.core.QgsSymbolLayer.startRender" title="qgis.core.QgsSymbolLayer.startRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">startRender()</span></code></a> before all rendering operations
+are commenced.</p>
+<p>Subclasses can use this method to cleanup after a set of rendering
+operations.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.startRender" title="qgis.core.QgsSymbolLayer.startRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">startRender()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.stopFeatureRender" title="qgis.core.QgsSymbolLayer.stopFeatureRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">stopFeatureRender()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><em>QgsSymbolRenderContext</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.strokeColor">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">strokeColor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QColor</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L322"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.strokeColor" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the stroke color for the symbol layer.</p>
+<p>This property is not supported by all symbol layer types, only those
+with a stroke component. Symbol layers without a stroke component will
+return an invalid QColor.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setStrokeColor" title="qgis.core.QgsSymbolLayer.setStrokeColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">setStrokeColor()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.color" title="qgis.core.QgsSymbolLayer.color"><code class="xref py py-func docutils literal notranslate"><span class="pre">color()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.fillColor" title="qgis.core.QgsSymbolLayer.fillColor"><code class="xref py py-func docutils literal notranslate"><span class="pre">fillColor()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QColor</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.subSymbol">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">subSymbol</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsSymbol.html#qgis.core.QgsSymbol" title="qgis.core.QgsSymbol"><span class="pre">QgsSymbol</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L457"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.subSymbol" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the symbol’s sub symbol, if present.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsSymbol.html#qgis.core.QgsSymbol" title="qgis.core.QgsSymbol">QgsSymbol</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.toSld">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">toSld</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomDocument</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomElement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">props</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L441"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.toSld" title="Link to this definition">¶</a></dt>
+<dd><p>Saves the symbol layer as SLD.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.44: </span>Use the version with <a class="reference internal" href="QgsSldExportContext.html#module-QgsSldExportContext" title="QgsSldExportContext"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsSldExportContext</span></code></a> instead.</p>
+</div>
+<p>toSld(self, doc: QDomDocument, element: QDomElement, context: <a class="reference internal" href="QgsSldExportContext.html#qgis.core.QgsSldExportContext" title="qgis.core.QgsSldExportContext"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsSldExportContext</span></code></a>) -&gt; bool
+Saves the symbol layer as SLD.</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the symbol layer was successfully exported to SLD.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.44.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>doc</strong> (<em>QDomDocument</em>)</p></li>
+<li><p><strong>element</strong> (<em>QDomElement</em>)</p></li>
+<li><p><strong>props</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.type">
+<span class="sig-name descname"><span class="pre">type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SymbolType" title="qgis.core.Qgis.SymbolType"><span class="pre">Qgis.SymbolType</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L462"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.type" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SymbolType" title="qgis.core.Qgis.SymbolType">Qgis.SymbolType</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.usedAttributes">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">usedAttributes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><span class="pre">QgsRenderContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsSymbolLayer.usedAttributes" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the set of attributes referenced by the layer. This includes
+attributes required by any data defined properties associated with the
+layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><em>QgsRenderContext</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>set[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.userFlags">
+<span class="sig-name descname"><span class="pre">userFlags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SymbolLayerUserFlags" title="qgis.core.Qgis.SymbolLayerUserFlags"><span class="pre">Qgis.SymbolLayerUserFlags</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L260"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.userFlags" title="Link to this definition">¶</a></dt>
+<dd><p>Returns user-controlled flags which control the symbol layer’s behavior.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSymbolLayer.setUserFlags" title="qgis.core.QgsSymbolLayer.setUserFlags"><code class="xref py py-func docutils literal notranslate"><span class="pre">setUserFlags()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.34.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SymbolLayerUserFlags" title="qgis.core.Qgis.SymbolLayerUserFlags">Qgis.SymbolLayerUserFlags</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.usesMapUnits">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">usesMapUnits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L527"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.usesMapUnits" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the symbol layer has any components which use map
+unit based sizes.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSymbolLayer.writeDxf">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">writeDxf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">e</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsDxfExport.html#qgis.core.QgsDxfExport" title="qgis.core.QgsDxfExport"><span class="pre">QgsDxfExport</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">mmMapUnitScaleFactor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layerName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><span class="pre">QgsSymbolRenderContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">shift</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPointF</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">QPoint</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QPointF(0,</span> <span class="pre">0)</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssymbollayer.h#L563"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSymbolLayer.writeDxf" title="Link to this definition">¶</a></dt>
+<dd><p>write as DXF</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>e</strong> (<a class="reference internal" href="QgsDxfExport.html#qgis.core.QgsDxfExport" title="qgis.core.QgsDxfExport"><em>QgsDxfExport</em></a>)</p></li>
+<li><p><strong>mmMapUnitScaleFactor</strong> (<em>float</em>)</p></li>
+<li><p><strong>layerName</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsSymbolRenderContext.html#qgis.core.QgsSymbolRenderContext" title="qgis.core.QgsSymbolRenderContext"><em>QgsSymbolRenderContext</em></a>)</p></li>
+<li><p><strong>shift</strong> (<em>Union</em><em>[</em><em>QPointF</em><em>, </em><em>QPoint</em><em>] </em><em>= QPointF</em><em>(</em><em>0</em><em>, </em><em>0</em><em>)</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,1079 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsLayoutDesignerInterface</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestgui/QgsLayoutDesignerInterface.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsLayoutItemAbstractGuiMetadata" href="QgsLayoutItemAbstractGuiMetadata.html" />
+    <link rel="prev" title="Class: QgsLayoutCustomDropHandler" href="QgsLayoutCustomDropHandler.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../core/index.html">core</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">gui</a></li>
+      <li class="breadcrumb-item active">Class: QgsLayoutDesignerInterface</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsLayoutDesignerInterface">
+<span id="class-qgslayoutdesignerinterface"></span><h1>Class: QgsLayoutDesignerInterface<a class="headerlink" href="#module-QgsLayoutDesignerInterface" title="Link to this heading">¶</a></h1>
+<p>A common interface for layout designer dialogs and widgets.</p>
+<p>Provides a common interface and stable API for layout designer dialogs
+and widgets. This interface can be used by plugins and scripts to
+interact with open layout designer dialogs.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Layout designer dialogs are transitory. They are created only on demand
+(when a user opens the dialog) and are deleted as soon as the user closes the dialog.
+There can be multiple designer dialogs open at any one time, and each is a separate
+instance of the dialog and <a class="reference internal" href="#module-QgsLayoutDesignerInterface" title="QgsLayoutDesignerInterface"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayoutDesignerInterface</span></code></a>. Accordingly, plugins must
+take care to react to newly created designer dialogs and apply their customizations
+to all newly created dialogs. This can be done by listening for the QgisInterface.layoutDesignerOpened
+signal. Plugins must also listen for the QgisInterface.layoutDesignerWillBeClosed
+signal and gracefully cleanup any customizations before the designer dialog is
+deleted.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.actionsToolbar" title="qgis.gui.QgsLayoutDesignerInterface.actionsToolbar"><code class="xref py py-func docutils literal notranslate"><span class="pre">actionsToolbar()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.activateTool" title="qgis.gui.QgsLayoutDesignerInterface.activateTool"><code class="xref py py-func docutils literal notranslate"><span class="pre">activateTool()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.addDockWidget" title="qgis.gui.QgsLayoutDesignerInterface.addDockWidget"><code class="xref py py-func docutils literal notranslate"><span class="pre">addDockWidget()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.atlasMenu" title="qgis.gui.QgsLayoutDesignerInterface.atlasMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">atlasMenu()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.atlasPreviewEnabled" title="qgis.gui.QgsLayoutDesignerInterface.atlasPreviewEnabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">atlasPreviewEnabled()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.atlasToolbar" title="qgis.gui.QgsLayoutDesignerInterface.atlasToolbar"><code class="xref py py-func docutils literal notranslate"><span class="pre">atlasToolbar()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.close" title="qgis.gui.QgsLayoutDesignerInterface.close"><code class="xref py py-func docutils literal notranslate"><span class="pre">close()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.editMenu" title="qgis.gui.QgsLayoutDesignerInterface.editMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">editMenu()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.itemsMenu" title="qgis.gui.QgsLayoutDesignerInterface.itemsMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">itemsMenu()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.lastExportResults" title="qgis.gui.QgsLayoutDesignerInterface.lastExportResults"><code class="xref py py-func docutils literal notranslate"><span class="pre">lastExportResults()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.layout" title="qgis.gui.QgsLayoutDesignerInterface.layout"><code class="xref py py-func docutils literal notranslate"><span class="pre">layout()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.layoutMenu" title="qgis.gui.QgsLayoutDesignerInterface.layoutMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">layoutMenu()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.layoutToolbar" title="qgis.gui.QgsLayoutDesignerInterface.layoutToolbar"><code class="xref py py-func docutils literal notranslate"><span class="pre">layoutToolbar()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.masterLayout" title="qgis.gui.QgsLayoutDesignerInterface.masterLayout"><code class="xref py py-func docutils literal notranslate"><span class="pre">masterLayout()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.messageBar" title="qgis.gui.QgsLayoutDesignerInterface.messageBar"><code class="xref py py-func docutils literal notranslate"><span class="pre">messageBar()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.navigationToolbar" title="qgis.gui.QgsLayoutDesignerInterface.navigationToolbar"><code class="xref py py-func docutils literal notranslate"><span class="pre">navigationToolbar()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.removeDockWidget" title="qgis.gui.QgsLayoutDesignerInterface.removeDockWidget"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeDockWidget()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.reportMenu" title="qgis.gui.QgsLayoutDesignerInterface.reportMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">reportMenu()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.selectItems" title="qgis.gui.QgsLayoutDesignerInterface.selectItems"><code class="xref py py-func docutils literal notranslate"><span class="pre">selectItems()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.setAtlasFeature" title="qgis.gui.QgsLayoutDesignerInterface.setAtlasFeature"><code class="xref py py-func docutils literal notranslate"><span class="pre">setAtlasFeature()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.setAtlasPreviewEnabled" title="qgis.gui.QgsLayoutDesignerInterface.setAtlasPreviewEnabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">setAtlasPreviewEnabled()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.settingsMenu" title="qgis.gui.QgsLayoutDesignerInterface.settingsMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">settingsMenu()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.showItemOptions" title="qgis.gui.QgsLayoutDesignerInterface.showItemOptions"><code class="xref py py-func docutils literal notranslate"><span class="pre">showItemOptions()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.showRulers" title="qgis.gui.QgsLayoutDesignerInterface.showRulers"><code class="xref py py-func docutils literal notranslate"><span class="pre">showRulers()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.view" title="qgis.gui.QgsLayoutDesignerInterface.view"><code class="xref py py-func docutils literal notranslate"><span class="pre">view()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.viewMenu" title="qgis.gui.QgsLayoutDesignerInterface.viewMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">viewMenu()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.window" title="qgis.gui.QgsLayoutDesignerInterface.window"><code class="xref py py-func docutils literal notranslate"><span class="pre">window()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsLayoutDesignerInterface-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-6539c51f24a989d414be806591e07e399a29a662.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.gui.QgsLayoutDesignerInterface</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.__init__" title="qgis.gui.QgsLayoutDesignerInterface.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.ExportResults" title="qgis.gui.QgsLayoutDesignerInterface.ExportResults"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExportResults</span></code></a></p></td>
+<td><p>Encapsulates the results of an export operation performed in the designer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.StandardTool" title="qgis.gui.QgsLayoutDesignerInterface.StandardTool"><code class="xref py py-obj docutils literal notranslate"><span class="pre">StandardTool</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.actionsToolbar" title="qgis.gui.QgsLayoutDesignerInterface.actionsToolbar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">actionsToolbar</span></code></a></p></td>
+<td><p>Returns a reference to the designer's &quot;Actions&quot; toolbar.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.activateTool" title="qgis.gui.QgsLayoutDesignerInterface.activateTool"><code class="xref py py-obj docutils literal notranslate"><span class="pre">activateTool</span></code></a></p></td>
+<td><p>Activates a standard layout designer <cite>tool</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.addDockWidget" title="qgis.gui.QgsLayoutDesignerInterface.addDockWidget"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addDockWidget</span></code></a></p></td>
+<td><p>Adds a <cite>dock</cite> widget to the layout designer, in the specified dock <cite>area</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.atlasMenu" title="qgis.gui.QgsLayoutDesignerInterface.atlasMenu"><code class="xref py py-obj docutils literal notranslate"><span class="pre">atlasMenu</span></code></a></p></td>
+<td><p>Returns a reference to the designer's &quot;Atlas&quot; menu.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.atlasPreviewEnabled" title="qgis.gui.QgsLayoutDesignerInterface.atlasPreviewEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">atlasPreviewEnabled</span></code></a></p></td>
+<td><p>Returns whether the atlas preview mode is enabled in the designer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.atlasToolbar" title="qgis.gui.QgsLayoutDesignerInterface.atlasToolbar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">atlasToolbar</span></code></a></p></td>
+<td><p>Returns a reference to the designer's &quot;Atlas&quot; toolbar.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.close" title="qgis.gui.QgsLayoutDesignerInterface.close"><code class="xref py py-obj docutils literal notranslate"><span class="pre">close</span></code></a></p></td>
+<td><p>Closes the layout designer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.editMenu" title="qgis.gui.QgsLayoutDesignerInterface.editMenu"><code class="xref py py-obj docutils literal notranslate"><span class="pre">editMenu</span></code></a></p></td>
+<td><p>Returns a reference to the designer's &quot;Edit&quot; menu.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.itemsMenu" title="qgis.gui.QgsLayoutDesignerInterface.itemsMenu"><code class="xref py py-obj docutils literal notranslate"><span class="pre">itemsMenu</span></code></a></p></td>
+<td><p>Returns a reference to the designer's &quot;Items&quot; menu.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.lastExportResults" title="qgis.gui.QgsLayoutDesignerInterface.lastExportResults"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lastExportResults</span></code></a></p></td>
+<td><p>Returns the results of the last export operation performed in the designer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.layout" title="qgis.gui.QgsLayoutDesignerInterface.layout"><code class="xref py py-obj docutils literal notranslate"><span class="pre">layout</span></code></a></p></td>
+<td><p>Returns the current layout displayed in the designer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.layoutMenu" title="qgis.gui.QgsLayoutDesignerInterface.layoutMenu"><code class="xref py py-obj docutils literal notranslate"><span class="pre">layoutMenu</span></code></a></p></td>
+<td><p>Returns a reference to the designer's &quot;Layout&quot; menu.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.layoutToolbar" title="qgis.gui.QgsLayoutDesignerInterface.layoutToolbar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">layoutToolbar</span></code></a></p></td>
+<td><p>Returns a reference to the designer's &quot;Layout&quot; toolbar.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.masterLayout" title="qgis.gui.QgsLayoutDesignerInterface.masterLayout"><code class="xref py py-obj docutils literal notranslate"><span class="pre">masterLayout</span></code></a></p></td>
+<td><p>Returns the master layout displayed in the designer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.messageBar" title="qgis.gui.QgsLayoutDesignerInterface.messageBar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">messageBar</span></code></a></p></td>
+<td><p>Returns the designer's message bar.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.navigationToolbar" title="qgis.gui.QgsLayoutDesignerInterface.navigationToolbar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">navigationToolbar</span></code></a></p></td>
+<td><p>Returns a reference to the designer's &quot;Navigation&quot; toolbar.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.removeDockWidget" title="qgis.gui.QgsLayoutDesignerInterface.removeDockWidget"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeDockWidget</span></code></a></p></td>
+<td><p>Removes the specified <cite>dock</cite> widget from layout designer (without deleting it).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.reportMenu" title="qgis.gui.QgsLayoutDesignerInterface.reportMenu"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reportMenu</span></code></a></p></td>
+<td><p>Returns a reference to the designer's &quot;Report&quot; menu.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.selectItems" title="qgis.gui.QgsLayoutDesignerInterface.selectItems"><code class="xref py py-obj docutils literal notranslate"><span class="pre">selectItems</span></code></a></p></td>
+<td><p>Selects the specified <cite>items</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.setAtlasFeature" title="qgis.gui.QgsLayoutDesignerInterface.setAtlasFeature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setAtlasFeature</span></code></a></p></td>
+<td><p>Sets the specified feature as the current atlas feature</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.setAtlasPreviewEnabled" title="qgis.gui.QgsLayoutDesignerInterface.setAtlasPreviewEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setAtlasPreviewEnabled</span></code></a></p></td>
+<td><p>Toggles whether the atlas preview mode should be <cite>enabled</cite> in the designer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.settingsMenu" title="qgis.gui.QgsLayoutDesignerInterface.settingsMenu"><code class="xref py py-obj docutils literal notranslate"><span class="pre">settingsMenu</span></code></a></p></td>
+<td><p>Returns a reference to the designer's &quot;Settings&quot; menu.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.showItemOptions" title="qgis.gui.QgsLayoutDesignerInterface.showItemOptions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">showItemOptions</span></code></a></p></td>
+<td><p>Shows the configuration widget for the specified layout <cite>item</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.showRulers" title="qgis.gui.QgsLayoutDesignerInterface.showRulers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">showRulers</span></code></a></p></td>
+<td><p>Toggles whether or not the rulers should be <cite>visible</cite> in the designer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.view" title="qgis.gui.QgsLayoutDesignerInterface.view"><code class="xref py py-obj docutils literal notranslate"><span class="pre">view</span></code></a></p></td>
+<td><p>Returns the layout view utilized by the designer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.viewMenu" title="qgis.gui.QgsLayoutDesignerInterface.viewMenu"><code class="xref py py-obj docutils literal notranslate"><span class="pre">viewMenu</span></code></a></p></td>
+<td><p>Returns a reference to the designer's &quot;View&quot; menu.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.window" title="qgis.gui.QgsLayoutDesignerInterface.window"><code class="xref py py-obj docutils literal notranslate"><span class="pre">window</span></code></a></p></td>
+<td><p>Returns a pointer to the designer window.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.layoutExported" title="qgis.gui.QgsLayoutDesignerInterface.layoutExported"><code class="xref py py-obj docutils literal notranslate"><span class="pre">layoutExported</span></code></a></p></td>
+<td><p>Emitted whenever a layout is exported from the layout designer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.mapPreviewRefreshed" title="qgis.gui.QgsLayoutDesignerInterface.mapPreviewRefreshed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mapPreviewRefreshed</span></code></a></p></td>
+<td><p>Emitted when a <cite>map</cite> item's preview has been refreshed.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.ToolMoveItemContent" title="qgis.gui.QgsLayoutDesignerInterface.ToolMoveItemContent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ToolMoveItemContent</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.ToolMoveItemNodes" title="qgis.gui.QgsLayoutDesignerInterface.ToolMoveItemNodes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ToolMoveItemNodes</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.gui.</span></span><span class="sig-name descname"><span class="pre">QgsLayoutDesignerInterface</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L54"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QObject</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QObject</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for QgsLayoutDesignerInterface.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> (<em>Optional</em><em>[</em><em>QObject</em><em>] </em><em>= None</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.ExportResults">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ExportResults</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L357"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.ExportResults" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Encapsulates the results of an export operation performed in the
+designer.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.ExportResults.labelingResults">
+<span class="sig-name descname"><span class="pre">labelingResults</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../core/QgsLabelingResults.html#qgis.core.QgsLabelingResults" title="qgis.core.QgsLabelingResults"><span class="pre">QgsLabelingResults</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.ExportResults.labelingResults" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.ExportResults.result">
+<span class="sig-name descname"><span class="pre">result</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../core/QgsLayoutExporter.html#qgis.core.QgsLayoutExporter.ExportResult" title="qgis.core.QgsLayoutExporter.ExportResult"><span class="pre">QgsLayoutExporter.ExportResult</span></a></span><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.ExportResults.result" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.StandardTool">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">StandardTool</span></span><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.StandardTool" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.ToolMoveItemContent">
+<span class="sig-name descname"><span class="pre">ToolMoveItemContent</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.ToolMoveItemContent" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.ToolMoveItemNodes">
+<span class="sig-name descname"><span class="pre">ToolMoveItemNodes</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.ToolMoveItemNodes" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.actionsToolbar">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">actionsToolbar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QToolBar</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L305"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.actionsToolbar" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a reference to the designer’s “Actions” toolbar.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See class documentation for notes regarding handling customization of designer dialogs.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.layoutToolbar" title="qgis.gui.QgsLayoutDesignerInterface.layoutToolbar"><code class="xref py py-func docutils literal notranslate"><span class="pre">layoutToolbar()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.navigationToolbar" title="qgis.gui.QgsLayoutDesignerInterface.navigationToolbar"><code class="xref py py-func docutils literal notranslate"><span class="pre">navigationToolbar()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.atlasToolbar" title="qgis.gui.QgsLayoutDesignerInterface.atlasToolbar"><code class="xref py py-func docutils literal notranslate"><span class="pre">atlasToolbar()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QToolBar]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.activateTool">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">activateTool</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tool</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.StandardTool" title="qgis.gui.QgsLayoutDesignerInterface.StandardTool"><span class="pre">QgsLayoutDesignerInterface.StandardTool</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L350"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.activateTool" title="Link to this definition">¶</a></dt>
+<dd><p>Activates a standard layout designer <code class="docutils literal notranslate"><span class="pre">tool</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.6.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>tool</strong> (<a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.StandardTool" title="qgis.gui.QgsLayoutDesignerInterface.StandardTool"><em>QgsLayoutDesignerInterface.StandardTool</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.addDockWidget">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">addDockWidget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">area</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Qt.DockWidgetArea</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dock</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDockWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L332"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.addDockWidget" title="Link to this definition">¶</a></dt>
+<dd><p>Adds a <code class="docutils literal notranslate"><span class="pre">dock</span></code> widget to the layout designer, in the specified dock
+<code class="docutils literal notranslate"><span class="pre">area</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See class documentation for notes regarding handling customization of designer dialogs.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.removeDockWidget" title="qgis.gui.QgsLayoutDesignerInterface.removeDockWidget"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeDockWidget()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>area</strong> (<em>Qt.DockWidgetArea</em>)</p></li>
+<li><p><strong>dock</strong> (<em>Optional</em><em>[</em><em>QDockWidget</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.atlasMenu">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">atlasMenu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QMenu</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L232"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.atlasMenu" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a reference to the designer’s “Atlas” menu.</p>
+<p>Note that this may not exist or may be hidden if the designer is in
+report mode.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See class documentation for notes regarding handling customization of designer dialogs.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.layoutMenu" title="qgis.gui.QgsLayoutDesignerInterface.layoutMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">layoutMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.editMenu" title="qgis.gui.QgsLayoutDesignerInterface.editMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">editMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.viewMenu" title="qgis.gui.QgsLayoutDesignerInterface.viewMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">viewMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.itemsMenu" title="qgis.gui.QgsLayoutDesignerInterface.itemsMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">itemsMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.reportMenu" title="qgis.gui.QgsLayoutDesignerInterface.reportMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">reportMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.settingsMenu" title="qgis.gui.QgsLayoutDesignerInterface.settingsMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">settingsMenu()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QMenu]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.atlasPreviewEnabled">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">atlasPreviewEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L131"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.atlasPreviewEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether the atlas preview mode is enabled in the designer.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.setAtlasPreviewEnabled" title="qgis.gui.QgsLayoutDesignerInterface.setAtlasPreviewEnabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">setAtlasPreviewEnabled()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.atlasToolbar">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">atlasToolbar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QToolBar</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L321"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.atlasToolbar" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a reference to the designer’s “Atlas” toolbar.</p>
+<p>Note that this toolbar may not exist or may be hidden if the designer is
+in report mode.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See class documentation for notes regarding handling customization of designer dialogs.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.layoutToolbar" title="qgis.gui.QgsLayoutDesignerInterface.layoutToolbar"><code class="xref py py-func docutils literal notranslate"><span class="pre">layoutToolbar()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.navigationToolbar" title="qgis.gui.QgsLayoutDesignerInterface.navigationToolbar"><code class="xref py py-func docutils literal notranslate"><span class="pre">navigationToolbar()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.actionsToolbar" title="qgis.gui.QgsLayoutDesignerInterface.actionsToolbar"><code class="xref py py-func docutils literal notranslate"><span class="pre">actionsToolbar()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QToolBar]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.close">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L387"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.close" title="Link to this definition">¶</a></dt>
+<dd><p>Closes the layout designer.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.editMenu">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">editMenu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QMenu</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L182"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.editMenu" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a reference to the designer’s “Edit” menu.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See class documentation for notes regarding handling customization of designer dialogs.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.layoutMenu" title="qgis.gui.QgsLayoutDesignerInterface.layoutMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">layoutMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.viewMenu" title="qgis.gui.QgsLayoutDesignerInterface.viewMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">viewMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.itemsMenu" title="qgis.gui.QgsLayoutDesignerInterface.itemsMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">itemsMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.atlasMenu" title="qgis.gui.QgsLayoutDesignerInterface.atlasMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">atlasMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.reportMenu" title="qgis.gui.QgsLayoutDesignerInterface.reportMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">reportMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.settingsMenu" title="qgis.gui.QgsLayoutDesignerInterface.settingsMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">settingsMenu()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QMenu]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.itemsMenu">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">itemsMenu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QMenu</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L214"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.itemsMenu" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a reference to the designer’s “Items” menu.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See class documentation for notes regarding handling customization of designer dialogs.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.layoutMenu" title="qgis.gui.QgsLayoutDesignerInterface.layoutMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">layoutMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.editMenu" title="qgis.gui.QgsLayoutDesignerInterface.editMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">editMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.viewMenu" title="qgis.gui.QgsLayoutDesignerInterface.viewMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">viewMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.atlasMenu" title="qgis.gui.QgsLayoutDesignerInterface.atlasMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">atlasMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.reportMenu" title="qgis.gui.QgsLayoutDesignerInterface.reportMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">reportMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.settingsMenu" title="qgis.gui.QgsLayoutDesignerInterface.settingsMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">settingsMenu()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QMenu]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.lastExportResults">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">lastExportResults</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.ExportResults" title="qgis.gui.QgsLayoutDesignerInterface.ExportResults"><span class="pre">QgsLayoutDesignerInterface.ExportResults</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L380"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.lastExportResults" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the results of the last export operation performed in the
+designer.</p>
+<p>May be <code class="docutils literal notranslate"><span class="pre">None</span></code> if no export has been performed in the designer.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.ExportResults" title="qgis.gui.QgsLayoutDesignerInterface.ExportResults">QgsLayoutDesignerInterface.ExportResults</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.layout">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">layout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/QgsLayout.html#qgis.core.QgsLayout" title="qgis.core.QgsLayout"><span class="pre">QgsLayout</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L86"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.layout" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the current layout displayed in the designer.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.view" title="qgis.gui.QgsLayoutDesignerInterface.view"><code class="xref py py-func docutils literal notranslate"><span class="pre">view()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="../core/QgsLayout.html#qgis.core.QgsLayout" title="qgis.core.QgsLayout">QgsLayout</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.layoutExported">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">layoutExported</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L405"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.layoutExported" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted whenever a layout is exported from the layout designer.</p>
+<p>The results of the export can be retrieved by calling
+<a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.lastExportResults" title="qgis.gui.QgsLayoutDesignerInterface.lastExportResults"><code class="xref py py-func docutils literal notranslate"><span class="pre">lastExportResults()</span></code></a>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.layoutMenu">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">layoutMenu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QMenu</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L166"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.layoutMenu" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a reference to the designer’s “Layout” menu.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See class documentation for notes regarding handling customization of designer dialogs.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.editMenu" title="qgis.gui.QgsLayoutDesignerInterface.editMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">editMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.viewMenu" title="qgis.gui.QgsLayoutDesignerInterface.viewMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">viewMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.itemsMenu" title="qgis.gui.QgsLayoutDesignerInterface.itemsMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">itemsMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.atlasMenu" title="qgis.gui.QgsLayoutDesignerInterface.atlasMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">atlasMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.reportMenu" title="qgis.gui.QgsLayoutDesignerInterface.reportMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">reportMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.settingsMenu" title="qgis.gui.QgsLayoutDesignerInterface.settingsMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">settingsMenu()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QMenu]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.layoutToolbar">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">layoutToolbar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QToolBar</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L279"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.layoutToolbar" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a reference to the designer’s “Layout” toolbar.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See class documentation for notes regarding handling customization of designer dialogs.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.navigationToolbar" title="qgis.gui.QgsLayoutDesignerInterface.navigationToolbar"><code class="xref py py-func docutils literal notranslate"><span class="pre">navigationToolbar()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.actionsToolbar" title="qgis.gui.QgsLayoutDesignerInterface.actionsToolbar"><code class="xref py py-func docutils literal notranslate"><span class="pre">actionsToolbar()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.atlasToolbar" title="qgis.gui.QgsLayoutDesignerInterface.atlasToolbar"><code class="xref py py-func docutils literal notranslate"><span class="pre">atlasToolbar()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QToolBar]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.mapPreviewRefreshed">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">mapPreviewRefreshed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsLayoutItemMap.html#qgis.core.QgsLayoutItemMap" title="qgis.core.QgsLayoutItemMap"><span class="pre">QgsLayoutItemMap</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L413"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.mapPreviewRefreshed" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when a <code class="docutils literal notranslate"><span class="pre">map</span></code> item’s preview has been refreshed.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>map</strong> (<a class="reference internal" href="../core/QgsLayoutItemMap.html#qgis.core.QgsLayoutItemMap" title="qgis.core.QgsLayoutItemMap"><em>QgsLayoutItemMap</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.masterLayout">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">masterLayout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/QgsMasterLayoutInterface.html#qgis.core.QgsMasterLayoutInterface" title="qgis.core.QgsMasterLayoutInterface"><span class="pre">QgsMasterLayoutInterface</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L92"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.masterLayout" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the master layout displayed in the designer.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.layout" title="qgis.gui.QgsLayoutDesignerInterface.layout"><code class="xref py py-func docutils literal notranslate"><span class="pre">layout()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="../core/QgsMasterLayoutInterface.html#qgis.core.QgsMasterLayoutInterface" title="qgis.core.QgsMasterLayoutInterface">QgsMasterLayoutInterface</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.messageBar">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">messageBar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMessageBar.html#qgis.gui.QgsMessageBar" title="qgis.gui.QgsMessageBar"><span class="pre">QgsMessageBar</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L110"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.messageBar" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the designer’s message bar.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsMessageBar.html#qgis.gui.QgsMessageBar" title="qgis.gui.QgsMessageBar">QgsMessageBar</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.navigationToolbar">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">navigationToolbar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QToolBar</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L292"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.navigationToolbar" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a reference to the designer’s “Navigation” toolbar.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See class documentation for notes regarding handling customization of designer dialogs.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.layoutToolbar" title="qgis.gui.QgsLayoutDesignerInterface.layoutToolbar"><code class="xref py py-func docutils literal notranslate"><span class="pre">layoutToolbar()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.actionsToolbar" title="qgis.gui.QgsLayoutDesignerInterface.actionsToolbar"><code class="xref py py-func docutils literal notranslate"><span class="pre">actionsToolbar()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.atlasToolbar" title="qgis.gui.QgsLayoutDesignerInterface.atlasToolbar"><code class="xref py py-func docutils literal notranslate"><span class="pre">atlasToolbar()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QToolBar]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.removeDockWidget">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">removeDockWidget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dock</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDockWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L343"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.removeDockWidget" title="Link to this definition">¶</a></dt>
+<dd><p>Removes the specified <code class="docutils literal notranslate"><span class="pre">dock</span></code> widget from layout designer (without
+deleting it).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See class documentation for notes regarding handling customization of designer dialogs.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.addDockWidget" title="qgis.gui.QgsLayoutDesignerInterface.addDockWidget"><code class="xref py py-func docutils literal notranslate"><span class="pre">addDockWidget()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dock</strong> (<em>Optional</em><em>[</em><em>QDockWidget</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.reportMenu">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">reportMenu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QMenu</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L250"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.reportMenu" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a reference to the designer’s “Report” menu.</p>
+<p>Note that this may not exist or may be hidden if the designer is not in
+report mode.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See class documentation for notes regarding handling customization of designer dialogs.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.layoutMenu" title="qgis.gui.QgsLayoutDesignerInterface.layoutMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">layoutMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.editMenu" title="qgis.gui.QgsLayoutDesignerInterface.editMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">editMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.viewMenu" title="qgis.gui.QgsLayoutDesignerInterface.viewMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">viewMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.itemsMenu" title="qgis.gui.QgsLayoutDesignerInterface.itemsMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">itemsMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.atlasMenu" title="qgis.gui.QgsLayoutDesignerInterface.atlasMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">atlasMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.settingsMenu" title="qgis.gui.QgsLayoutDesignerInterface.settingsMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">settingsMenu()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QMenu]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.selectItems">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">selectItems</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">items</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../core/QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><span class="pre">QgsLayoutItem</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L115"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.selectItems" title="Link to this definition">¶</a></dt>
+<dd><p>Selects the specified <code class="docutils literal notranslate"><span class="pre">items</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>items</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="../core/QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><em>QgsLayoutItem</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.setAtlasFeature">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setAtlasFeature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><span class="pre">QgsFeature</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L138"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.setAtlasFeature" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the specified feature as the current atlas feature</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>it is the caller’s responsibility to ensure that <code class="docutils literal notranslate"><span class="pre">feature</span></code> is a feature from the layout’s current atlas coverage layer.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feature</strong> (<a class="reference internal" href="../core/QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><em>QgsFeature</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.setAtlasPreviewEnabled">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setAtlasPreviewEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L123"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.setAtlasPreviewEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Toggles whether the atlas preview mode should be <code class="docutils literal notranslate"><span class="pre">enabled</span></code> in the
+designer.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.atlasPreviewEnabled" title="qgis.gui.QgsLayoutDesignerInterface.atlasPreviewEnabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">atlasPreviewEnabled()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.settingsMenu">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">settingsMenu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QMenu</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L266"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.settingsMenu" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a reference to the designer’s “Settings” menu.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See class documentation for notes regarding handling customization of designer dialogs.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.layoutMenu" title="qgis.gui.QgsLayoutDesignerInterface.layoutMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">layoutMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.editMenu" title="qgis.gui.QgsLayoutDesignerInterface.editMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">editMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.viewMenu" title="qgis.gui.QgsLayoutDesignerInterface.viewMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">viewMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.itemsMenu" title="qgis.gui.QgsLayoutDesignerInterface.itemsMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">itemsMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.atlasMenu" title="qgis.gui.QgsLayoutDesignerInterface.atlasMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">atlasMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.reportMenu" title="qgis.gui.QgsLayoutDesignerInterface.reportMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">reportMenu()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QMenu]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.showItemOptions">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">showItemOptions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><span class="pre">QgsLayoutItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bringPanelToFront</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L148"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.showItemOptions" title="Link to this definition">¶</a></dt>
+<dd><p>Shows the configuration widget for the specified layout <code class="docutils literal notranslate"><span class="pre">item</span></code>.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">bringPanelToFront</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, then the item properties panel
+will be automatically shown and raised to the top of the interface.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>item</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><em>QgsLayoutItem</em></a><em>]</em>)</p></li>
+<li><p><strong>bringPanelToFront</strong> (<em>bool = True</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.showRulers">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">showRulers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">visible</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L394"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.showRulers" title="Link to this definition">¶</a></dt>
+<dd><p>Toggles whether or not the rulers should be <code class="docutils literal notranslate"><span class="pre">visible</span></code> in the designer.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>visible</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.view">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">view</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsLayoutView.html#qgis.gui.QgsLayoutView" title="qgis.gui.QgsLayoutView"><span class="pre">QgsLayoutView</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L105"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.view" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the layout view utilized by the designer.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.layout" title="qgis.gui.QgsLayoutDesignerInterface.layout"><code class="xref py py-func docutils literal notranslate"><span class="pre">layout()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsLayoutView.html#qgis.gui.QgsLayoutView" title="qgis.gui.QgsLayoutView">QgsLayoutView</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.viewMenu">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">viewMenu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QMenu</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L198"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.viewMenu" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a reference to the designer’s “View” menu.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>See class documentation for notes regarding handling customization of designer dialogs.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.layoutMenu" title="qgis.gui.QgsLayoutDesignerInterface.layoutMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">layoutMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.editMenu" title="qgis.gui.QgsLayoutDesignerInterface.editMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">editMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.itemsMenu" title="qgis.gui.QgsLayoutDesignerInterface.itemsMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">itemsMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.atlasMenu" title="qgis.gui.QgsLayoutDesignerInterface.atlasMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">atlasMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.reportMenu" title="qgis.gui.QgsLayoutDesignerInterface.reportMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">reportMenu()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsLayoutDesignerInterface.settingsMenu" title="qgis.gui.QgsLayoutDesignerInterface.settingsMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">settingsMenu()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QMenu]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsLayoutDesignerInterface.window">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">window</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/layout/qgslayoutdesignerinterface.h#L99"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsLayoutDesignerInterface.window" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a pointer to the designer window.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QWidget]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

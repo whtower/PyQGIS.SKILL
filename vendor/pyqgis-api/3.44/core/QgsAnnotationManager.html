@@ -1,0 +1,445 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsAnnotationManager</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsAnnotationManager.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsAnnotationMarkerItem" href="QgsAnnotationMarkerItem.html" />
+    <link rel="prev" title="Class: QgsAnnotationLineTextItem" href="QgsAnnotationLineTextItem.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsAnnotationManager</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsAnnotationManager">
+<span id="class-qgsannotationmanager"></span><h1>Class: QgsAnnotationManager<a class="headerlink" href="#module-QgsAnnotationManager" title="Link to this heading">¶</a></h1>
+<p>Manages storage of a set of <a class="reference internal" href="QgsAnnotation.html#module-QgsAnnotation" title="QgsAnnotation"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAnnotation</span></code></a> annotation
+objects.</p>
+<p><a class="reference internal" href="#module-QgsAnnotationManager" title="QgsAnnotationManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAnnotationManager</span></code></a> handles the storage, serializing and
+deserializing of <code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAnnotations</span></code>. Usually this class is not
+constructed directly, but rather accessed through a
+<a class="reference internal" href="QgsProject.html#module-QgsProject" title="QgsProject"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProject</span></code></a> via <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsProject.annotationManager()</span></code>.</p>
+<p><a class="reference internal" href="#module-QgsAnnotationManager" title="QgsAnnotationManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAnnotationManager</span></code></a> retains ownership of all the
+annotations contained in the manager.</p>
+<p><a class="reference external" href="QgsAnnotationManager-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-3ae3d84441296bbf9c687c7195ce232e59d13db4.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsAnnotationManager</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotationManager.__init__" title="qgis.core.QgsAnnotationManager.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotationManager.accept" title="qgis.core.QgsAnnotationManager.accept"><code class="xref py py-obj docutils literal notranslate"><span class="pre">accept</span></code></a></p></td>
+<td><p>Accepts the specified style entity <cite>visitor</cite>, causing it to visit all style entities associated within the contained annotations.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotationManager.addAnnotation" title="qgis.core.QgsAnnotationManager.addAnnotation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addAnnotation</span></code></a></p></td>
+<td><p>Adds an annotation to the manager.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotationManager.annotations" title="qgis.core.QgsAnnotationManager.annotations"><code class="xref py py-obj docutils literal notranslate"><span class="pre">annotations</span></code></a></p></td>
+<td><p>Returns a list of all annotations contained in the manager.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotationManager.clear" title="qgis.core.QgsAnnotationManager.clear"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clear</span></code></a></p></td>
+<td><p>Removes and deletes all annotations from the manager.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotationManager.cloneAnnotations" title="qgis.core.QgsAnnotationManager.cloneAnnotations"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cloneAnnotations</span></code></a></p></td>
+<td><p>Returns a list containing clones of all annotations contained in the manager.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotationManager.readXml" title="qgis.core.QgsAnnotationManager.readXml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">readXml</span></code></a></p></td>
+<td><p>Reads the manager's state from a DOM element, restoring all annotations present in the XML document.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotationManager.removeAnnotation" title="qgis.core.QgsAnnotationManager.removeAnnotation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeAnnotation</span></code></a></p></td>
+<td><p>Removes an annotation from the manager.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotationManager.writeXml" title="qgis.core.QgsAnnotationManager.writeXml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">writeXml</span></code></a></p></td>
+<td><p>Returns a DOM element representing the state of the manager.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotationManager.annotationAboutToBeRemoved" title="qgis.core.QgsAnnotationManager.annotationAboutToBeRemoved"><code class="xref py py-obj docutils literal notranslate"><span class="pre">annotationAboutToBeRemoved</span></code></a></p></td>
+<td><p>Emitted when an annotation is about to be removed from the manager</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotationManager.annotationAdded" title="qgis.core.QgsAnnotationManager.annotationAdded"><code class="xref py py-obj docutils literal notranslate"><span class="pre">annotationAdded</span></code></a></p></td>
+<td><p>Emitted when a annotation has been added to the manager</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotationManager.annotationRemoved" title="qgis.core.QgsAnnotationManager.annotationRemoved"><code class="xref py py-obj docutils literal notranslate"><span class="pre">annotationRemoved</span></code></a></p></td>
+<td><p>Emitted when an annotation was removed from the manager</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotationManager">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsAnnotationManager</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotationmanager.h#L46"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotationManager" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QObject</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotationManager.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><span class="pre">QgsProject</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsAnnotationManager.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for QgsAnnotationManager. The project will become the parent
+object for this manager.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>project</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><em>QgsProject</em></a><em>] </em><em>= None</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotationManager.accept">
+<span class="sig-name descname"><span class="pre">accept</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">visitor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsStyleEntityVisitorInterface.html#qgis.core.QgsStyleEntityVisitorInterface" title="qgis.core.QgsStyleEntityVisitorInterface"><span class="pre">QgsStyleEntityVisitorInterface</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotationmanager.h#L136"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotationManager.accept" title="Link to this definition">¶</a></dt>
+<dd><p>Accepts the specified style entity <code class="docutils literal notranslate"><span class="pre">visitor</span></code>, causing it to visit all
+style entities associated within the contained annotations.</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the visitor should continue visiting other objects,
+or <code class="docutils literal notranslate"><span class="pre">False</span></code> if visiting should be canceled.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>visitor</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsStyleEntityVisitorInterface.html#qgis.core.QgsStyleEntityVisitorInterface" title="qgis.core.QgsStyleEntityVisitorInterface"><em>QgsStyleEntityVisitorInterface</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotationManager.addAnnotation">
+<span class="sig-name descname"><span class="pre">addAnnotation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">annotation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsAnnotation.html#qgis.core.QgsAnnotation" title="qgis.core.QgsAnnotation"><span class="pre">QgsAnnotation</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotationmanager.h#L66"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotationManager.addAnnotation" title="Link to this definition">¶</a></dt>
+<dd><p>Adds an annotation to the manager. Ownership of the annotation is
+transferred to the manager. Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the addition was
+successful, or <code class="docutils literal notranslate"><span class="pre">False</span></code> if the annotation could not be added.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotationManager.removeAnnotation" title="qgis.core.QgsAnnotationManager.removeAnnotation"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeAnnotation()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotationManager.annotationAdded" title="qgis.core.QgsAnnotationManager.annotationAdded"><code class="xref py py-func docutils literal notranslate"><span class="pre">annotationAdded()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>annotation</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsAnnotation.html#qgis.core.QgsAnnotation" title="qgis.core.QgsAnnotation"><em>QgsAnnotation</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotationManager.annotationAboutToBeRemoved">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">annotationAboutToBeRemoved</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">annotation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsAnnotation.html#qgis.core.QgsAnnotation" title="qgis.core.QgsAnnotation"><span class="pre">QgsAnnotation</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotationmanager.h#L147"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotationManager.annotationAboutToBeRemoved" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when an annotation is about to be removed from the manager</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>annotation</strong> (<a class="reference internal" href="QgsAnnotation.html#qgis.core.QgsAnnotation" title="qgis.core.QgsAnnotation"><em>QgsAnnotation</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotationManager.annotationAdded">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">annotationAdded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">annotation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsAnnotation.html#qgis.core.QgsAnnotation" title="qgis.core.QgsAnnotation"><span class="pre">QgsAnnotation</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotationmanager.h#L141"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotationManager.annotationAdded" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when a annotation has been added to the manager</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>annotation</strong> (<a class="reference internal" href="QgsAnnotation.html#qgis.core.QgsAnnotation" title="qgis.core.QgsAnnotation"><em>QgsAnnotation</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotationManager.annotationRemoved">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">annotationRemoved</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotationmanager.h#L144"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotationManager.annotationRemoved" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when an annotation was removed from the manager</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotationManager.annotations">
+<span class="sig-name descname"><span class="pre">annotations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsAnnotation.html#qgis.core.QgsAnnotation" title="qgis.core.QgsAnnotation"><span class="pre">QgsAnnotation</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsAnnotationManager.annotations" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of all annotations contained in the manager.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotationManager.cloneAnnotations" title="qgis.core.QgsAnnotationManager.cloneAnnotations"><code class="xref py py-func docutils literal notranslate"><span class="pre">cloneAnnotations()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="QgsAnnotation.html#qgis.core.QgsAnnotation" title="qgis.core.QgsAnnotation">QgsAnnotation</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotationManager.clear">
+<span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotationmanager.h#L83"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotationManager.clear" title="Link to this definition">¶</a></dt>
+<dd><p>Removes and deletes all annotations from the manager.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotationManager.removeAnnotation" title="qgis.core.QgsAnnotationManager.removeAnnotation"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeAnnotation()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotationManager.cloneAnnotations">
+<span class="sig-name descname"><span class="pre">cloneAnnotations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsAnnotation.html#qgis.core.QgsAnnotation" title="qgis.core.QgsAnnotation"><span class="pre">QgsAnnotation</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsAnnotationManager.cloneAnnotations" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list containing clones of all annotations contained in the
+manager. The caller takes responsibility for deleting all returned
+annotations.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotationManager.annotations" title="qgis.core.QgsAnnotationManager.annotations"><code class="xref py py-func docutils literal notranslate"><span class="pre">annotations()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="QgsAnnotation.html#qgis.core.QgsAnnotation" title="qgis.core.QgsAnnotation">QgsAnnotation</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotationManager.readXml">
+<span class="sig-name descname"><span class="pre">readXml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomElement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotationmanager.h#L104"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotationManager.readXml" title="Link to this definition">¶</a></dt>
+<dd><p>Reads the manager’s state from a DOM element, restoring all annotations
+present in the XML document.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotationManager.writeXml" title="qgis.core.QgsAnnotationManager.writeXml"><code class="xref py py-func docutils literal notranslate"><span class="pre">writeXml()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>element</strong> (<em>QDomElement</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotationManager.removeAnnotation">
+<span class="sig-name descname"><span class="pre">removeAnnotation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">annotation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsAnnotation.html#qgis.core.QgsAnnotation" title="qgis.core.QgsAnnotation"><span class="pre">QgsAnnotation</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotationmanager.h#L77"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotationManager.removeAnnotation" title="Link to this definition">¶</a></dt>
+<dd><p>Removes an annotation from the manager. The annotation is deleted.
+Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the removal was successful, or <code class="docutils literal notranslate"><span class="pre">False</span></code> if the
+removal failed (eg as a result of removing an annotation which is not
+contained in the manager).</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotationManager.addAnnotation" title="qgis.core.QgsAnnotationManager.addAnnotation"><code class="xref py py-func docutils literal notranslate"><span class="pre">addAnnotation()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotationManager.annotationRemoved" title="qgis.core.QgsAnnotationManager.annotationRemoved"><code class="xref py py-func docutils literal notranslate"><span class="pre">annotationRemoved()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotationManager.annotationAboutToBeRemoved" title="qgis.core.QgsAnnotationManager.annotationAboutToBeRemoved"><code class="xref py py-func docutils literal notranslate"><span class="pre">annotationAboutToBeRemoved()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotationManager.clear" title="qgis.core.QgsAnnotationManager.clear"><code class="xref py py-func docutils literal notranslate"><span class="pre">clear()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>annotation</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsAnnotation.html#qgis.core.QgsAnnotation" title="qgis.core.QgsAnnotation"><em>QgsAnnotation</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotationManager.writeXml">
+<span class="sig-name descname"><span class="pre">writeXml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomDocument</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QDomElement</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotationmanager.h#L125"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotationManager.writeXml" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a DOM element representing the state of the manager.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotationManager.readXml" title="qgis.core.QgsAnnotationManager.readXml"><code class="xref py py-func docutils literal notranslate"><span class="pre">readXml()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>doc</strong> (<em>QDomDocument</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QDomElement</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

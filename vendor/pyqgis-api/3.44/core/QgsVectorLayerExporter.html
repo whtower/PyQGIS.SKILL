@@ -1,0 +1,704 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsVectorLayerExporter</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsVectorLayerExporter.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsVectorLayerExporterTask" href="QgsVectorLayerExporterTask.html" />
+    <link rel="prev" title="Class: QgsVectorLayerElevationProperties" href="QgsVectorLayerElevationProperties.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsVectorLayerExporter</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsVectorLayerExporter">
+<span id="class-qgsvectorlayerexporter"></span><h1>Class: QgsVectorLayerExporter<a class="headerlink" href="#module-QgsVectorLayerExporter" title="Link to this heading">¶</a></h1>
+<p>A convenience class for exporting vector layers to a destination data
+provider.</p>
+<p><a class="reference internal" href="#module-QgsVectorLayerExporter" title="QgsVectorLayerExporter"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorLayerExporter</span></code></a> can be used in two ways:</p>
+<ul class="simple">
+<li><p>Using a static call to
+<a class="reference internal" href="#module-QgsVectorLayerExporter" title="QgsVectorLayerExporter"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorLayerExporter</span></code></a>.exportLayer(…) which exports the
+entire layer to the destination provider.</p></li>
+<li><p>Create an instance of the class and issue calls to addFeature(…)</p></li>
+</ul>
+<p><a class="reference external" href="QgsVectorLayerExporter-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-63b27850afc9f4c5f8654b94e4913c5af1b2dafc.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsVectorLayerExporter</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsFeatureSink.html#qgis.core.QgsFeatureSink" title="qgis.core.QgsFeatureSink"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeatureSink</span></code></a></p></td>
+<td><p>An interface for objects which accept features via addFeature(s) methods.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.__init__" title="qgis.core.QgsVectorLayerExporter.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.ExportOptions" title="qgis.core.QgsVectorLayerExporter.ExportOptions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExportOptions</span></code></a></p></td>
+<td><p>Encapsulates options for use with QgsVectorLayerExporter.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.OutputField" title="qgis.core.QgsVectorLayerExporter.OutputField"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OutputField</span></code></a></p></td>
+<td><p>Encapsulates output field definition.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.attributeEditCapabilities" title="qgis.core.QgsVectorLayerExporter.attributeEditCapabilities"><code class="xref py py-obj docutils literal notranslate"><span class="pre">attributeEditCapabilities</span></code></a></p></td>
+<td><p>Returns the attribute capabilities of the exporter.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.errorCode" title="qgis.core.QgsVectorLayerExporter.errorCode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">errorCode</span></code></a></p></td>
+<td><p>Returns any encountered error code, or <code class="docutils literal notranslate"><span class="pre">False</span></code> if no error was encountered.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.errorCount" title="qgis.core.QgsVectorLayerExporter.errorCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">errorCount</span></code></a></p></td>
+<td><p>Returns the number of error messages encountered during the export.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.errorMessage" title="qgis.core.QgsVectorLayerExporter.errorMessage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">errorMessage</span></code></a></p></td>
+<td><p>Returns any error message encountered during the export.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.exportLayer" title="qgis.core.QgsVectorLayerExporter.exportLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">exportLayer</span></code></a></p></td>
+<td><p>Writes the contents of vector layer to a different datasource.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsVectorLayerExporter</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerexporter.h#L49"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="QgsFeatureSink.html#qgis.core.QgsFeatureSink" title="qgis._core.QgsFeatureSink"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeatureSink</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">provider</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><span class="pre">QgsFields</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">geometryType</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.WkbType" title="qgis.core.Qgis.WkbType"><span class="pre">Qgis.WkbType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">crs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">overwrite</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">{}</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sinkFlags</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFeatureSink.html#qgis.core.QgsFeatureSink.SinkFlags" title="qgis.core.QgsFeatureSink.SinkFlags"><span class="pre">QgsFeatureSink.SinkFlags</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="QgsFeatureSink.html#qgis.core.QgsFeatureSink.SinkFlag" title="qgis.core.QgsFeatureSink.SinkFlag"><span class="pre">QgsFeatureSink.SinkFlag</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsFeatureSink.SinkFlags()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for QgsVectorLayerExporter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – URI for destination data source</p></li>
+<li><p><strong>provider</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – string key for destination data provider</p></li>
+<li><p><strong>fields</strong> (<a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><em>QgsFields</em></a>) – fields to include in created layer</p></li>
+<li><p><strong>geometryType</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.WkbType" title="qgis.core.Qgis.WkbType"><em>Qgis.WkbType</em></a>) – destination geometry type</p></li>
+<li><p><strong>crs</strong> (<a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><em>QgsCoordinateReferenceSystem</em></a>) – desired CRS, or an invalid (default constructed) CRS if not
+available</p></li>
+<li><p><strong>overwrite</strong> (<em>bool = False</em>) – set to <code class="docutils literal notranslate"><span class="pre">True</span></code> to overwrite any existing data source</p></li>
+<li><p><strong>options</strong> (<em>dict</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>] </em><em>= {}</em>) – optional provider dataset options</p></li>
+<li><p><strong>sinkFlags</strong> (<em>Union</em><em>[</em><a class="reference internal" href="QgsFeatureSink.html#qgis.core.QgsFeatureSink.SinkFlags" title="qgis.core.QgsFeatureSink.SinkFlags"><em>QgsFeatureSink.SinkFlags</em></a><em>, </em><a class="reference internal" href="QgsFeatureSink.html#qgis.core.QgsFeatureSink.SinkFlag" title="qgis.core.QgsFeatureSink.SinkFlag"><em>QgsFeatureSink.SinkFlag</em></a><em>] </em><em>= QgsFeatureSink.SinkFlags</em><em>(</em><em>)</em>) – for how to add features</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.ExportError">
+<span class="sig-name descname"><span class="pre">ExportError</span></span><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.ExportError" title="Link to this definition">¶</a></dt>
+<dd><p>alias of <a class="reference internal" href="Qgis.html#qgis.core.Qgis.VectorExportResult" title="qgis._core.Qgis.VectorExportResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">VectorExportResult</span></code></a></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.ExportOptions">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ExportOptions</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerexporter.h#L106"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.ExportOptions" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Encapsulates options for use with QgsVectorLayerExporter.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.44.</span></p>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.ExportOptions.destinationCrs">
+<span class="sig-name descname"><span class="pre">destinationCrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerexporter.h#L158"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.destinationCrs" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the destination coordinate reference system used for exported
+features.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.setDestinationCrs" title="qgis.core.QgsVectorLayerExporter.ExportOptions.setDestinationCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">setDestinationCrs()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem">QgsCoordinateReferenceSystem</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.ExportOptions.expressionContext">
+<span class="sig-name descname"><span class="pre">expressionContext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsExpressionContext.html#qgis.core.QgsExpressionContext" title="qgis.core.QgsExpressionContext"><span class="pre">QgsExpressionContext</span></a></span></span><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.expressionContext" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the expression context used when a
+<code class="xref py py-func docutils literal notranslate"><span class="pre">filterExpression()</span></code> is set.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.setExpressionContext" title="qgis.core.QgsVectorLayerExporter.ExportOptions.setExpressionContext"><code class="xref py py-func docutils literal notranslate"><span class="pre">setExpressionContext()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsExpressionContext.html#qgis.core.QgsExpressionContext" title="qgis.core.QgsExpressionContext">QgsExpressionContext</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.ExportOptions.extent">
+<span class="sig-name descname"><span class="pre">extent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsReferencedRectangle.html#qgis.core.QgsReferencedRectangle" title="qgis.core.QgsReferencedRectangle"><span class="pre">QgsReferencedRectangle</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerexporter.h#L180"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.extent" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the extent filter for the features to export.</p>
+<p>Only features with a bounding box intersecting this extent will be
+exported.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This option only applies when the <a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.exportLayer" title="qgis.core.QgsVectorLayerExporter.exportLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsVectorLayerExporter.exportLayer()</span></code></a> method is used.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.setExtent" title="qgis.core.QgsVectorLayerExporter.ExportOptions.setExtent"><code class="xref py py-func docutils literal notranslate"><span class="pre">setExtent()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsReferencedRectangle.html#qgis.core.QgsReferencedRectangle" title="qgis.core.QgsReferencedRectangle">QgsReferencedRectangle</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.ExportOptions.filterExpression">
+<span class="sig-name descname"><span class="pre">filterExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerexporter.h#L208"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.filterExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the filter expression for features to export.</p>
+<p>Only features matching this expression will be exported.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This setting is incompatible with <code class="xref py py-func docutils literal notranslate"><span class="pre">selectedOnly()</span></code></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This option only applies when the <a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.exportLayer" title="qgis.core.QgsVectorLayerExporter.exportLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsVectorLayerExporter.exportLayer()</span></code></a> method is used.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.expressionContext" title="qgis.core.QgsVectorLayerExporter.ExportOptions.expressionContext"><code class="xref py py-func docutils literal notranslate"><span class="pre">expressionContext()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.setFilterExpression" title="qgis.core.QgsVectorLayerExporter.ExportOptions.setFilterExpression"><code class="xref py py-func docutils literal notranslate"><span class="pre">setFilterExpression()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.ExportOptions.outputFields">
+<span class="sig-name descname"><span class="pre">outputFields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.OutputField" title="qgis.core.QgsVectorLayerExporter.OutputField"><span class="pre">QgsVectorLayerExporter.OutputField</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.outputFields" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the output field definitions for the destination table.</p>
+<p>If empty, all input fields will be copied directly.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This option only applies when the <a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.exportLayer" title="qgis.core.QgsVectorLayerExporter.exportLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsVectorLayerExporter.exportLayer()</span></code></a> method is used.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.setOutputFields" title="qgis.core.QgsVectorLayerExporter.ExportOptions.setOutputFields"><code class="xref py py-func docutils literal notranslate"><span class="pre">setOutputFields()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.OutputField" title="qgis.core.QgsVectorLayerExporter.OutputField">QgsVectorLayerExporter.OutputField</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.ExportOptions.selectedOnly">
+<span class="sig-name descname"><span class="pre">selectedOnly</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerexporter.h#L130"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.selectedOnly" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether the export will only include selected features.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This setting is incompatible with <code class="xref py py-func docutils literal notranslate"><span class="pre">filterExpression()</span></code></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This option only applies when the <a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.exportLayer" title="qgis.core.QgsVectorLayerExporter.exportLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsVectorLayerExporter.exportLayer()</span></code></a> method is used.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.setSelectedOnly" title="qgis.core.QgsVectorLayerExporter.ExportOptions.setSelectedOnly"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSelectedOnly()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.ExportOptions.setDestinationCrs">
+<span class="sig-name descname"><span class="pre">setDestinationCrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">crs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerexporter.h#L151"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.setDestinationCrs" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the destination coordinate reference system to use for exported
+features.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.destinationCrs" title="qgis.core.QgsVectorLayerExporter.ExportOptions.destinationCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">destinationCrs()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>crs</strong> (<a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><em>QgsCoordinateReferenceSystem</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.ExportOptions.setExpressionContext">
+<span class="sig-name descname"><span class="pre">setExpressionContext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsExpressionContext.html#qgis.core.QgsExpressionContext" title="qgis.core.QgsExpressionContext"><span class="pre">QgsExpressionContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerexporter.h#L215"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.setExpressionContext" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the expression <code class="docutils literal notranslate"><span class="pre">context</span></code> to use when a
+<code class="xref py py-func docutils literal notranslate"><span class="pre">filterExpression()</span></code> is set.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.expressionContext" title="qgis.core.QgsVectorLayerExporter.ExportOptions.expressionContext"><code class="xref py py-func docutils literal notranslate"><span class="pre">expressionContext()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsExpressionContext.html#qgis.core.QgsExpressionContext" title="qgis.core.QgsExpressionContext"><em>QgsExpressionContext</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.ExportOptions.setExtent">
+<span class="sig-name descname"><span class="pre">setExtent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReferencedRectangle.html#qgis.core.QgsReferencedRectangle" title="qgis.core.QgsReferencedRectangle"><span class="pre">QgsReferencedRectangle</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerexporter.h#L169"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.setExtent" title="Link to this definition">¶</a></dt>
+<dd><p>Sets an <code class="docutils literal notranslate"><span class="pre">extent</span></code> filter for the features to export.</p>
+<p>Only features with a bounding box intersecting <code class="docutils literal notranslate"><span class="pre">extent</span></code> will be
+exported.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This option only applies when the <a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.exportLayer" title="qgis.core.QgsVectorLayerExporter.exportLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsVectorLayerExporter.exportLayer()</span></code></a> method is used.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.extent" title="qgis.core.QgsVectorLayerExporter.ExportOptions.extent"><code class="xref py py-func docutils literal notranslate"><span class="pre">extent()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>extent</strong> (<a class="reference internal" href="QgsReferencedRectangle.html#qgis.core.QgsReferencedRectangle" title="qgis.core.QgsReferencedRectangle"><em>QgsReferencedRectangle</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.ExportOptions.setFilterExpression">
+<span class="sig-name descname"><span class="pre">setFilterExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expression</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerexporter.h#L194"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.setFilterExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Set the filter <code class="docutils literal notranslate"><span class="pre">expression</span></code> for the features to export.</p>
+<p>Only features matching this expression will be exported.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This setting is incompatible with <code class="xref py py-func docutils literal notranslate"><span class="pre">setSelectedOnly()</span></code></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This option only applies when the <a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.exportLayer" title="qgis.core.QgsVectorLayerExporter.exportLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsVectorLayerExporter.exportLayer()</span></code></a> method is used.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.setExpressionContext" title="qgis.core.QgsVectorLayerExporter.ExportOptions.setExpressionContext"><code class="xref py py-func docutils literal notranslate"><span class="pre">setExpressionContext()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.filterExpression" title="qgis.core.QgsVectorLayerExporter.ExportOptions.filterExpression"><code class="xref py py-func docutils literal notranslate"><span class="pre">filterExpression()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>expression</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.ExportOptions.setOutputFields">
+<span class="sig-name descname"><span class="pre">setOutputFields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.OutputField" title="qgis.core.QgsVectorLayerExporter.OutputField"><span class="pre">QgsVectorLayerExporter.OutputField</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerexporter.h#L244"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.setOutputFields" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the output field definitions for the destination table.</p>
+<p>If empty, all input fields will be copied directly.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This option only applies when the <a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.exportLayer" title="qgis.core.QgsVectorLayerExporter.exportLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsVectorLayerExporter.exportLayer()</span></code></a> method is used.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.outputFields" title="qgis.core.QgsVectorLayerExporter.ExportOptions.outputFields"><code class="xref py py-func docutils literal notranslate"><span class="pre">outputFields()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fields</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.OutputField" title="qgis.core.QgsVectorLayerExporter.OutputField"><em>QgsVectorLayerExporter.OutputField</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.ExportOptions.setSelectedOnly">
+<span class="sig-name descname"><span class="pre">setSelectedOnly</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">selected</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerexporter.h#L119"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.setSelectedOnly" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether the export should only include selected features.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This setting is incompatible with <code class="xref py py-func docutils literal notranslate"><span class="pre">setFilterExpression()</span></code></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This option only applies when the <a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.exportLayer" title="qgis.core.QgsVectorLayerExporter.exportLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsVectorLayerExporter.exportLayer()</span></code></a> method is used.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.selectedOnly" title="qgis.core.QgsVectorLayerExporter.ExportOptions.selectedOnly"><code class="xref py py-func docutils literal notranslate"><span class="pre">selectedOnly()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>selected</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.ExportOptions.setTransformContext">
+<span class="sig-name descname"><span class="pre">setTransformContext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateTransformContext.html#qgis.core.QgsCoordinateTransformContext" title="qgis.core.QgsCoordinateTransformContext"><span class="pre">QgsCoordinateTransformContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerexporter.h#L137"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.setTransformContext" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the coordinate transform <code class="docutils literal notranslate"><span class="pre">context</span></code> to use when transforming
+exported features.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.transformContext" title="qgis.core.QgsVectorLayerExporter.ExportOptions.transformContext"><code class="xref py py-func docutils literal notranslate"><span class="pre">transformContext()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsCoordinateTransformContext.html#qgis.core.QgsCoordinateTransformContext" title="qgis.core.QgsCoordinateTransformContext"><em>QgsCoordinateTransformContext</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.ExportOptions.transformContext">
+<span class="sig-name descname"><span class="pre">transformContext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsCoordinateTransformContext.html#qgis.core.QgsCoordinateTransformContext" title="qgis.core.QgsCoordinateTransformContext"><span class="pre">QgsCoordinateTransformContext</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerexporter.h#L144"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.transformContext" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the coordinate transform context used when transforming exported
+features.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.ExportOptions.setTransformContext" title="qgis.core.QgsVectorLayerExporter.ExportOptions.setTransformContext"><code class="xref py py-func docutils literal notranslate"><span class="pre">setTransformContext()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsCoordinateTransformContext.html#qgis.core.QgsCoordinateTransformContext" title="qgis.core.QgsCoordinateTransformContext">QgsCoordinateTransformContext</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.OutputField">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">OutputField</span></span><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.OutputField" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Encapsulates output field definition.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.44.</span></p>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.OutputField.expression">
+<span class="sig-name descname"><span class="pre">expression</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.OutputField.expression" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.OutputField.field">
+<span class="sig-name descname"><span class="pre">field</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="QgsField.html#qgis.core.QgsField" title="qgis._core.QgsField"><span class="pre">QgsField</span></a></span><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.OutputField.field" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.attributeEditCapabilities">
+<span class="sig-name descname"><span class="pre">attributeEditCapabilities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.VectorDataProviderAttributeEditCapabilities" title="qgis.core.Qgis.VectorDataProviderAttributeEditCapabilities"><span class="pre">Qgis.VectorDataProviderAttributeEditCapabilities</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerexporter.h#L335"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.attributeEditCapabilities" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the attribute capabilities of the exporter.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.32.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.VectorDataProviderAttributeEditCapabilities" title="qgis.core.Qgis.VectorDataProviderAttributeEditCapabilities">Qgis.VectorDataProviderAttributeEditCapabilities</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.errorCode">
+<span class="sig-name descname"><span class="pre">errorCode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.VectorExportResult" title="qgis.core.Qgis.VectorExportResult"><span class="pre">Qgis.VectorExportResult</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerexporter.h#L314"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.errorCode" title="Link to this definition">¶</a></dt>
+<dd><p>Returns any encountered error code, or <code class="docutils literal notranslate"><span class="pre">False</span></code> if no error was
+encountered.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.errorMessage" title="qgis.core.QgsVectorLayerExporter.errorMessage"><code class="xref py py-func docutils literal notranslate"><span class="pre">errorMessage()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.errorCount" title="qgis.core.QgsVectorLayerExporter.errorCount"><code class="xref py py-func docutils literal notranslate"><span class="pre">errorCount()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.VectorExportResult" title="qgis.core.Qgis.VectorExportResult">Qgis.VectorExportResult</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.errorCount">
+<span class="sig-name descname"><span class="pre">errorCount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerexporter.h#L328"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.errorCount" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the number of error messages encountered during the export.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.errorMessage" title="qgis.core.QgsVectorLayerExporter.errorMessage"><code class="xref py py-func docutils literal notranslate"><span class="pre">errorMessage()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.errorCode" title="qgis.core.QgsVectorLayerExporter.errorCode"><code class="xref py py-func docutils literal notranslate"><span class="pre">errorCode()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.errorMessage">
+<span class="sig-name descname"><span class="pre">errorMessage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerexporter.h#L321"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.errorMessage" title="Link to this definition">¶</a></dt>
+<dd><p>Returns any error message encountered during the export.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.errorCount" title="qgis.core.QgsVectorLayerExporter.errorCount"><code class="xref py py-func docutils literal notranslate"><span class="pre">errorCount()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorLayerExporter.errorCode" title="qgis.core.QgsVectorLayerExporter.errorCode"><code class="xref py py-func docutils literal notranslate"><span class="pre">errorCode()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorLayerExporter.exportLayer">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">exportLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">destCRS</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">onlySelected</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">{}</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feedback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><span class="pre">QgsFeedback</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectorlayerexporter.h#L67"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorLayerExporter.exportLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Writes the contents of vector layer to a different datasource.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>) – source layer</p></li>
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – URI for destination data source</p></li>
+<li><p><strong>providerKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – string key for destination data provider</p></li>
+<li><p><strong>destCRS</strong> (<a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><em>QgsCoordinateReferenceSystem</em></a>) – destination CRS, or an invalid (default constructed) CRS
+if not available</p></li>
+<li><p><strong>onlySelected</strong> (<em>bool = False</em>) – set to <code class="docutils literal notranslate"><span class="pre">True</span></code> to export only selected features</p></li>
+<li><p><strong>options</strong> (<em>dict</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>] </em><em>= {}</em>) – optional provider dataset options</p></li>
+<li><p><strong>feedback</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><em>QgsFeedback</em></a><em>] </em><em>= None</em>) – optional feedback object to show progress and
+cancellation of export</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p>NoError for a successful export, or encountered error</p></li>
+<li><p>errorMessage: if non-null, any error messages</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+<p>exportLayer(layer: Optional[QgsVectorLayer], uri: Optional[str], providerKey: Optional[str], exportOptions: QgsVectorLayerExporter.ExportOptions, providerOptions: dict[Optional[str], Any] = {}, feedback: Optional[QgsFeedback] = None) -&gt; (Qgis.VectorExportResult, Optional[str])
+Writes the contents of vector layer to a different data provider.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>layer</strong> – source layer</p></li>
+<li><p><strong>uri</strong> – URI for destination data source</p></li>
+<li><p><strong>providerKey</strong> – string key for destination data provider</p></li>
+<li><p><strong>exportOptions</strong> – options controlling the feature export</p></li>
+<li><p><strong>providerOptions</strong> – optional provider dataset options</p></li>
+<li><p><strong>feedback</strong> – optional feedback object to show progress and
+cancellation of export</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(<a class="reference internal" href="Qgis.html#qgis.core.Qgis.VectorExportResult" title="qgis.core.Qgis.VectorExportResult">Qgis.VectorExportResult</a>, Optional[str])</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><a class="reference internal" href="Qgis.html#module-Qgis" title="Qgis"><code class="xref py py-class docutils literal notranslate"><span class="pre">Qgis</span></code></a>.VectorExportResult.NoError for a successful
+export, or encountered error</p></li>
+<li><p>errorMessage: any error messages which occur during the
+export</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.44.</span></p>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

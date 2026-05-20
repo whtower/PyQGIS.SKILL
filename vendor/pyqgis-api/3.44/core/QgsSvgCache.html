@@ -1,0 +1,546 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsSvgCache</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsSvgCache.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsSvgMarkerSymbolLayer" href="QgsSvgMarkerSymbolLayer.html" />
+    <link rel="prev" title="Class: QgsSvgAnnotation" href="QgsSvgAnnotation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsSvgCache</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsSvgCache">
+<span id="class-qgssvgcache"></span><h1>Class: QgsSvgCache<a class="headerlink" href="#module-QgsSvgCache" title="Link to this heading">¶</a></h1>
+<p>A cache for images / pictures derived from SVG files.</p>
+<p>This class supports parameter replacement in SVG files according to the
+SVG params specification
+(<a class="reference external" href="http://www.w3.org/TR/2009/WD-SVGParamPrimer-20090616/">http://www.w3.org/TR/2009/WD-SVGParamPrimer-20090616/</a>).</p>
+<p>Supported parameters are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">param(fill)</span></code>: fill color (with no opacity value)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">param(fill-opacity)</span></code>: fill color opacity</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">param(outline)</span></code>: outline color (with no opacity value)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">param(outline-opacity)</span></code>: outline color opacity</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">param(outline-width)</span></code>: width of outline strokes</p></li>
+</ul>
+<p>E.g:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;circle fill=&quot;param(fill-color red)&quot; stroke=&quot;param(pen-color black)&quot; stroke-width=&quot;param(outline-width 1)&quot;
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#module-QgsSvgCache" title="QgsSvgCache"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsSvgCache</span></code></a> is not usually directly created, but rather accessed through <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsApplication.svgCache()</span></code>.</p>
+</div>
+<p><a class="reference external" href="QgsSvgCache-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-f6d334ac61b94b3b739487482194be9ee7471dff.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsSvgCache</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsAbstractContentCacheBase.html#qgis.core.QgsAbstractContentCacheBase" title="qgis.core.QgsAbstractContentCacheBase"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAbstractContentCacheBase</span></code></a></p></td>
+<td><p>A QObject derived base class for <code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAbstractContentCache</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSvgCache.__init__" title="qgis.core.QgsSvgCache.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSvgCache.containsParams" title="qgis.core.QgsSvgCache.containsParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">containsParams</span></code></a></p></td>
+<td><p>Tests if an SVG file contains parameters for fill, stroke color, stroke width.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSvgCache.containsParamsV3" title="qgis.core.QgsSvgCache.containsParamsV3"><code class="xref py py-obj docutils literal notranslate"><span class="pre">containsParamsV3</span></code></a></p></td>
+<td><p>Tests if an SVG file contains parameters for fill, stroke color, stroke width.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSvgCache.getImageData" title="qgis.core.QgsSvgCache.getImageData"><code class="xref py py-obj docutils literal notranslate"><span class="pre">getImageData</span></code></a></p></td>
+<td><p>Gets the SVG content corresponding to the given <cite>path</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSvgCache.svgAsImage" title="qgis.core.QgsSvgCache.svgAsImage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgAsImage</span></code></a></p></td>
+<td><p>Returns an SVG drawing as a QImage.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSvgCache.svgAsPicture" title="qgis.core.QgsSvgCache.svgAsPicture"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgAsPicture</span></code></a></p></td>
+<td><p>Returns an SVG drawing as a QPicture.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSvgCache.svgContent" title="qgis.core.QgsSvgCache.svgContent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgContent</span></code></a></p></td>
+<td><p>Gets the SVG content corresponding to the given <cite>path</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSvgCache.svgViewboxSize" title="qgis.core.QgsSvgCache.svgViewboxSize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgViewboxSize</span></code></a></p></td>
+<td><p>Calculates the viewbox size of a (possibly cached) SVG file.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSvgCache.remoteSvgFetched" title="qgis.core.QgsSvgCache.remoteSvgFetched"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remoteSvgFetched</span></code></a></p></td>
+<td><p>Emitted when the cache has finished retrieving an SVG file from a remote <cite>url</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSvgCache.statusChanged" title="qgis.core.QgsSvgCache.statusChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">statusChanged</span></code></a></p></td>
+<td><p>Emit a signal to be caught by qgisapp and display a msg on status bar.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsSvgCache">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsSvgCache</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssvgcache.h#L118"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSvgCache" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="QgsAbstractContentCacheBase.html#qgis.core.QgsAbstractContentCacheBase" title="qgis._core.QgsAbstractContentCacheBase"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAbstractContentCacheBase</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSvgCache.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QObject</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsSvgCache.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for QgsSvgCache.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> (<em>Optional</em><em>[</em><em>QObject</em><em>] </em><em>= None</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSvgCache.containsParams">
+<span class="sig-name descname"><span class="pre">containsParams</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">defaultFillColor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.GlobalColor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">defaultStrokeColor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.GlobalColor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocking</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssvgcache.h#L236"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSvgCache.containsParams" title="Link to this definition">¶</a></dt>
+<dd><p>Tests if an SVG file contains parameters for fill, stroke color, stroke
+width. If yes, possible default values are returned. If there are
+several default values in the SVG file, only the first one is
+considered. Blocking forces to wait for loading before returning image
+(optional). WARNING: the blocking parameter must NEVER be <code class="docutils literal notranslate"><span class="pre">True</span></code> from
+GUI based applications (like the main QGIS application) or crashes will
+result. Only for use in external scripts or QGIS server.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>defaultFillColor</strong> (<em>Union</em><em>[</em><em>QColor</em><em>, </em><em>Qt.GlobalColor</em><em>]</em>)</p></li>
+<li><p><strong>defaultStrokeColor</strong> (<em>Union</em><em>[</em><em>QColor</em><em>, </em><em>Qt.GlobalColor</em><em>]</em>)</p></li>
+<li><p><strong>blocking</strong> (<em>bool = False</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, bool, bool, float)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSvgCache.containsParamsV3">
+<span class="sig-name descname"><span class="pre">containsParamsV3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">defaultFillColor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.GlobalColor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">defaultStrokeColor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.GlobalColor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocking</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsSvgCache.containsParamsV3" title="Link to this definition">¶</a></dt>
+<dd><p>Tests if an SVG file contains parameters for fill, stroke color, stroke
+width. If yes, possible default values are returned. If there are
+several default values in the SVG file, only the first one is
+considered.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – path to SVG file</p></li>
+<li><p><strong>hasFillParam</strong> – will be <code class="docutils literal notranslate"><span class="pre">True</span></code> if fill param present in SVG</p></li>
+<li><p><strong>hasDefaultFillParam</strong> – will be <code class="docutils literal notranslate"><span class="pre">True</span></code> if fill param has a default
+value specified</p></li>
+<li><p><strong>defaultFillColor</strong> (<em>Union</em><em>[</em><em>QColor</em><em>, </em><em>Qt.GlobalColor</em><em>]</em>) – will be set to default fill color specified in
+SVG, if present</p></li>
+<li><p><strong>hasFillOpacityParam</strong> – will be <code class="docutils literal notranslate"><span class="pre">True</span></code> if fill opacity param
+present in SVG</p></li>
+<li><p><strong>hasDefaultFillOpacity</strong> – will be <code class="docutils literal notranslate"><span class="pre">True</span></code> if fill opacity param has
+a default value specified</p></li>
+<li><p><strong>defaultFillOpacity</strong> – will be set to default fill opacity specified
+in SVG, if present</p></li>
+<li><p><strong>hasStrokeParam</strong> – will be <code class="docutils literal notranslate"><span class="pre">True</span></code> if stroke param present in SVG</p></li>
+<li><p><strong>hasDefaultStrokeColor</strong> – will be <code class="docutils literal notranslate"><span class="pre">True</span></code> if stroke param has a
+default value specified</p></li>
+<li><p><strong>defaultStrokeColor</strong> (<em>Union</em><em>[</em><em>QColor</em><em>, </em><em>Qt.GlobalColor</em><em>]</em>) – will be set to default stroke color specified
+in SVG, if present</p></li>
+<li><p><strong>hasStrokeWidthParam</strong> – will be <code class="docutils literal notranslate"><span class="pre">True</span></code> if stroke width param
+present in SVG</p></li>
+<li><p><strong>hasDefaultStrokeWidth</strong> – will be <code class="docutils literal notranslate"><span class="pre">True</span></code> if stroke width param has
+a default value specified</p></li>
+<li><p><strong>defaultStrokeWidth</strong> – will be set to default stroke width specified
+in SVG, if present</p></li>
+<li><p><strong>hasStrokeOpacityParam</strong> – will be <code class="docutils literal notranslate"><span class="pre">True</span></code> if stroke opacity param
+present in SVG</p></li>
+<li><p><strong>hasDefaultStrokeOpacity</strong> – will be <code class="docutils literal notranslate"><span class="pre">True</span></code> if stroke opacity param
+has a default value specified</p></li>
+<li><p><strong>defaultStrokeOpacity</strong> – will be set to default stroke opacity
+specified in SVG, if present</p></li>
+<li><p><strong>blocking</strong> (<em>bool = False</em>) – forces to wait for loading before returning image
+(optional).</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">blocking</span></code> parameter must NEVER be <code class="docutils literal notranslate"><span class="pre">True</span></code> from GUI based applications (like the main QGIS
+application) or crashes will result. Only for use in external scripts or QGIS server.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(bool, bool, bool, bool, float, bool, bool, bool, bool, float, bool, bool, float)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSvgCache.getImageData">
+<span class="sig-name descname"><span class="pre">getImageData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocking</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QByteArray</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssvgcache.h#L257"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSvgCache.getImageData" title="Link to this definition">¶</a></dt>
+<dd><p>Gets the SVG content corresponding to the given <code class="docutils literal notranslate"><span class="pre">path</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">path</span></code> may be a local file, remote (HTTP) url, or a base 64 encoded
+string (with a “base64:” prefix).</p>
+<p>The class default missingContent byte array is returned if the <code class="docutils literal notranslate"><span class="pre">path</span></code>
+could not be resolved or is broken. If the <code class="docutils literal notranslate"><span class="pre">path</span></code> corresponds to a
+remote URL, then class default fetchingContent will be returned while
+the content is in the process of being fetched. The <code class="docutils literal notranslate"><span class="pre">blocking</span></code> boolean
+forces to wait for loading before returning result. The content is
+loaded in the same thread to ensure provided the remote content.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">blocking</span></code> parameter must NEVER be <code class="docutils literal notranslate"><span class="pre">True</span></code> from GUI based applications (like the main QGIS application)
+or crashes will result. Only for use in external scripts or QGIS server.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>blocking</strong> (<em>bool = False</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QByteArray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsSvgCache.remoteSvgFetched">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">remoteSvgFetched</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssvgcache.h#L294"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSvgCache.remoteSvgFetched" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the cache has finished retrieving an SVG file from a remote
+<code class="docutils literal notranslate"><span class="pre">url</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>url</strong> (<em>str</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsSvgCache.statusChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">statusChanged</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssvgcache.h#L288"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSvgCache.statusChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emit a signal to be caught by qgisapp and display a msg on status bar.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.6: </span>No longer emitted.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSvgCache.svgAsImage">
+<span class="sig-name descname"><span class="pre">svgAsImage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fill</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.GlobalColor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stroke</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.GlobalColor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strokeWidth</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">widthScaleFactor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fixedAspectRatio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocking</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">{}</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssvgcache.h#L150"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSvgCache.svgAsImage" title="Link to this definition">¶</a></dt>
+<dd><p>Returns an SVG drawing as a QImage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – Absolute path to SVG file.</p></li>
+<li><p><strong>size</strong> (<em>float</em>) – size of cached image</p></li>
+<li><p><strong>fill</strong> (<em>Union</em><em>[</em><em>QColor</em><em>, </em><em>Qt.GlobalColor</em><em>]</em>) – color of fill</p></li>
+<li><p><strong>stroke</strong> (<em>Union</em><em>[</em><em>QColor</em><em>, </em><em>Qt.GlobalColor</em><em>]</em>) – color of stroke</p></li>
+<li><p><strong>strokeWidth</strong> (<em>float</em>) – width of stroke</p></li>
+<li><p><strong>widthScaleFactor</strong> (<em>float</em>) – width scale factor</p></li>
+<li><p><strong>fitsInCache</strong></p></li>
+<li><p><strong>fixedAspectRatio</strong> (<em>float = 0</em>) – fixed aspect ratio (optional)</p></li>
+<li><p><strong>blocking</strong> (<em>bool = False</em>) – forces to wait for loading before returning image
+(optional).</p></li>
+<li><p><strong>parameters</strong> (<em>dict</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>, </em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>] </em><em>= {}</em>) – is a map of parameters to dynamically replace content
+in SVG.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">blocking</span></code> parameter must NEVER be <code class="docutils literal notranslate"><span class="pre">True</span></code> from GUI based applications (like the main QGIS
+application) or crashes will result. Only for use in external scripts or QGIS server.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(QImage, bool)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSvgCache.svgAsPicture">
+<span class="sig-name descname"><span class="pre">svgAsPicture</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fill</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.GlobalColor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stroke</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.GlobalColor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strokeWidth</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">widthScaleFactor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forceVectorOutput</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fixedAspectRatio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocking</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">{}</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QPicture</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssvgcache.h#L176"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSvgCache.svgAsPicture" title="Link to this definition">¶</a></dt>
+<dd><p>Returns an SVG drawing as a QPicture.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – Absolute path to SVG file.</p></li>
+<li><p><strong>size</strong> (<em>float</em>) – size of cached image</p></li>
+<li><p><strong>fill</strong> (<em>Union</em><em>[</em><em>QColor</em><em>, </em><em>Qt.GlobalColor</em><em>]</em>) – color of fill</p></li>
+<li><p><strong>stroke</strong> (<em>Union</em><em>[</em><em>QColor</em><em>, </em><em>Qt.GlobalColor</em><em>]</em>) – color of stroke</p></li>
+<li><p><strong>strokeWidth</strong> (<em>float</em>) – width of stroke</p></li>
+<li><p><strong>widthScaleFactor</strong> (<em>float</em>) – width scale factor</p></li>
+<li><p><strong>forceVectorOutput</strong> (<em>bool = False</em>)</p></li>
+<li><p><strong>fixedAspectRatio</strong> (<em>float = 0</em>) – fixed aspect ratio (optional)</p></li>
+<li><p><strong>blocking</strong> (<em>bool = False</em>) – forces to wait for loading before returning image
+(optional)</p></li>
+<li><p><strong>parameters</strong> (<em>dict</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>, </em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>] </em><em>= {}</em>) – is a map of parameters to dynamically replace content
+in SVG.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The returned QPicture contains the SVG file centered over the picture origin. I.e. if it is rendered
+using QPainter.drawPicture( QPointF( 5, 10 ), picture ) it will be drawn centered over the point (5, 10).
+Appropriate translation to the destination painter based on the picture’s boundingRect may need to be applied
+if rendering the SVG using the top-left or other reference point is desired.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">blocking</span></code> parameter must NEVER be <code class="docutils literal notranslate"><span class="pre">True</span></code> from GUI based applications (like the main QGIS
+application) or crashes will result. Only for use in external scripts or QGIS server.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QPicture</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSvgCache.svgContent">
+<span class="sig-name descname"><span class="pre">svgContent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fill</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.GlobalColor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stroke</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.GlobalColor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strokeWidth</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">widthScaleFactor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fixedAspectRatio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocking</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">{}</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QByteArray</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssvgcache.h#L278"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSvgCache.svgContent" title="Link to this definition">¶</a></dt>
+<dd><p>Gets the SVG content corresponding to the given <code class="docutils literal notranslate"><span class="pre">path</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">path</span></code> may be a local file, remote (HTTP) url, or a base 64 encoded
+string (with a “base64:” prefix).</p>
+<p>The parameters <code class="docutils literal notranslate"><span class="pre">size</span></code>, <code class="docutils literal notranslate"><span class="pre">strokeWidth</span></code> for width of stroke,
+<code class="docutils literal notranslate"><span class="pre">widthScaleFactor</span></code> for width scale factor, <code class="docutils literal notranslate"><span class="pre">fill</span></code> for color of fill,
+<code class="docutils literal notranslate"><span class="pre">stroke</span></code> for color of stroke and <code class="docutils literal notranslate"><span class="pre">fixedAspectRatio</span></code> for fixed aspect
+ratio (optional) are needed to get the entry from cache or creates a new
+entry if it does not exist already.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">blocking</span></code> boolean forces to wait for loading before returning
+image. The content is loaded in the same thread to ensure provided the
+image.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">blocking</span></code> parameter must NEVER be <code class="docutils literal notranslate"><span class="pre">True</span></code> from GUI based applications (like the main QGIS application)
+or crashes will result. Only for use in external scripts or QGIS server.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>size</strong> (<em>float</em>)</p></li>
+<li><p><strong>fill</strong> (<em>Union</em><em>[</em><em>QColor</em><em>, </em><em>Qt.GlobalColor</em><em>]</em>)</p></li>
+<li><p><strong>stroke</strong> (<em>Union</em><em>[</em><em>QColor</em><em>, </em><em>Qt.GlobalColor</em><em>]</em>)</p></li>
+<li><p><strong>strokeWidth</strong> (<em>float</em>)</p></li>
+<li><p><strong>widthScaleFactor</strong> (<em>float</em>)</p></li>
+<li><p><strong>fixedAspectRatio</strong> (<em>float = 0</em>)</p></li>
+<li><p><strong>blocking</strong> (<em>bool = False</em>)</p></li>
+<li><p><strong>parameters</strong> (<em>dict</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>, </em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>] </em><em>= {}</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QByteArray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSvgCache.svgViewboxSize">
+<span class="sig-name descname"><span class="pre">svgViewboxSize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fill</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.GlobalColor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stroke</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.GlobalColor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strokeWidth</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">widthScaleFactor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fixedAspectRatio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocking</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">{}</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QSizeF</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/symbology/qgssvgcache.h#L197"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSvgCache.svgViewboxSize" title="Link to this definition">¶</a></dt>
+<dd><p>Calculates the viewbox size of a (possibly cached) SVG file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – Absolute path to SVG file.</p></li>
+<li><p><strong>size</strong> (<em>float</em>) – size of cached image</p></li>
+<li><p><strong>fill</strong> (<em>Union</em><em>[</em><em>QColor</em><em>, </em><em>Qt.GlobalColor</em><em>]</em>) – color of fill</p></li>
+<li><p><strong>stroke</strong> (<em>Union</em><em>[</em><em>QColor</em><em>, </em><em>Qt.GlobalColor</em><em>]</em>) – color of stroke</p></li>
+<li><p><strong>strokeWidth</strong> (<em>float</em>) – width of stroke</p></li>
+<li><p><strong>widthScaleFactor</strong> (<em>float</em>) – width scale factor</p></li>
+<li><p><strong>fixedAspectRatio</strong> (<em>float = 0</em>) – fixed aspect ratio (optional)</p></li>
+<li><p><strong>blocking</strong> (<em>bool = False</em>) – forces to wait for loading before returning image
+(optional).</p></li>
+<li><p><strong>parameters</strong> (<em>dict</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>, </em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>] </em><em>= {}</em>) – is a map of parameters to dynamically replace content
+in SVG.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QSizeF</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>viewbox size set in SVG file</p>
+</dd>
+</dl>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The blocking parameter must NEVER be <code class="docutils literal notranslate"><span class="pre">True</span></code> from GUI based applications (like the main QGIS
+application) or crashes will result. Only for use in external scripts or QGIS server.</p>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

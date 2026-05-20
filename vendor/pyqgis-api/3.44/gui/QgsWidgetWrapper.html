@@ -1,0 +1,596 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsWidgetWrapper</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestgui/QgsWidgetWrapper.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsWindowManagerInterface" href="QgsWindowManagerInterface.html" />
+    <link rel="prev" title="Class: QgsVertexMarker" href="QgsVertexMarker.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../core/index.html">core</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">gui</a></li>
+      <li class="breadcrumb-item active">Class: QgsWidgetWrapper</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsWidgetWrapper">
+<span id="class-qgswidgetwrapper"></span><h1>Class: QgsWidgetWrapper<a class="headerlink" href="#module-QgsWidgetWrapper" title="Link to this heading">¶</a></h1>
+<p>Manages an editor widget.</p>
+<p>Widget and wrapper share the same parent.</p>
+<p>A wrapper controls one attribute editor widget and is able to create a
+default widget or use a pre-existent widget. It is able to set the
+widget to the value implied by a field of a vector layer, or return the
+value it currently holds. Every time it is changed it has to emit a
+valueChanged signal. If it fails to do so, there is no guarantee that
+the changed status of the widget will be saved.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.createWidget" title="qgis.gui.QgsWidgetWrapper.createWidget"><code class="xref py py-func docutils literal notranslate"><span class="pre">createWidget()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.setFeature" title="qgis.gui.QgsWidgetWrapper.setFeature"><code class="xref py py-func docutils literal notranslate"><span class="pre">setFeature()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.valid" title="qgis.gui.QgsWidgetWrapper.valid"><code class="xref py py-func docutils literal notranslate"><span class="pre">valid()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsWidgetWrapper-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-4eb73286655b1d35d936790756e62343b12a9bbd.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.gui.QgsWidgetWrapper</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsActionWidgetWrapper.html#qgis.gui.QgsActionWidgetWrapper" title="qgis.gui.QgsActionWidgetWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsActionWidgetWrapper</span></code></a></p></td>
+<td><p>Wraps a button widget to launch a layer action.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsSearchWidgetWrapper.html#qgis.gui.QgsSearchWidgetWrapper" title="qgis.gui.QgsSearchWidgetWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsSearchWidgetWrapper</span></code></a></p></td>
+<td><p>Shows a search widget on a filter form.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsEditorWidgetWrapper.html#qgis.gui.QgsEditorWidgetWrapper" title="qgis.gui.QgsEditorWidgetWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsEditorWidgetWrapper</span></code></a></p></td>
+<td><p>Manages an editor widget.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsHtmlWidgetWrapper.html#qgis.gui.QgsHtmlWidgetWrapper" title="qgis.gui.QgsHtmlWidgetWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsHtmlWidgetWrapper</span></code></a></p></td>
+<td><p>Wraps a QQuickWidget to display HTML code.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsQmlWidgetWrapper.html#qgis.gui.QgsQmlWidgetWrapper" title="qgis.gui.QgsQmlWidgetWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsQmlWidgetWrapper</span></code></a></p></td>
+<td><p>Wraps a QQuickWidget to display QML code.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsRelationWidgetWrapper.html#qgis.gui.QgsRelationWidgetWrapper" title="qgis.gui.QgsRelationWidgetWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRelationWidgetWrapper</span></code></a></p></td>
+<td><p>A widget wrapper for relation widgets.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsSpacerWidgetWrapper.html#qgis.gui.QgsSpacerWidgetWrapper" title="qgis.gui.QgsSpacerWidgetWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsSpacerWidgetWrapper</span></code></a></p></td>
+<td><p>Wraps a spacer widget.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsTextWidgetWrapper.html#qgis.gui.QgsTextWidgetWrapper" title="qgis.gui.QgsTextWidgetWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTextWidgetWrapper</span></code></a></p></td>
+<td><p>Wraps a label widget to display text.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.__init__" title="qgis.gui.QgsWidgetWrapper.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Enums</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.Property" title="qgis.gui.QgsWidgetWrapper.Property"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Property</span></code></a></p></td>
+<td><p>Data defined properties for different editor widgets.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.createWidget" title="qgis.gui.QgsWidgetWrapper.createWidget"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createWidget</span></code></a></p></td>
+<td><p>This method should create a new widget with the provided parent.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.setFeature" title="qgis.gui.QgsWidgetWrapper.setFeature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setFeature</span></code></a></p></td>
+<td><p>Is called when the value of the widget needs to be changed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.valid" title="qgis.gui.QgsWidgetWrapper.valid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">valid</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the widget has been properly initialized.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.config" title="qgis.gui.QgsWidgetWrapper.config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">config</span></code></a></p></td>
+<td><p>Use this inside your overridden classes to access the configuration.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.context" title="qgis.gui.QgsWidgetWrapper.context"><code class="xref py py-obj docutils literal notranslate"><span class="pre">context</span></code></a></p></td>
+<td><p>Returns information about the context in which this widget is shown</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.dataDefinedProperties" title="qgis.gui.QgsWidgetWrapper.dataDefinedProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dataDefinedProperties</span></code></a></p></td>
+<td><p>Returns a reference to the editor widget's property collection, used for data defined overrides.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.layer" title="qgis.gui.QgsWidgetWrapper.layer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">layer</span></code></a></p></td>
+<td><p>Returns the vector layer associated with the widget.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.notifyAboutToSave" title="qgis.gui.QgsWidgetWrapper.notifyAboutToSave"><code class="xref py py-obj docutils literal notranslate"><span class="pre">notifyAboutToSave</span></code></a></p></td>
+<td><p>Notify this widget, that the containing form is about to save and that any pending changes should be pushed to the edit buffer or they might be lost.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.propertyDefinitions" title="qgis.gui.QgsWidgetWrapper.propertyDefinitions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">propertyDefinitions</span></code></a></p></td>
+<td><p>Returns the editor widget property definitions.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.setConfig" title="qgis.gui.QgsWidgetWrapper.setConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setConfig</span></code></a></p></td>
+<td><p>Will set the config of this wrapper to the specified config.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.setContext" title="qgis.gui.QgsWidgetWrapper.setContext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setContext</span></code></a></p></td>
+<td><p>Set the context in which this widget is shown</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.setDataDefinedProperties" title="qgis.gui.QgsWidgetWrapper.setDataDefinedProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setDataDefinedProperties</span></code></a></p></td>
+<td><p>Sets the editor widget's property collection, used for data defined overrides.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.widget" title="qgis.gui.QgsWidgetWrapper.widget"><code class="xref py py-obj docutils literal notranslate"><span class="pre">widget</span></code></a></p></td>
+<td><p>Access the widget managed by this wrapper</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsWidgetWrapper. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.initWidget" title="qgis.gui.QgsWidgetWrapper.initWidget"><code class="xref py py-obj docutils literal notranslate"><span class="pre">initWidget</span></code></a></p></td>
+<td><p>This method should initialize the editor widget with runtime data.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.setEnabled" title="qgis.gui.QgsWidgetWrapper.setEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setEnabled</span></code></a></p></td>
+<td><p>Is used to enable or disable the edit functionality of the managed widget.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.fromWidget" title="qgis.gui.QgsWidgetWrapper.fromWidget"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fromWidget</span></code></a></p></td>
+<td><p>Will return a wrapper for a given widget</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.contextChanged" title="qgis.gui.QgsWidgetWrapper.contextChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">contextChanged</span></code></a></p></td>
+<td><p>Signal when <a class="reference internal" href="QgsAttributeEditorContext.html#module-QgsAttributeEditorContext" title="QgsAttributeEditorContext"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAttributeEditorContext</span></code></a> mContext changed</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.gui.QgsWidgetWrapper">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.gui.</span></span><span class="sig-name descname"><span class="pre">QgsWidgetWrapper</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/editorwidgets/core/qgswidgetwrapper.h#L53"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsWidgetWrapper" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QObject</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsWidgetWrapper.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vl</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">editor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.gui.QgsWidgetWrapper.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Create a new widget wrapper</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vl</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>) – The layer on which the field is</p></li>
+<li><p><strong>editor</strong> (<em>Optional</em><em>[</em><em>QWidget</em><em>] </em><em>= None</em>) – An editor widget. Can be <code class="docutils literal notranslate"><span class="pre">None</span></code> if one should be
+autogenerated.</p></li>
+<li><p><strong>parent</strong> (<em>Optional</em><em>[</em><em>QWidget</em><em>] </em><em>= None</em>) – A parent widget for this widget wrapper and the created
+widget.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.gui.QgsWidgetWrapper.Property">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Property</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.gui.QgsWidgetWrapper.Property" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>Data defined properties for different editor widgets.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">RootPath</span></code>: Root path for external resource</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DocumentViewerContent</span></code>: Document type for external resource</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">StorageUrl</span></code>: Storage URL for external resource</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsWidgetWrapper.config">
+<span class="sig-name descname"><span class="pre">config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">defaultVal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/editorwidgets/core/qgswidgetwrapper.h#L146"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsWidgetWrapper.config" title="Link to this definition">¶</a></dt>
+<dd><p>Use this inside your overridden classes to access the configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>key</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – The configuration option you want to load</p></li>
+<li><p><strong>defaultVal</strong> (<em>Any = None</em>) – Default value</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the value assigned to this configuration option</p>
+</dd>
+</dl>
+<p>config(self) -&gt; dict[str, Any]
+Returns the whole config</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsWidgetWrapper.context">
+<span class="sig-name descname"><span class="pre">context</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsAttributeEditorContext.html#qgis.gui.QgsAttributeEditorContext" title="qgis.gui.QgsAttributeEditorContext"><span class="pre">QgsAttributeEditorContext</span></a></span></span><a class="headerlink" href="#qgis.gui.QgsWidgetWrapper.context" title="Link to this definition">¶</a></dt>
+<dd><p>Returns information about the context in which this widget is shown</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsAttributeEditorContext.html#qgis.gui.QgsAttributeEditorContext" title="qgis.gui.QgsAttributeEditorContext">QgsAttributeEditorContext</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsWidgetWrapper.contextChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">contextChanged</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/editorwidgets/core/qgswidgetwrapper.h#L220"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsWidgetWrapper.contextChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Signal when <a class="reference internal" href="QgsAttributeEditorContext.html#module-QgsAttributeEditorContext" title="QgsAttributeEditorContext"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAttributeEditorContext</span></code></a> mContext changed</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsWidgetWrapper.createWidget">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">createWidget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/editorwidgets/core/qgswidgetwrapper.h#L234"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsWidgetWrapper.createWidget" title="Link to this definition">¶</a></dt>
+<dd><p>This method should create a new widget with the provided parent. This
+will only be called if the form did not already provide a widget, so it
+is not guaranteed to be called! You should not do initialization stuff,
+which also has to be done for custom editor widgets inside this method.
+Things like filling comboboxes and assigning other data which will also
+be used to make widgets on forms created in the QtDesigner usable should
+be assigned in <a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.initWidget" title="qgis.gui.QgsWidgetWrapper.initWidget"><code class="xref py py-func docutils literal notranslate"><span class="pre">initWidget()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> (<em>Optional</em><em>[</em><em>QWidget</em><em>]</em>) – You should set this parent on the created widget.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[QWidget]</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A new widget</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsWidgetWrapper.dataDefinedProperties">
+<span class="sig-name descname"><span class="pre">dataDefinedProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/QgsPropertyCollection.html#qgis.core.QgsPropertyCollection" title="qgis.core.QgsPropertyCollection"><span class="pre">QgsPropertyCollection</span></a></span></span><a class="headerlink" href="#qgis.gui.QgsWidgetWrapper.dataDefinedProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a reference to the editor widget’s property collection, used for
+data defined overrides.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.setDataDefinedProperties" title="qgis.gui.QgsWidgetWrapper.setDataDefinedProperties"><code class="xref py py-func docutils literal notranslate"><span class="pre">setDataDefinedProperties()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Property</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../core/QgsPropertyCollection.html#qgis.core.QgsPropertyCollection" title="qgis.core.QgsPropertyCollection">QgsPropertyCollection</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsWidgetWrapper.fromWidget">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fromWidget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">widget</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.gui.QgsWidgetWrapper" title="qgis.gui.QgsWidgetWrapper"><span class="pre">QgsWidgetWrapper</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/editorwidgets/core/qgswidgetwrapper.h#L163"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsWidgetWrapper.fromWidget" title="Link to this definition">¶</a></dt>
+<dd><p>Will return a wrapper for a given widget</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>widget</strong> (<em>Optional</em><em>[</em><em>QWidget</em><em>]</em>) – The widget which was created by a wrapper</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="#qgis.gui.QgsWidgetWrapper" title="qgis.gui.QgsWidgetWrapper">QgsWidgetWrapper</a>]</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The wrapper for the widget or <code class="docutils literal notranslate"><span class="pre">None</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsWidgetWrapper.initWidget">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">initWidget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">editor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/editorwidgets/core/qgswidgetwrapper.h#L241"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsWidgetWrapper.initWidget" title="Link to this definition">¶</a></dt>
+<dd><p>This method should initialize the editor widget with runtime data. Fill
+your comboboxes here.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>editor</strong> (<em>Optional</em><em>[</em><em>QWidget</em><em>]</em>) – The widget which will represent this attribute editor in
+a form.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsWidgetWrapper.layer">
+<span class="sig-name descname"><span class="pre">layer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/editorwidgets/core/qgswidgetwrapper.h#L156"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsWidgetWrapper.layer" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the vector layer associated with the widget.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="../core/QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer">QgsVectorLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsWidgetWrapper.notifyAboutToSave">
+<span class="sig-name descname"><span class="pre">notifyAboutToSave</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/editorwidgets/core/qgswidgetwrapper.h#L211"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsWidgetWrapper.notifyAboutToSave" title="Link to this definition">¶</a></dt>
+<dd><p>Notify this widget, that the containing form is about to save and that
+any pending changes should be pushed to the edit buffer or they might be
+lost.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsWidgetWrapper.propertyDefinitions">
+<span class="sig-name descname"><span class="pre">propertyDefinitions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../core/QgsPropertyDefinition.html#qgis.core.QgsPropertyDefinition" title="qgis.core.QgsPropertyDefinition"><span class="pre">QgsPropertyDefinition</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.gui.QgsWidgetWrapper.propertyDefinitions" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the editor widget property definitions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[int, <a class="reference internal" href="../core/QgsPropertyDefinition.html#qgis.core.QgsPropertyDefinition" title="qgis.core.QgsPropertyDefinition">QgsPropertyDefinition</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsWidgetWrapper.setConfig">
+<span class="sig-name descname"><span class="pre">setConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/editorwidgets/core/qgswidgetwrapper.h#L124"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsWidgetWrapper.setConfig" title="Link to this definition">¶</a></dt>
+<dd><p>Will set the config of this wrapper to the specified config.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>config</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>) – The config for this wrapper</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsWidgetWrapper.setContext">
+<span class="sig-name descname"><span class="pre">setContext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsAttributeEditorContext.html#qgis.gui.QgsAttributeEditorContext" title="qgis.gui.QgsAttributeEditorContext"><span class="pre">QgsAttributeEditorContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/editorwidgets/core/qgswidgetwrapper.h#L131"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsWidgetWrapper.setContext" title="Link to this definition">¶</a></dt>
+<dd><p>Set the context in which this widget is shown</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsAttributeEditorContext.html#qgis.gui.QgsAttributeEditorContext" title="qgis.gui.QgsAttributeEditorContext"><em>QgsAttributeEditorContext</em></a>) – context information</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsWidgetWrapper.setDataDefinedProperties">
+<span class="sig-name descname"><span class="pre">setDataDefinedProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">collection</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsPropertyCollection.html#qgis.core.QgsPropertyCollection" title="qgis.core.QgsPropertyCollection"><span class="pre">QgsPropertyCollection</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/editorwidgets/core/qgswidgetwrapper.h#L202"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsWidgetWrapper.setDataDefinedProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the editor widget’s property collection, used for data defined
+overrides.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>collection</strong> (<a class="reference internal" href="../core/QgsPropertyCollection.html#qgis.core.QgsPropertyCollection" title="qgis.core.QgsPropertyCollection"><em>QgsPropertyCollection</em></a>) – property collection. Existing properties will be
+replaced.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsWidgetWrapper.dataDefinedProperties" title="qgis.gui.QgsWidgetWrapper.dataDefinedProperties"><code class="xref py py-func docutils literal notranslate"><span class="pre">dataDefinedProperties()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Property</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsWidgetWrapper.setEnabled">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/editorwidgets/core/qgswidgetwrapper.h#L262"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsWidgetWrapper.setEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Is used to enable or disable the edit functionality of the managed
+widget. By default this will not change the enabled state of the widget</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> (<em>bool</em>) – Enable or Disable?</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsWidgetWrapper.setFeature">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setFeature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><span class="pre">QgsFeature</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/editorwidgets/core/qgswidgetwrapper.h#L254"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsWidgetWrapper.setFeature" title="Link to this definition">¶</a></dt>
+<dd><p>Is called when the value of the widget needs to be changed. Updates the
+widget representation to reflect the new value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feature</strong> (<a class="reference internal" href="../core/QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><em>QgsFeature</em></a>) – The new feature</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsWidgetWrapper.valid">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">valid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/editorwidgets/core/qgswidgetwrapper.h#L175"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsWidgetWrapper.valid" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the widget has been properly initialized. This acts
+as hint for the calling party if this wrapper can be used after
+initializing it. If it cannot be used this is a hint to the caller that
+he may try to find another suitable widget type instead.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Validity status of this widget.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsWidgetWrapper.widget">
+<span class="sig-name descname"><span class="pre">widget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/editorwidgets/core/qgswidgetwrapper.h#L104"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsWidgetWrapper.widget" title="Link to this definition">¶</a></dt>
+<dd><p>Access the widget managed by this wrapper</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QWidget]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The widget</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

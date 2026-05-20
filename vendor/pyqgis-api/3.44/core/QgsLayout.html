@@ -1,0 +1,1700 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsLayout</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsLayout.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsLayoutAligner" href="QgsLayoutAligner.html" />
+    <link rel="prev" title="Class: QgsLayerTreeUtils" href="QgsLayerTreeUtils.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsLayout</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsLayout">
+<span id="class-qgslayout"></span><h1>Class: QgsLayout<a class="headerlink" href="#module-QgsLayout" title="Link to this heading">¶</a></h1>
+<p>Base class for layouts, which can contain items such as maps, labels,
+scalebars, etc.</p>
+<p>While the raw QGraphicsScene API can be used to render the contents of a
+<a class="reference internal" href="#module-QgsLayout" title="QgsLayout"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayout</span></code></a> to a QPainter, it is recommended to instead use a
+<a class="reference internal" href="QgsLayoutExporter.html#module-QgsLayoutExporter" title="QgsLayoutExporter"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayoutExporter</span></code></a> to handle rendering layouts instead.
+<a class="reference internal" href="QgsLayoutExporter.html#module-QgsLayoutExporter" title="QgsLayoutExporter"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayoutExporter</span></code></a> automatically takes care of the
+intracacies of preparing the layout and paint devices for correct
+exports, respecting various user settings such as the layout context
+DPI.</p>
+<p><a class="reference external" href="QgsLayout-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-5be704b50e614eca38289a2c7937531b0fc5a383.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsLayout</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qgraphicsscene.html">QGraphicsScene</a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsExpressionContextGenerator.html#qgis.core.QgsExpressionContextGenerator" title="qgis.core.QgsExpressionContextGenerator"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsExpressionContextGenerator</span></code></a></p></td>
+<td><p>Abstract interface for generating an expression context.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsLayoutUndoObjectInterface.html#qgis.core.QgsLayoutUndoObjectInterface" title="qgis.core.QgsLayoutUndoObjectInterface"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayoutUndoObjectInterface</span></code></a></p></td>
+<td><p>Interface for layout objects which support undo/redo commands.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsPrintLayout.html#qgis.core.QgsPrintLayout" title="qgis.core.QgsPrintLayout"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPrintLayout</span></code></a></p></td>
+<td><p>Print layout, a <a class="reference internal" href="#module-QgsLayout" title="QgsLayout"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayout</span></code></a> subclass for static or atlas-based layouts.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.__init__" title="qgis.core.QgsLayout.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.UndoCommand" title="qgis.core.QgsLayout.UndoCommand"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UndoCommand</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.ZValues" title="qgis.core.QgsLayout.ZValues"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZValues</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.createExpressionContext" title="qgis.core.QgsLayout.createExpressionContext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createExpressionContext</span></code></a></p></td>
+<td><p>Creates an expression context relating to the layout's current state.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.accept" title="qgis.core.QgsLayout.accept"><code class="xref py py-obj docutils literal notranslate"><span class="pre">accept</span></code></a></p></td>
+<td><p>Accepts the specified style entity <cite>visitor</cite>, causing it to visit all style entities associated with the layout.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.addItemsFromXml" title="qgis.core.QgsLayout.addItemsFromXml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addItemsFromXml</span></code></a></p></td>
+<td><p>Add items from an XML representation to the layout.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.addLayoutItem" title="qgis.core.QgsLayout.addLayoutItem"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addLayoutItem</span></code></a></p></td>
+<td><p>Adds an <cite>item</cite> to the layout.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.addMultiFrame" title="qgis.core.QgsLayout.addMultiFrame"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addMultiFrame</span></code></a></p></td>
+<td><p>Adds a <cite>multiFrame</cite> to the layout.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.clear" title="qgis.core.QgsLayout.clear"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clear</span></code></a></p></td>
+<td><p>Clears the layout.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.clone" title="qgis.core.QgsLayout.clone"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clone</span></code></a></p></td>
+<td><p>Creates a clone of the layout.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.convertFromLayoutUnits" title="qgis.core.QgsLayout.convertFromLayoutUnits"><code class="xref py py-obj docutils literal notranslate"><span class="pre">convertFromLayoutUnits</span></code></a></p></td>
+<td><p>Converts a <cite>length</cite> measurement from the layout's native units to a specified target <cite>unit</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.convertToLayoutUnits" title="qgis.core.QgsLayout.convertToLayoutUnits"><code class="xref py py-obj docutils literal notranslate"><span class="pre">convertToLayoutUnits</span></code></a></p></td>
+<td><p>Converts a measurement into the layout's native units.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.customProperties" title="qgis.core.QgsLayout.customProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">customProperties</span></code></a></p></td>
+<td><p>Returns list of keys stored in custom properties for the layout.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.customProperty" title="qgis.core.QgsLayout.customProperty"><code class="xref py py-obj docutils literal notranslate"><span class="pre">customProperty</span></code></a></p></td>
+<td><p>Read a custom property from the layout.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.deselectAll" title="qgis.core.QgsLayout.deselectAll"><code class="xref py py-obj docutils literal notranslate"><span class="pre">deselectAll</span></code></a></p></td>
+<td><p>Clears any selected items in the layout.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.gridSettings" title="qgis.core.QgsLayout.gridSettings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gridSettings</span></code></a></p></td>
+<td><p>Returns a reference to the layout's grid settings, which stores settings relating to grid appearance, spacing and offsets.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.groupItems" title="qgis.core.QgsLayout.groupItems"><code class="xref py py-obj docutils literal notranslate"><span class="pre">groupItems</span></code></a></p></td>
+<td><p>Creates a new group from a list of layout <cite>items</cite> and adds the group to the layout.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.guides" title="qgis.core.QgsLayout.guides"><code class="xref py py-obj docutils literal notranslate"><span class="pre">guides</span></code></a></p></td>
+<td><p>Returns a reference to the layout's guide collection, which manages page snap guides.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.initializeDefaults" title="qgis.core.QgsLayout.initializeDefaults"><code class="xref py py-obj docutils literal notranslate"><span class="pre">initializeDefaults</span></code></a></p></td>
+<td><p>Initializes an empty layout, e.g. by adding a default page to the layout.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.itemById" title="qgis.core.QgsLayout.itemById"><code class="xref py py-obj docutils literal notranslate"><span class="pre">itemById</span></code></a></p></td>
+<td><p>Returns a layout item given its <cite>id</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.itemByTemplateUuid" title="qgis.core.QgsLayout.itemByTemplateUuid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">itemByTemplateUuid</span></code></a></p></td>
+<td><p>Returns the layout item with matching template <cite>uuid</cite> unique identifier, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if a matching item could not be found.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.itemByUuid" title="qgis.core.QgsLayout.itemByUuid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">itemByUuid</span></code></a></p></td>
+<td><p>Returns the layout item with matching <cite>uuid</cite> unique identifier, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if a matching item could not be found.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.itemsModel" title="qgis.core.QgsLayout.itemsModel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">itemsModel</span></code></a></p></td>
+<td><p>Returns the items model attached to the layout.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.layoutBounds" title="qgis.core.QgsLayout.layoutBounds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">layoutBounds</span></code></a></p></td>
+<td><p>Calculates the bounds of all non-gui items in the layout.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.layoutItemAt" title="qgis.core.QgsLayout.layoutItemAt"><code class="xref py py-obj docutils literal notranslate"><span class="pre">layoutItemAt</span></code></a></p></td>
+<td><p>Returns the topmost layout item at a specified <cite>position</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.loadFromTemplate" title="qgis.core.QgsLayout.loadFromTemplate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">loadFromTemplate</span></code></a></p></td>
+<td><p>Load a layout template <cite>document</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.lowerItem" title="qgis.core.QgsLayout.lowerItem"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lowerItem</span></code></a></p></td>
+<td><p>Lowers an <cite>item</cite> down the z-order.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.moveItemToBottom" title="qgis.core.QgsLayout.moveItemToBottom"><code class="xref py py-obj docutils literal notranslate"><span class="pre">moveItemToBottom</span></code></a></p></td>
+<td><p>Lowers an <cite>item</cite> down to the bottom of the z-order.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.moveItemToTop" title="qgis.core.QgsLayout.moveItemToTop"><code class="xref py py-obj docutils literal notranslate"><span class="pre">moveItemToTop</span></code></a></p></td>
+<td><p>Raises an <cite>item</cite> up to the top of the z-order.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.multiFrameByUuid" title="qgis.core.QgsLayout.multiFrameByUuid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">multiFrameByUuid</span></code></a></p></td>
+<td><p>Returns the layout multiframe with matching <cite>uuid</cite> unique identifier, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if a matching multiframe could not be found.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.multiFrames" title="qgis.core.QgsLayout.multiFrames"><code class="xref py py-obj docutils literal notranslate"><span class="pre">multiFrames</span></code></a></p></td>
+<td><p>Returns a list of multi frames contained in the layout.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.pageCollection" title="qgis.core.QgsLayout.pageCollection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pageCollection</span></code></a></p></td>
+<td><p>Returns a pointer to the layout's page collection, which stores and manages page items in the layout.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.pageItemBounds" title="qgis.core.QgsLayout.pageItemBounds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pageItemBounds</span></code></a></p></td>
+<td><p>Returns the bounding box of the items contained on a specified <cite>page</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.project" title="qgis.core.QgsLayout.project"><code class="xref py py-obj docutils literal notranslate"><span class="pre">project</span></code></a></p></td>
+<td><p>The project associated with the layout.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.raiseItem" title="qgis.core.QgsLayout.raiseItem"><code class="xref py py-obj docutils literal notranslate"><span class="pre">raiseItem</span></code></a></p></td>
+<td><p>Raises an <cite>item</cite> up the z-order.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.referenceMap" title="qgis.core.QgsLayout.referenceMap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">referenceMap</span></code></a></p></td>
+<td><p>Returns the map item which will be used to generate corresponding world files when the layout is exported.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.refresh" title="qgis.core.QgsLayout.refresh"><code class="xref py py-obj docutils literal notranslate"><span class="pre">refresh</span></code></a></p></td>
+<td><p>Forces the layout, and all items contained within it, to refresh.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.reloadSettings" title="qgis.core.QgsLayout.reloadSettings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reloadSettings</span></code></a></p></td>
+<td><p>Refreshes the layout when global layout related options change.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.removeCustomProperty" title="qgis.core.QgsLayout.removeCustomProperty"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeCustomProperty</span></code></a></p></td>
+<td><p>Remove a custom property from the layout.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.removeLayoutItem" title="qgis.core.QgsLayout.removeLayoutItem"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeLayoutItem</span></code></a></p></td>
+<td><p>Removes an <cite>item</cite> from the layout.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.removeMultiFrame" title="qgis.core.QgsLayout.removeMultiFrame"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeMultiFrame</span></code></a></p></td>
+<td><p>Removes a <cite>multiFrame</cite> from the layout (but does not delete it).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.renderContext" title="qgis.core.QgsLayout.renderContext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">renderContext</span></code></a></p></td>
+<td><p>Returns a reference to the layout's render context, which stores information relating to the current rendering settings for the layout.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.reportContext" title="qgis.core.QgsLayout.reportContext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reportContext</span></code></a></p></td>
+<td><p>Returns a reference to the layout's report context, which stores information relating to the current reporting context for the layout.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.saveAsTemplate" title="qgis.core.QgsLayout.saveAsTemplate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">saveAsTemplate</span></code></a></p></td>
+<td><p>Saves the layout as a template at the given file <cite>path</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.selectedLayoutItems" title="qgis.core.QgsLayout.selectedLayoutItems"><code class="xref py py-obj docutils literal notranslate"><span class="pre">selectedLayoutItems</span></code></a></p></td>
+<td><p>Returns list of selected layout items.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.setCustomProperty" title="qgis.core.QgsLayout.setCustomProperty"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setCustomProperty</span></code></a></p></td>
+<td><p>Set a custom property for the layout.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.setReferenceMap" title="qgis.core.QgsLayout.setReferenceMap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setReferenceMap</span></code></a></p></td>
+<td><p>Sets the <cite>map</cite> item which will be used to generate corresponding world files when the layout is exported.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.setSelectedItem" title="qgis.core.QgsLayout.setSelectedItem"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setSelectedItem</span></code></a></p></td>
+<td><p>Clears any selected items and sets <cite>item</cite> as the current selection.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.setUnits" title="qgis.core.QgsLayout.setUnits"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setUnits</span></code></a></p></td>
+<td><p>Sets the native measurement <cite>units</cite> for the layout.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.snapper" title="qgis.core.QgsLayout.snapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">snapper</span></code></a></p></td>
+<td><p>Returns a reference to the layout's snapper, which stores handles layout snap grids and lines and snapping points to the nearest matching point.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.undoStack" title="qgis.core.QgsLayout.undoStack"><code class="xref py py-obj docutils literal notranslate"><span class="pre">undoStack</span></code></a></p></td>
+<td><p>Returns a pointer to the layout's undo stack, which manages undo/redo states for the layout and it's associated objects.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.ungroupItems" title="qgis.core.QgsLayout.ungroupItems"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ungroupItems</span></code></a></p></td>
+<td><p>Ungroups items by removing them from an item <cite>group</cite> and removing the group from the layout.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.units" title="qgis.core.QgsLayout.units"><code class="xref py py-obj docutils literal notranslate"><span class="pre">units</span></code></a></p></td>
+<td><p>Returns the native units for the layout.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.updateBounds" title="qgis.core.QgsLayout.updateBounds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">updateBounds</span></code></a></p></td>
+<td><p>Updates the scene bounds of the layout.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.updateZValues" title="qgis.core.QgsLayout.updateZValues"><code class="xref py py-obj docutils literal notranslate"><span class="pre">updateZValues</span></code></a></p></td>
+<td><p>Resets the z-values of items based on their position in the internal z order list.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsLayout. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.readXml" title="qgis.core.QgsLayout.readXml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">readXml</span></code></a></p></td>
+<td><p>Sets the collection's state from a DOM element.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.writeXml" title="qgis.core.QgsLayout.writeXml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">writeXml</span></code></a></p></td>
+<td><p>Returns the layout's state encapsulated in a DOM element.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.backgroundTaskCountChanged" title="qgis.core.QgsLayout.backgroundTaskCountChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">backgroundTaskCountChanged</span></code></a></p></td>
+<td><p>Emitted whenever the <cite>total</cite> number of background tasks running in items from the layout changes.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.itemAdded" title="qgis.core.QgsLayout.itemAdded"><code class="xref py py-obj docutils literal notranslate"><span class="pre">itemAdded</span></code></a></p></td>
+<td><p>Emitted when an <cite>item</cite> was added to the layout.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.refreshed" title="qgis.core.QgsLayout.refreshed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">refreshed</span></code></a></p></td>
+<td><p>Emitted when the layout has been refreshed and items should also be refreshed and updated.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.selectedItemChanged" title="qgis.core.QgsLayout.selectedItemChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">selectedItemChanged</span></code></a></p></td>
+<td><p>Emitted whenever the selected item changes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.variablesChanged" title="qgis.core.QgsLayout.variablesChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">variablesChanged</span></code></a></p></td>
+<td><p>Emitted whenever the expression variables stored in the layout have been changed.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.UndoLayoutDpi" title="qgis.core.QgsLayout.UndoLayoutDpi"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UndoLayoutDpi</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.UndoNone" title="qgis.core.QgsLayout.UndoNone"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UndoNone</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.ZGrid" title="qgis.core.QgsLayout.ZGrid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZGrid</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.ZGuide" title="qgis.core.QgsLayout.ZGuide"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZGuide</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.ZItem" title="qgis.core.QgsLayout.ZItem"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZItem</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.ZMouseHandles" title="qgis.core.QgsLayout.ZMouseHandles"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZMouseHandles</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.ZPage" title="qgis.core.QgsLayout.ZPage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZPage</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.ZSmartGuide" title="qgis.core.QgsLayout.ZSmartGuide"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZSmartGuide</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.ZSnapIndicator" title="qgis.core.QgsLayout.ZSnapIndicator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZSnapIndicator</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayout.ZViewTool" title="qgis.core.QgsLayout.ZViewTool"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZViewTool</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsLayout</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L48"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QGraphicsScene</span></code>, <a class="reference internal" href="QgsExpressionContextGenerator.html#qgis.core.QgsExpressionContextGenerator" title="qgis._core.QgsExpressionContextGenerator"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsExpressionContextGenerator</span></code></a>, <a class="reference internal" href="QgsLayoutUndoObjectInterface.html#qgis.core.QgsLayoutUndoObjectInterface" title="qgis._core.QgsLayoutUndoObjectInterface"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayoutUndoObjectInterface</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><span class="pre">QgsProject</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsLayout.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Construct a new layout linked to the specified <code class="docutils literal notranslate"><span class="pre">project</span></code>.</p>
+<p>If the layout is a “new” layout (as opposed to a layout which will
+restore a previous state from XML) then
+<a class="reference internal" href="#qgis.core.QgsLayout.initializeDefaults" title="qgis.core.QgsLayout.initializeDefaults"><code class="xref py py-func docutils literal notranslate"><span class="pre">initializeDefaults()</span></code></a> should be called on the new
+layout.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>project</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><em>QgsProject</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.UndoCommand">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">UndoCommand</span></span><a class="headerlink" href="#qgis.core.QgsLayout.UndoCommand" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.UndoLayoutDpi">
+<span class="sig-name descname"><span class="pre">UndoLayoutDpi</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.core.QgsLayout.UndoLayoutDpi" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.UndoNone">
+<span class="sig-name descname"><span class="pre">UndoNone</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">-1</span></span><a class="headerlink" href="#qgis.core.QgsLayout.UndoNone" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.ZGrid">
+<span class="sig-name descname"><span class="pre">ZGrid</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">9997</span></span><a class="headerlink" href="#qgis.core.QgsLayout.ZGrid" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.ZGuide">
+<span class="sig-name descname"><span class="pre">ZGuide</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">9998</span></span><a class="headerlink" href="#qgis.core.QgsLayout.ZGuide" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.ZItem">
+<span class="sig-name descname"><span class="pre">ZItem</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.core.QgsLayout.ZItem" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.ZMouseHandles">
+<span class="sig-name descname"><span class="pre">ZMouseHandles</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10000</span></span><a class="headerlink" href="#qgis.core.QgsLayout.ZMouseHandles" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.ZPage">
+<span class="sig-name descname"><span class="pre">ZPage</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.core.QgsLayout.ZPage" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.ZSmartGuide">
+<span class="sig-name descname"><span class="pre">ZSmartGuide</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">9999</span></span><a class="headerlink" href="#qgis.core.QgsLayout.ZSmartGuide" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.ZSnapIndicator">
+<span class="sig-name descname"><span class="pre">ZSnapIndicator</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10002</span></span><a class="headerlink" href="#qgis.core.QgsLayout.ZSnapIndicator" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.ZValues">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ZValues</span></span><a class="headerlink" href="#qgis.core.QgsLayout.ZValues" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.ZViewTool">
+<span class="sig-name descname"><span class="pre">ZViewTool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10001</span></span><a class="headerlink" href="#qgis.core.QgsLayout.ZViewTool" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.accept">
+<span class="sig-name descname"><span class="pre">accept</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">visitor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsStyleEntityVisitorInterface.html#qgis.core.QgsStyleEntityVisitorInterface" title="qgis.core.QgsStyleEntityVisitorInterface"><span class="pre">QgsStyleEntityVisitorInterface</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L659"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.accept" title="Link to this definition">¶</a></dt>
+<dd><p>Accepts the specified style entity <code class="docutils literal notranslate"><span class="pre">visitor</span></code>, causing it to visit all
+style entities associated with the layout.</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the visitor should continue visiting other objects,
+or <code class="docutils literal notranslate"><span class="pre">False</span></code> if visiting should be canceled.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>visitor</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsStyleEntityVisitorInterface.html#qgis.core.QgsStyleEntityVisitorInterface" title="qgis.core.QgsStyleEntityVisitorInterface"><em>QgsStyleEntityVisitorInterface</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.addItemsFromXml">
+<span class="sig-name descname"><span class="pre">addItemsFromXml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parentElement</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomElement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">document</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomDocument</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPointF</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">QPoint</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pasteInPlace</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><span class="pre">QgsLayoutItem</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsLayout.addItemsFromXml" title="Link to this definition">¶</a></dt>
+<dd><p>Add items from an XML representation to the layout. Used for project
+file reading and pasting items from clipboard.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">position</span></code> argument is optional, and if it is not specified the
+items will be restored to their original position from the XML
+serialization. If specified, the items will be positioned such that the
+top-left bounds of all added items is located at this <code class="docutils literal notranslate"><span class="pre">position</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">pasteInPlace</span></code> argument determines whether the serialized position
+should be respected, but remapped to the origin of the page
+corresponding to the page at <code class="docutils literal notranslate"><span class="pre">position</span></code>.</p>
+<p>A list of the newly added items is returned.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parentElement</strong> (<em>QDomElement</em>)</p></li>
+<li><p><strong>document</strong> (<em>QDomDocument</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+<li><p><strong>position</strong> (<em>Optional</em><em>[</em><em>Union</em><em>[</em><em>QPointF</em><em>, </em><em>QPoint</em><em>]</em><em>] </em><em>= None</em>)</p></li>
+<li><p><strong>pasteInPlace</strong> (<em>bool = False</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem">QgsLayoutItem</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.addLayoutItem">
+<span class="sig-name descname"><span class="pre">addLayoutItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><span class="pre">QgsLayoutItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L540"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.addLayoutItem" title="Link to this definition">¶</a></dt>
+<dd><p>Adds an <code class="docutils literal notranslate"><span class="pre">item</span></code> to the layout. This should be called instead of the
+base class <code class="xref py py-func docutils literal notranslate"><span class="pre">addItem()</span></code> method. Ownership of the item
+is transferred to the layout.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>item</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><em>QgsLayoutItem</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.addMultiFrame">
+<span class="sig-name descname"><span class="pre">addMultiFrame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multiFrame</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLayoutMultiFrame.html#qgis.core.QgsLayoutMultiFrame" title="qgis.core.QgsLayoutMultiFrame"><span class="pre">QgsLayoutMultiFrame</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L554"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.addMultiFrame" title="Link to this definition">¶</a></dt>
+<dd><p>Adds a <code class="docutils literal notranslate"><span class="pre">multiFrame</span></code> to the layout. The object is owned by the layout
+until <a class="reference internal" href="#qgis.core.QgsLayout.removeMultiFrame" title="qgis.core.QgsLayout.removeMultiFrame"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeMultiFrame()</span></code></a> is called.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.removeMultiFrame" title="qgis.core.QgsLayout.removeMultiFrame"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeMultiFrame()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.multiFrames" title="qgis.core.QgsLayout.multiFrames"><code class="xref py py-func docutils literal notranslate"><span class="pre">multiFrames()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>multiFrame</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsLayoutMultiFrame.html#qgis.core.QgsLayoutMultiFrame" title="qgis.core.QgsLayoutMultiFrame"><em>QgsLayoutMultiFrame</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.backgroundTaskCountChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">backgroundTaskCountChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">total</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L714"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.backgroundTaskCountChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted whenever the <code class="docutils literal notranslate"><span class="pre">total</span></code> number of background tasks running in
+items from the layout changes.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>total</strong> (<em>int</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.clear">
+<span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L102"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.clear" title="Link to this definition">¶</a></dt>
+<dd><p>Clears the layout.</p>
+<p>Calling this method removes all items and pages from the layout.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.clone">
+<span class="sig-name descname"><span class="pre">clone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsLayout" title="qgis.core.QgsLayout"><span class="pre">QgsLayout</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L89"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.clone" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a clone of the layout. Ownership of the return layout is
+transferred to the caller.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="#qgis.core.QgsLayout" title="qgis.core.QgsLayout">QgsLayout</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.convertFromLayoutUnits">
+<span class="sig-name descname"><span class="pre">convertFromLayoutUnits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.LayoutUnit" title="qgis.core.Qgis.LayoutUnit"><span class="pre">Qgis.LayoutUnit</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsLayoutMeasurement.html#qgis.core.QgsLayoutMeasurement" title="qgis.core.QgsLayoutMeasurement"><span class="pre">QgsLayoutMeasurement</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L377"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.convertFromLayoutUnits" title="Link to this definition">¶</a></dt>
+<dd><p>Converts a <code class="docutils literal notranslate"><span class="pre">length</span></code> measurement from the layout’s native units to a
+specified target <code class="docutils literal notranslate"><span class="pre">unit</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>length of measurement in specified units</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.convertToLayoutUnits" title="qgis.core.QgsLayout.convertToLayoutUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">convertToLayoutUnits()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.units" title="qgis.core.QgsLayout.units"><code class="xref py py-func docutils literal notranslate"><span class="pre">units()</span></code></a></p>
+</div>
+<p>convertFromLayoutUnits(self, size: QSizeF, unit: Qgis.LayoutUnit) -&gt; QgsLayoutSize
+Converts a <code class="docutils literal notranslate"><span class="pre">size</span></code> from the layout’s native units to a specified target
+<code class="docutils literal notranslate"><span class="pre">unit</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>size of measurement in specified units</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.convertToLayoutUnits" title="qgis.core.QgsLayout.convertToLayoutUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">convertToLayoutUnits()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.units" title="qgis.core.QgsLayout.units"><code class="xref py py-func docutils literal notranslate"><span class="pre">units()</span></code></a></p>
+</div>
+<p>convertFromLayoutUnits(self, point: Union[QPointF, QPoint], unit: Qgis.LayoutUnit) -&gt; QgsLayoutPoint
+Converts a <code class="docutils literal notranslate"><span class="pre">point</span></code> from the layout’s native units to a specified
+target <code class="docutils literal notranslate"><span class="pre">unit</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsLayoutMeasurement.html#qgis.core.QgsLayoutMeasurement" title="qgis.core.QgsLayoutMeasurement">QgsLayoutMeasurement</a></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>point in specified units</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.convertToLayoutUnits" title="qgis.core.QgsLayout.convertToLayoutUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">convertToLayoutUnits()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.units" title="qgis.core.QgsLayout.units"><code class="xref py py-func docutils literal notranslate"><span class="pre">units()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>length</strong> (<em>float</em>)</p></li>
+<li><p><strong>unit</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.LayoutUnit" title="qgis.core.Qgis.LayoutUnit"><em>Qgis.LayoutUnit</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.convertToLayoutUnits">
+<span class="sig-name descname"><span class="pre">convertToLayoutUnits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">measurement</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLayoutMeasurement.html#qgis.core.QgsLayoutMeasurement" title="qgis.core.QgsLayoutMeasurement"><span class="pre">QgsLayoutMeasurement</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L353"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.convertToLayoutUnits" title="Link to this definition">¶</a></dt>
+<dd><p>Converts a measurement into the layout’s native units.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>length of measurement in layout units</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.convertFromLayoutUnits" title="qgis.core.QgsLayout.convertFromLayoutUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">convertFromLayoutUnits()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.units" title="qgis.core.QgsLayout.units"><code class="xref py py-func docutils literal notranslate"><span class="pre">units()</span></code></a></p>
+</div>
+<p>convertToLayoutUnits(self, size: <a class="reference internal" href="QgsLayoutSize.html#qgis.core.QgsLayoutSize" title="qgis.core.QgsLayoutSize"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayoutSize</span></code></a>) -&gt; QSizeF
+Converts a size into the layout’s native units.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>size of measurement in layout units</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.convertFromLayoutUnits" title="qgis.core.QgsLayout.convertFromLayoutUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">convertFromLayoutUnits()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.units" title="qgis.core.QgsLayout.units"><code class="xref py py-func docutils literal notranslate"><span class="pre">units()</span></code></a></p>
+</div>
+<p>convertToLayoutUnits(self, point: <a class="reference internal" href="QgsLayoutPoint.html#qgis.core.QgsLayoutPoint" title="qgis.core.QgsLayoutPoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayoutPoint</span></code></a>) -&gt; QPointF
+Converts a <code class="docutils literal notranslate"><span class="pre">point</span></code> into the layout’s native units.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>point in layout units</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.convertFromLayoutUnits" title="qgis.core.QgsLayout.convertFromLayoutUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">convertFromLayoutUnits()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.units" title="qgis.core.QgsLayout.units"><code class="xref py py-func docutils literal notranslate"><span class="pre">units()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>measurement</strong> (<a class="reference internal" href="QgsLayoutMeasurement.html#qgis.core.QgsLayoutMeasurement" title="qgis.core.QgsLayoutMeasurement"><em>QgsLayoutMeasurement</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.createExpressionContext">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">createExpressionContext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsExpressionContext.html#qgis.core.QgsExpressionContext" title="qgis.core.QgsExpressionContext"><span class="pre">QgsExpressionContext</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L446"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.createExpressionContext" title="Link to this definition">¶</a></dt>
+<dd><p>Creates an expression context relating to the layout’s current state.
+The context includes scopes for global, project, layout and layout
+context properties.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsExpressionContext.html#qgis.core.QgsExpressionContext" title="qgis.core.QgsExpressionContext">QgsExpressionContext</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.customProperties">
+<span class="sig-name descname"><span class="pre">customProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L484"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.customProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Returns list of keys stored in custom properties for the layout.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.setCustomProperty" title="qgis.core.QgsLayout.setCustomProperty"><code class="xref py py-func docutils literal notranslate"><span class="pre">setCustomProperty()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.customProperty" title="qgis.core.QgsLayout.customProperty"><code class="xref py py-func docutils literal notranslate"><span class="pre">customProperty()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.removeCustomProperty" title="qgis.core.QgsLayout.removeCustomProperty"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeCustomProperty()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.customProperty">
+<span class="sig-name descname"><span class="pre">customProperty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">defaultValue</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L467"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.customProperty" title="Link to this definition">¶</a></dt>
+<dd><p>Read a custom property from the layout.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>key</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – property key</p></li>
+<li><p><strong>defaultValue</strong> (<em>Any = None</em>) – default value to return if property with matching
+key does not exist</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>value of matching property</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.setCustomProperty" title="qgis.core.QgsLayout.setCustomProperty"><code class="xref py py-func docutils literal notranslate"><span class="pre">setCustomProperty()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.removeCustomProperty" title="qgis.core.QgsLayout.removeCustomProperty"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeCustomProperty()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.customProperties" title="qgis.core.QgsLayout.customProperties"><code class="xref py py-func docutils literal notranslate"><span class="pre">customProperties()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.deselectAll">
+<span class="sig-name descname"><span class="pre">deselectAll</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L181"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.deselectAll" title="Link to this definition">¶</a></dt>
+<dd><p>Clears any selected items in the layout.</p>
+<p>Call this method rather than QGraphicsScene.clearSelection, as the
+latter does not correctly emit signals to allow the layout’s model to
+update.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.gridSettings">
+<span class="sig-name descname"><span class="pre">gridSettings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsLayoutGridSettings.html#qgis.core.QgsLayoutGridSettings" title="qgis.core.QgsLayoutGridSettings"><span class="pre">QgsLayoutGridSettings</span></a></span></span><a class="headerlink" href="#qgis.core.QgsLayout.gridSettings" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a reference to the layout’s grid settings, which stores settings
+relating to grid appearance, spacing and offsets.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsLayoutGridSettings.html#qgis.core.QgsLayoutGridSettings" title="qgis.core.QgsLayoutGridSettings">QgsLayoutGridSettings</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.groupItems">
+<span class="sig-name descname"><span class="pre">groupItems</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">items</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><span class="pre">QgsLayoutItem</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsLayoutItemGroup.html#qgis.core.QgsLayoutItemGroup" title="qgis.core.QgsLayoutItemGroup"><span class="pre">QgsLayoutItemGroup</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L637"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.groupItems" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a new group from a list of layout <code class="docutils literal notranslate"><span class="pre">items</span></code> and adds the group
+to the layout. If grouping was not possible, <code class="docutils literal notranslate"><span class="pre">None</span></code> will be returned.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.ungroupItems" title="qgis.core.QgsLayout.ungroupItems"><code class="xref py py-func docutils literal notranslate"><span class="pre">ungroupItems()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>items</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><em>QgsLayoutItem</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="QgsLayoutItemGroup.html#qgis.core.QgsLayoutItemGroup" title="qgis.core.QgsLayoutItemGroup">QgsLayoutItemGroup</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.guides">
+<span class="sig-name descname"><span class="pre">guides</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsLayoutGuideCollection.html#qgis.core.QgsLayoutGuideCollection" title="qgis.core.QgsLayoutGuideCollection"><span class="pre">QgsLayoutGuideCollection</span></a></span></span><a class="headerlink" href="#qgis.core.QgsLayout.guides" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a reference to the layout’s guide collection, which manages page
+snap guides.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsLayoutGuideCollection.html#qgis.core.QgsLayoutGuideCollection" title="qgis.core.QgsLayoutGuideCollection">QgsLayoutGuideCollection</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.initializeDefaults">
+<span class="sig-name descname"><span class="pre">initializeDefaults</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L95"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.initializeDefaults" title="Link to this definition">¶</a></dt>
+<dd><p>Initializes an empty layout, e.g. by adding a default page to the
+layout. This should be called after creating a new layout.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.itemAdded">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">itemAdded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><span class="pre">QgsLayoutItem</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L721"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.itemAdded" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when an <code class="docutils literal notranslate"><span class="pre">item</span></code> was added to the layout.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>item</strong> (<a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><em>QgsLayoutItem</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.itemById">
+<span class="sig-name descname"><span class="pre">itemById</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><span class="pre">QgsLayoutItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L285"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.itemById" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a layout item given its <code class="docutils literal notranslate"><span class="pre">id</span></code>. Since item IDs are not
+necessarely unique, this function returns the first matching item found.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.itemByUuid" title="qgis.core.QgsLayout.itemByUuid"><code class="xref py py-func docutils literal notranslate"><span class="pre">itemByUuid()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>id</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem">QgsLayoutItem</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.itemByTemplateUuid">
+<span class="sig-name descname"><span class="pre">itemByTemplateUuid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uuid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><span class="pre">QgsLayoutItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L277"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.itemByTemplateUuid" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the layout item with matching template <code class="docutils literal notranslate"><span class="pre">uuid</span></code> unique
+identifier, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if a matching item could not be found. Unlike
+<a class="reference internal" href="#qgis.core.QgsLayout.itemByUuid" title="qgis.core.QgsLayout.itemByUuid"><code class="xref py py-func docutils literal notranslate"><span class="pre">itemByUuid()</span></code></a>, this method ONLY checks template UUIDs
+for a match.</p>
+<p>Template UUIDs are valid only for items which have been added to an
+existing layout from a template. In this case the template UUID is the
+original item UUID at the time the template was created, vs the item’s
+<code class="xref py py-func docutils literal notranslate"><span class="pre">uuid()</span></code> which returns the current instance of the
+item’s unique identifier.</p>
+<p>Note that template UUIDs are only available while a layout is being
+restored from XML.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.itemByUuid" title="qgis.core.QgsLayout.itemByUuid"><code class="xref py py-func docutils literal notranslate"><span class="pre">itemByUuid()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.multiFrameByUuid" title="qgis.core.QgsLayout.multiFrameByUuid"><code class="xref py py-func docutils literal notranslate"><span class="pre">multiFrameByUuid()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.itemById" title="qgis.core.QgsLayout.itemById"><code class="xref py py-func docutils literal notranslate"><span class="pre">itemById()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>uuid</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem">QgsLayoutItem</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.itemByUuid">
+<span class="sig-name descname"><span class="pre">itemByUuid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uuid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">includeTemplateUuids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><span class="pre">QgsLayoutItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L260"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.itemByUuid" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the layout item with matching <code class="docutils literal notranslate"><span class="pre">uuid</span></code> unique identifier, or
+<code class="docutils literal notranslate"><span class="pre">None</span></code> if a matching item could not be found.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">includeTemplateUuids</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, then item’s template UUID will
+also be tested when trying to match the uuid. This may differ from the
+item’s UUID for items which have been added to an existing layout from a
+template. In this case the template UUID returns the original item UUID
+at the time the template was created, vs the item’s
+<code class="xref py py-func docutils literal notranslate"><span class="pre">uuid()</span></code> which returns the current instance of the
+item’s unique identifier. Note that template UUIDs are only available
+while a layout is being restored from XML.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.itemByTemplateUuid" title="qgis.core.QgsLayout.itemByTemplateUuid"><code class="xref py py-func docutils literal notranslate"><span class="pre">itemByTemplateUuid()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.multiFrameByUuid" title="qgis.core.QgsLayout.multiFrameByUuid"><code class="xref py py-func docutils literal notranslate"><span class="pre">multiFrameByUuid()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.itemById" title="qgis.core.QgsLayout.itemById"><code class="xref py py-func docutils literal notranslate"><span class="pre">itemById()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>uuid</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>includeTemplateUuids</strong> (<em>bool = False</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem">QgsLayoutItem</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.itemsModel">
+<span class="sig-name descname"><span class="pre">itemsModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsLayoutModel.html#qgis.core.QgsLayoutModel" title="qgis.core.QgsLayoutModel"><span class="pre">QgsLayoutModel</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L114"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.itemsModel" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the items model attached to the layout.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsLayoutModel.html#qgis.core.QgsLayoutModel" title="qgis.core.QgsLayoutModel">QgsLayoutModel</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.layoutBounds">
+<span class="sig-name descname"><span class="pre">layoutBounds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ignorePages</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">margin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QRectF</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L522"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.layoutBounds" title="Link to this definition">¶</a></dt>
+<dd><p>Calculates the bounds of all non-gui items in the layout. Ignores snap
+lines, mouse handles and other cosmetic items.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ignorePages</strong> (<em>bool = False</em>) – set to <code class="docutils literal notranslate"><span class="pre">True</span></code> to ignore page items</p></li>
+<li><p><strong>margin</strong> (<em>float = 0</em>) – optional marginal (in percent, e.g., 0.05 = 5% ) to add
+around items</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QRectF</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>layout bounds, in layout units.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.pageItemBounds" title="qgis.core.QgsLayout.pageItemBounds"><code class="xref py py-func docutils literal notranslate"><span class="pre">pageItemBounds()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.layoutItemAt">
+<span class="sig-name descname"><span class="pre">layoutItemAt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPointF</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">QPoint</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ignoreLocked</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">searchTolerance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><span class="pre">QgsLayoutItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L314"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.layoutItemAt" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the topmost layout item at a specified <code class="docutils literal notranslate"><span class="pre">position</span></code>. Ignores
+paper items. If <code class="docutils literal notranslate"><span class="pre">ignoreLocked</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code> any locked items
+will be ignored. Since QGIS 3.34 the <code class="docutils literal notranslate"><span class="pre">searchTolerance</span></code> parameter was
+added, which can be used to specify a search tolerance in layout units.</p>
+<p>layoutItemAt(self, position: Union[QPointF, QPoint], belowItem: Optional[QgsLayoutItem], ignoreLocked: bool = False, searchTolerance: float = 0) -&gt; Optional[QgsLayoutItem]
+Returns the topmost layout item at a specified <code class="docutils literal notranslate"><span class="pre">position</span></code> which is
+below a specified <code class="docutils literal notranslate"><span class="pre">item</span></code>. Ignores paper items. If <code class="docutils literal notranslate"><span class="pre">ignoreLocked</span></code> is
+set to <code class="docutils literal notranslate"><span class="pre">True</span></code> any locked items will be ignored. Since QGIS 3.34 the
+<code class="docutils literal notranslate"><span class="pre">searchTolerance</span></code> parameter was added, which can be used to specify a
+search tolerance in layout units.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position</strong> (<em>Union</em><em>[</em><em>QPointF</em><em>, </em><em>QPoint</em><em>]</em>)</p></li>
+<li><p><strong>ignoreLocked</strong> (<em>bool = False</em>)</p></li>
+<li><p><strong>searchTolerance</strong> (<em>float = 0</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem">QgsLayoutItem</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.loadFromTemplate">
+<span class="sig-name descname"><span class="pre">loadFromTemplate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">document</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomDocument</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">clearExisting</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsLayout.loadFromTemplate" title="Link to this definition">¶</a></dt>
+<dd><p>Load a layout template <code class="docutils literal notranslate"><span class="pre">document</span></code>.</p>
+<p>By default this method will clear all items from the existing layout and
+real all layout settings from the template. Setting <code class="docutils literal notranslate"><span class="pre">clearExisting</span></code> to
+<code class="docutils literal notranslate"><span class="pre">False</span></code> will only add new items from the template, without overwriting
+the existing items or layout settings.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">ok</span></code> is specified, it will be set to <code class="docutils literal notranslate"><span class="pre">True</span></code> if the load was
+successful.</p>
+<p>Returns a list of loaded items.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>document</strong> (<em>QDomDocument</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+<li><p><strong>clearExisting</strong> (<em>bool = True</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(list[<a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem">QgsLayoutItem</a>], Optional[bool])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.lowerItem">
+<span class="sig-name descname"><span class="pre">lowerItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><span class="pre">QgsLayoutItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deferUpdate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L209"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.lowerItem" title="Link to this definition">¶</a></dt>
+<dd><p>Lowers an <code class="docutils literal notranslate"><span class="pre">item</span></code> down the z-order. Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the item was
+successfully lowered.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">deferUpdate</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, the scene will not be visibly updated to
+reflect the new stacking order. This allows multiple
+<a class="reference internal" href="#qgis.core.QgsLayout.raiseItem" title="qgis.core.QgsLayout.raiseItem"><code class="xref py py-func docutils literal notranslate"><span class="pre">raiseItem()</span></code></a> calls to be made in sequence without the
+cost of updating the scene for each one.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.raiseItem" title="qgis.core.QgsLayout.raiseItem"><code class="xref py py-func docutils literal notranslate"><span class="pre">raiseItem()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.updateZValues" title="qgis.core.QgsLayout.updateZValues"><code class="xref py py-func docutils literal notranslate"><span class="pre">updateZValues()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>item</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><em>QgsLayoutItem</em></a><em>]</em>)</p></li>
+<li><p><strong>deferUpdate</strong> (<em>bool = False</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.moveItemToBottom">
+<span class="sig-name descname"><span class="pre">moveItemToBottom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><span class="pre">QgsLayoutItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deferUpdate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L236"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.moveItemToBottom" title="Link to this definition">¶</a></dt>
+<dd><p>Lowers an <code class="docutils literal notranslate"><span class="pre">item</span></code> down to the bottom of the z-order. Returns <code class="docutils literal notranslate"><span class="pre">True</span></code>
+if the item was successfully lowered. If <code class="docutils literal notranslate"><span class="pre">deferUpdate</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>,
+the scene will not be visibly updated to reflect the new stacking order.
+This allows multiple <a class="reference internal" href="#qgis.core.QgsLayout.raiseItem" title="qgis.core.QgsLayout.raiseItem"><code class="xref py py-func docutils literal notranslate"><span class="pre">raiseItem()</span></code></a> calls to be made in
+sequence without the cost of updating the scene for each one.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.moveItemToTop" title="qgis.core.QgsLayout.moveItemToTop"><code class="xref py py-func docutils literal notranslate"><span class="pre">moveItemToTop()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.updateZValues" title="qgis.core.QgsLayout.updateZValues"><code class="xref py py-func docutils literal notranslate"><span class="pre">updateZValues()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>item</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><em>QgsLayoutItem</em></a><em>]</em>)</p></li>
+<li><p><strong>deferUpdate</strong> (<em>bool = False</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.moveItemToTop">
+<span class="sig-name descname"><span class="pre">moveItemToTop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><span class="pre">QgsLayoutItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deferUpdate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L223"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.moveItemToTop" title="Link to this definition">¶</a></dt>
+<dd><p>Raises an <code class="docutils literal notranslate"><span class="pre">item</span></code> up to the top of the z-order. Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the
+item was successfully raised.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">deferUpdate</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, the scene will not be visibly updated to
+reflect the new stacking order. This allows multiple
+<a class="reference internal" href="#qgis.core.QgsLayout.raiseItem" title="qgis.core.QgsLayout.raiseItem"><code class="xref py py-func docutils literal notranslate"><span class="pre">raiseItem()</span></code></a> calls to be made in sequence without the
+cost of updating the scene for each one.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.moveItemToBottom" title="qgis.core.QgsLayout.moveItemToBottom"><code class="xref py py-func docutils literal notranslate"><span class="pre">moveItemToBottom()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.updateZValues" title="qgis.core.QgsLayout.updateZValues"><code class="xref py py-func docutils literal notranslate"><span class="pre">updateZValues()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>item</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><em>QgsLayoutItem</em></a><em>]</em>)</p></li>
+<li><p><strong>deferUpdate</strong> (<em>bool = False</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.multiFrameByUuid">
+<span class="sig-name descname"><span class="pre">multiFrameByUuid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uuid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">includeTemplateUuids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsLayoutMultiFrame.html#qgis.core.QgsLayoutMultiFrame" title="qgis.core.QgsLayoutMultiFrame"><span class="pre">QgsLayoutMultiFrame</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L300"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.multiFrameByUuid" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the layout multiframe with matching <code class="docutils literal notranslate"><span class="pre">uuid</span></code> unique identifier,
+or <code class="docutils literal notranslate"><span class="pre">None</span></code> if a matching multiframe could not be found.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">includeTemplateUuids</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, then the multiframe’s
+<code class="xref py py-func docutils literal notranslate"><span class="pre">QgsLayoutMultiFrame.templateUuid()</span></code> will also be tested when
+trying to match the uuid. Template UUIDs are valid only for items which
+have been added to an existing layout from a template. In this case the
+template UUID is the original item UUID at the time the template was
+created, vs the item’s <code class="xref py py-func docutils literal notranslate"><span class="pre">uuid()</span></code> which returns the
+current instance of the item’s unique identifier. Note that template
+UUIDs are only available while a layout is being restored from XML.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.itemByUuid" title="qgis.core.QgsLayout.itemByUuid"><code class="xref py py-func docutils literal notranslate"><span class="pre">itemByUuid()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>uuid</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>includeTemplateUuids</strong> (<em>bool = False</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="QgsLayoutMultiFrame.html#qgis.core.QgsLayoutMultiFrame" title="qgis.core.QgsLayoutMultiFrame">QgsLayoutMultiFrame</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.multiFrames">
+<span class="sig-name descname"><span class="pre">multiFrames</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsLayoutMultiFrame.html#qgis.core.QgsLayoutMultiFrame" title="qgis.core.QgsLayoutMultiFrame"><span class="pre">QgsLayoutMultiFrame</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsLayout.multiFrames" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of multi frames contained in the layout.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.addMultiFrame" title="qgis.core.QgsLayout.addMultiFrame"><code class="xref py py-func docutils literal notranslate"><span class="pre">addMultiFrame()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.removeMultiFrame" title="qgis.core.QgsLayout.removeMultiFrame"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeMultiFrame()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="QgsLayoutMultiFrame.html#qgis.core.QgsLayoutMultiFrame" title="qgis.core.QgsLayoutMultiFrame">QgsLayoutMultiFrame</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.pageCollection">
+<span class="sig-name descname"><span class="pre">pageCollection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsLayoutPageCollection.html#qgis.core.QgsLayoutPageCollection" title="qgis.core.QgsLayoutPageCollection"><span class="pre">QgsLayoutPageCollection</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L505"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.pageCollection" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a pointer to the layout’s page collection, which stores and
+manages page items in the layout.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsLayoutPageCollection.html#qgis.core.QgsLayoutPageCollection" title="qgis.core.QgsLayoutPageCollection">QgsLayoutPageCollection</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.pageItemBounds">
+<span class="sig-name descname"><span class="pre">pageItemBounds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">page</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">visibleOnly</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QRectF</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L534"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.pageItemBounds" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the bounding box of the items contained on a specified <code class="docutils literal notranslate"><span class="pre">page</span></code>.
+A page number of 0 represents the first page in the layout.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">visibleOnly</span></code> to <code class="docutils literal notranslate"><span class="pre">True</span></code> to only include visible items.</p>
+<p>The returned bounds are in layout units.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.layoutBounds" title="qgis.core.QgsLayout.layoutBounds"><code class="xref py py-func docutils literal notranslate"><span class="pre">layoutBounds()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>page</strong> (<em>int</em>)</p></li>
+<li><p><strong>visibleOnly</strong> (<em>bool = False</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QRectF</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.project">
+<span class="sig-name descname"><span class="pre">project</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><span class="pre">QgsProject</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L109"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.project" title="Link to this definition">¶</a></dt>
+<dd><p>The project associated with the layout. Used to get access to layers,
+map themes, relations and various other bits. It is never <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject">QgsProject</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.raiseItem">
+<span class="sig-name descname"><span class="pre">raiseItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><span class="pre">QgsLayoutItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deferUpdate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L195"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.raiseItem" title="Link to this definition">¶</a></dt>
+<dd><p>Raises an <code class="docutils literal notranslate"><span class="pre">item</span></code> up the z-order. Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the item was
+successfully raised.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">deferUpdate</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, the scene will not be visibly updated to
+reflect the new stacking order. This allows multiple
+<a class="reference internal" href="#qgis.core.QgsLayout.raiseItem" title="qgis.core.QgsLayout.raiseItem"><code class="xref py py-func docutils literal notranslate"><span class="pre">raiseItem()</span></code></a> calls to be made in sequence without the
+cost of updating the scene for each one.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.lowerItem" title="qgis.core.QgsLayout.lowerItem"><code class="xref py py-func docutils literal notranslate"><span class="pre">lowerItem()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.updateZValues" title="qgis.core.QgsLayout.updateZValues"><code class="xref py py-func docutils literal notranslate"><span class="pre">updateZValues()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>item</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><em>QgsLayoutItem</em></a><em>]</em>)</p></li>
+<li><p><strong>deferUpdate</strong> (<em>bool = False</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.readXml">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">readXml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layoutElement</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomElement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">document</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomDocument</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L600"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.readXml" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the collection’s state from a DOM element. <code class="docutils literal notranslate"><span class="pre">layoutElement</span></code> is the
+DOM node corresponding to the layout.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.writeXml" title="qgis.core.QgsLayout.writeXml"><code class="xref py py-func docutils literal notranslate"><span class="pre">writeXml()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>layoutElement</strong> (<em>QDomElement</em>)</p></li>
+<li><p><strong>document</strong> (<em>QDomDocument</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.referenceMap">
+<span class="sig-name descname"><span class="pre">referenceMap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsLayoutItemMap.html#qgis.core.QgsLayoutItemMap" title="qgis.core.QgsLayoutItemMap"><span class="pre">QgsLayoutItemMap</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L492"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.referenceMap" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the map item which will be used to generate corresponding world
+files when the layout is exported. If no map was explicitly set via
+<a class="reference internal" href="#qgis.core.QgsLayout.setReferenceMap" title="qgis.core.QgsLayout.setReferenceMap"><code class="xref py py-func docutils literal notranslate"><span class="pre">setReferenceMap()</span></code></a>, the largest map in the layout
+will be returned (or <code class="docutils literal notranslate"><span class="pre">None</span></code> if there are no maps in the layout).</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.setReferenceMap" title="qgis.core.QgsLayout.setReferenceMap"><code class="xref py py-func docutils literal notranslate"><span class="pre">setReferenceMap()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsLayoutItemMap.html#qgis.core.QgsLayoutItemMap" title="qgis.core.QgsLayoutItemMap">QgsLayoutItemMap</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.refresh">
+<span class="sig-name descname"><span class="pre">refresh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L676"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.refresh" title="Link to this definition">¶</a></dt>
+<dd><p>Forces the layout, and all items contained within it, to refresh. For
+instance, this causes maps to redraw and rebuild cached images, html
+items to reload their source url, and attribute tables to refresh their
+contents. Calling this also triggers a recalculation of all data defined
+attributes within the layout.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.refreshed" title="qgis.core.QgsLayout.refreshed"><code class="xref py py-func docutils literal notranslate"><span class="pre">refreshed()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.refreshed">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">refreshed</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L707"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.refreshed" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the layout has been refreshed and items should also be
+refreshed and updated.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.reloadSettings">
+<span class="sig-name descname"><span class="pre">reloadSettings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L430"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.reloadSettings" title="Link to this definition">¶</a></dt>
+<dd><p>Refreshes the layout when global layout related options change.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.removeCustomProperty">
+<span class="sig-name descname"><span class="pre">removeCustomProperty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L476"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.removeCustomProperty" title="Link to this definition">¶</a></dt>
+<dd><p>Remove a custom property from the layout.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>key</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – property key</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.setCustomProperty" title="qgis.core.QgsLayout.setCustomProperty"><code class="xref py py-func docutils literal notranslate"><span class="pre">setCustomProperty()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.customProperty" title="qgis.core.QgsLayout.customProperty"><code class="xref py py-func docutils literal notranslate"><span class="pre">customProperty()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.customProperties" title="qgis.core.QgsLayout.customProperties"><code class="xref py py-func docutils literal notranslate"><span class="pre">customProperties()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.removeLayoutItem">
+<span class="sig-name descname"><span class="pre">removeLayoutItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><span class="pre">QgsLayoutItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L547"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.removeLayoutItem" title="Link to this definition">¶</a></dt>
+<dd><p>Removes an <code class="docutils literal notranslate"><span class="pre">item</span></code> from the layout. This should be called instead of
+the base class <code class="xref py py-func docutils literal notranslate"><span class="pre">removeItem()</span></code> method. The item will
+also be deleted.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>item</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><em>QgsLayoutItem</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.removeMultiFrame">
+<span class="sig-name descname"><span class="pre">removeMultiFrame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multiFrame</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLayoutMultiFrame.html#qgis.core.QgsLayoutMultiFrame" title="qgis.core.QgsLayoutMultiFrame"><span class="pre">QgsLayoutMultiFrame</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L561"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.removeMultiFrame" title="Link to this definition">¶</a></dt>
+<dd><p>Removes a <code class="docutils literal notranslate"><span class="pre">multiFrame</span></code> from the layout (but does not delete it).</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.addMultiFrame" title="qgis.core.QgsLayout.addMultiFrame"><code class="xref py py-func docutils literal notranslate"><span class="pre">addMultiFrame()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.multiFrames" title="qgis.core.QgsLayout.multiFrames"><code class="xref py py-func docutils literal notranslate"><span class="pre">multiFrames()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>multiFrame</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsLayoutMultiFrame.html#qgis.core.QgsLayoutMultiFrame" title="qgis.core.QgsLayoutMultiFrame"><em>QgsLayoutMultiFrame</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.renderContext">
+<span class="sig-name descname"><span class="pre">renderContext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsLayoutRenderContext.html#qgis.core.QgsLayoutRenderContext" title="qgis.core.QgsLayoutRenderContext"><span class="pre">QgsLayoutRenderContext</span></a></span></span><a class="headerlink" href="#qgis.core.QgsLayout.renderContext" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a reference to the layout’s render context, which stores
+information relating to the current rendering settings for the layout.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsLayoutRenderContext.html#qgis.core.QgsLayoutRenderContext" title="qgis.core.QgsLayoutRenderContext">QgsLayoutRenderContext</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.reportContext">
+<span class="sig-name descname"><span class="pre">reportContext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsLayoutReportContext.html#qgis.core.QgsLayoutReportContext" title="qgis.core.QgsLayoutReportContext"><span class="pre">QgsLayoutReportContext</span></a></span></span><a class="headerlink" href="#qgis.core.QgsLayout.reportContext" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a reference to the layout’s report context, which stores
+information relating to the current reporting context for the layout.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsLayoutReportContext.html#qgis.core.QgsLayoutReportContext" title="qgis.core.QgsLayoutReportContext">QgsLayoutReportContext</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.saveAsTemplate">
+<span class="sig-name descname"><span class="pre">saveAsTemplate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L575"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.saveAsTemplate" title="Link to this definition">¶</a></dt>
+<dd><p>Saves the layout as a template at the given file <code class="docutils literal notranslate"><span class="pre">path</span></code>. Returns
+<code class="docutils literal notranslate"><span class="pre">True</span></code> if save was successful.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.loadFromTemplate" title="qgis.core.QgsLayout.loadFromTemplate"><code class="xref py py-func docutils literal notranslate"><span class="pre">loadFromTemplate()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.selectedItemChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">selectedItemChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">selected</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><span class="pre">QgsLayoutItem</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L701"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.selectedItemChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted whenever the selected item changes. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, no item is
+selected.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>selected</strong> (<a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><em>QgsLayoutItem</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.selectedLayoutItems">
+<span class="sig-name descname"><span class="pre">selectedLayoutItems</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">includeLockedItems</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><span class="pre">QgsLayoutItem</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsLayout.selectedLayoutItems" title="Link to this definition">¶</a></dt>
+<dd><p>Returns list of selected layout items.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">includeLockedItems</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code>, then locked items will
+also be included in the returned list.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>includeLockedItems</strong> (<em>bool = True</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem">QgsLayoutItem</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.setCustomProperty">
+<span class="sig-name descname"><span class="pre">setCustomProperty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L456"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.setCustomProperty" title="Link to this definition">¶</a></dt>
+<dd><p>Set a custom property for the layout.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>key</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – property key. If a property with the same key already exists
+it will be overwritten.</p></li>
+<li><p><strong>value</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>) – property value</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.customProperty" title="qgis.core.QgsLayout.customProperty"><code class="xref py py-func docutils literal notranslate"><span class="pre">customProperty()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.removeCustomProperty" title="qgis.core.QgsLayout.removeCustomProperty"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeCustomProperty()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.customProperties" title="qgis.core.QgsLayout.customProperties"><code class="xref py py-func docutils literal notranslate"><span class="pre">customProperties()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.setReferenceMap">
+<span class="sig-name descname"><span class="pre">setReferenceMap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLayoutItemMap.html#qgis.core.QgsLayoutItemMap" title="qgis.core.QgsLayoutItemMap"><span class="pre">QgsLayoutItemMap</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L499"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.setReferenceMap" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the <code class="docutils literal notranslate"><span class="pre">map</span></code> item which will be used to generate corresponding world
+files when the layout is exported.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.referenceMap" title="qgis.core.QgsLayout.referenceMap"><code class="xref py py-func docutils literal notranslate"><span class="pre">referenceMap()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>map</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsLayoutItemMap.html#qgis.core.QgsLayoutItemMap" title="qgis.core.QgsLayoutItemMap"><em>QgsLayoutItemMap</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.setSelectedItem">
+<span class="sig-name descname"><span class="pre">setSelectedItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><span class="pre">QgsLayoutItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L173"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.setSelectedItem" title="Link to this definition">¶</a></dt>
+<dd><p>Clears any selected items and sets <code class="docutils literal notranslate"><span class="pre">item</span></code> as the current selection.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>item</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><em>QgsLayoutItem</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.setUnits">
+<span class="sig-name descname"><span class="pre">setUnits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.LayoutUnit" title="qgis.core.Qgis.LayoutUnit"><span class="pre">Qgis.LayoutUnit</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L322"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.setUnits" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the native measurement <code class="docutils literal notranslate"><span class="pre">units</span></code> for the layout. These also form
+the default unit for measurements for the layout.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.units" title="qgis.core.QgsLayout.units"><code class="xref py py-func docutils literal notranslate"><span class="pre">units()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.convertToLayoutUnits" title="qgis.core.QgsLayout.convertToLayoutUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">convertToLayoutUnits()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>units</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.LayoutUnit" title="qgis.core.Qgis.LayoutUnit"><em>Qgis.LayoutUnit</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.snapper">
+<span class="sig-name descname"><span class="pre">snapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsLayoutSnapper.html#qgis.core.QgsLayoutSnapper" title="qgis.core.QgsLayoutSnapper"><span class="pre">QgsLayoutSnapper</span></a></span></span><a class="headerlink" href="#qgis.core.QgsLayout.snapper" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a reference to the layout’s snapper, which stores handles layout
+snap grids and lines and snapping points to the nearest matching point.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsLayoutSnapper.html#qgis.core.QgsLayoutSnapper" title="qgis.core.QgsLayoutSnapper">QgsLayoutSnapper</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.undoStack">
+<span class="sig-name descname"><span class="pre">undoStack</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsLayoutUndoStack.html#qgis.core.QgsLayoutUndoStack" title="qgis.core.QgsLayoutUndoStack"><span class="pre">QgsLayoutUndoStack</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L622"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.undoStack" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a pointer to the layout’s undo stack, which manages undo/redo
+states for the layout and it’s associated objects.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsLayoutUndoStack.html#qgis.core.QgsLayoutUndoStack" title="qgis.core.QgsLayoutUndoStack">QgsLayoutUndoStack</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.ungroupItems">
+<span class="sig-name descname"><span class="pre">ungroupItems</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLayoutItemGroup.html#qgis.core.QgsLayoutItemGroup" title="qgis.core.QgsLayoutItemGroup"><span class="pre">QgsLayoutItemGroup</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem"><span class="pre">QgsLayoutItem</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsLayout.ungroupItems" title="Link to this definition">¶</a></dt>
+<dd><p>Ungroups items by removing them from an item <code class="docutils literal notranslate"><span class="pre">group</span></code> and removing the
+group from the layout. Child items will remain in the layout and will
+not be deleted.</p>
+<p>Returns a list of the items removed from the group, or an empty list if
+ungrouping was not successful.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.groupItems" title="qgis.core.QgsLayout.groupItems"><code class="xref py py-func docutils literal notranslate"><span class="pre">groupItems()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>group</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsLayoutItemGroup.html#qgis.core.QgsLayoutItemGroup" title="qgis.core.QgsLayoutItemGroup"><em>QgsLayoutItemGroup</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsLayoutItem.html#qgis.core.QgsLayoutItem" title="qgis.core.QgsLayoutItem">QgsLayoutItem</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.units">
+<span class="sig-name descname"><span class="pre">units</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.LayoutUnit" title="qgis.core.Qgis.LayoutUnit"><span class="pre">Qgis.LayoutUnit</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L329"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.units" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the native units for the layout.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.setUnits" title="qgis.core.QgsLayout.setUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">setUnits()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.convertToLayoutUnits" title="qgis.core.QgsLayout.convertToLayoutUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">convertToLayoutUnits()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.LayoutUnit" title="qgis.core.Qgis.LayoutUnit">Qgis.LayoutUnit</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.updateBounds">
+<span class="sig-name descname"><span class="pre">updateBounds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L681"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.updateBounds" title="Link to this definition">¶</a></dt>
+<dd><p>Updates the scene bounds of the layout.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.updateZValues">
+<span class="sig-name descname"><span class="pre">updateZValues</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">addUndoCommands</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L243"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.updateZValues" title="Link to this definition">¶</a></dt>
+<dd><p>Resets the z-values of items based on their position in the internal z
+order list. This should be called after any stacking changes which
+deferred z-order updates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>addUndoCommands</strong> (<em>bool = True</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.variablesChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">variablesChanged</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L695"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.variablesChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted whenever the expression variables stored in the layout have been
+changed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayout.writeXml">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">writeXml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">document</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomDocument</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QDomElement</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayout.h#L594"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayout.writeXml" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the layout’s state encapsulated in a DOM element.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayout.readXml" title="qgis.core.QgsLayout.readXml"><code class="xref py py-func docutils literal notranslate"><span class="pre">readXml()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>document</strong> (<em>QDomDocument</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QDomElement</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

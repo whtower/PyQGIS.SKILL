@@ -1,0 +1,581 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsRendererWidget</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestgui/QgsRendererWidget.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsRichTextEditor" href="QgsRichTextEditor.html" />
+    <link rel="prev" title="Class: QgsRendererRulePropsWidget" href="QgsRendererRulePropsWidget.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../core/index.html">core</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">gui</a></li>
+      <li class="breadcrumb-item active">Class: QgsRendererWidget</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsRendererWidget">
+<span id="class-qgsrendererwidget"></span><h1>Class: QgsRendererWidget<a class="headerlink" href="#module-QgsRendererWidget" title="Link to this heading">¶</a></h1>
+<p>Base class for renderer settings widgets.</p>
+<p>WORKFLOW:</p>
+<ul class="simple">
+<li><p>open renderer dialog with some RENDERER (never null!)</p></li>
+<li><p>find out which widget to use</p></li>
+<li><p>instantiate it and set in stacked widget</p></li>
+<li><p>on any change of renderer type, create some default (dummy?) version
+and change the stacked widget</p></li>
+<li><p>when clicked OK/Apply, get the renderer from active widget and clone
+it for the layer</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="#qgis.gui.QgsRendererWidget.renderer" title="qgis.gui.QgsRendererWidget.renderer"><code class="xref py py-func docutils literal notranslate"><span class="pre">renderer()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsRendererWidget-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-3e80f5b22e4175fe5df4c83cee4f38905b4a1720.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.gui.QgsRendererWidget</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsPanelWidget.html#qgis.gui.QgsPanelWidget" title="qgis.gui.QgsPanelWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPanelWidget</span></code></a></p></td>
+<td><p>Base class for any widget that can be shown as an inline panel.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qwidget.html">QWidget</a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qpaintdevice.html">QPaintDevice</a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../core/QgsExpressionContextGenerator.html#qgis.core.QgsExpressionContextGenerator" title="qgis.core.QgsExpressionContextGenerator"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsExpressionContextGenerator</span></code></a></p></td>
+<td><p>Abstract interface for generating an expression context.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="Qgs25DRendererWidget.html#qgis.gui.Qgs25DRendererWidget" title="qgis.gui.Qgs25DRendererWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">Qgs25DRendererWidget</span></code></a></p></td>
+<td><p>A widget for configuring a Qgs25DRenderer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsCategorizedSymbolRendererWidget.html#qgis.gui.QgsCategorizedSymbolRendererWidget" title="qgis.gui.QgsCategorizedSymbolRendererWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCategorizedSymbolRendererWidget</span></code></a></p></td>
+<td><p>A widget for configuring a <a class="reference internal" href="../core/QgsCategorizedSymbolRenderer.html#module-QgsCategorizedSymbolRenderer" title="QgsCategorizedSymbolRenderer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCategorizedSymbolRenderer</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsEmbeddedSymbolRendererWidget.html#qgis.gui.QgsEmbeddedSymbolRendererWidget" title="qgis.gui.QgsEmbeddedSymbolRendererWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsEmbeddedSymbolRendererWidget</span></code></a></p></td>
+<td><p>A widget for configuring options for a <a class="reference internal" href="../core/QgsEmbeddedSymbolRenderer.html#module-QgsEmbeddedSymbolRenderer" title="QgsEmbeddedSymbolRenderer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsEmbeddedSymbolRenderer</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsGraduatedSymbolRendererWidget.html#qgis.gui.QgsGraduatedSymbolRendererWidget" title="qgis.gui.QgsGraduatedSymbolRendererWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsGraduatedSymbolRendererWidget</span></code></a></p></td>
+<td><p>A widget for configuring a <a class="reference internal" href="../core/QgsGraduatedSymbolRenderer.html#module-QgsGraduatedSymbolRenderer" title="QgsGraduatedSymbolRenderer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsGraduatedSymbolRenderer</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsHeatmapRendererWidget.html#qgis.gui.QgsHeatmapRendererWidget" title="qgis.gui.QgsHeatmapRendererWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsHeatmapRendererWidget</span></code></a></p></td>
+<td><p>A widget for configuring a <a class="reference internal" href="../core/QgsHeatmapRenderer.html#module-QgsHeatmapRenderer" title="QgsHeatmapRenderer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsHeatmapRenderer</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsInvertedPolygonRendererWidget.html#qgis.gui.QgsInvertedPolygonRendererWidget" title="qgis.gui.QgsInvertedPolygonRendererWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsInvertedPolygonRendererWidget</span></code></a></p></td>
+<td><p>A widget for configuring options for a <a class="reference internal" href="../core/QgsInvertedPolygonRenderer.html#module-QgsInvertedPolygonRenderer" title="QgsInvertedPolygonRenderer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsInvertedPolygonRenderer</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsMergedFeatureRendererWidget.html#qgis.gui.QgsMergedFeatureRendererWidget" title="qgis.gui.QgsMergedFeatureRendererWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMergedFeatureRendererWidget</span></code></a></p></td>
+<td><p>A widget for configuring options for a <a class="reference internal" href="../core/QgsMergedFeatureRenderer.html#module-QgsMergedFeatureRenderer" title="QgsMergedFeatureRenderer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMergedFeatureRenderer</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsNullSymbolRendererWidget.html#qgis.gui.QgsNullSymbolRendererWidget" title="qgis.gui.QgsNullSymbolRendererWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsNullSymbolRendererWidget</span></code></a></p></td>
+<td><p>Blank widget for customizing <a class="reference internal" href="../core/QgsNullSymbolRenderer.html#module-QgsNullSymbolRenderer" title="QgsNullSymbolRenderer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsNullSymbolRenderer</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsPointClusterRendererWidget.html#qgis.gui.QgsPointClusterRendererWidget" title="qgis.gui.QgsPointClusterRendererWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointClusterRendererWidget</span></code></a></p></td>
+<td><p>A widget which allows configuration of the properties for a <a class="reference internal" href="../core/QgsPointClusterRenderer.html#module-QgsPointClusterRenderer" title="QgsPointClusterRenderer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointClusterRenderer</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsPointDisplacementRendererWidget.html#qgis.gui.QgsPointDisplacementRendererWidget" title="qgis.gui.QgsPointDisplacementRendererWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointDisplacementRendererWidget</span></code></a></p></td>
+<td><p>A widget for configuring <a class="reference internal" href="../core/QgsPointDisplacementRenderer.html#module-QgsPointDisplacementRenderer" title="QgsPointDisplacementRenderer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointDisplacementRenderer</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsRuleBasedRendererWidget.html#qgis.gui.QgsRuleBasedRendererWidget" title="qgis.gui.QgsRuleBasedRendererWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRuleBasedRendererWidget</span></code></a></p></td>
+<td><p>A widget for configuring a <a class="reference internal" href="../core/QgsRuleBasedRenderer.html#module-QgsRuleBasedRenderer" title="QgsRuleBasedRenderer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRuleBasedRenderer</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsSingleSymbolRendererWidget.html#qgis.gui.QgsSingleSymbolRendererWidget" title="qgis.gui.QgsSingleSymbolRendererWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsSingleSymbolRendererWidget</span></code></a></p></td>
+<td><p>A widget for configuring <a class="reference internal" href="../core/QgsSingleSymbolRenderer.html#module-QgsSingleSymbolRenderer" title="QgsSingleSymbolRenderer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsSingleSymbolRenderer</span></code></a>.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.renderer" title="qgis.gui.QgsRendererWidget.renderer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">renderer</span></code></a></p></td>
+<td><p>Returns pointer to the renderer (no transfer of ownership)</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.applyChanges" title="qgis.gui.QgsRendererWidget.applyChanges"><code class="xref py py-obj docutils literal notranslate"><span class="pre">applyChanges</span></code></a></p></td>
+<td><p>This method should be called whenever the renderer is actually set on the layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.changeSymbolAngle" title="qgis.gui.QgsRendererWidget.changeSymbolAngle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">changeSymbolAngle</span></code></a></p></td>
+<td><p>Change marker angles of selected symbols</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.changeSymbolColor" title="qgis.gui.QgsRendererWidget.changeSymbolColor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">changeSymbolColor</span></code></a></p></td>
+<td><p>Change color of selected symbols</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.changeSymbolOpacity" title="qgis.gui.QgsRendererWidget.changeSymbolOpacity"><code class="xref py py-obj docutils literal notranslate"><span class="pre">changeSymbolOpacity</span></code></a></p></td>
+<td><p>Change opacity of selected symbols</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.changeSymbolSize" title="qgis.gui.QgsRendererWidget.changeSymbolSize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">changeSymbolSize</span></code></a></p></td>
+<td><p>Change marker sizes of selected symbols</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.changeSymbolUnit" title="qgis.gui.QgsRendererWidget.changeSymbolUnit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">changeSymbolUnit</span></code></a></p></td>
+<td><p>Change units mm/map units of selected symbols</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.changeSymbolWidth" title="qgis.gui.QgsRendererWidget.changeSymbolWidth"><code class="xref py py-obj docutils literal notranslate"><span class="pre">changeSymbolWidth</span></code></a></p></td>
+<td><p>Change line widths of selected symbols</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.context" title="qgis.gui.QgsRendererWidget.context"><code class="xref py py-obj docutils literal notranslate"><span class="pre">context</span></code></a></p></td>
+<td><p>Returns the context in which the renderer widget is shown, e.g., the associated map canvas and expression contexts.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.contextMenuViewCategories" title="qgis.gui.QgsRendererWidget.contextMenuViewCategories"><code class="xref py py-obj docutils literal notranslate"><span class="pre">contextMenuViewCategories</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.createDataDefinedSizeLegendWidget" title="qgis.gui.QgsRendererWidget.createDataDefinedSizeLegendWidget"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createDataDefinedSizeLegendWidget</span></code></a></p></td>
+<td><p>Creates widget to setup data-defined size legend.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.registerDataDefinedButton" title="qgis.gui.QgsRendererWidget.registerDataDefinedButton"><code class="xref py py-obj docutils literal notranslate"><span class="pre">registerDataDefinedButton</span></code></a></p></td>
+<td><p>Registers a data defined override button.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.showSymbolLevelsDialog" title="qgis.gui.QgsRendererWidget.showSymbolLevelsDialog"><code class="xref py py-obj docutils literal notranslate"><span class="pre">showSymbolLevelsDialog</span></code></a></p></td>
+<td><p>Show a dialog with renderer's symbol level settings.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.vectorLayer" title="qgis.gui.QgsRendererWidget.vectorLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">vectorLayer</span></code></a></p></td>
+<td><p>Returns the vector layer associated with the widget.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsRendererWidget. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.apply" title="qgis.gui.QgsRendererWidget.apply"><code class="xref py py-obj docutils literal notranslate"><span class="pre">apply</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.copy" title="qgis.gui.QgsRendererWidget.copy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">copy</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.paste" title="qgis.gui.QgsRendererWidget.paste"><code class="xref py py-obj docutils literal notranslate"><span class="pre">paste</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.pasteSymbolToSelection" title="qgis.gui.QgsRendererWidget.pasteSymbolToSelection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pasteSymbolToSelection</span></code></a></p></td>
+<td><p>Pastes the clipboard symbol over selected items.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.refreshSymbolView" title="qgis.gui.QgsRendererWidget.refreshSymbolView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">refreshSymbolView</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.selectedSymbols" title="qgis.gui.QgsRendererWidget.selectedSymbols"><code class="xref py py-obj docutils literal notranslate"><span class="pre">selectedSymbols</span></code></a></p></td>
+<td><p>Subclasses may provide the capability of changing multiple symbols at once by implementing the following two methods and by connecting the slot contextMenuViewCategories(const QPoint&amp;).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.setContext" title="qgis.gui.QgsRendererWidget.setContext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setContext</span></code></a></p></td>
+<td><p>Sets the context in which the renderer widget is shown, e.g., the associated map canvas and expression contexts.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.setSymbolLevels" title="qgis.gui.QgsRendererWidget.setSymbolLevels"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setSymbolLevels</span></code></a></p></td>
+<td><p>Sets the symbol levels for the renderer defined in the widget.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.layerVariablesChanged" title="qgis.gui.QgsRendererWidget.layerVariablesChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">layerVariablesChanged</span></code></a></p></td>
+<td><p>Emitted when expression context variables on the associated vector layers have been changed.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.symbolLevelsChanged" title="qgis.gui.QgsRendererWidget.symbolLevelsChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">symbolLevelsChanged</span></code></a></p></td>
+<td><p>Emitted when the symbol levels settings have been changed.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.gui.</span></span><span class="sig-name descname"><span class="pre">QgsRendererWidget</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L47"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="QgsPanelWidget.html#qgis.gui.QgsPanelWidget" title="qgis._gui.QgsPanelWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPanelWidget</span></code></a>, <a class="reference internal" href="../core/QgsExpressionContextGenerator.html#qgis.core.QgsExpressionContextGenerator" title="qgis._core.QgsExpressionContextGenerator"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsExpressionContextGenerator</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.apply">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">apply</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L200"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget.apply" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.applyChanges">
+<span class="sig-name descname"><span class="pre">applyChanges</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L83"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget.applyChanges" title="Link to this definition">¶</a></dt>
+<dd><p>This method should be called whenever the renderer is actually set on
+the layer.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.changeSymbolAngle">
+<span class="sig-name descname"><span class="pre">changeSymbolAngle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L177"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget.changeSymbolAngle" title="Link to this definition">¶</a></dt>
+<dd><p>Change marker angles of selected symbols</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.changeSymbolColor">
+<span class="sig-name descname"><span class="pre">changeSymbolColor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L167"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget.changeSymbolColor" title="Link to this definition">¶</a></dt>
+<dd><p>Change color of selected symbols</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.changeSymbolOpacity">
+<span class="sig-name descname"><span class="pre">changeSymbolOpacity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L169"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget.changeSymbolOpacity" title="Link to this definition">¶</a></dt>
+<dd><p>Change opacity of selected symbols</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.changeSymbolSize">
+<span class="sig-name descname"><span class="pre">changeSymbolSize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L175"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget.changeSymbolSize" title="Link to this definition">¶</a></dt>
+<dd><p>Change marker sizes of selected symbols</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.changeSymbolUnit">
+<span class="sig-name descname"><span class="pre">changeSymbolUnit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L171"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget.changeSymbolUnit" title="Link to this definition">¶</a></dt>
+<dd><p>Change units mm/map units of selected symbols</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.changeSymbolWidth">
+<span class="sig-name descname"><span class="pre">changeSymbolWidth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L173"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget.changeSymbolWidth" title="Link to this definition">¶</a></dt>
+<dd><p>Change line widths of selected symbols</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.context">
+<span class="sig-name descname"><span class="pre">context</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsSymbolWidgetContext.html#qgis.gui.QgsSymbolWidgetContext" title="qgis.gui.QgsSymbolWidgetContext"><span class="pre">QgsSymbolWidgetContext</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L73"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget.context" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the context in which the renderer widget is shown, e.g., the
+associated map canvas and expression contexts.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.setContext" title="qgis.gui.QgsRendererWidget.setContext"><code class="xref py py-func docutils literal notranslate"><span class="pre">setContext()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsSymbolWidgetContext.html#qgis.gui.QgsSymbolWidgetContext" title="qgis.gui.QgsSymbolWidgetContext">QgsSymbolWidgetContext</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.contextMenuViewCategories">
+<span class="sig-name descname"><span class="pre">contextMenuViewCategories</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPoint</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L165"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget.contextMenuViewCategories" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>p</strong> (<em>QPoint</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.copy">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">copy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L180"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget.copy" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.createDataDefinedSizeLegendWidget">
+<span class="sig-name descname"><span class="pre">createDataDefinedSizeLegendWidget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">symbol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsMarkerSymbol.html#qgis.core.QgsMarkerSymbol" title="qgis.core.QgsMarkerSymbol"><span class="pre">QgsMarkerSymbol</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ddsLegend</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsDataDefinedSizeLegend.html#qgis.core.QgsDataDefinedSizeLegend" title="qgis.core.QgsDataDefinedSizeLegend"><span class="pre">QgsDataDefinedSizeLegend</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsDataDefinedSizeLegendWidget.html#qgis.gui.QgsDataDefinedSizeLegendWidget" title="qgis.gui.QgsDataDefinedSizeLegendWidget"><span class="pre">QgsDataDefinedSizeLegendWidget</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L144"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget.createDataDefinedSizeLegendWidget" title="Link to this definition">¶</a></dt>
+<dd><p>Creates widget to setup data-defined size legend. Returns newly created
+panel - may be <code class="docutils literal notranslate"><span class="pre">None</span></code> if it could not be opened. Ownership is
+transferred to the caller.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>symbol</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsMarkerSymbol.html#qgis.core.QgsMarkerSymbol" title="qgis.core.QgsMarkerSymbol"><em>QgsMarkerSymbol</em></a><em>]</em>)</p></li>
+<li><p><strong>ddsLegend</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsDataDefinedSizeLegend.html#qgis.core.QgsDataDefinedSizeLegend" title="qgis.core.QgsDataDefinedSizeLegend"><em>QgsDataDefinedSizeLegend</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="QgsDataDefinedSizeLegendWidget.html#qgis.gui.QgsDataDefinedSizeLegendWidget" title="qgis.gui.QgsDataDefinedSizeLegendWidget">QgsDataDefinedSizeLegendWidget</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.layerVariablesChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">layerVariablesChanged</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L102"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget.layerVariablesChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when expression context variables on the associated vector
+layers have been changed. Will request the parent dialog to
+re-synchronize with the variables.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.paste">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">paste</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L181"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget.paste" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.pasteSymbolToSelection">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">pasteSymbolToSelection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L188"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget.pasteSymbolToSelection" title="Link to this definition">¶</a></dt>
+<dd><p>Pastes the clipboard symbol over selected items.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.refreshSymbolView">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">refreshSymbolView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L138"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget.refreshSymbolView" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.registerDataDefinedButton">
+<span class="sig-name descname"><span class="pre">registerDataDefinedButton</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">button</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPropertyOverrideButton.html#qgis.gui.QgsPropertyOverrideButton" title="qgis.gui.QgsPropertyOverrideButton"><span class="pre">QgsPropertyOverrideButton</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsFeatureRenderer.html#qgis.core.QgsFeatureRenderer.Property" title="qgis.core.QgsFeatureRenderer.Property"><span class="pre">QgsFeatureRenderer.Property</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L162"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget.registerDataDefinedButton" title="Link to this definition">¶</a></dt>
+<dd><p>Registers a data defined override button. Handles setting up connections
+for the button and initializing the button to show the correct
+descriptions and help text for the associated property.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>button</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsPropertyOverrideButton.html#qgis.gui.QgsPropertyOverrideButton" title="qgis.gui.QgsPropertyOverrideButton"><em>QgsPropertyOverrideButton</em></a><em>]</em>)</p></li>
+<li><p><strong>key</strong> (<a class="reference internal" href="../core/QgsFeatureRenderer.html#qgis.core.QgsFeatureRenderer.Property" title="qgis.core.QgsFeatureRenderer.Property"><em>QgsFeatureRenderer.Property</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.renderer">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">renderer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/QgsFeatureRenderer.html#qgis.core.QgsFeatureRenderer" title="qgis.core.QgsFeatureRenderer"><span class="pre">QgsFeatureRenderer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L55"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget.renderer" title="Link to this definition">¶</a></dt>
+<dd><p>Returns pointer to the renderer (no transfer of ownership)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="../core/QgsFeatureRenderer.html#qgis.core.QgsFeatureRenderer" title="qgis.core.QgsFeatureRenderer">QgsFeatureRenderer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.selectedSymbols">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">selectedSymbols</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../core/QgsSymbol.html#qgis.core.QgsSymbol" title="qgis.core.QgsSymbol"><span class="pre">QgsSymbol</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.gui.QgsRendererWidget.selectedSymbols" title="Link to this definition">¶</a></dt>
+<dd><p>Subclasses may provide the capability of changing multiple symbols at
+once by implementing the following two methods and by connecting the
+slot contextMenuViewCategories(const QPoint&amp;).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="../core/QgsSymbol.html#qgis.core.QgsSymbol" title="qgis.core.QgsSymbol">QgsSymbol</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.setContext">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setContext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsSymbolWidgetContext.html#qgis.gui.QgsSymbolWidgetContext" title="qgis.gui.QgsSymbolWidgetContext"><span class="pre">QgsSymbolWidgetContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L67"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget.setContext" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the context in which the renderer widget is shown, e.g., the
+associated map canvas and expression contexts.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsSymbolWidgetContext.html#qgis.gui.QgsSymbolWidgetContext" title="qgis.gui.QgsSymbolWidgetContext"><em>QgsSymbolWidgetContext</em></a>) – symbol widget context</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsRendererWidget.context" title="qgis.gui.QgsRendererWidget.context"><code class="xref py py-func docutils literal notranslate"><span class="pre">context()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.setSymbolLevels">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setSymbolLevels</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">levels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../core/QgsLegendSymbolItem.html#qgis.core.QgsLegendSymbolItem" title="qgis.core.QgsLegendSymbolItem"><span class="pre">QgsLegendSymbolItem</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L155"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget.setSymbolLevels" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the symbol levels for the renderer defined in the widget.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">levels</span></code> argument defines the updated list of symbols with
+rendering passes set.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">enabled</span></code> arguments specifies if symbol levels should be enabled
+for the renderer.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>levels</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="../core/QgsLegendSymbolItem.html#qgis.core.QgsLegendSymbolItem" title="qgis.core.QgsLegendSymbolItem"><em>QgsLegendSymbolItem</em></a><em>]</em>)</p></li>
+<li><p><strong>enabled</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.showSymbolLevelsDialog">
+<span class="sig-name descname"><span class="pre">showSymbolLevelsDialog</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsFeatureRenderer.html#qgis.core.QgsFeatureRenderer" title="qgis.core.QgsFeatureRenderer"><span class="pre">QgsFeatureRenderer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L60"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget.showSymbolLevelsDialog" title="Link to this definition">¶</a></dt>
+<dd><p>Show a dialog with renderer’s symbol level settings.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>r</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsFeatureRenderer.html#qgis.core.QgsFeatureRenderer" title="qgis.core.QgsFeatureRenderer"><em>QgsFeatureRenderer</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.symbolLevelsChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">symbolLevelsChanged</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L109"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget.symbolLevelsChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the symbol levels settings have been changed.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.20: </span>No longer emitted.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsRendererWidget.vectorLayer">
+<span class="sig-name descname"><span class="pre">vectorLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/symbology/qgsrendererwidget.h#L78"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsRendererWidget.vectorLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the vector layer associated with the widget.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="../core/QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer">QgsVectorLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

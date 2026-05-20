@@ -1,0 +1,1685 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsVectorDataProvider</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsVectorDataProvider.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsVectorDataProviderTemporalCapabilities" href="QgsVectorDataProviderTemporalCapabilities.html" />
+    <link rel="prev" title="Class: QgsVector3D" href="QgsVector3D.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsVectorDataProvider</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsVectorDataProvider">
+<span id="class-qgsvectordataprovider"></span><h1>Class: QgsVectorDataProvider<a class="headerlink" href="#module-QgsVectorDataProvider" title="Link to this heading">¶</a></h1>
+<p>Base class for vector data providers.</p>
+<p>Data providers abstract the retrieval and writing (where supported) of
+feature and attribute information from a spatial datasource.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="QgsDataProvider.html#qgis.core.QgsDataProvider.crs" title="qgis.core.QgsDataProvider.crs"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsDataProvider.crs()</span></code></a>, <a class="reference internal" href="QgsDataProvider.html#qgis.core.QgsDataProvider.description" title="qgis.core.QgsDataProvider.description"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsDataProvider.description()</span></code></a>, <a class="reference internal" href="QgsDataProvider.html#qgis.core.QgsDataProvider.extent" title="qgis.core.QgsDataProvider.extent"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsDataProvider.extent()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsVectorDataProvider.featureSource" title="qgis.core.QgsVectorDataProvider.featureSource"><code class="xref py py-func docutils literal notranslate"><span class="pre">featureSource()</span></code></a>, <a class="reference internal" href="QgsDataProvider.html#qgis.core.QgsDataProvider.isValid" title="qgis.core.QgsDataProvider.isValid"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsDataProvider.isValid()</span></code></a>, <a class="reference internal" href="QgsDataProvider.html#qgis.core.QgsDataProvider.name" title="qgis.core.QgsDataProvider.name"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsDataProvider.name()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsVectorDataProvider-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-35ca3dd5c6591eb4f81bc0a908d6365410e5b836.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsVectorDataProvider</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsDataProvider.html#qgis.core.QgsDataProvider" title="qgis.core.QgsDataProvider"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDataProvider</span></code></a></p></td>
+<td><p>Abstract base class for spatial data provider implementations.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsFeatureSink.html#qgis.core.QgsFeatureSink" title="qgis.core.QgsFeatureSink"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeatureSink</span></code></a></p></td>
+<td><p>An interface for objects which accept features via addFeature(s) methods.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsFeatureSource.html#qgis.core.QgsFeatureSource" title="qgis.core.QgsFeatureSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeatureSource</span></code></a></p></td>
+<td><p>An interface for objects which provide features via a getFeatures method.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.__init__" title="qgis.core.QgsVectorDataProvider.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.NativeType" title="qgis.core.QgsVectorDataProvider.NativeType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NativeType</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.featureCount" title="qgis.core.QgsVectorDataProvider.featureCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">featureCount</span></code></a></p></td>
+<td><p>Number of features in the layer</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.featureSource" title="qgis.core.QgsVectorDataProvider.featureSource"><code class="xref py py-obj docutils literal notranslate"><span class="pre">featureSource</span></code></a></p></td>
+<td><p>Returns feature source object that can be used for querying provider's data.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.fields" title="qgis.core.QgsVectorDataProvider.fields"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fields</span></code></a></p></td>
+<td><p>Returns the fields associated with this data provider.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.getFeatures" title="qgis.core.QgsVectorDataProvider.getFeatures"><code class="xref py py-obj docutils literal notranslate"><span class="pre">getFeatures</span></code></a></p></td>
+<td><p>Query the provider for features specified in request.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.wkbType" title="qgis.core.QgsVectorDataProvider.wkbType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">wkbType</span></code></a></p></td>
+<td><p>Returns the geometry type which is returned by this layer</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.capabilitiesString" title="qgis.core.QgsVectorDataProvider.capabilitiesString"><code class="xref py py-obj docutils literal notranslate"><span class="pre">capabilitiesString</span></code></a></p></td>
+<td><p>Returns the above in friendly format.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.clearErrors" title="qgis.core.QgsVectorDataProvider.clearErrors"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clearErrors</span></code></a></p></td>
+<td><p>Clear recorded errors</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.clearMinMaxCache" title="qgis.core.QgsVectorDataProvider.clearMinMaxCache"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clearMinMaxCache</span></code></a></p></td>
+<td><p>Invalidates the min/max cache.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.convertToProviderType" title="qgis.core.QgsVectorDataProvider.convertToProviderType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">convertToProviderType</span></code></a></p></td>
+<td><p>Converts the geometry to the provider type if possible / necessary</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.encoding" title="qgis.core.QgsVectorDataProvider.encoding"><code class="xref py py-obj docutils literal notranslate"><span class="pre">encoding</span></code></a></p></td>
+<td><p>Returns the encoding which is used for accessing data.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.errors" title="qgis.core.QgsVectorDataProvider.errors"><code class="xref py py-obj docutils literal notranslate"><span class="pre">errors</span></code></a></p></td>
+<td><p>Gets recorded errors</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.fieldConstraints" title="qgis.core.QgsVectorDataProvider.fieldConstraints"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fieldConstraints</span></code></a></p></td>
+<td><p>Returns any constraints which are present at the provider for a specified field index.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.fieldNameIndex" title="qgis.core.QgsVectorDataProvider.fieldNameIndex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fieldNameIndex</span></code></a></p></td>
+<td><p>Returns the index of a field name or -1 if the field does not exist</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.fieldNameMap" title="qgis.core.QgsVectorDataProvider.fieldNameMap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fieldNameMap</span></code></a></p></td>
+<td><p>Returns a map where the key is the name of the field and the value is its index</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.fillMinMaxCache" title="qgis.core.QgsVectorDataProvider.fillMinMaxCache"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fillMinMaxCache</span></code></a></p></td>
+<td><p>Populates the cache of minimum and maximum attribute values.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.hasErrors" title="qgis.core.QgsVectorDataProvider.hasErrors"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hasErrors</span></code></a></p></td>
+<td><p>Provider has errors to report</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.nativeTypes" title="qgis.core.QgsVectorDataProvider.nativeTypes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">nativeTypes</span></code></a></p></td>
+<td><p>Returns the names of the supported types</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.palAttributeIndexNames" title="qgis.core.QgsVectorDataProvider.palAttributeIndexNames"><code class="xref py py-obj docutils literal notranslate"><span class="pre">palAttributeIndexNames</span></code></a></p></td>
+<td><p>Returns list of indexes to names for <a class="reference internal" href="QgsPalLabeling.html#module-QgsPalLabeling" title="QgsPalLabeling"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPalLabeling</span></code></a> fix</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.pushError" title="qgis.core.QgsVectorDataProvider.pushError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pushError</span></code></a></p></td>
+<td><p>Push a notification about errors that happened in this providers scope.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.setNativeTypes" title="qgis.core.QgsVectorDataProvider.setNativeTypes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setNativeTypes</span></code></a></p></td>
+<td><p>Set the list of native types supported by this provider.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.supportedType" title="qgis.core.QgsVectorDataProvider.supportedType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">supportedType</span></code></a></p></td>
+<td><p>check if provider supports type of field</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.textEncoding" title="qgis.core.QgsVectorDataProvider.textEncoding"><code class="xref py py-obj docutils literal notranslate"><span class="pre">textEncoding</span></code></a></p></td>
+<td><p>Gets this providers encoding</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsVectorDataProvider. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.addAttributes" title="qgis.core.QgsVectorDataProvider.addAttributes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addAttributes</span></code></a></p></td>
+<td><p>Adds new <cite>attributes</cite> to the provider.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.aggregate" title="qgis.core.QgsVectorDataProvider.aggregate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">aggregate</span></code></a></p></td>
+<td><p>Calculates an aggregated value from the layer's features.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.attributeEditCapabilities" title="qgis.core.QgsVectorDataProvider.attributeEditCapabilities"><code class="xref py py-obj docutils literal notranslate"><span class="pre">attributeEditCapabilities</span></code></a></p></td>
+<td><p>Returns the provider's supported attribute editing capabilities.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.attributeIndexes" title="qgis.core.QgsVectorDataProvider.attributeIndexes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">attributeIndexes</span></code></a></p></td>
+<td><p>Returns list of indexes to fetch all attributes in <code class="xref py py-func docutils literal notranslate"><span class="pre">nextFeature()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.cancelReload" title="qgis.core.QgsVectorDataProvider.cancelReload"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cancelReload</span></code></a></p></td>
+<td><p>Cancels the current reloading of data.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.capabilities" title="qgis.core.QgsVectorDataProvider.capabilities"><code class="xref py py-obj docutils literal notranslate"><span class="pre">capabilities</span></code></a></p></td>
+<td><p>Returns flags containing the supported capabilities note, some capabilities may change depending on whether a spatial filter is active on this provider, so it may be prudent to check this value per intended operation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.changeAttributeValues" title="qgis.core.QgsVectorDataProvider.changeAttributeValues"><code class="xref py py-obj docutils literal notranslate"><span class="pre">changeAttributeValues</span></code></a></p></td>
+<td><p>Changes attribute values of existing features.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.changeFeatures" title="qgis.core.QgsVectorDataProvider.changeFeatures"><code class="xref py py-obj docutils literal notranslate"><span class="pre">changeFeatures</span></code></a></p></td>
+<td><p>Changes attribute values and geometries of existing features.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.changeGeometryValues" title="qgis.core.QgsVectorDataProvider.changeGeometryValues"><code class="xref py py-obj docutils literal notranslate"><span class="pre">changeGeometryValues</span></code></a></p></td>
+<td><p>Changes geometries of existing features</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.createAttributeIndex" title="qgis.core.QgsVectorDataProvider.createAttributeIndex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createAttributeIndex</span></code></a></p></td>
+<td><p>Create an attribute index on the datasource</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.createLabeling" title="qgis.core.QgsVectorDataProvider.createLabeling"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createLabeling</span></code></a></p></td>
+<td><p>Creates labeling settings, using provider backend specific information.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.createRenderer" title="qgis.core.QgsVectorDataProvider.createRenderer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createRenderer</span></code></a></p></td>
+<td><p>Creates a new vector layer feature renderer, using provider backend specific information.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.createSpatialIndex" title="qgis.core.QgsVectorDataProvider.createSpatialIndex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createSpatialIndex</span></code></a></p></td>
+<td><p>Creates a spatial index on the datasource (if supported by the provider type).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.dataComment" title="qgis.core.QgsVectorDataProvider.dataComment"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dataComment</span></code></a></p></td>
+<td><p>Returns a short comment for the data that this provider is providing access to (e.g. the comment for postgres table).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.defaultValue" title="qgis.core.QgsVectorDataProvider.defaultValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">defaultValue</span></code></a></p></td>
+<td><p>Returns any literal default values which are present at the provider for a specified field index.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.defaultValueClause" title="qgis.core.QgsVectorDataProvider.defaultValueClause"><code class="xref py py-obj docutils literal notranslate"><span class="pre">defaultValueClause</span></code></a></p></td>
+<td><p>Returns any default value clauses which are present at the provider for a specified field index.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.deleteAttributes" title="qgis.core.QgsVectorDataProvider.deleteAttributes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">deleteAttributes</span></code></a></p></td>
+<td><p>Deletes existing <cite>attributes</cite> from the provider.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.deleteFeatures" title="qgis.core.QgsVectorDataProvider.deleteFeatures"><code class="xref py py-obj docutils literal notranslate"><span class="pre">deleteFeatures</span></code></a></p></td>
+<td><p>Deletes one or more features from the provider.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.dependencies" title="qgis.core.QgsVectorDataProvider.dependencies"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dependencies</span></code></a></p></td>
+<td><p>Gets the list of layer ids on which this layer depends.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.discoverRelations" title="qgis.core.QgsVectorDataProvider.discoverRelations"><code class="xref py py-obj docutils literal notranslate"><span class="pre">discoverRelations</span></code></a></p></td>
+<td><p>Discover the available relations with the given layers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.doesStrictFeatureTypeCheck" title="qgis.core.QgsVectorDataProvider.doesStrictFeatureTypeCheck"><code class="xref py py-obj docutils literal notranslate"><span class="pre">doesStrictFeatureTypeCheck</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the provider is strict about the type of inserted features (e.g. no multipolygon in a polygon layer).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.empty" title="qgis.core.QgsVectorDataProvider.empty"><code class="xref py py-obj docutils literal notranslate"><span class="pre">empty</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the layer does not contain any feature.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.enumValues" title="qgis.core.QgsVectorDataProvider.enumValues"><code class="xref py py-obj docutils literal notranslate"><span class="pre">enumValues</span></code></a></p></td>
+<td><p>Returns the possible enum values of an attribute.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.forceReload" title="qgis.core.QgsVectorDataProvider.forceReload"><code class="xref py py-obj docutils literal notranslate"><span class="pre">forceReload</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.geometryColumnName" title="qgis.core.QgsVectorDataProvider.geometryColumnName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">geometryColumnName</span></code></a></p></td>
+<td><p>Returns the name of the column storing geometry, if applicable.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.handlePostCloneOperations" title="qgis.core.QgsVectorDataProvider.handlePostCloneOperations"><code class="xref py py-obj docutils literal notranslate"><span class="pre">handlePostCloneOperations</span></code></a></p></td>
+<td><p>Handles any post-clone operations required after this vector data provider was cloned from the <cite>source</cite> provider.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.hasFeatures" title="qgis.core.QgsVectorDataProvider.hasFeatures"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hasFeatures</span></code></a></p></td>
+<td><p>Will always return FeatureAvailability.FeaturesAvailable or FeatureAvailability.NoFeaturesAvailable.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.hasMetadata" title="qgis.core.QgsVectorDataProvider.hasMetadata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hasMetadata</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the data source has metadata, <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.isSqlQuery" title="qgis.core.QgsVectorDataProvider.isSqlQuery"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isSqlQuery</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the layer is a query (SQL) layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.maximumValue" title="qgis.core.QgsVectorDataProvider.maximumValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">maximumValue</span></code></a></p></td>
+<td><p>Returns the maximum value of an attribute</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.metadata" title="qgis.core.QgsVectorDataProvider.metadata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">metadata</span></code></a></p></td>
+<td><p>Gets metadata, dependent on the provider type, that will be display in the metadata tab of the layer properties.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.minimumValue" title="qgis.core.QgsVectorDataProvider.minimumValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">minimumValue</span></code></a></p></td>
+<td><p>Returns the minimum value of an attribute</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.pkAttributeIndexes" title="qgis.core.QgsVectorDataProvider.pkAttributeIndexes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pkAttributeIndexes</span></code></a></p></td>
+<td><p>Returns list of indexes of fields that make up the primary key</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.renameAttributes" title="qgis.core.QgsVectorDataProvider.renameAttributes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">renameAttributes</span></code></a></p></td>
+<td><p>Renames existing attributes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.setEncoding" title="qgis.core.QgsVectorDataProvider.setEncoding"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setEncoding</span></code></a></p></td>
+<td><p>Set encoding used for accessing data from layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.skipConstraintCheck" title="qgis.core.QgsVectorDataProvider.skipConstraintCheck"><code class="xref py py-obj docutils literal notranslate"><span class="pre">skipConstraintCheck</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if a constraint check should be skipped for a specified field (e.g., if the value returned by <code class="xref py py-func docutils literal notranslate"><span class="pre">defaultValue()</span></code> is trusted implicitly.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.storageType" title="qgis.core.QgsVectorDataProvider.storageType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">storageType</span></code></a></p></td>
+<td><p>Returns the permanent storage type for this layer as a friendly name.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.transaction" title="qgis.core.QgsVectorDataProvider.transaction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transaction</span></code></a></p></td>
+<td><p>Returns the transaction this data provider is included in, if any.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.translateMetadataKey" title="qgis.core.QgsVectorDataProvider.translateMetadataKey"><code class="xref py py-obj docutils literal notranslate"><span class="pre">translateMetadataKey</span></code></a></p></td>
+<td><p>Gets the translated metadata key.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.translateMetadataValue" title="qgis.core.QgsVectorDataProvider.translateMetadataValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">translateMetadataValue</span></code></a></p></td>
+<td><p>Gets the translated metadata value.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.truncate" title="qgis.core.QgsVectorDataProvider.truncate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">truncate</span></code></a></p></td>
+<td><p>Removes all features from the layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.uniqueStringsMatching" title="qgis.core.QgsVectorDataProvider.uniqueStringsMatching"><code class="xref py py-obj docutils literal notranslate"><span class="pre">uniqueStringsMatching</span></code></a></p></td>
+<td><p>Returns unique string values of an attribute which contain a specified subset string.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.vectorLayerTypeFlags" title="qgis.core.QgsVectorDataProvider.vectorLayerTypeFlags"><code class="xref py py-obj docutils literal notranslate"><span class="pre">vectorLayerTypeFlags</span></code></a></p></td>
+<td><p>Returns the vector layer type flags.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.availableEncodings" title="qgis.core.QgsVectorDataProvider.availableEncodings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">availableEncodings</span></code></a></p></td>
+<td><p>Returns a list of available encodings</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.convertValue" title="qgis.core.QgsVectorDataProvider.convertValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">convertValue</span></code></a></p></td>
+<td><p>Convert <cite>value</cite> to <cite>type</cite></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.raiseError" title="qgis.core.QgsVectorDataProvider.raiseError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">raiseError</span></code></a></p></td>
+<td><p>Signals an error in this provider</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsVectorDataProvider</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L56"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="QgsDataProvider.html#qgis.core.QgsDataProvider" title="qgis._core.QgsDataProvider"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDataProvider</span></code></a>, <a class="reference internal" href="QgsFeatureSink.html#qgis.core.QgsFeatureSink" title="qgis._core.QgsFeatureSink"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeatureSink</span></code></a>, <a class="reference internal" href="QgsFeatureSource.html#qgis.core.QgsFeatureSource" title="qgis._core.QgsFeatureSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeatureSource</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerOptions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsDataProvider.html#qgis.core.QgsDataProvider.ProviderOptions" title="qgis.core.QgsDataProvider.ProviderOptions"><span class="pre">QgsDataProvider.ProviderOptions</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsDataProvider.ProviderOptions()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flags</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.DataProviderReadFlags" title="qgis.core.Qgis.DataProviderReadFlags"><span class="pre">Qgis.DataProviderReadFlags</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.DataProviderReadFlag" title="qgis.core.Qgis.DataProviderReadFlag"><span class="pre">Qgis.DataProviderReadFlag</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qgis.DataProviderReadFlags()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for a vector data provider.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">uri</span></code> argument specifies the uniform resource locator (URI) for
+the associated dataset.</p>
+<p>Additional creation options are specified within the <code class="docutils literal notranslate"><span class="pre">options</span></code> value
+and since QGIS 3.16 creation flags are specified within the <code class="docutils literal notranslate"><span class="pre">flags</span></code>
+value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+<li><p><strong>providerOptions</strong> (<em>QgsDataProvider.ProviderOptions = QgsDataProvider.ProviderOptions</em><em>(</em><em>)</em>)</p></li>
+<li><p><strong>flags</strong> (<em>Union</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.DataProviderReadFlags" title="qgis.core.Qgis.DataProviderReadFlags"><em>Qgis.DataProviderReadFlags</em></a><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.DataProviderReadFlag" title="qgis.core.Qgis.DataProviderReadFlag"><em>Qgis.DataProviderReadFlag</em></a><em>] </em><em>= Qgis.DataProviderReadFlags</em><em>(</em><em>)</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.Capabilities">
+<span class="sig-name descname"><span class="pre">Capabilities</span></span><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.Capabilities" title="Link to this definition">¶</a></dt>
+<dd><p>alias of <a class="reference internal" href="Qgis.html#qgis.core.Qgis.VectorProviderCapabilities" title="qgis._core.Qgis.VectorProviderCapabilities"><code class="xref py py-class docutils literal notranslate"><span class="pre">VectorProviderCapabilities</span></code></a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.Capability">
+<span class="sig-name descname"><span class="pre">Capability</span></span><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.Capability" title="Link to this definition">¶</a></dt>
+<dd><p>alias of <a class="reference internal" href="Qgis.html#qgis.core.Qgis.VectorProviderCapability" title="qgis._core.Qgis.VectorProviderCapability"><code class="xref py py-class docutils literal notranslate"><span class="pre">VectorProviderCapability</span></code></a></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.FeatureCountState">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FeatureCountState</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.FeatureCountState" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>Enumeration of feature count states</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Uncounted</span></code>: Feature count not yet computed</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">UnknownCount</span></code>: Provider returned an unknown feature count</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.NativeType">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">NativeType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">typeDesc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">typeName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QMetaType.Type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minLen</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxLen</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minPrec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxPrec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subType</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QMetaType.Type</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QMetaType.Type.UnknownType</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.NativeType" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">NativeType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">typeDesc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">typeName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QVariant.Type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minLen</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxLen</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minPrec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxPrec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subType</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QVariant.Type</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QVariant.Type.Invalid</span></span></em><span class="sig-paren">)</span></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">NativeType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.NativeType" title="qgis.core.QgsVectorDataProvider.NativeType"><span class="pre">QgsVectorDataProvider.NativeType</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.NativeType.mMaxLen">
+<span class="sig-name descname"><span class="pre">mMaxLen</span></span><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.NativeType.mMaxLen" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.NativeType.mMaxPrec">
+<span class="sig-name descname"><span class="pre">mMaxPrec</span></span><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.NativeType.mMaxPrec" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.NativeType.mMinLen">
+<span class="sig-name descname"><span class="pre">mMinLen</span></span><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.NativeType.mMinLen" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.NativeType.mMinPrec">
+<span class="sig-name descname"><span class="pre">mMinPrec</span></span><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.NativeType.mMinPrec" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.NativeType.mSubType">
+<span class="sig-name descname"><span class="pre">mSubType</span></span><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.NativeType.mSubType" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.NativeType.mType">
+<span class="sig-name descname"><span class="pre">mType</span></span><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.NativeType.mType" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.NativeType.mTypeDesc">
+<span class="sig-name descname"><span class="pre">mTypeDesc</span></span><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.NativeType.mTypeDesc" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.NativeType.mTypeName">
+<span class="sig-name descname"><span class="pre">mTypeName</span></span><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.NativeType.mTypeName" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.addAttributes">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">addAttributes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attributes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L263"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.addAttributes" title="Link to this definition">¶</a></dt>
+<dd><p>Adds new <code class="docutils literal notranslate"><span class="pre">attributes</span></code> to the provider. Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> in case of
+success and <code class="docutils literal notranslate"><span class="pre">False</span></code> in case of failure. If attributes are added using
+this method then <a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer.updateFields" title="qgis.core.QgsVectorLayer.updateFields"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsVectorLayer.updateFields()</span></code></a> must be called
+manually to ensure that the layer’s field are correctly reported.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>attributes</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.aggregate">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">aggregate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aggregate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.Aggregate" title="qgis.core.Qgis.Aggregate"><span class="pre">Qgis.Aggregate</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsAggregateCalculator.html#qgis.core.QgsAggregateCalculator.AggregateParameters" title="qgis.core.QgsAggregateCalculator.AggregateParameters"><span class="pre">QgsAggregateCalculator.AggregateParameters</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsExpressionContext.html#qgis.core.QgsExpressionContext" title="qgis.core.QgsExpressionContext"><span class="pre">QgsExpressionContext</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L216"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.aggregate" title="Link to this definition">¶</a></dt>
+<dd><p>Calculates an aggregated value from the layer’s features. The base
+implementation does nothing, but subclasses can override this method to
+handoff calculation of aggregates to the provider.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>aggregate</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.Aggregate" title="qgis.core.Qgis.Aggregate"><em>Qgis.Aggregate</em></a>) – aggregate to calculate</p></li>
+<li><p><strong>index</strong> (<em>int</em>) – the index of the attribute to calculate aggregate over</p></li>
+<li><p><strong>parameters</strong> (<a class="reference internal" href="QgsAggregateCalculator.html#qgis.core.QgsAggregateCalculator.AggregateParameters" title="qgis.core.QgsAggregateCalculator.AggregateParameters"><em>QgsAggregateCalculator.AggregateParameters</em></a>) – parameters controlling aggregate calculation</p></li>
+<li><p><strong>context</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsExpressionContext.html#qgis.core.QgsExpressionContext" title="qgis.core.QgsExpressionContext"><em>QgsExpressionContext</em></a><em>]</em>) – expression context for filter</p></li>
+<li><p><strong>ok</strong> – will be set to <code class="docutils literal notranslate"><span class="pre">True</span></code> if calculation was successfully
+performed by the data provider</p></li>
+<li><p><strong>fids</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>] </em><em>= None</em>) – list of fids to filter, otherwise will use all fids</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a>, bool)</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>calculated aggregate value</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.attributeEditCapabilities">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">attributeEditCapabilities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.VectorDataProviderAttributeEditCapabilities" title="qgis.core.Qgis.VectorDataProviderAttributeEditCapabilities"><span class="pre">Qgis.VectorDataProviderAttributeEditCapabilities</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L382"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.attributeEditCapabilities" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the provider’s supported attribute editing capabilities.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.capabilities" title="qgis.core.QgsVectorDataProvider.capabilities"><code class="xref py py-func docutils literal notranslate"><span class="pre">capabilities()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.32.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.VectorDataProviderAttributeEditCapabilities" title="qgis.core.Qgis.VectorDataProviderAttributeEditCapabilities">Qgis.VectorDataProviderAttributeEditCapabilities</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.attributeIndexes">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">attributeIndexes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L418"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.attributeIndexes" title="Link to this definition">¶</a></dt>
+<dd><p>Returns list of indexes to fetch all attributes in
+<code class="xref py py-func docutils literal notranslate"><span class="pre">nextFeature()</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.availableEncodings">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">availableEncodings</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L491"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.availableEncodings" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of available encodings</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.cancelReload">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">cancelReload</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L256"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.cancelReload" title="Link to this definition">¶</a></dt>
+<dd><p>Cancels the current reloading of data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the reloading has been correctly interrupted,
+<code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><code class="xref py py-func docutils literal notranslate"><span class="pre">reloadData()</span></code></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.capabilities">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">capabilities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.VectorProviderCapabilities" title="qgis.core.Qgis.VectorProviderCapabilities"><span class="pre">Qgis.VectorProviderCapabilities</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L369"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.capabilities" title="Link to this definition">¶</a></dt>
+<dd><p>Returns flags containing the supported capabilities note, some
+capabilities may change depending on whether a spatial filter is active
+on this provider, so it may be prudent to check this value per intended
+operation.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.attributeEditCapabilities" title="qgis.core.QgsVectorDataProvider.attributeEditCapabilities"><code class="xref py py-func docutils literal notranslate"><span class="pre">attributeEditCapabilities()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.VectorProviderCapabilities" title="qgis.core.Qgis.VectorProviderCapabilities">Qgis.VectorProviderCapabilities</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.capabilitiesString">
+<span class="sig-name descname"><span class="pre">capabilitiesString</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L374"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.capabilitiesString" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the above in friendly format.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.changeAttributeValues">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">changeAttributeValues</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attr_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L291"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.changeAttributeValues" title="Link to this definition">¶</a></dt>
+<dd><p>Changes attribute values of existing features. This should succeed if
+the provider reports the ChangeAttributeValues capability. The method
+returns <code class="docutils literal notranslate"><span class="pre">False</span></code> if the provider does not have ChangeAttributeValues
+capability or if any of the changes could not be successfully applied.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>attr_map</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>) – a map containing changed attributes</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> in case of success and <code class="docutils literal notranslate"><span class="pre">False</span></code> in case of failure</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.changeFeatures">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">changeFeatures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attr_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">geometry_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L304"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.changeFeatures" title="Link to this definition">¶</a></dt>
+<dd><p>Changes attribute values and geometries of existing features. This
+should succeed if the provider reports both the ChangeAttributeValues
+and ChangeGeometries capabilities. Providers which report the
+ChangeFeatures capability implement an optimised version of this method.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>attr_map</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>) – a map containing changed attributes</p></li>
+<li><p><strong>geometry_map</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>) – A <code class="xref py py-class docutils literal notranslate"><span class="pre">QgsGeometryMap</span></code> whose index contains
+the feature IDs that will have their geometries
+changed. The second map parameter being the new
+geometries themselves</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> in case of success and <code class="docutils literal notranslate"><span class="pre">False</span></code> in case of failure</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.changeGeometryValues">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">changeGeometryValues</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geometry_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L350"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.changeGeometryValues" title="Link to this definition">¶</a></dt>
+<dd><p>Changes geometries of existing features</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>geometry_map</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>) – A <code class="xref py py-class docutils literal notranslate"><span class="pre">QgsGeometryMap</span></code> whose index contains
+the feature IDs that will have their geometries
+changed. The second map parameter being the new
+geometries themselves</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> in case of success and <code class="docutils literal notranslate"><span class="pre">False</span></code> in case of failure</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.clearErrors">
+<span class="sig-name descname"><span class="pre">clearErrors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L501"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.clearErrors" title="Link to this definition">¶</a></dt>
+<dd><p>Clear recorded errors</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.clearMinMaxCache">
+<span class="sig-name descname"><span class="pre">clearMinMaxCache</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L634"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.clearMinMaxCache" title="Link to this definition">¶</a></dt>
+<dd><p>Invalidates the min/max cache. This will force the provider to
+recalculate the cache the next time it is requested.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.convertToProviderType">
+<span class="sig-name descname"><span class="pre">convertToProviderType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><span class="pre">QgsGeometry</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><span class="pre">QgsGeometry</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L679"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.convertToProviderType" title="Link to this definition">¶</a></dt>
+<dd><p>Converts the geometry to the provider type if possible / necessary</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the converted geometry or <code class="docutils literal notranslate"><span class="pre">None</span></code> if no conversion was
+necessary or possible</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The default implementation simply calls the static version of this function.</p>
+</div>
+<p>convertToProviderType(geometry: <a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsGeometry</span></code></a>, providerGeometryType: Qgis.WkbType) -&gt; QgsGeometry
+Converts the <code class="docutils literal notranslate"><span class="pre">geometry</span></code> to the provider geometry type
+<code class="docutils literal notranslate"><span class="pre">providerGeometryType</span></code> if possible / necessary</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry">QgsGeometry</a></p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the converted geometry or <code class="docutils literal notranslate"><span class="pre">None</span></code> if no conversion was
+necessary or possible</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.34.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>geom</strong> (<a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><em>QgsGeometry</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.convertValue">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">convertValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QMetaType.Type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L552"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.convertValue" title="Link to this definition">¶</a></dt>
+<dd><p>Convert <code class="docutils literal notranslate"><span class="pre">value</span></code> to <code class="docutils literal notranslate"><span class="pre">type</span></code></p>
+<p>convertValue(type: QVariant.Type, value: Optional[str]) -&gt; Any
+Convert <code class="docutils literal notranslate"><span class="pre">value</span></code> to <code class="docutils literal notranslate"><span class="pre">type</span></code></p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.38: </span>Use the method with a QMetaType.Type argument instead.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>type</strong> (<em>QMetaType.Type</em>)</p></li>
+<li><p><strong>value</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.createAttributeIndex">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">createAttributeIndex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L359"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.createAttributeIndex" title="Link to this definition">¶</a></dt>
+<dd><p>Create an attribute index on the datasource</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>field</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.createLabeling">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">createLabeling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">configuration</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">{}</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsAbstractVectorLayerLabeling.html#qgis.core.QgsAbstractVectorLayerLabeling" title="qgis.core.QgsAbstractVectorLayerLabeling"><span class="pre">QgsAbstractVectorLayerLabeling</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L540"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.createLabeling" title="Link to this definition">¶</a></dt>
+<dd><p>Creates labeling settings, using provider backend specific information.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">configuration</span></code> map can be used to pass provider-specific
+configuration maps to the provider to allow customization of the
+returned labeling object. Support and format of <code class="docutils literal notranslate"><span class="pre">configuration</span></code> varies
+by provider.</p>
+<p>When called with an empty <code class="docutils literal notranslate"><span class="pre">configuration</span></code> map the provider’s default
+labeling settings will be returned.</p>
+<p>This method returns a new labeling settings and the caller takes
+ownership of the returned object.</p>
+<p>Only providers which report the CreateLabeling capability will return
+labeling settings. Other providers will return <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.6.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>configuration</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>] </em><em>= {}</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="QgsAbstractVectorLayerLabeling.html#qgis.core.QgsAbstractVectorLayerLabeling" title="qgis.core.QgsAbstractVectorLayerLabeling">QgsAbstractVectorLayerLabeling</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.createRenderer">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">createRenderer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">configuration</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">{}</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsFeatureRenderer.html#qgis.core.QgsFeatureRenderer" title="qgis.core.QgsFeatureRenderer"><span class="pre">QgsFeatureRenderer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L523"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.createRenderer" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a new vector layer feature renderer, using provider backend
+specific information.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">configuration</span></code> map can be used to pass provider-specific
+configuration maps to the provider to allow customization of the
+returned renderer. Support and format of <code class="docutils literal notranslate"><span class="pre">configuration</span></code> varies by
+provider.</p>
+<p>When called with an empty <code class="docutils literal notranslate"><span class="pre">configuration</span></code> map the provider’s default
+renderer will be returned.</p>
+<p>This method returns a new renderer and the caller takes ownership of the
+returned object.</p>
+<p>Only providers which report the CreateRenderer capability will return a
+feature renderer. Other providers will return <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>configuration</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>] </em><em>= {}</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="QgsFeatureRenderer.html#qgis.core.QgsFeatureRenderer" title="qgis.core.QgsFeatureRenderer">QgsFeatureRenderer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.createSpatialIndex">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">createSpatialIndex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L356"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.createSpatialIndex" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a spatial index on the datasource (if supported by the provider
+type).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> in case of success</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.dataComment">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dataComment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L171"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.dataComment" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a short comment for the data that this provider is providing
+access to (e.g. the comment for postgres table).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.defaultValue">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">defaultValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fieldIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L318"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.defaultValue" title="Link to this definition">¶</a></dt>
+<dd><p>Returns any literal default values which are present at the provider for
+a specified field index. Important - this should ONLY be called when
+creating an attribute to insert directly into the database. Do not call
+this method for non-feature creation or modification, e.g., when
+validating an attribute or to compare it against an existing value, as
+calling it can cause changes to the underlying data source (e.g.,
+Postgres provider where the default value is calculated as a result of a
+sequence). It is recommended that you instead use the methods in
+<a class="reference internal" href="QgsVectorLayerUtils.html#module-QgsVectorLayerUtils" title="QgsVectorLayerUtils"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorLayerUtils</span></code></a> such as
+<a class="reference internal" href="QgsVectorLayerUtils.html#qgis.core.QgsVectorLayerUtils.createFeature" title="qgis.core.QgsVectorLayerUtils.createFeature"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsVectorLayerUtils.createFeature()</span></code></a> so that default value
+handling and validation is automatically carried out.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.defaultValueClause" title="qgis.core.QgsVectorDataProvider.defaultValueClause"><code class="xref py py-func docutils literal notranslate"><span class="pre">defaultValueClause()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fieldIndex</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.defaultValueClause">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">defaultValueClause</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fieldIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L326"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.defaultValueClause" title="Link to this definition">¶</a></dt>
+<dd><p>Returns any default value clauses which are present at the provider for
+a specified field index. These clauses are usually SQL fragments which
+must be evaluated by the provider, e.g., sequence values.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.defaultValue" title="qgis.core.QgsVectorDataProvider.defaultValue"><code class="xref py py-func docutils literal notranslate"><span class="pre">defaultValue()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fieldIndex</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.deleteAttributes">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">deleteAttributes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attributes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L272"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.deleteAttributes" title="Link to this definition">¶</a></dt>
+<dd><p>Deletes existing <code class="docutils literal notranslate"><span class="pre">attributes</span></code> from the provider. If attributes are
+deleted using this method then <a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer.updateFields" title="qgis.core.QgsVectorLayer.updateFields"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsVectorLayer.updateFields()</span></code></a>
+must be called manually to ensure that the layer’s field are correctly
+reported.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>attributes</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>) – a set containing indices of attributes</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> in case of success and <code class="docutils literal notranslate"><span class="pre">False</span></code> in case of failure</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.deleteFeatures">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">deleteFeatures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L240"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.deleteFeatures" title="Link to this definition">¶</a></dt>
+<dd><p>Deletes one or more features from the provider. This requires the
+DeleteFeatures capability.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>id</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>) – list containing feature ids to delete</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> in case of success and <code class="docutils literal notranslate"><span class="pre">False</span></code> in case of failure</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.truncate" title="qgis.core.QgsVectorDataProvider.truncate"><code class="xref py py-func docutils literal notranslate"><span class="pre">truncate()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.dependencies">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dependencies</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">set</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsMapLayerDependency.html#qgis.core.QgsMapLayerDependency" title="qgis.core.QgsMapLayerDependency"><span class="pre">QgsMapLayerDependency</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.dependencies" title="Link to this definition">¶</a></dt>
+<dd><p>Gets the list of layer ids on which this layer depends. This in
+particular determines the order of layer loading.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[<a class="reference internal" href="QgsMapLayerDependency.html#qgis.core.QgsMapLayerDependency" title="qgis.core.QgsMapLayerDependency">QgsMapLayerDependency</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.discoverRelations">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">discoverRelations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsRelation.html#qgis.core.QgsRelation" title="qgis.core.QgsRelation"><span class="pre">QgsRelation</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.discoverRelations" title="Link to this definition">¶</a></dt>
+<dd><p>Discover the available relations with the given layers.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>target</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>) – the layer using this data provider.</p></li>
+<li><p><strong>layers</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>) – the other layers.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsRelation.html#qgis.core.QgsRelation" title="qgis.core.QgsRelation">QgsRelation</a>]</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the list of N-1 relations from this provider.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.doesStrictFeatureTypeCheck">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">doesStrictFeatureTypeCheck</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L488"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.doesStrictFeatureTypeCheck" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the provider is strict about the type of inserted
+features (e.g. no multipolygon in a polygon layer)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.empty">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">empty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L124"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.empty" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the layer does not contain any feature.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.encoding">
+<span class="sig-name descname"><span class="pre">encoding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L403"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.encoding" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the encoding which is used for accessing data.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.setEncoding" title="qgis.core.QgsVectorDataProvider.setEncoding"><code class="xref py py-func docutils literal notranslate"><span class="pre">setEncoding()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.enumValues">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">enumValues</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L229"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.enumValues" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the possible enum values of an attribute. Returns an empty
+stringlist if a provider does not support enum types or if the given
+attribute is not an enum type.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<em>int</em>) – the index of the attribute</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[str]</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>reference to the list to fill</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.errors">
+<span class="sig-name descname"><span class="pre">errors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L506"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.errors" title="Link to this definition">¶</a></dt>
+<dd><p>Gets recorded errors</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.featureCount">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">featureCount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.featureCount" title="Link to this definition">¶</a></dt>
+<dd><p>Number of features in the layer</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>number of features</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.featureSource">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">featureSource</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsAbstractFeatureSource.html#qgis.core.QgsAbstractFeatureSource" title="qgis.core.QgsAbstractFeatureSource"><span class="pre">QgsAbstractFeatureSource</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L94"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.featureSource" title="Link to this definition">¶</a></dt>
+<dd><p>Returns feature source object that can be used for querying provider’s
+data. The returned feature source is independent from provider - any
+changes to provider’s state (e.g. change of subset string) will not be
+reflected in the feature source, therefore it can be safely used for
+processing in background without having to care about possible changes
+within provider that may happen concurrently. Also, even in the case of
+provider being deleted, any feature source obtained from the provider
+will be kept alive and working (they are independent and owned by the
+caller).</p>
+<p>Sometimes there are cases when some data needs to be shared between
+vector data provider and its feature source. In such cases, the
+implementation must ensure that the data is not susceptible to run
+condition. For example, if it is possible that both feature source and
+provider may need reading/writing to some shared data at the same time,
+some synchronization mechanisms must be used (e.g. mutexes) to prevent
+data corruption.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsAbstractFeatureSource.html#qgis.core.QgsAbstractFeatureSource" title="qgis.core.QgsAbstractFeatureSource">QgsAbstractFeatureSource</a>]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>new instance of <a class="reference internal" href="QgsAbstractFeatureSource.html#module-QgsAbstractFeatureSource" title="QgsAbstractFeatureSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAbstractFeatureSource</span></code></a> (caller is
+responsible for deleting it)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.fieldConstraints">
+<span class="sig-name descname"><span class="pre">fieldConstraints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fieldIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsFieldConstraints.html#qgis.core.QgsFieldConstraints.Constraints" title="qgis.core.QgsFieldConstraints.Constraints"><span class="pre">QgsFieldConstraints.Constraints</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L333"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.fieldConstraints" title="Link to this definition">¶</a></dt>
+<dd><p>Returns any constraints which are present at the provider for a
+specified field index.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.skipConstraintCheck" title="qgis.core.QgsVectorDataProvider.skipConstraintCheck"><code class="xref py py-func docutils literal notranslate"><span class="pre">skipConstraintCheck()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fieldIndex</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsFieldConstraints.html#qgis.core.QgsFieldConstraints.Constraints" title="qgis.core.QgsFieldConstraints.Constraints">QgsFieldConstraints.Constraints</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.fieldNameIndex">
+<span class="sig-name descname"><span class="pre">fieldNameIndex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fieldName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L408"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.fieldNameIndex" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the index of a field name or -1 if the field does not exist</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fieldName</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.fieldNameMap">
+<span class="sig-name descname"><span class="pre">fieldNameMap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></span><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.fieldNameMap" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a map where the key is the name of the field and the value is
+its index</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.fields">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><span class="pre">QgsFields</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L160"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.fields" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the fields associated with this data provider.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields">QgsFields</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.fillMinMaxCache">
+<span class="sig-name descname"><span class="pre">fillMinMaxCache</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L639"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.fillMinMaxCache" title="Link to this definition">¶</a></dt>
+<dd><p>Populates the cache of minimum and maximum attribute values.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.forceReload">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">forceReload</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L562"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.forceReload" title="Link to this definition">¶</a></dt>
+<dd><div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.12.</span></p>
+</div>
+<p>Will be removed in QGIS 4.0 - use <code class="xref py py-func docutils literal notranslate"><span class="pre">reloadData()</span></code> instead.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.geometryColumnName">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">geometryColumnName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L430"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.geometryColumnName" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the name of the column storing geometry, if applicable.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.42.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.getFeatures">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">getFeatures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFeatureRequest.html#qgis.core.QgsFeatureRequest" title="qgis.core.QgsFeatureRequest"><span class="pre">QgsFeatureRequest</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsFeatureRequest()</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsFeatureIterator.html#qgis.core.QgsFeatureIterator" title="qgis.core.QgsFeatureIterator"><span class="pre">QgsFeatureIterator</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L106"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.getFeatures" title="Link to this definition">¶</a></dt>
+<dd><p>Query the provider for features specified in request.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> (<a class="reference internal" href="QgsFeatureRequest.html#qgis.core.QgsFeatureRequest" title="qgis.core.QgsFeatureRequest"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeatureRequest</span></code></a> = QgsFeatureRequest()) – feature request describing parameters of features to
+return</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsFeatureIterator.html#qgis.core.QgsFeatureIterator" title="qgis.core.QgsFeatureIterator">QgsFeatureIterator</a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>iterator for matching features from provider</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.handlePostCloneOperations">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">handlePostCloneOperations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsVectorDataProvider" title="qgis.core.QgsVectorDataProvider"><span class="pre">QgsVectorDataProvider</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L612"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.handlePostCloneOperations" title="Link to this definition">¶</a></dt>
+<dd><p>Handles any post-clone operations required after this vector data
+provider was cloned from the <code class="docutils literal notranslate"><span class="pre">source</span></code> provider.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.8.1.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>source</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="#qgis.core.QgsVectorDataProvider" title="qgis.core.QgsVectorDataProvider"><em>QgsVectorDataProvider</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.hasErrors">
+<span class="sig-name descname"><span class="pre">hasErrors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L496"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.hasErrors" title="Link to this definition">¶</a></dt>
+<dd><p>Provider has errors to report</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.hasFeatures">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">hasFeatures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.FeatureAvailability" title="qgis.core.Qgis.FeatureAvailability"><span class="pre">Qgis.FeatureAvailability</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L155"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.hasFeatures" title="Link to this definition">¶</a></dt>
+<dd><p>Will always return FeatureAvailability.FeaturesAvailable or
+FeatureAvailability.NoFeaturesAvailable.</p>
+<p>Calls <a class="reference internal" href="#qgis.core.QgsVectorDataProvider.empty" title="qgis.core.QgsVectorDataProvider.empty"><code class="xref py py-func docutils literal notranslate"><span class="pre">empty()</span></code></a> internally. Providers
+should override <a class="reference internal" href="#qgis.core.QgsVectorDataProvider.empty" title="qgis.core.QgsVectorDataProvider.empty"><code class="xref py py-func docutils literal notranslate"><span class="pre">empty()</span></code></a> instead if they
+provide an optimized version of this call.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.empty" title="qgis.core.QgsVectorDataProvider.empty"><code class="xref py py-func docutils literal notranslate"><span class="pre">empty()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.FeatureAvailability" title="qgis.core.Qgis.FeatureAvailability">Qgis.FeatureAvailability</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.hasMetadata">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">hasMetadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L604"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.hasMetadata" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the data source has metadata, <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if data source has metadata, <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.isSqlQuery">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">isSqlQuery</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L135"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.isSqlQuery" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the layer is a query (SQL) layer.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>this is simply a shortcut to check if the SqlQuery flag
+is set.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.vectorLayerTypeFlags" title="qgis.core.QgsVectorDataProvider.vectorLayerTypeFlags"><code class="xref py py-func docutils literal notranslate"><span class="pre">vectorLayerTypeFlags()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.24.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.maximumValue">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">maximumValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L191"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.maximumValue" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the maximum value of an attribute</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<em>int</em>) – the index of the attribute</p>
+</dd>
+</dl>
+<p>Default implementation walks all numeric attributes and caches minimal
+and maximal values. If provider has facilities to retrieve maximal value
+directly, override this function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.metadata">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">metadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L581"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.metadata" title="Link to this definition">¶</a></dt>
+<dd><p>Gets metadata, dependent on the provider type, that will be display in
+the metadata tab of the layer properties.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, <a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a>]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The provider metadata</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.minimumValue">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">minimumValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L181"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.minimumValue" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the minimum value of an attribute</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<em>int</em>) – the index of the attribute</p>
+</dd>
+</dl>
+<p>Default implementation walks all numeric attributes and caches minimal
+and maximal values. If provider has facilities to retrieve minimal value
+directly, override this function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.nativeTypes">
+<span class="sig-name descname"><span class="pre">nativeTypes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.NativeType" title="qgis.core.QgsVectorDataProvider.NativeType"><span class="pre">QgsVectorDataProvider.NativeType</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.nativeTypes" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the names of the supported types</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="#qgis.core.QgsVectorDataProvider.NativeType" title="qgis.core.QgsVectorDataProvider.NativeType">QgsVectorDataProvider.NativeType</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.palAttributeIndexNames">
+<span class="sig-name descname"><span class="pre">palAttributeIndexNames</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L437"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.palAttributeIndexNames" title="Link to this definition">¶</a></dt>
+<dd><p>Returns list of indexes to names for <a class="reference internal" href="QgsPalLabeling.html#module-QgsPalLabeling" title="QgsPalLabeling"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPalLabeling</span></code></a> fix</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.32: </span>This method is unused and will always return an empty hash.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[int, str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.pkAttributeIndexes">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">pkAttributeIndexes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L423"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.pkAttributeIndexes" title="Link to this definition">¶</a></dt>
+<dd><p>Returns list of indexes of fields that make up the primary key</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.pushError">
+<span class="sig-name descname"><span class="pre">pushError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L649"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.pushError" title="Link to this definition">¶</a></dt>
+<dd><p>Push a notification about errors that happened in this providers scope.
+Errors should be translated strings that require the users immediate
+attention.</p>
+<p>For general debug information use <a class="reference internal" href="QgsMessageLog.html#qgis.core.QgsMessageLog.logMessage" title="qgis.core.QgsMessageLog.logMessage"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMessageLog.logMessage()</span></code></a>
+instead.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>msg</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.raiseError">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">raiseError</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L626"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.raiseError" title="Link to this definition">¶</a></dt>
+<dd><p>Signals an error in this provider</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.renameAttributes">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">renameAttributes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">renamedAttributes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L281"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.renameAttributes" title="Link to this definition">¶</a></dt>
+<dd><p>Renames existing attributes. If attributes are renamed using this method
+then <a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer.updateFields" title="qgis.core.QgsVectorLayer.updateFields"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsVectorLayer.updateFields()</span></code></a> must be called manually to
+ensure that the layer’s field are correctly reported.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>renamedAttributes</strong> (<em>dict</em><em>[</em><em>int</em><em>, </em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em>) – map of attribute index to new attribute name</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> in case of success and <code class="docutils literal notranslate"><span class="pre">False</span></code> in case of failure</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.setEncoding">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setEncoding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">e</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L396"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.setEncoding" title="Link to this definition">¶</a></dt>
+<dd><p>Set encoding used for accessing data from layer.</p>
+<p>An empty encoding string indicates that the provider should
+automatically select the most appropriate encoding for the data source.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Support for setting the provider encoding depends on the underlying data
+provider. Check <a class="reference internal" href="#qgis.core.QgsVectorDataProvider.capabilities" title="qgis.core.QgsVectorDataProvider.capabilities"><code class="xref py py-func docutils literal notranslate"><span class="pre">capabilities()</span></code></a> for the QgsVectorDataProvider.SelectEncoding
+capability in order to determine if the provider supports this ability.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.encoding" title="qgis.core.QgsVectorDataProvider.encoding"><code class="xref py py-func docutils literal notranslate"><span class="pre">encoding()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>e</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.setNativeTypes">
+<span class="sig-name descname"><span class="pre">setNativeTypes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nativeTypes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.NativeType" title="qgis.core.QgsVectorDataProvider.NativeType"><span class="pre">QgsVectorDataProvider.NativeType</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L663"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.setNativeTypes" title="Link to this definition">¶</a></dt>
+<dd><p>Set the list of native types supported by this provider. Usually done in
+the constructor.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>nativeTypes</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.NativeType" title="qgis.core.QgsVectorDataProvider.NativeType"><em>QgsVectorDataProvider.NativeType</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.skipConstraintCheck">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">skipConstraintCheck</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fieldIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">constraint</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFieldConstraints.html#qgis.core.QgsFieldConstraints.Constraint" title="qgis.core.QgsFieldConstraints.Constraint"><span class="pre">QgsFieldConstraints.Constraint</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L341"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.skipConstraintCheck" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if a constraint check should be skipped for a specified
+field (e.g., if the value returned by
+<a class="reference internal" href="#qgis.core.QgsVectorDataProvider.defaultValue" title="qgis.core.QgsVectorDataProvider.defaultValue"><code class="xref py py-func docutils literal notranslate"><span class="pre">defaultValue()</span></code></a> is trusted implicitly. An
+optional attribute value can be passed which can help refine the skip
+constraint check.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.fieldConstraints" title="qgis.core.QgsVectorDataProvider.fieldConstraints"><code class="xref py py-func docutils literal notranslate"><span class="pre">fieldConstraints()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fieldIndex</strong> (<em>int</em>)</p></li>
+<li><p><strong>constraint</strong> (<a class="reference internal" href="QgsFieldConstraints.html#qgis.core.QgsFieldConstraints.Constraint" title="qgis.core.QgsFieldConstraints.Constraint"><em>QgsFieldConstraints.Constraint</em></a>)</p></li>
+<li><p><strong>value</strong> (<em>Any = None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.storageType">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">storageType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L99"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.storageType" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the permanent storage type for this layer as a friendly name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.supportedType">
+<span class="sig-name descname"><span class="pre">supportedType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsField.html#qgis.core.QgsField" title="qgis.core.QgsField"><span class="pre">QgsField</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L442"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.supportedType" title="Link to this definition">¶</a></dt>
+<dd><p>check if provider supports type of field</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>field</strong> (<a class="reference internal" href="QgsField.html#qgis.core.QgsField" title="qgis.core.QgsField"><em>QgsField</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.textEncoding">
+<span class="sig-name descname"><span class="pre">textEncoding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QTextCodec</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.textEncoding" title="Link to this definition">¶</a></dt>
+<dd><p>Gets this providers encoding</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QTextCodec]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.transaction">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">transaction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsTransaction.html#qgis.core.QgsTransaction" title="qgis.core.QgsTransaction"><span class="pre">QgsTransaction</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L557"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.transaction" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the transaction this data provider is included in, if any.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsTransaction.html#qgis.core.QgsTransaction" title="qgis.core.QgsTransaction">QgsTransaction</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.translateMetadataKey">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">translateMetadataKey</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mdKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L588"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.translateMetadataKey" title="Link to this definition">¶</a></dt>
+<dd><p>Gets the translated metadata key.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>mdKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – The metadata key</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The translated metadata value</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.translateMetadataValue">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">translateMetadataValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mdKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L596"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.translateMetadataValue" title="Link to this definition">¶</a></dt>
+<dd><p>Gets the translated metadata value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mdKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – The metadata key</p></li>
+<li><p><strong>value</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>) – The metadata value</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The translated metadata value</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.truncate">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">truncate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L248"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.truncate" title="Link to this definition">¶</a></dt>
+<dd><p>Removes all features from the layer. This requires either the
+FastTruncate or DeleteFeatures capability. Providers with the
+FastTruncate capability will use an optimised method to truncate the
+layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> in case of success and <code class="docutils literal notranslate"><span class="pre">False</span></code> in case of failure.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.deleteFeatures" title="qgis.core.QgsVectorDataProvider.deleteFeatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">deleteFeatures()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.uniqueStringsMatching">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">uniqueStringsMatching</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">substring</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feedback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><span class="pre">QgsFeedback</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L202"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.uniqueStringsMatching" title="Link to this definition">¶</a></dt>
+<dd><p>Returns unique string values of an attribute which contain a specified
+subset string. Subset matching is done in a case-insensitive manner.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>index</strong> (<em>int</em>) – the index of the attribute</p></li>
+<li><p><strong>substring</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – substring to match (case insensitive)</p></li>
+<li><p><strong>limit</strong> (<em>int = -1</em>) – maxmum number of the values to return, or -1 to return all
+unique values</p></li>
+<li><p><strong>feedback</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><em>QgsFeedback</em></a><em>] </em><em>= None</em>) – optional feedback object for canceling request</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[str]</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list of unique strings containing substring</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.vectorLayerTypeFlags">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">vectorLayerTypeFlags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.VectorLayerTypeFlags" title="qgis.core.Qgis.VectorLayerTypeFlags"><span class="pre">Qgis.VectorLayerTypeFlags</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L143"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.vectorLayerTypeFlags" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the vector layer type flags.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorDataProvider.isSqlQuery" title="qgis.core.QgsVectorDataProvider.isSqlQuery"><code class="xref py py-func docutils literal notranslate"><span class="pre">isSqlQuery()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.24.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.VectorLayerTypeFlags" title="qgis.core.Qgis.VectorLayerTypeFlags">Qgis.VectorLayerTypeFlags</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorDataProvider.wkbType">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">wkbType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.WkbType" title="qgis.core.Qgis.WkbType"><span class="pre">Qgis.WkbType</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vector/qgsvectordataprovider.h#L111"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorDataProvider.wkbType" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the geometry type which is returned by this layer</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.WkbType" title="qgis.core.Qgis.WkbType">Qgis.WkbType</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

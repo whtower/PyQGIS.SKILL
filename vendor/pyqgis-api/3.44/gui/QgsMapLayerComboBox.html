@@ -1,0 +1,652 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsMapLayerComboBox</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestgui/QgsMapLayerComboBox.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsMapLayerConfigWidget" href="QgsMapLayerConfigWidget.html" />
+    <link rel="prev" title="Class: QgsMapLayerActionRegistry" href="QgsMapLayerActionRegistry.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../core/index.html">core</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">gui</a></li>
+      <li class="breadcrumb-item active">Class: QgsMapLayerComboBox</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsMapLayerComboBox">
+<span id="class-qgsmaplayercombobox"></span><h1>Class: QgsMapLayerComboBox<a class="headerlink" href="#module-QgsMapLayerComboBox" title="Link to this heading">¶</a></h1>
+<p>A combobox which displays a dynamic list of layers from a QGIS project.</p>
+<p><a class="reference internal" href="#module-QgsMapLayerComboBox" title="QgsMapLayerComboBox"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapLayerComboBox</span></code></a> is automatically populated with all the
+layers from the project. Any changes to the project’s layers are
+immediately reflected in the combobox, such as addition of new layers,
+layer renaming, or layer removal. Accordingly, this widget should ALWAYS
+be used when presenting a choice of layers to a user, instead of
+manually populated comboboxes.</p>
+<p>In addition to the automatic layer population,
+<a class="reference internal" href="#module-QgsMapLayerComboBox" title="QgsMapLayerComboBox"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapLayerComboBox</span></code></a> also presents a user-friendly choice of
+layers by showing standard icons representing the different layer types
+(eg raster, mesh, or polygon/point/line icons for vector layers).
+Helpful tooltips will be shown if the user hovers over any of the
+layers, helping guide the user to the correct layer choice.</p>
+<p>Optionally, the list of available layers can be filtered to a subset of
+the project’s layers (such as only showing raster layers, or only
+spatial layers) by calling <a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.setFilters" title="qgis.gui.QgsMapLayerComboBox.setFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">setFilters()</span></code></a>.</p>
+<p>By default, the combobox will be populated using layers from the current
+project (see <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsProject.instance()</span></code>), however a specific
+source project can be set via <a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.setProject" title="qgis.gui.QgsMapLayerComboBox.setProject"><code class="xref py py-func docutils literal notranslate"><span class="pre">setProject()</span></code></a>.</p>
+<figure class="align-default" id="id1">
+<img alt="QgsMapLayerComboBox in the collapsed state" src="../_images/qgsmaplayercombobox_collapsed.png" />
+<figcaption>
+<p><span class="caption-text">QgsMapLayerComboBox in the collapsed state</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id2">
+<img alt="QgsMapLayerComboBox in the expanded state" src="../_images/qgsmaplayercombobox_expanded.png" />
+<figcaption>
+<p><span class="caption-text">QgsMapLayerComboBox in the expanded state</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p><a class="reference external" href="QgsMapLayerComboBox-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-456abb45cc9779d8262a9baeb5c01177f4a6fbd0.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.gui.QgsMapLayerComboBox</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qcombobox.html">QComboBox</a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qwidget.html">QWidget</a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qpaintdevice.html">QPaintDevice</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.__init__" title="qgis.gui.QgsMapLayerComboBox.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.additionalItems" title="qgis.gui.QgsMapLayerComboBox.additionalItems"><code class="xref py py-obj docutils literal notranslate"><span class="pre">additionalItems</span></code></a></p></td>
+<td><p>Returns the list of additional (non map layer) items included at the end of the combo box.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.additionalLayers" title="qgis.gui.QgsMapLayerComboBox.additionalLayers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">additionalLayers</span></code></a></p></td>
+<td><p>Returns the list of additional layers added to the combobox.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.allowEmptyLayer" title="qgis.gui.QgsMapLayerComboBox.allowEmptyLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">allowEmptyLayer</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the combo box allows the empty layer (&quot;not set&quot;) choice.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.currentLayer" title="qgis.gui.QgsMapLayerComboBox.currentLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">currentLayer</span></code></a></p></td>
+<td><p>Returns the current layer selected in the combo box.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.exceptedLayerList" title="qgis.gui.QgsMapLayerComboBox.exceptedLayerList"><code class="xref py py-obj docutils literal notranslate"><span class="pre">exceptedLayerList</span></code></a></p></td>
+<td><p>Returns a list of layers which should be excluded from the combo box.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.excludedProviders" title="qgis.gui.QgsMapLayerComboBox.excludedProviders"><code class="xref py py-obj docutils literal notranslate"><span class="pre">excludedProviders</span></code></a></p></td>
+<td><p>Returns the list of data providers which are excluded from the combobox.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.filters" title="qgis.gui.QgsMapLayerComboBox.filters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">filters</span></code></a></p></td>
+<td><p>Returns any currently used filters on the listed layers.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.indexChanged" title="qgis.gui.QgsMapLayerComboBox.indexChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">indexChanged</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.layer" title="qgis.gui.QgsMapLayerComboBox.layer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">layer</span></code></a></p></td>
+<td><p>Returns the layer currently shown at the specified index within the combo box.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.rowsChanged" title="qgis.gui.QgsMapLayerComboBox.rowsChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rowsChanged</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.setAdditionalItems" title="qgis.gui.QgsMapLayerComboBox.setAdditionalItems"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setAdditionalItems</span></code></a></p></td>
+<td><p>Sets a list of additional (non map layer) items to include at the end of the combobox.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.setAdditionalLayers" title="qgis.gui.QgsMapLayerComboBox.setAdditionalLayers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setAdditionalLayers</span></code></a></p></td>
+<td><p>Sets a list of additional <cite>layers</cite> to include in the combobox.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.setAllowEmptyLayer" title="qgis.gui.QgsMapLayerComboBox.setAllowEmptyLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setAllowEmptyLayer</span></code></a></p></td>
+<td><p>Sets whether an optional empty layer (&quot;not set&quot;) option is shown in the combo box.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.setExceptedLayerList" title="qgis.gui.QgsMapLayerComboBox.setExceptedLayerList"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setExceptedLayerList</span></code></a></p></td>
+<td><p>Sets a list of layers which should be excluded from the combo box.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.setExcludedProviders" title="qgis.gui.QgsMapLayerComboBox.setExcludedProviders"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setExcludedProviders</span></code></a></p></td>
+<td><p>Sets a list of data providers which should be excluded from the combobox.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.setFilters" title="qgis.gui.QgsMapLayerComboBox.setFilters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setFilters</span></code></a></p></td>
+<td><p>Sets <cite>filters</cite> for the layers displayed in the combo box.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.setLayer" title="qgis.gui.QgsMapLayerComboBox.setLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setLayer</span></code></a></p></td>
+<td><p>Sets the current <cite>layer</cite> selected in the combo box.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.setProject" title="qgis.gui.QgsMapLayerComboBox.setProject"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setProject</span></code></a></p></td>
+<td><p>Sets the <cite>project</cite> from which map layers are shown.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.setShowCrs" title="qgis.gui.QgsMapLayerComboBox.setShowCrs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setShowCrs</span></code></a></p></td>
+<td><p>Sets whether the CRS of layers is also included in the combo box text.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.showCrs" title="qgis.gui.QgsMapLayerComboBox.showCrs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">showCrs</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the combo box shows the layer's CRS.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.layerChanged" title="qgis.gui.QgsMapLayerComboBox.layerChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">layerChanged</span></code></a></p></td>
+<td><p>Emitted whenever the currently selected layer changes.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapLayerComboBox">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.gui.</span></span><span class="sig-name descname"><span class="pre">QgsMapLayerComboBox</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaplayercombobox.h#L53"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapLayerComboBox" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QComboBox</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapLayerComboBox.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.gui.QgsMapLayerComboBox.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>QgsMapLayerComboBox creates a combo box to display the list of layers
+currently in the project.</p>
+<p>The layers can be filtered and/or ordered.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> (<em>Optional</em><em>[</em><em>QWidget</em><em>] </em><em>= None</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapLayerComboBox.additionalItems">
+<span class="sig-name descname"><span class="pre">additionalItems</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaplayercombobox.h#L168"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapLayerComboBox.additionalItems" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of additional (non map layer) items included at the end
+of the combo box.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.setAdditionalItems" title="qgis.gui.QgsMapLayerComboBox.setAdditionalItems"><code class="xref py py-func docutils literal notranslate"><span class="pre">setAdditionalItems()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapLayerComboBox.additionalLayers">
+<span class="sig-name descname"><span class="pre">additionalLayers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.gui.QgsMapLayerComboBox.additionalLayers" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of additional layers added to the combobox.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.setAdditionalLayers" title="qgis.gui.QgsMapLayerComboBox.setAdditionalLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">setAdditionalLayers()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer">QgsMapLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapLayerComboBox.allowEmptyLayer">
+<span class="sig-name descname"><span class="pre">allowEmptyLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaplayercombobox.h#L142"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapLayerComboBox.allowEmptyLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the combo box allows the empty layer (“not set”)
+choice.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.setAllowEmptyLayer" title="qgis.gui.QgsMapLayerComboBox.setAllowEmptyLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">setAllowEmptyLayer()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapLayerComboBox.currentLayer">
+<span class="sig-name descname"><span class="pre">currentLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaplayercombobox.h#L193"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapLayerComboBox.currentLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the current layer selected in the combo box.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.layer" title="qgis.gui.QgsMapLayerComboBox.layer"><code class="xref py py-func docutils literal notranslate"><span class="pre">layer()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer">QgsMapLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapLayerComboBox.exceptedLayerList">
+<span class="sig-name descname"><span class="pre">exceptedLayerList</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.gui.QgsMapLayerComboBox.exceptedLayerList" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of layers which should be excluded from the combo box.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.setExceptedLayerList" title="qgis.gui.QgsMapLayerComboBox.setExceptedLayerList"><code class="xref py py-func docutils literal notranslate"><span class="pre">setExceptedLayerList()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer">QgsMapLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapLayerComboBox.excludedProviders">
+<span class="sig-name descname"><span class="pre">excludedProviders</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaplayercombobox.h#L117"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapLayerComboBox.excludedProviders" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of data providers which are excluded from the combobox.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.setExcludedProviders" title="qgis.gui.QgsMapLayerComboBox.setExcludedProviders"><code class="xref py py-func docutils literal notranslate"><span class="pre">setExcludedProviders()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapLayerComboBox.filters">
+<span class="sig-name descname"><span class="pre">filters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.LayerFilters" title="qgis.core.Qgis.LayerFilters"><span class="pre">Qgis.LayerFilters</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaplayercombobox.h#L91"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapLayerComboBox.filters" title="Link to this definition">¶</a></dt>
+<dd><p>Returns any currently used filters on the listed layers.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.setFilters" title="qgis.gui.QgsMapLayerComboBox.setFilters"><code class="xref py py-func docutils literal notranslate"><span class="pre">setFilters()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.LayerFilters" title="qgis.core.Qgis.LayerFilters">Qgis.LayerFilters</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapLayerComboBox.indexChanged">
+<span class="sig-name descname"><span class="pre">indexChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaplayercombobox.h#L220"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapLayerComboBox.indexChanged" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>i</strong> (<em>int</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapLayerComboBox.layer">
+<span class="sig-name descname"><span class="pre">layer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layerIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaplayercombobox.h#L200"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapLayerComboBox.layer" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the layer currently shown at the specified index within the
+combo box.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>layerIndex</strong> (<em>int</em>) – position of layer to return</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.currentLayer" title="qgis.gui.QgsMapLayerComboBox.currentLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">currentLayer()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer">QgsMapLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapLayerComboBox.layerChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">layerChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaplayercombobox.h#L211"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapLayerComboBox.layerChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted whenever the currently selected layer changes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>layer</strong> (<a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><em>QgsMapLayer</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapLayerComboBox.rowsChanged">
+<span class="sig-name descname"><span class="pre">rowsChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaplayercombobox.h#L221"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapLayerComboBox.rowsChanged" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapLayerComboBox.setAdditionalItems">
+<span class="sig-name descname"><span class="pre">setAdditionalItems</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">items</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaplayercombobox.h#L162"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapLayerComboBox.setAdditionalItems" title="Link to this definition">¶</a></dt>
+<dd><p>Sets a list of additional (non map layer) items to include at the end of
+the combobox. These may represent additional layers such as layers which
+are not included in the project, or paths to layers which have not yet
+been loaded into QGIS.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.additionalItems" title="qgis.gui.QgsMapLayerComboBox.additionalItems"><code class="xref py py-func docutils literal notranslate"><span class="pre">additionalItems()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>items</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapLayerComboBox.setAdditionalLayers">
+<span class="sig-name descname"><span class="pre">setAdditionalLayers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaplayercombobox.h#L179"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapLayerComboBox.setAdditionalLayers" title="Link to this definition">¶</a></dt>
+<dd><p>Sets a list of additional <code class="docutils literal notranslate"><span class="pre">layers</span></code> to include in the combobox.</p>
+<p>This method allows adding additional layers, which are not part of a
+project’s layers, into the combobox.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.additionalLayers" title="qgis.gui.QgsMapLayerComboBox.additionalLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">additionalLayers()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>layers</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><em>QgsMapLayer</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapLayerComboBox.setAllowEmptyLayer">
+<span class="sig-name descname"><span class="pre">setAllowEmptyLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allowEmpty</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">icon</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QIcon</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QIcon()</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaplayercombobox.h#L136"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapLayerComboBox.setAllowEmptyLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether an optional empty layer (“not set”) option is shown in the
+combo box.</p>
+<p>Since QGIS 3.20, the optional <code class="docutils literal notranslate"><span class="pre">text</span></code> and <code class="docutils literal notranslate"><span class="pre">icon</span></code> arguments allows the
+text and icon for the empty layer item to be set.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.allowEmptyLayer" title="qgis.gui.QgsMapLayerComboBox.allowEmptyLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">allowEmptyLayer()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>allowEmpty</strong> (<em>bool</em>)</p></li>
+<li><p><strong>text</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+<li><p><strong>icon</strong> (<em>QIcon = QIcon</em><em>(</em><em>)</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapLayerComboBox.setExceptedLayerList">
+<span class="sig-name descname"><span class="pre">setExceptedLayerList</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layerList</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaplayercombobox.h#L98"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapLayerComboBox.setExceptedLayerList" title="Link to this definition">¶</a></dt>
+<dd><p>Sets a list of layers which should be excluded from the combo box.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.exceptedLayerList" title="qgis.gui.QgsMapLayerComboBox.exceptedLayerList"><code class="xref py py-func docutils literal notranslate"><span class="pre">exceptedLayerList()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>layerList</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><em>QgsMapLayer</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapLayerComboBox.setExcludedProviders">
+<span class="sig-name descname"><span class="pre">setExcludedProviders</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaplayercombobox.h#L111"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapLayerComboBox.setExcludedProviders" title="Link to this definition">¶</a></dt>
+<dd><p>Sets a list of data providers which should be excluded from the
+combobox.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.excludedProviders" title="qgis.gui.QgsMapLayerComboBox.excludedProviders"><code class="xref py py-func docutils literal notranslate"><span class="pre">excludedProviders()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>providers</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapLayerComboBox.setFilters">
+<span class="sig-name descname"><span class="pre">setFilters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.LayerFilters" title="qgis.core.Qgis.LayerFilters"><span class="pre">Qgis.LayerFilters</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.LayerFilter" title="qgis.core.Qgis.LayerFilter"><span class="pre">Qgis.LayerFilter</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaplayercombobox.h#L84"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapLayerComboBox.setFilters" title="Link to this definition">¶</a></dt>
+<dd><p>Sets <code class="docutils literal notranslate"><span class="pre">filters</span></code> for the layers displayed in the combo box.</p>
+<p>This method allows filtering layers according to layer type and/or
+geometry type.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.filters" title="qgis.gui.QgsMapLayerComboBox.filters"><code class="xref py py-func docutils literal notranslate"><span class="pre">filters()</span></code></a></p>
+</div>
+<p>setFilters(self, filters: int)
+Filters according to layer type and/or geometry type.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>for API compatibility</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.34.</span></p>
+</div>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.34: </span>Use the flag signature instead.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>filters</strong> (<em>Union</em><em>[</em><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.LayerFilters" title="qgis.core.Qgis.LayerFilters"><em>Qgis.LayerFilters</em></a><em>, </em><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.LayerFilter" title="qgis.core.Qgis.LayerFilter"><em>Qgis.LayerFilter</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapLayerComboBox.setLayer">
+<span class="sig-name descname"><span class="pre">setLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaplayercombobox.h#L207"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapLayerComboBox.setLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the current <code class="docutils literal notranslate"><span class="pre">layer</span></code> selected in the combo box.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><em>QgsMapLayer</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapLayerComboBox.setProject">
+<span class="sig-name descname"><span class="pre">setProject</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">project</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><span class="pre">QgsProject</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaplayercombobox.h#L126"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapLayerComboBox.setProject" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the <code class="docutils literal notranslate"><span class="pre">project</span></code> from which map layers are shown.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">project</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code> then <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsProject.instance()</span></code> will be
+used.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.24.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>project</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><em>QgsProject</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapLayerComboBox.setShowCrs">
+<span class="sig-name descname"><span class="pre">setShowCrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showCrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaplayercombobox.h#L148"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapLayerComboBox.setShowCrs" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether the CRS of layers is also included in the combo box text.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.showCrs" title="qgis.gui.QgsMapLayerComboBox.showCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">showCrs()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>showCrs</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsMapLayerComboBox.showCrs">
+<span class="sig-name descname"><span class="pre">showCrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsmaplayercombobox.h#L154"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsMapLayerComboBox.showCrs" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the combo box shows the layer’s CRS.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsMapLayerComboBox.setShowCrs" title="qgis.gui.QgsMapLayerComboBox.setShowCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">setShowCrs()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

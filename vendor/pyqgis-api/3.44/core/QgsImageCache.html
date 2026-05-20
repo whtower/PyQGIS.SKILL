@@ -1,0 +1,436 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsImageCache</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsImageCache.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsImageFetcher" href="QgsImageFetcher.html" />
+    <link rel="prev" title="Class: QgsIdentifyContext" href="QgsIdentifyContext.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsImageCache</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsImageCache">
+<span id="class-qgsimagecache"></span><h1>Class: QgsImageCache<a class="headerlink" href="#module-QgsImageCache" title="Link to this heading">¶</a></h1>
+<p>A cache for images derived from raster files.</p>
+<p><a class="reference internal" href="#module-QgsImageCache" title="QgsImageCache"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsImageCache</span></code></a> stores pre-rendered resampled versions of
+raster image files, allowing efficient reuse without incurring the cost
+of resampling on every render.</p>
+<p><a class="reference internal" href="#module-QgsImageCache" title="QgsImageCache"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsImageCache</span></code></a> is not usually directly created, but rather
+accessed through <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsApplication.imageCache()</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.6.</span></p>
+</div>
+<p><a class="reference external" href="QgsImageCache-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-f1d946e492461fbdde037f14ec871e57a6bdd7a1.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsImageCache</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsAbstractContentCacheBase.html#qgis.core.QgsAbstractContentCacheBase" title="qgis.core.QgsAbstractContentCacheBase"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAbstractContentCacheBase</span></code></a></p></td>
+<td><p>A QObject derived base class for <code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAbstractContentCache</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsImageCache.__init__" title="qgis.core.QgsImageCache.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsImageCache.maximumSize" title="qgis.core.QgsImageCache.maximumSize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">maximumSize</span></code></a></p></td>
+<td><p>Returns the maximum size of the cache, in bytes.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsImageCache.nextFrameDelay" title="qgis.core.QgsImageCache.nextFrameDelay"><code class="xref py py-obj docutils literal notranslate"><span class="pre">nextFrameDelay</span></code></a></p></td>
+<td><p>For image formats that support animation, this function returns the number of milliseconds to wait until displaying the next frame in the animation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsImageCache.originalSize" title="qgis.core.QgsImageCache.originalSize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">originalSize</span></code></a></p></td>
+<td><p>Returns the original size (in pixels) of the image at the specified <cite>path</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsImageCache.pathAsImage" title="qgis.core.QgsImageCache.pathAsImage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pathAsImage</span></code></a></p></td>
+<td><p>Returns the specified <cite>path</cite> rendered as an image.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsImageCache.prepareAnimation" title="qgis.core.QgsImageCache.prepareAnimation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prepareAnimation</span></code></a></p></td>
+<td><p>Prepares for optimized retrieval of frames for the animation at the given <cite>path</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsImageCache.totalFrameCount" title="qgis.core.QgsImageCache.totalFrameCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">totalFrameCount</span></code></a></p></td>
+<td><p>Returns the total frame count of the image at the specified <cite>path</cite>.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsImageCache.remoteImageFetched" title="qgis.core.QgsImageCache.remoteImageFetched"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remoteImageFetched</span></code></a></p></td>
+<td><p>Emitted when the cache has finished retrieving an image file from a remote <cite>url</cite>.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsImageCache">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsImageCache</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsimagecache.h#L176"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsImageCache" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="QgsAbstractContentCacheBase.html#qgis.core.QgsAbstractContentCacheBase" title="qgis._core.QgsAbstractContentCacheBase"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAbstractContentCacheBase</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsImageCache.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QObject</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsImageCache.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for QgsImageCache, with the specified <code class="docutils literal notranslate"><span class="pre">parent</span></code> object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> (<em>Optional</em><em>[</em><em>QObject</em><em>] </em><em>= None</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsImageCache.maximumSize">
+<span class="sig-name descname"><span class="pre">maximumSize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsimagecache.h#L198"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsImageCache.maximumSize" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the maximum size of the cache, in bytes.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsImageCache.nextFrameDelay">
+<span class="sig-name descname"><span class="pre">nextFrameDelay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">currentFrame</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocking</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsimagecache.h#L283"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsImageCache.nextFrameDelay" title="Link to this definition">¶</a></dt>
+<dd><p>For image formats that support animation, this function returns the
+number of milliseconds to wait until displaying the next frame in the
+animation. If the image format doesn’t support animation, 0 is returned.</p>
+<p><code class="docutils literal notranslate"><span class="pre">path</span></code> may be a local file, remote (HTTP) url, or a base 64 encoded
+string (with a “base64:” prefix).</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">path</span></code> is a remote file, then -1 may be returned while the image is
+in the process of being fetched.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">blocking</span></code> boolean forces to wait for loading before returning the
+frame delay. The content is loaded in the same thread to ensure provided
+the original size. WARNING: the <code class="docutils literal notranslate"><span class="pre">blocking</span></code> parameter must NEVER be
+<code class="docutils literal notranslate"><span class="pre">True</span></code> from GUI based applications (like the main QGIS application) or
+crashes will result. Only for use in external scripts or QGIS server.</p>
+<p>If the image could not be read or is not an animated format then -1 is
+returned.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>currentFrame</strong> (<em>int = 0</em>)</p></li>
+<li><p><strong>blocking</strong> (<em>bool = False</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsImageCache.originalSize">
+<span class="sig-name descname"><span class="pre">originalSize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocking</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QSize</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsimagecache.h#L244"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsImageCache.originalSize" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the original size (in pixels) of the image at the specified
+<code class="docutils literal notranslate"><span class="pre">path</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">path</span></code> may be a local file, remote (HTTP) url, or a base 64 encoded
+string (with a “base64:” prefix).</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">path</span></code> is a remote file, then an invalid size may be returned while
+the image is in the process of being fetched.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">blocking</span></code> boolean forces to wait for loading before returning the
+original size. The content is loaded in the same thread to ensure
+provided the original size. WARNING: the <code class="docutils literal notranslate"><span class="pre">blocking</span></code> parameter must
+NEVER be <code class="docutils literal notranslate"><span class="pre">True</span></code> from GUI based applications (like the main QGIS
+application) or crashes will result. Only for use in external scripts or
+QGIS server.</p>
+<p>If the image could not be read then an invalid QSize is returned.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>blocking</strong> (<em>bool = False</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QSize</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsImageCache.pathAsImage">
+<span class="sig-name descname"><span class="pre">pathAsImage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QSize</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keepAspectRatio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">opacity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocking</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targetDpi</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">96</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frameNumber</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsimagecache.h#L227"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsImageCache.pathAsImage" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the specified <code class="docutils literal notranslate"><span class="pre">path</span></code> rendered as an image. If possible, a
+pre-existing cached version of the image will be used. If not, the image
+is fetched and resampled to the desired size, and then the result cached
+for subsequent lookups.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – may be a local file, remote (HTTP) url, or a base 64
+encoded string (with a “base64:” prefix).</p></li>
+<li><p><strong>size</strong> (<em>QSize</em>) – dictates the target size of the image. An invalid size
+indicates the original raster image size (with no
+resampling). A size in which the width or height is set to
+zero will have the zeroed value automatically computed when
+keepAspectRatio is <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+<li><p><strong>keepAspectRatio</strong> (<em>bool</em>) – if <code class="docutils literal notranslate"><span class="pre">True</span></code> then the original raster aspect
+ratio will be maintained during any resampling
+operations.</p></li>
+<li><p><strong>opacity</strong> (<em>float</em>) – dictates the opacity of the image (between 0 and 1).</p></li>
+<li><p><strong>blocking</strong> (<em>bool = False</em>) – if <code class="docutils literal notranslate"><span class="pre">True</span></code>, forces to wait for loading before
+returning image. The content is loaded in the same
+thread to ensure provided the image. WARNING: the
+<code class="docutils literal notranslate"><span class="pre">blocking</span></code> parameter must NEVER be <code class="docutils literal notranslate"><span class="pre">True</span></code> from GUI
+based applications (like the main QGIS application) or
+crashes will result. Only for use in external scripts
+or QGIS server.</p></li>
+<li><p><strong>targetDpi</strong> (<em>float = 96</em>) – (since QGIS 3.22) can be used to specify an explicit
+DPI to render the image at. This is used for some
+image formats (e.g. PDF) to ensure that content is
+rendered at the desired DPI. This argument is only
+used when an invalid <code class="docutils literal notranslate"><span class="pre">size</span></code> argument is specified.
+If a valid <code class="docutils literal notranslate"><span class="pre">size</span></code> is specified then the image will
+always be rendered at this size, regardless of the
+<code class="docutils literal notranslate"><span class="pre">targetDpi</span></code>.</p></li>
+<li><p><strong>frameNumber</strong> (<em>int = -1</em>) – (since QGIS 3.26) specifies a frame number for image
+formats which support animations. This should be set
+to -1 if not required.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(QImage, bool)</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>rendered image</p></li>
+<li><p>fitsInCache: <code class="docutils literal notranslate"><span class="pre">True</span></code> if the resultant raster was of a
+sufficiently small size to store in the cache</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsImageCache.prepareAnimation">
+<span class="sig-name descname"><span class="pre">prepareAnimation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsimagecache.h#L290"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsImageCache.prepareAnimation" title="Link to this definition">¶</a></dt>
+<dd><p>Prepares for optimized retrieval of frames for the animation at the
+given <code class="docutils literal notranslate"><span class="pre">path</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsImageCache.remoteImageFetched">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">remoteImageFetched</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsimagecache.h#L297"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsImageCache.remoteImageFetched" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the cache has finished retrieving an image file from a
+remote <code class="docutils literal notranslate"><span class="pre">url</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>url</strong> (<em>str</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsImageCache.totalFrameCount">
+<span class="sig-name descname"><span class="pre">totalFrameCount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocking</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsimagecache.h#L263"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsImageCache.totalFrameCount" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the total frame count of the image at the specified <code class="docutils literal notranslate"><span class="pre">path</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">path</span></code> may be a local file, remote (HTTP) url, or a base 64 encoded
+string (with a “base64:” prefix).</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">path</span></code> is a remote file, then -1 may be returned while the image is
+in the process of being fetched.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">blocking</span></code> boolean forces to wait for loading before returning the
+frame count. The content is loaded in the same thread to ensure provided
+the original size. WARNING: the <code class="docutils literal notranslate"><span class="pre">blocking</span></code> parameter must NEVER be
+<code class="docutils literal notranslate"><span class="pre">True</span></code> from GUI based applications (like the main QGIS application) or
+crashes will result. Only for use in external scripts or QGIS server.</p>
+<p>If the image could not be read or is not an animated format then -1 is
+returned</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>blocking</strong> (<em>bool = False</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

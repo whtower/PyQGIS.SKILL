@@ -1,0 +1,664 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsBlockingNetworkRequest</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsBlockingNetworkRequest.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsBlockingProcess" href="QgsBlockingProcess.html" />
+    <link rel="prev" title="Class: QgsBilinearRasterResampler" href="QgsBilinearRasterResampler.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsBlockingNetworkRequest</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsBlockingNetworkRequest">
+<span id="class-qgsblockingnetworkrequest"></span><h1>Class: QgsBlockingNetworkRequest<a class="headerlink" href="#module-QgsBlockingNetworkRequest" title="Link to this heading">¶</a></h1>
+<p>A thread safe class for performing blocking (sync) network requests,
+with full support for QGIS proxy and authentication settings.</p>
+<p>This class should be used whenever a blocking network request is
+required. Unlike implementations which rely on
+QApplication.processEvents() or creation of a QEventLoop, this class is
+completely thread safe and can be used on either the main thread or
+background threads without issue.</p>
+<p>Redirects are automatically handled by the class.</p>
+<p>After completion of a request, the reply content should be retrieved by
+calling <code class="xref py py-func docutils literal notranslate"><span class="pre">getReplyContent()</span></code>. This method returns a
+<a class="reference internal" href="QgsNetworkReplyContent.html#module-QgsNetworkReplyContent" title="QgsNetworkReplyContent"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsNetworkReplyContent</span></code></a> container, which is safe and cheap to
+copy and pass between threads without issue.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.6.</span></p>
+</div>
+<p><a class="reference external" href="QgsBlockingNetworkRequest-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-5faae167f5e5fe0d2f30e65529a74f99f89f2ee8.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsBlockingNetworkRequest</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.__init__" title="qgis.core.QgsBlockingNetworkRequest.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.ErrorCode" title="qgis.core.QgsBlockingNetworkRequest.ErrorCode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ErrorCode</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.RequestFlags" title="qgis.core.QgsBlockingNetworkRequest.RequestFlags"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RequestFlags</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Enums</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.RequestFlag" title="qgis.core.QgsBlockingNetworkRequest.RequestFlag"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RequestFlag</span></code></a></p></td>
+<td><p>Request flags</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.abort" title="qgis.core.QgsBlockingNetworkRequest.abort"><code class="xref py py-obj docutils literal notranslate"><span class="pre">abort</span></code></a></p></td>
+<td><p>Aborts the network request immediately.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.authCfg" title="qgis.core.QgsBlockingNetworkRequest.authCfg"><code class="xref py py-obj docutils literal notranslate"><span class="pre">authCfg</span></code></a></p></td>
+<td><p>Returns the authentication config id which will be used during the request.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.deleteResource" title="qgis.core.QgsBlockingNetworkRequest.deleteResource"><code class="xref py py-obj docutils literal notranslate"><span class="pre">deleteResource</span></code></a></p></td>
+<td><p>Performs a &quot;delete&quot; operation on the specified <cite>request</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.errorMessage" title="qgis.core.QgsBlockingNetworkRequest.errorMessage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">errorMessage</span></code></a></p></td>
+<td><p>Returns the error message string, after a <code class="xref py py-func docutils literal notranslate"><span class="pre">get()</span></code>, <code class="xref py py-func docutils literal notranslate"><span class="pre">post()</span></code>, <code class="xref py py-func docutils literal notranslate"><span class="pre">head()</span></code> or <code class="xref py py-func docutils literal notranslate"><span class="pre">put()</span></code> request has been made.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.get" title="qgis.core.QgsBlockingNetworkRequest.get"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get</span></code></a></p></td>
+<td><p>Performs a &quot;get&quot; operation on the specified <cite>request</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.head" title="qgis.core.QgsBlockingNetworkRequest.head"><code class="xref py py-obj docutils literal notranslate"><span class="pre">head</span></code></a></p></td>
+<td><p>Performs a &quot;head&quot; operation on the specified <cite>request</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.post" title="qgis.core.QgsBlockingNetworkRequest.post"><code class="xref py py-obj docutils literal notranslate"><span class="pre">post</span></code></a></p></td>
+<td><p>Performs a &quot;post&quot; operation on the specified <cite>request</cite>, using the given <cite>data</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.put" title="qgis.core.QgsBlockingNetworkRequest.put"><code class="xref py py-obj docutils literal notranslate"><span class="pre">put</span></code></a></p></td>
+<td><p>Performs a &quot;put&quot; operation on the specified <cite>request</cite>, using the given <cite>data</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.reply" title="qgis.core.QgsBlockingNetworkRequest.reply"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reply</span></code></a></p></td>
+<td><p>Returns the content of the network reply, after a <code class="xref py py-func docutils literal notranslate"><span class="pre">get()</span></code>, <code class="xref py py-func docutils literal notranslate"><span class="pre">post()</span></code>, <code class="xref py py-func docutils literal notranslate"><span class="pre">head()</span></code> or <code class="xref py py-func docutils literal notranslate"><span class="pre">put()</span></code> request has been made.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.setAuthCfg" title="qgis.core.QgsBlockingNetworkRequest.setAuthCfg"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setAuthCfg</span></code></a></p></td>
+<td><p>Sets the authentication config id which should be used during the request.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.downloadFinished" title="qgis.core.QgsBlockingNetworkRequest.downloadFinished"><code class="xref py py-obj docutils literal notranslate"><span class="pre">downloadFinished</span></code></a></p></td>
+<td><p>Emitted once a request has finished downloading.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.downloadProgress" title="qgis.core.QgsBlockingNetworkRequest.downloadProgress"><code class="xref py py-obj docutils literal notranslate"><span class="pre">downloadProgress</span></code></a></p></td>
+<td><p>Emitted when when data arrives during a request.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.finished" title="qgis.core.QgsBlockingNetworkRequest.finished"><code class="xref py py-obj docutils literal notranslate"><span class="pre">finished</span></code></a></p></td>
+<td><p>Emitted once a request has finished.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.uploadProgress" title="qgis.core.QgsBlockingNetworkRequest.uploadProgress"><code class="xref py py-obj docutils literal notranslate"><span class="pre">uploadProgress</span></code></a></p></td>
+<td><p>Emitted when when data are sent during a request.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.NetworkError" title="qgis.core.QgsBlockingNetworkRequest.NetworkError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NetworkError</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.NoError" title="qgis.core.QgsBlockingNetworkRequest.NoError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NoError</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.ServerExceptionError" title="qgis.core.QgsBlockingNetworkRequest.ServerExceptionError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ServerExceptionError</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.TimeoutError" title="qgis.core.QgsBlockingNetworkRequest.TimeoutError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TimeoutError</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsBlockingNetworkRequest</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/network/qgsblockingnetworkrequest.h#L47"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QObject</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for QgsBlockingNetworkRequest</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest.ErrorCode">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ErrorCode</span></span><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest.ErrorCode" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest.NetworkError">
+<span class="sig-name descname"><span class="pre">NetworkError</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest.NetworkError" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest.NoError">
+<span class="sig-name descname"><span class="pre">NoError</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest.NoError" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest.RequestFlag">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RequestFlag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest.RequestFlag" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>Request flags</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.40.</span></p>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">EmptyResponseIsValid</span></code>: Do not generate an error if getting an empty response (e.g. HTTP 204)</p></li>
+</ul>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest.RequestFlag.EmptyResponseIsValid">
+<span class="sig-name descname"><span class="pre">EmptyResponseIsValid</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest.RequestFlag.EmptyResponseIsValid" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest.RequestFlags">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RequestFlags</span></span><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest.RequestFlags" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RequestFlags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.RequestFlags" title="qgis.core.QgsBlockingNetworkRequest.RequestFlags"><span class="pre">QgsBlockingNetworkRequest.RequestFlags</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.RequestFlag" title="qgis.core.QgsBlockingNetworkRequest.RequestFlag"><span class="pre">QgsBlockingNetworkRequest.RequestFlag</span></a></span></em><span class="sig-paren">)</span></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RequestFlags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.RequestFlags" title="qgis.core.QgsBlockingNetworkRequest.RequestFlags"><span class="pre">QgsBlockingNetworkRequest.RequestFlags</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest.ServerExceptionError">
+<span class="sig-name descname"><span class="pre">ServerExceptionError</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest.ServerExceptionError" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest.TimeoutError">
+<span class="sig-name descname"><span class="pre">TimeoutError</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest.TimeoutError" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest.abort">
+<span class="sig-name descname"><span class="pre">abort</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/network/qgsblockingnetworkrequest.h#L228"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest.abort" title="Link to this definition">¶</a></dt>
+<dd><p>Aborts the network request immediately.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest.authCfg">
+<span class="sig-name descname"><span class="pre">authCfg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/network/qgsblockingnetworkrequest.h#L215"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest.authCfg" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the authentication config id which will be used during the
+request.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.setAuthCfg" title="qgis.core.QgsBlockingNetworkRequest.setAuthCfg"><code class="xref py py-func docutils literal notranslate"><span class="pre">setAuthCfg()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest.deleteResource">
+<span class="sig-name descname"><span class="pre">deleteResource</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QNetworkRequest</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feedback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><span class="pre">QgsFeedback</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.ErrorCode" title="qgis.core.QgsBlockingNetworkRequest.ErrorCode"><span class="pre">QgsBlockingNetworkRequest.ErrorCode</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/network/qgsblockingnetworkrequest.h#L199"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest.deleteResource" title="Link to this definition">¶</a></dt>
+<dd><p>Performs a “delete” operation on the specified <code class="docutils literal notranslate"><span class="pre">request</span></code>.</p>
+<p>If an <a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.authCfg" title="qgis.core.QgsBlockingNetworkRequest.authCfg"><code class="xref py py-func docutils literal notranslate"><span class="pre">authCfg()</span></code></a> has been set, then
+any authentication configuration required will automatically be applied
+to <code class="docutils literal notranslate"><span class="pre">request</span></code>. There is no need to manually apply the authentication to
+the request prior to calling this method.</p>
+<p>The optional <code class="docutils literal notranslate"><span class="pre">feedback</span></code> argument can be used to abort ongoing
+requests.</p>
+<p>The method will return NoError if the get operation was successful. The
+contents of the reply can be retrieved by calling
+<a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.reply" title="qgis.core.QgsBlockingNetworkRequest.reply"><code class="xref py py-func docutils literal notranslate"><span class="pre">reply()</span></code></a>.</p>
+<p>If an error was encountered then a specific ErrorCode will be returned,
+and a detailed error message can be retrieved by calling
+<a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.errorMessage" title="qgis.core.QgsBlockingNetworkRequest.errorMessage"><code class="xref py py-func docutils literal notranslate"><span class="pre">errorMessage()</span></code></a>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> (<em>QNetworkRequest</em>)</p></li>
+<li><p><strong>feedback</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><em>QgsFeedback</em></a><em>] </em><em>= None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.ErrorCode" title="qgis.core.QgsBlockingNetworkRequest.ErrorCode">QgsBlockingNetworkRequest.ErrorCode</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest.downloadFinished">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">downloadFinished</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/network/qgsblockingnetworkrequest.h#L241"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest.downloadFinished" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted once a request has finished downloading.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.40: </span>Use the <a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.finished" title="qgis.core.QgsBlockingNetworkRequest.finished"><code class="xref py py-func docutils literal notranslate"><span class="pre">finished()</span></code></a> signal instead.</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest.downloadProgress">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">downloadProgress</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bytesReceived</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bytesTotal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/network/qgsblockingnetworkrequest.h#L235"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest.downloadProgress" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when when data arrives during a request.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bytesReceived</strong> (<em>int</em>)</p></li>
+<li><p><strong>bytesTotal</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest.errorMessage">
+<span class="sig-name descname"><span class="pre">errorMessage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/network/qgsblockingnetworkrequest.h#L204"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest.errorMessage" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the error message string, after a
+<a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.get" title="qgis.core.QgsBlockingNetworkRequest.get"><code class="xref py py-func docutils literal notranslate"><span class="pre">get()</span></code></a>,
+<a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.post" title="qgis.core.QgsBlockingNetworkRequest.post"><code class="xref py py-func docutils literal notranslate"><span class="pre">post()</span></code></a>,
+<a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.head" title="qgis.core.QgsBlockingNetworkRequest.head"><code class="xref py py-func docutils literal notranslate"><span class="pre">head()</span></code></a> or
+<a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.put" title="qgis.core.QgsBlockingNetworkRequest.put"><code class="xref py py-func docutils literal notranslate"><span class="pre">put()</span></code></a> request has been made.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest.finished">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">finished</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/network/qgsblockingnetworkrequest.h#L252"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest.finished" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted once a request has finished.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest.get">
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QNetworkRequest</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forceRefresh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feedback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><span class="pre">QgsFeedback</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">requestFlags</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.RequestFlags" title="qgis.core.QgsBlockingNetworkRequest.RequestFlags"><span class="pre">QgsBlockingNetworkRequest.RequestFlags</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.RequestFlag" title="qgis.core.QgsBlockingNetworkRequest.RequestFlag"><span class="pre">QgsBlockingNetworkRequest.RequestFlag</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsBlockingNetworkRequest.RequestFlags()</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.ErrorCode" title="qgis.core.QgsBlockingNetworkRequest.ErrorCode"><span class="pre">QgsBlockingNetworkRequest.ErrorCode</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/network/qgsblockingnetworkrequest.h#L101"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest.get" title="Link to this definition">¶</a></dt>
+<dd><p>Performs a “get” operation on the specified <code class="docutils literal notranslate"><span class="pre">request</span></code>.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">forceRefresh</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code> then previously cached replies may be
+used for the request. If it is set to <code class="docutils literal notranslate"><span class="pre">True</span></code> then a new query is
+always performed.</p>
+<p>If an <a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.authCfg" title="qgis.core.QgsBlockingNetworkRequest.authCfg"><code class="xref py py-func docutils literal notranslate"><span class="pre">authCfg()</span></code></a> has been set, then
+any authentication configuration required will automatically be applied
+to <code class="docutils literal notranslate"><span class="pre">request</span></code>. There is no need to manually apply the authentication to
+the request prior to calling this method.</p>
+<p>The optional <code class="docutils literal notranslate"><span class="pre">feedback</span></code> argument can be used to abort ongoing
+requests.</p>
+<p>The optional <code class="docutils literal notranslate"><span class="pre">requestFlags</span></code> argument can be used to modify the
+behavior (added in QGIS 3.40).</p>
+<p>The method will return NoError if the get operation was successful. The
+contents of the reply can be retrieved by calling
+<a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.reply" title="qgis.core.QgsBlockingNetworkRequest.reply"><code class="xref py py-func docutils literal notranslate"><span class="pre">reply()</span></code></a>.</p>
+<p>If an error was encountered then a specific ErrorCode will be returned,
+and a detailed error message can be retrieved by calling
+<a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.errorMessage" title="qgis.core.QgsBlockingNetworkRequest.errorMessage"><code class="xref py py-func docutils literal notranslate"><span class="pre">errorMessage()</span></code></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.post" title="qgis.core.QgsBlockingNetworkRequest.post"><code class="xref py py-func docutils literal notranslate"><span class="pre">post()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> (<em>QNetworkRequest</em>)</p></li>
+<li><p><strong>forceRefresh</strong> (<em>bool = False</em>)</p></li>
+<li><p><strong>feedback</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><em>QgsFeedback</em></a><em>] </em><em>= None</em>)</p></li>
+<li><p><strong>requestFlags</strong> (<em>Union</em><em>[</em><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.RequestFlags" title="qgis.core.QgsBlockingNetworkRequest.RequestFlags"><em>QgsBlockingNetworkRequest.RequestFlags</em></a><em>, </em><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.RequestFlag" title="qgis.core.QgsBlockingNetworkRequest.RequestFlag"><em>QgsBlockingNetworkRequest.RequestFlag</em></a><em>] </em><em>= QgsBlockingNetworkRequest.RequestFlags</em><em>(</em><em>)</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.ErrorCode" title="qgis.core.QgsBlockingNetworkRequest.ErrorCode">QgsBlockingNetworkRequest.ErrorCode</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest.head">
+<span class="sig-name descname"><span class="pre">head</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QNetworkRequest</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forceRefresh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feedback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><span class="pre">QgsFeedback</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.ErrorCode" title="qgis.core.QgsBlockingNetworkRequest.ErrorCode"><span class="pre">QgsBlockingNetworkRequest.ErrorCode</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/network/qgsblockingnetworkrequest.h#L153"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest.head" title="Link to this definition">¶</a></dt>
+<dd><p>Performs a “head” operation on the specified <code class="docutils literal notranslate"><span class="pre">request</span></code>.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">forceRefresh</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code> then previously cached replies may be
+used for the request. If it is set to <code class="docutils literal notranslate"><span class="pre">True</span></code> then a new query is
+always performed.</p>
+<p>If an <a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.authCfg" title="qgis.core.QgsBlockingNetworkRequest.authCfg"><code class="xref py py-func docutils literal notranslate"><span class="pre">authCfg()</span></code></a> has been set, then
+any authentication configuration required will automatically be applied
+to <code class="docutils literal notranslate"><span class="pre">request</span></code>. There is no need to manually apply the authentication to
+the request prior to calling this method.</p>
+<p>The optional <code class="docutils literal notranslate"><span class="pre">feedback</span></code> argument can be used to abort ongoing
+requests.</p>
+<p>The method will return NoError if the get operation was successful. The
+contents of the reply can be retrieved by calling
+<a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.reply" title="qgis.core.QgsBlockingNetworkRequest.reply"><code class="xref py py-func docutils literal notranslate"><span class="pre">reply()</span></code></a>.</p>
+<p>If an error was encountered then a specific ErrorCode will be returned,
+and a detailed error message can be retrieved by calling
+<a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.errorMessage" title="qgis.core.QgsBlockingNetworkRequest.errorMessage"><code class="xref py py-func docutils literal notranslate"><span class="pre">errorMessage()</span></code></a>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> (<em>QNetworkRequest</em>)</p></li>
+<li><p><strong>forceRefresh</strong> (<em>bool = False</em>)</p></li>
+<li><p><strong>feedback</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><em>QgsFeedback</em></a><em>] </em><em>= None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.ErrorCode" title="qgis.core.QgsBlockingNetworkRequest.ErrorCode">QgsBlockingNetworkRequest.ErrorCode</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest.post">
+<span class="sig-name descname"><span class="pre">post</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QNetworkRequest</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QIODevice</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forceRefresh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feedback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><span class="pre">QgsFeedback</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.ErrorCode" title="qgis.core.QgsBlockingNetworkRequest.ErrorCode"><span class="pre">QgsBlockingNetworkRequest.ErrorCode</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/network/qgsblockingnetworkrequest.h#L131"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest.post" title="Link to this definition">¶</a></dt>
+<dd><p>Performs a “post” operation on the specified <code class="docutils literal notranslate"><span class="pre">request</span></code>, using the
+given <code class="docutils literal notranslate"><span class="pre">data</span></code>.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">forceRefresh</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code> then previously cached replies may be
+used for the request. If it is set to <code class="docutils literal notranslate"><span class="pre">True</span></code> then a new query is
+always performed.</p>
+<p>If an <a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.authCfg" title="qgis.core.QgsBlockingNetworkRequest.authCfg"><code class="xref py py-func docutils literal notranslate"><span class="pre">authCfg()</span></code></a> has been set, then
+any authentication configuration required will automatically be applied
+to <code class="docutils literal notranslate"><span class="pre">request</span></code>. There is no need to manually apply the authentication to
+the request prior to calling this method.</p>
+<p>The optional <code class="docutils literal notranslate"><span class="pre">feedback</span></code> argument can be used to abort ongoing
+requests.</p>
+<p>The method will return NoError if the get operation was successful. The
+contents of the reply can be retrieved by calling
+<a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.reply" title="qgis.core.QgsBlockingNetworkRequest.reply"><code class="xref py py-func docutils literal notranslate"><span class="pre">reply()</span></code></a>.</p>
+<p>If an error was encountered then a specific ErrorCode will be returned,
+and a detailed error message can be retrieved by calling
+<a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.errorMessage" title="qgis.core.QgsBlockingNetworkRequest.errorMessage"><code class="xref py py-func docutils literal notranslate"><span class="pre">errorMessage()</span></code></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.get" title="qgis.core.QgsBlockingNetworkRequest.get"><code class="xref py py-func docutils literal notranslate"><span class="pre">get()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<p>post(self, request: QNetworkRequest, data: Union[QByteArray, bytes, bytearray], forceRefresh: bool = False, feedback: Optional[QgsFeedback] = None) -&gt; QgsBlockingNetworkRequest.ErrorCode
+This is an overloaded function.</p>
+<p>Performs a “post” operation on the specified <code class="docutils literal notranslate"><span class="pre">request</span></code>, using the
+given <code class="docutils literal notranslate"><span class="pre">data</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> (<em>QNetworkRequest</em>)</p></li>
+<li><p><strong>data</strong> (<em>Optional</em><em>[</em><em>QIODevice</em><em>]</em>)</p></li>
+<li><p><strong>forceRefresh</strong> (<em>bool = False</em>)</p></li>
+<li><p><strong>feedback</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><em>QgsFeedback</em></a><em>] </em><em>= None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.ErrorCode" title="qgis.core.QgsBlockingNetworkRequest.ErrorCode">QgsBlockingNetworkRequest.ErrorCode</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest.put">
+<span class="sig-name descname"><span class="pre">put</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QNetworkRequest</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QIODevice</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feedback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><span class="pre">QgsFeedback</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.ErrorCode" title="qgis.core.QgsBlockingNetworkRequest.ErrorCode"><span class="pre">QgsBlockingNetworkRequest.ErrorCode</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/network/qgsblockingnetworkrequest.h#L180"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest.put" title="Link to this definition">¶</a></dt>
+<dd><p>Performs a “put” operation on the specified <code class="docutils literal notranslate"><span class="pre">request</span></code>, using the given
+<code class="docutils literal notranslate"><span class="pre">data</span></code>.</p>
+<p>If an <a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.authCfg" title="qgis.core.QgsBlockingNetworkRequest.authCfg"><code class="xref py py-func docutils literal notranslate"><span class="pre">authCfg()</span></code></a> has been set, then
+any authentication configuration required will automatically be applied
+to <code class="docutils literal notranslate"><span class="pre">request</span></code>. There is no need to manually apply the authentication to
+the request prior to calling this method.</p>
+<p>The optional <code class="docutils literal notranslate"><span class="pre">feedback</span></code> argument can be used to abort ongoing
+requests.</p>
+<p>The method will return NoError if the get operation was successful. The
+contents of the reply can be retrieved by calling
+<a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.reply" title="qgis.core.QgsBlockingNetworkRequest.reply"><code class="xref py py-func docutils literal notranslate"><span class="pre">reply()</span></code></a>.</p>
+<p>If an error was encountered then a specific ErrorCode will be returned,
+and a detailed error message can be retrieved by calling
+<a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.errorMessage" title="qgis.core.QgsBlockingNetworkRequest.errorMessage"><code class="xref py py-func docutils literal notranslate"><span class="pre">errorMessage()</span></code></a>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<p>put(self, request: QNetworkRequest, data: Union[QByteArray, bytes, bytearray], feedback: Optional[QgsFeedback] = None) -&gt; QgsBlockingNetworkRequest.ErrorCode
+This is an overloaded function.</p>
+<p>Performs a “put” operation on the specified <code class="docutils literal notranslate"><span class="pre">request</span></code>, using the given
+<code class="docutils literal notranslate"><span class="pre">data</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> (<em>QNetworkRequest</em>)</p></li>
+<li><p><strong>data</strong> (<em>Optional</em><em>[</em><em>QIODevice</em><em>]</em>)</p></li>
+<li><p><strong>feedback</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><em>QgsFeedback</em></a><em>] </em><em>= None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.ErrorCode" title="qgis.core.QgsBlockingNetworkRequest.ErrorCode">QgsBlockingNetworkRequest.ErrorCode</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest.reply">
+<span class="sig-name descname"><span class="pre">reply</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsNetworkReplyContent.html#qgis.core.QgsNetworkReplyContent" title="qgis.core.QgsNetworkReplyContent"><span class="pre">QgsNetworkReplyContent</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/network/qgsblockingnetworkrequest.h#L209"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest.reply" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the content of the network reply, after a
+<a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.get" title="qgis.core.QgsBlockingNetworkRequest.get"><code class="xref py py-func docutils literal notranslate"><span class="pre">get()</span></code></a>,
+<a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.post" title="qgis.core.QgsBlockingNetworkRequest.post"><code class="xref py py-func docutils literal notranslate"><span class="pre">post()</span></code></a>,
+<a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.head" title="qgis.core.QgsBlockingNetworkRequest.head"><code class="xref py py-func docutils literal notranslate"><span class="pre">head()</span></code></a> or
+<a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.put" title="qgis.core.QgsBlockingNetworkRequest.put"><code class="xref py py-func docutils literal notranslate"><span class="pre">put()</span></code></a> request has been made.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsNetworkReplyContent.html#qgis.core.QgsNetworkReplyContent" title="qgis.core.QgsNetworkReplyContent">QgsNetworkReplyContent</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest.setAuthCfg">
+<span class="sig-name descname"><span class="pre">setAuthCfg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">authCfg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/network/qgsblockingnetworkrequest.h#L221"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest.setAuthCfg" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the authentication config id which should be used during the
+request.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsBlockingNetworkRequest.authCfg" title="qgis.core.QgsBlockingNetworkRequest.authCfg"><code class="xref py py-func docutils literal notranslate"><span class="pre">authCfg()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>authCfg</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsBlockingNetworkRequest.uploadProgress">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">uploadProgress</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bytesReceived</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bytesTotal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/network/qgsblockingnetworkrequest.h#L247"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBlockingNetworkRequest.uploadProgress" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when when data are sent during a request.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bytesReceived</strong> (<em>int</em>)</p></li>
+<li><p><strong>bytesTotal</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

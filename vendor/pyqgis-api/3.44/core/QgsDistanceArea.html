@@ -1,0 +1,1013 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsDistanceArea</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsDistanceArea.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsDoubleBoxScaleBarRenderer" href="QgsDoubleBoxScaleBarRenderer.html" />
+    <link rel="prev" title="Class: QgsDirectoryParamWidget" href="QgsDirectoryParamWidget.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsDistanceArea</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsDistanceArea">
+<span id="class-qgsdistancearea"></span><h1>Class: QgsDistanceArea<a class="headerlink" href="#module-QgsDistanceArea" title="Link to this heading">¶</a></h1>
+<p>A general purpose distance and area calculator, capable of performing
+ellipsoid based calculations.</p>
+<p>Measurements can either be performed on existing <a class="reference internal" href="QgsGeometry.html#module-QgsGeometry" title="QgsGeometry"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsGeometry</span></code></a>
+objects, or using lists of points.</p>
+<p>If a valid <a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoid" title="qgis.core.QgsDistanceArea.ellipsoid"><code class="xref py py-func docutils literal notranslate"><span class="pre">ellipsoid()</span></code></a> has been set for the
+<a class="reference internal" href="#module-QgsDistanceArea" title="QgsDistanceArea"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDistanceArea</span></code></a>, all calculations will be performed using
+ellipsoidal algorithms (e.g. using Vincenty’s formulas). If no ellipsoid
+has been set, all calculations will be performed using Cartesian
+formulas only. The behavior can be determined by calling
+<a class="reference internal" href="#qgis.core.QgsDistanceArea.willUseEllipsoid" title="qgis.core.QgsDistanceArea.willUseEllipsoid"><code class="xref py py-func docutils literal notranslate"><span class="pre">willUseEllipsoid()</span></code></a>.</p>
+<p>In order to perform accurate calculations, the source coordinate
+reference system of all measured geometries must first be specified
+using <a class="reference internal" href="#qgis.core.QgsDistanceArea.setSourceCrs" title="qgis.core.QgsDistanceArea.setSourceCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSourceCrs()</span></code></a>.</p>
+<p>Usually, the measurements returned by <a class="reference internal" href="#module-QgsDistanceArea" title="QgsDistanceArea"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDistanceArea</span></code></a> are in
+meters. If no valid ellipsoid is set, then the units may not be meters.
+The units can be retrieved by calling <a class="reference internal" href="#qgis.core.QgsDistanceArea.lengthUnits" title="qgis.core.QgsDistanceArea.lengthUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">lengthUnits()</span></code></a> and
+<a class="reference internal" href="#qgis.core.QgsDistanceArea.areaUnits" title="qgis.core.QgsDistanceArea.areaUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">areaUnits()</span></code></a>.</p>
+<p>Internally, the GeographicLib library is used to calculate all ellipsoid
+based measurements.</p>
+<p><a class="reference external" href="QgsDistanceArea-all-members.html">List of all members, including inherited members</a></p>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.areaUnits" title="qgis.core.QgsDistanceArea.areaUnits"><code class="xref py py-obj docutils literal notranslate"><span class="pre">areaUnits</span></code></a></p></td>
+<td><p>Returns the units of area for areal calculations made by this object.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.bearing" title="qgis.core.QgsDistanceArea.bearing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bearing</span></code></a></p></td>
+<td><p>Computes the bearing (in radians) between two points.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.computeSpheroidProject" title="qgis.core.QgsDistanceArea.computeSpheroidProject"><code class="xref py py-obj docutils literal notranslate"><span class="pre">computeSpheroidProject</span></code></a></p></td>
+<td><p>Given a location, an azimuth and a distance, computes the location of the projected point.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.convertAreaMeasurement" title="qgis.core.QgsDistanceArea.convertAreaMeasurement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">convertAreaMeasurement</span></code></a></p></td>
+<td><p>Takes an area measurement calculated by this <a class="reference internal" href="#qgis.core.QgsDistanceArea" title="qgis.core.QgsDistanceArea"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDistanceArea</span></code></a> object and converts it to a different areal unit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.convertLengthMeasurement" title="qgis.core.QgsDistanceArea.convertLengthMeasurement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">convertLengthMeasurement</span></code></a></p></td>
+<td><p>Takes a length measurement calculated by this <a class="reference internal" href="#qgis.core.QgsDistanceArea" title="qgis.core.QgsDistanceArea"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDistanceArea</span></code></a> object and converts it to a different distance unit.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoid" title="qgis.core.QgsDistanceArea.ellipsoid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ellipsoid</span></code></a></p></td>
+<td><p>Returns ellipsoid's acronym.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoidCrs" title="qgis.core.QgsDistanceArea.ellipsoidCrs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ellipsoidCrs</span></code></a></p></td>
+<td><p>Returns the ellipsoid (destination) spatial reference system.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoidInverseFlattening" title="qgis.core.QgsDistanceArea.ellipsoidInverseFlattening"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ellipsoidInverseFlattening</span></code></a></p></td>
+<td><p>Returns ellipsoid's inverse flattening.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoidSemiMajor" title="qgis.core.QgsDistanceArea.ellipsoidSemiMajor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ellipsoidSemiMajor</span></code></a></p></td>
+<td><p>Returns the ellipsoid's semi major axis.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoidSemiMinor" title="qgis.core.QgsDistanceArea.ellipsoidSemiMinor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ellipsoidSemiMinor</span></code></a></p></td>
+<td><p>Returns ellipsoid's semi minor axis.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.geodesicLine" title="qgis.core.QgsDistanceArea.geodesicLine"><code class="xref py py-obj docutils literal notranslate"><span class="pre">geodesicLine</span></code></a></p></td>
+<td><p>Calculates the geodesic line between <cite>p1</cite> and <cite>p2</cite>, which represents the shortest path on the ellipsoid between these two points.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.latitudeGeodesicCrossesAntimeridian" title="qgis.core.QgsDistanceArea.latitudeGeodesicCrossesAntimeridian"><code class="xref py py-obj docutils literal notranslate"><span class="pre">latitudeGeodesicCrossesAntimeridian</span></code></a></p></td>
+<td><p>Calculates the latitude at which the geodesic line joining <cite>p1</cite> and <cite>p2</cite> crosses the antimeridian (longitude +/- 180 degrees).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.lengthUnits" title="qgis.core.QgsDistanceArea.lengthUnits"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lengthUnits</span></code></a></p></td>
+<td><p>Returns the units of distance for length calculations made by this object.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.measureArea" title="qgis.core.QgsDistanceArea.measureArea"><code class="xref py py-obj docutils literal notranslate"><span class="pre">measureArea</span></code></a></p></td>
+<td><p>Measures the area of a geometry.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.measureLength" title="qgis.core.QgsDistanceArea.measureLength"><code class="xref py py-obj docutils literal notranslate"><span class="pre">measureLength</span></code></a></p></td>
+<td><p>Measures the length of a geometry.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.measureLine" title="qgis.core.QgsDistanceArea.measureLine"><code class="xref py py-obj docutils literal notranslate"><span class="pre">measureLine</span></code></a></p></td>
+<td><p>Measures the length of a line with multiple segments.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.measureLineProjected" title="qgis.core.QgsDistanceArea.measureLineProjected"><code class="xref py py-obj docutils literal notranslate"><span class="pre">measureLineProjected</span></code></a></p></td>
+<td><p>Calculates the distance from one point with distance in meters and azimuth (direction) When the <code class="xref py py-func docutils literal notranslate"><span class="pre">sourceCrs()</span></code> is geographic, <code class="xref py py-func docutils literal notranslate"><span class="pre">computeSpheroidProject()</span></code> will be called otherwise <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsPoint.project()</span></code> will be called after <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsUnitTypes.fromUnitToUnitFactor()</span></code> has been applied to the distance</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.measurePerimeter" title="qgis.core.QgsDistanceArea.measurePerimeter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">measurePerimeter</span></code></a></p></td>
+<td><p>Measures the perimeter of a polygon geometry.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.measurePolygon" title="qgis.core.QgsDistanceArea.measurePolygon"><code class="xref py py-obj docutils literal notranslate"><span class="pre">measurePolygon</span></code></a></p></td>
+<td><p>Measures the area of the polygon described by a set of points.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.setEllipsoid" title="qgis.core.QgsDistanceArea.setEllipsoid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setEllipsoid</span></code></a></p></td>
+<td><p>Sets the <cite>ellipsoid</cite> by its acronym.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.setSourceCrs" title="qgis.core.QgsDistanceArea.setSourceCrs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setSourceCrs</span></code></a></p></td>
+<td><p>Sets source spatial reference system <cite>crs</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.sourceCrs" title="qgis.core.QgsDistanceArea.sourceCrs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sourceCrs</span></code></a></p></td>
+<td><p>Returns the source spatial reference system.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.splitGeometryAtAntimeridian" title="qgis.core.QgsDistanceArea.splitGeometryAtAntimeridian"><code class="xref py py-obj docutils literal notranslate"><span class="pre">splitGeometryAtAntimeridian</span></code></a></p></td>
+<td><p>Splits a (Multi)LineString <cite>geometry</cite> at the antimeridian (longitude +/- 180 degrees).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.willUseEllipsoid" title="qgis.core.QgsDistanceArea.willUseEllipsoid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">willUseEllipsoid</span></code></a></p></td>
+<td><p>Returns whether calculations will use the ellipsoid.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.formatArea" title="qgis.core.QgsDistanceArea.formatArea"><code class="xref py py-obj docutils literal notranslate"><span class="pre">formatArea</span></code></a></p></td>
+<td><p>Returns an area formatted as a friendly string.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsDistanceArea.formatDistance" title="qgis.core.QgsDistanceArea.formatDistance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">formatDistance</span></code></a></p></td>
+<td><p>Returns an distance formatted as a friendly string.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsDistanceArea</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L52"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.areaUnits">
+<span class="sig-name descname"><span class="pre">areaUnits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.AreaUnit" title="qgis.core.Qgis.AreaUnit"><span class="pre">Qgis.AreaUnit</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L223"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.areaUnits" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the units of area for areal calculations made by this object.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.lengthUnits" title="qgis.core.QgsDistanceArea.lengthUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">lengthUnits()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.AreaUnit" title="qgis.core.Qgis.AreaUnit">Qgis.AreaUnit</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.bearing">
+<span class="sig-name descname"><span class="pre">bearing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">p2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L237"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.bearing" title="Link to this definition">¶</a></dt>
+<dd><p>Computes the bearing (in radians) between two points.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsCsException.html#qgis.core.QgsCsException" title="qgis.core.QgsCsException"><strong>QgsCsException</strong></a> – on invalid input coordinates</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>p1</strong> (<a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><em>QgsPointXY</em></a>)</p></li>
+<li><p><strong>p2</strong> (<a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><em>QgsPointXY</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.computeSpheroidProject">
+<span class="sig-name descname"><span class="pre">computeSpheroidProject</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">distance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">azimuth</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">M_PI_2</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L295"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.computeSpheroidProject" title="Link to this definition">¶</a></dt>
+<dd><p>Given a location, an azimuth and a distance, computes the location of
+the projected point.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p1</strong> (<a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><em>QgsPointXY</em></a>) – location of first geographic (latitude/longitude) point as
+degrees.</p></li>
+<li><p><strong>distance</strong> (<em>float = 1</em>) – distance in meters.</p></li>
+<li><p><strong>azimuth</strong> (<em>float = M_PI_2</em>) – azimuth in radians, clockwise from North</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY">QgsPointXY</a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>p2 - location of projected point as longitude/latitude.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.convertAreaMeasurement">
+<span class="sig-name descname"><span class="pre">convertAreaMeasurement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">area</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">toUnits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.AreaUnit" title="qgis.core.Qgis.AreaUnit"><span class="pre">Qgis.AreaUnit</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L283"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.convertAreaMeasurement" title="Link to this definition">¶</a></dt>
+<dd><p>Takes an area measurement calculated by this <a class="reference internal" href="#qgis.core.QgsDistanceArea" title="qgis.core.QgsDistanceArea"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDistanceArea</span></code></a> object and
+converts it to a different areal unit.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>area</strong> (<em>float</em>) – area value calculated by this class to convert. It is
+assumed that the area was calculated by this class, ie that
+its unit of area is equal to
+<a class="reference internal" href="#qgis.core.QgsDistanceArea.areaUnits" title="qgis.core.QgsDistanceArea.areaUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">areaUnits()</span></code></a>.</p></li>
+<li><p><strong>toUnits</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.AreaUnit" title="qgis.core.Qgis.AreaUnit"><em>Qgis.AreaUnit</em></a>) – area unit to convert measurement to</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>converted area</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.convertLengthMeasurement" title="qgis.core.QgsDistanceArea.convertLengthMeasurement"><code class="xref py py-func docutils literal notranslate"><span class="pre">convertLengthMeasurement()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.convertLengthMeasurement">
+<span class="sig-name descname"><span class="pre">convertLengthMeasurement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">toUnits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.DistanceUnit" title="qgis.core.Qgis.DistanceUnit"><span class="pre">Qgis.DistanceUnit</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L272"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.convertLengthMeasurement" title="Link to this definition">¶</a></dt>
+<dd><p>Takes a length measurement calculated by this <a class="reference internal" href="#qgis.core.QgsDistanceArea" title="qgis.core.QgsDistanceArea"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDistanceArea</span></code></a> object and
+converts it to a different distance unit.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>length</strong> (<em>float</em>) – length value calculated by this class to convert. It is
+assumed that the length was calculated by this class, ie
+that its unit of length is equal to
+<a class="reference internal" href="#qgis.core.QgsDistanceArea.lengthUnits" title="qgis.core.QgsDistanceArea.lengthUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">lengthUnits()</span></code></a>.</p></li>
+<li><p><strong>toUnits</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.DistanceUnit" title="qgis.core.Qgis.DistanceUnit"><em>Qgis.DistanceUnit</em></a>) – distance unit to convert measurement to</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>converted distance</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.convertAreaMeasurement" title="qgis.core.QgsDistanceArea.convertAreaMeasurement"><code class="xref py py-func docutils literal notranslate"><span class="pre">convertAreaMeasurement()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.ellipsoid">
+<span class="sig-name descname"><span class="pre">ellipsoid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L116"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.ellipsoid" title="Link to this definition">¶</a></dt>
+<dd><p>Returns ellipsoid’s acronym. Calculations will only use the ellipsoid if
+a valid ellipsoid has been set.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.setEllipsoid" title="qgis.core.QgsDistanceArea.setEllipsoid"><code class="xref py py-func docutils literal notranslate"><span class="pre">setEllipsoid()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.willUseEllipsoid" title="qgis.core.QgsDistanceArea.willUseEllipsoid"><code class="xref py py-func docutils literal notranslate"><span class="pre">willUseEllipsoid()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoidCrs" title="qgis.core.QgsDistanceArea.ellipsoidCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">ellipsoidCrs()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.ellipsoidCrs">
+<span class="sig-name descname"><span class="pre">ellipsoidCrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L88"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.ellipsoidCrs" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the ellipsoid (destination) spatial reference system.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.sourceCrs" title="qgis.core.QgsDistanceArea.sourceCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">sourceCrs()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoid" title="qgis.core.QgsDistanceArea.ellipsoid"><code class="xref py py-func docutils literal notranslate"><span class="pre">ellipsoid()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.6.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem">QgsCoordinateReferenceSystem</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.ellipsoidInverseFlattening">
+<span class="sig-name descname"><span class="pre">ellipsoidInverseFlattening</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L141"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.ellipsoidInverseFlattening" title="Link to this definition">¶</a></dt>
+<dd><p>Returns ellipsoid’s inverse flattening. The inverse flattening is
+calculated with invf = a/(a-b).</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoid" title="qgis.core.QgsDistanceArea.ellipsoid"><code class="xref py py-func docutils literal notranslate"><span class="pre">ellipsoid()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoidSemiMajor" title="qgis.core.QgsDistanceArea.ellipsoidSemiMajor"><code class="xref py py-func docutils literal notranslate"><span class="pre">ellipsoidSemiMajor()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoidSemiMinor" title="qgis.core.QgsDistanceArea.ellipsoidSemiMinor"><code class="xref py py-func docutils literal notranslate"><span class="pre">ellipsoidSemiMinor()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.ellipsoidSemiMajor">
+<span class="sig-name descname"><span class="pre">ellipsoidSemiMajor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L124"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.ellipsoidSemiMajor" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the ellipsoid’s semi major axis.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoid" title="qgis.core.QgsDistanceArea.ellipsoid"><code class="xref py py-func docutils literal notranslate"><span class="pre">ellipsoid()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoidSemiMinor" title="qgis.core.QgsDistanceArea.ellipsoidSemiMinor"><code class="xref py py-func docutils literal notranslate"><span class="pre">ellipsoidSemiMinor()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoidInverseFlattening" title="qgis.core.QgsDistanceArea.ellipsoidInverseFlattening"><code class="xref py py-func docutils literal notranslate"><span class="pre">ellipsoidInverseFlattening()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.ellipsoidSemiMinor">
+<span class="sig-name descname"><span class="pre">ellipsoidSemiMinor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L132"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.ellipsoidSemiMinor" title="Link to this definition">¶</a></dt>
+<dd><p>Returns ellipsoid’s semi minor axis.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoid" title="qgis.core.QgsDistanceArea.ellipsoid"><code class="xref py py-func docutils literal notranslate"><span class="pre">ellipsoid()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoidSemiMajor" title="qgis.core.QgsDistanceArea.ellipsoidSemiMajor"><code class="xref py py-func docutils literal notranslate"><span class="pre">ellipsoidSemiMajor()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoidInverseFlattening" title="qgis.core.QgsDistanceArea.ellipsoidInverseFlattening"><code class="xref py py-func docutils literal notranslate"><span class="pre">ellipsoidInverseFlattening()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.formatArea">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">formatArea</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">area</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decimals</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.AreaUnit" title="qgis.core.Qgis.AreaUnit"><span class="pre">Qgis.AreaUnit</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">keepBaseUnit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L261"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.formatArea" title="Link to this definition">¶</a></dt>
+<dd><p>Returns an area formatted as a friendly string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>area</strong> (<em>float</em>) – area to format</p></li>
+<li><p><strong>decimals</strong> (<em>int</em>) – number of decimal places to show</p></li>
+<li><p><strong>unit</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.AreaUnit" title="qgis.core.Qgis.AreaUnit"><em>Qgis.AreaUnit</em></a>) – unit of area</p></li>
+<li><p><strong>keepBaseUnit</strong> (<em>bool = False</em>) – set to <code class="docutils literal notranslate"><span class="pre">False</span></code> to allow conversion of large areas
+to more suitable units, e.g., square meters to
+square kilometers</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>formatted area string</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.formatDistance" title="qgis.core.QgsDistanceArea.formatDistance"><code class="xref py py-func docutils literal notranslate"><span class="pre">formatDistance()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.formatDistance">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">formatDistance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">distance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decimals</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.DistanceUnit" title="qgis.core.Qgis.DistanceUnit"><span class="pre">Qgis.DistanceUnit</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">keepBaseUnit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L249"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.formatDistance" title="Link to this definition">¶</a></dt>
+<dd><p>Returns an distance formatted as a friendly string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>distance</strong> (<em>float</em>) – distance to format</p></li>
+<li><p><strong>decimals</strong> (<em>int</em>) – number of decimal places to show</p></li>
+<li><p><strong>unit</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.DistanceUnit" title="qgis.core.Qgis.DistanceUnit"><em>Qgis.DistanceUnit</em></a>) – unit of distance</p></li>
+<li><p><strong>keepBaseUnit</strong> (<em>bool = False</em>) – set to <code class="docutils literal notranslate"><span class="pre">False</span></code> to allow conversion of large
+distances to more suitable units, e.g., meters to
+kilometers</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>formatted distance string</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.formatArea" title="qgis.core.QgsDistanceArea.formatArea"><code class="xref py py-func docutils literal notranslate"><span class="pre">formatArea()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.geodesicLine">
+<span class="sig-name descname"><span class="pre">geodesicLine</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">p2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">interval</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">breakLine</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></span><a class="headerlink" href="#qgis.core.QgsDistanceArea.geodesicLine" title="Link to this definition">¶</a></dt>
+<dd><p>Calculates the geodesic line between <code class="docutils literal notranslate"><span class="pre">p1</span></code> and <code class="docutils literal notranslate"><span class="pre">p2</span></code>, which represents
+the shortest path on the ellipsoid between these two points.</p>
+<p>The ellipsoid settings defined on this <a class="reference internal" href="#qgis.core.QgsDistanceArea" title="qgis.core.QgsDistanceArea"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDistanceArea</span></code></a> object will be
+used during the calculations.</p>
+<p><code class="docutils literal notranslate"><span class="pre">p1</span></code> and <code class="docutils literal notranslate"><span class="pre">p2</span></code> must be in the <a class="reference internal" href="#qgis.core.QgsDistanceArea.sourceCrs" title="qgis.core.QgsDistanceArea.sourceCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">sourceCrs()</span></code></a>
+of this <a class="reference internal" href="#qgis.core.QgsDistanceArea" title="qgis.core.QgsDistanceArea"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDistanceArea</span></code></a> object. The returned line will also be in this
+same CRS.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">interval</span></code> parameter gives the maximum distance between points on
+the computed line. This argument is always specified in meters. A
+shorter distance results in a denser line, at the cost of extra
+computing time.</p>
+<p>If the geodesic line crosses the antimeridian (+/- 180 degrees
+longitude) and <code class="docutils literal notranslate"><span class="pre">breakLine</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, then the line will be split
+into two parts, broken at the antimeridian. In this case the function
+will return two lines, corresponding to the portions at either side of
+the antimeridian.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.6.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p1</strong> (<a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><em>QgsPointXY</em></a>)</p></li>
+<li><p><strong>p2</strong> (<a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><em>QgsPointXY</em></a>)</p></li>
+<li><p><strong>interval</strong> (<em>float</em>)</p></li>
+<li><p><strong>breakLine</strong> (<em>bool = False</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.latitudeGeodesicCrossesAntimeridian">
+<span class="sig-name descname"><span class="pre">latitudeGeodesicCrossesAntimeridian</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">p2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L336"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.latitudeGeodesicCrossesAntimeridian" title="Link to this definition">¶</a></dt>
+<dd><p>Calculates the latitude at which the geodesic line joining <code class="docutils literal notranslate"><span class="pre">p1</span></code> and
+<code class="docutils literal notranslate"><span class="pre">p2</span></code> crosses the antimeridian (longitude +/- 180 degrees).</p>
+<p>The ellipsoid settings defined on this <a class="reference internal" href="#qgis.core.QgsDistanceArea" title="qgis.core.QgsDistanceArea"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDistanceArea</span></code></a> object will be
+used during the calculations.</p>
+<p><code class="docutils literal notranslate"><span class="pre">p1</span></code> and <code class="docutils literal notranslate"><span class="pre">p2</span></code> must be in the
+<a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoidCrs" title="qgis.core.QgsDistanceArea.ellipsoidCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">ellipsoidCrs()</span></code></a> of this <a class="reference internal" href="#qgis.core.QgsDistanceArea" title="qgis.core.QgsDistanceArea"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDistanceArea</span></code></a> object.
+The returned latitude will also be in this same CRS.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p1</strong> (<a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><em>QgsPointXY</em></a>) – Starting point, in <a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoidCrs" title="qgis.core.QgsDistanceArea.ellipsoidCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">ellipsoidCrs()</span></code></a></p></li>
+<li><p><strong>p2</strong> (<a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><em>QgsPointXY</em></a>) – Ending point, in <a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoidCrs" title="qgis.core.QgsDistanceArea.ellipsoidCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">ellipsoidCrs()</span></code></a></p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(float, float)</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>the latitude at which the geodesic crosses the antimeridian</p></li>
+<li><p>fractionAlongLine: the fraction along the geodesic line
+joining <code class="docutils literal notranslate"><span class="pre">p1</span></code> to <code class="docutils literal notranslate"><span class="pre">p2</span></code> at which the antimeridian crossing
+occurs.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.splitGeometryAtAntimeridian" title="qgis.core.QgsDistanceArea.splitGeometryAtAntimeridian"><code class="xref py py-func docutils literal notranslate"><span class="pre">splitGeometryAtAntimeridian()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.6.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.lengthUnits">
+<span class="sig-name descname"><span class="pre">lengthUnits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.DistanceUnit" title="qgis.core.Qgis.DistanceUnit"><span class="pre">Qgis.DistanceUnit</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L217"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.lengthUnits" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the units of distance for length calculations made by this
+object.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.areaUnits" title="qgis.core.QgsDistanceArea.areaUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">areaUnits()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.DistanceUnit" title="qgis.core.Qgis.DistanceUnit">Qgis.DistanceUnit</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.measureArea">
+<span class="sig-name descname"><span class="pre">measureArea</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><span class="pre">QgsGeometry</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L153"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.measureArea" title="Link to this definition">¶</a></dt>
+<dd><p>Measures the area of a geometry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>geometry</strong> (<a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><em>QgsGeometry</em></a>) – geometry to measure</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>area of geometry. For geometry collections, non surface
+geometries will be ignored. The units for the returned area can
+be retrieved by calling <a class="reference internal" href="#qgis.core.QgsDistanceArea.areaUnits" title="qgis.core.QgsDistanceArea.areaUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">areaUnits()</span></code></a>.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.measureLength" title="qgis.core.QgsDistanceArea.measureLength"><code class="xref py py-func docutils literal notranslate"><span class="pre">measureLength()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.measurePerimeter" title="qgis.core.QgsDistanceArea.measurePerimeter"><code class="xref py py-func docutils literal notranslate"><span class="pre">measurePerimeter()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.areaUnits" title="qgis.core.QgsDistanceArea.areaUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">areaUnits()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsCsException.html#qgis.core.QgsCsException" title="qgis.core.QgsCsException"><strong>QgsCsException</strong></a> – if a transformation error occurs while
+calculating the area</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.measureLength">
+<span class="sig-name descname"><span class="pre">measureLength</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><span class="pre">QgsGeometry</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L165"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.measureLength" title="Link to this definition">¶</a></dt>
+<dd><p>Measures the length of a geometry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>geometry</strong> (<a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><em>QgsGeometry</em></a>) – geometry to measure</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>length of geometry. For geometry collections, non curve
+geometries will be ignored. The units for the returned distance
+can be retrieved by calling
+<a class="reference internal" href="#qgis.core.QgsDistanceArea.lengthUnits" title="qgis.core.QgsDistanceArea.lengthUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">lengthUnits()</span></code></a>.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.lengthUnits" title="qgis.core.QgsDistanceArea.lengthUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">lengthUnits()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.measureArea" title="qgis.core.QgsDistanceArea.measureArea"><code class="xref py py-func docutils literal notranslate"><span class="pre">measureArea()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.measurePerimeter" title="qgis.core.QgsDistanceArea.measurePerimeter"><code class="xref py py-func docutils literal notranslate"><span class="pre">measurePerimeter()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsCsException.html#qgis.core.QgsCsException" title="qgis.core.QgsCsException"><strong>QgsCsException</strong></a> – if a transformation error occurs while
+calculating the length</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.measureLine">
+<span class="sig-name descname"><span class="pre">measureLine</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L196"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.measureLine" title="Link to this definition">¶</a></dt>
+<dd><p>Measures the length of a line with multiple segments.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>points</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><em>QgsPointXY</em></a><em>]</em>) – list of points in line</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>length of line. The units for the returned length can be
+retrieved by calling <a class="reference internal" href="#qgis.core.QgsDistanceArea.lengthUnits" title="qgis.core.QgsDistanceArea.lengthUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">lengthUnits()</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsCsException.html#qgis.core.QgsCsException" title="qgis.core.QgsCsException"><strong>QgsCsException</strong></a> – if a transformation error occurs while
+calculating the length</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.lengthUnits" title="qgis.core.QgsDistanceArea.lengthUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">lengthUnits()</span></code></a></p>
+</div>
+<p>measureLine(self, p1: <a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointXY</span></code></a>, p2: <a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointXY</span></code></a>) -&gt; float
+Measures the distance between two points.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p1</strong> – start of line</p></li>
+<li><p><strong>p2</strong> – end of line</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>distance between points. The units for the returned distance
+can be retrieved by calling
+<a class="reference internal" href="#qgis.core.QgsDistanceArea.lengthUnits" title="qgis.core.QgsDistanceArea.lengthUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">lengthUnits()</span></code></a>.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsCsException.html#qgis.core.QgsCsException" title="qgis.core.QgsCsException"><strong>QgsCsException</strong></a> – if a transformation error occurs while
+calculating the length</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.lengthUnits" title="qgis.core.QgsDistanceArea.lengthUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">lengthUnits()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.measureLineProjected">
+<span class="sig-name descname"><span class="pre">measureLineProjected</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">distance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">azimuth</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">M_PI_2</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L211"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.measureLineProjected" title="Link to this definition">¶</a></dt>
+<dd><p>Calculates the distance from one point with distance in meters and
+azimuth (direction) When the <a class="reference internal" href="#qgis.core.QgsDistanceArea.sourceCrs" title="qgis.core.QgsDistanceArea.sourceCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">sourceCrs()</span></code></a> is
+geographic, <a class="reference internal" href="#qgis.core.QgsDistanceArea.computeSpheroidProject" title="qgis.core.QgsDistanceArea.computeSpheroidProject"><code class="xref py py-func docutils literal notranslate"><span class="pre">computeSpheroidProject()</span></code></a> will be
+called otherwise <a class="reference internal" href="QgsPoint.html#qgis.core.QgsPoint.project" title="qgis.core.QgsPoint.project"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsPoint.project()</span></code></a> will be called after
+<a class="reference internal" href="QgsUnitTypes.html#qgis.core.QgsUnitTypes.fromUnitToUnitFactor" title="qgis.core.QgsUnitTypes.fromUnitToUnitFactor"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsUnitTypes.fromUnitToUnitFactor()</span></code></a> has been applied to the
+distance</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p1</strong> (<a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><em>QgsPointXY</em></a>) – start point [can be Cartesian or Geographic]</p></li>
+<li><p><strong>distance</strong> (<em>float = 1</em>) – must be in meters</p></li>
+<li><p><strong>azimuth</strong> (<em>float = M_PI_2</em>) – azimuth in radians, clockwise from North</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(float, Optional[<a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY">QgsPointXY</a>])</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>distance in mapUnits</p></li>
+<li><p>projectedPoint: calculated projected point</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.sourceCrs" title="qgis.core.QgsDistanceArea.sourceCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">sourceCrs()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.computeSpheroidProject" title="qgis.core.QgsDistanceArea.computeSpheroidProject"><code class="xref py py-func docutils literal notranslate"><span class="pre">computeSpheroidProject()</span></code></a></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The input Point must be in the coordinate reference system being used</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.measurePerimeter">
+<span class="sig-name descname"><span class="pre">measurePerimeter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><span class="pre">QgsGeometry</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L177"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.measurePerimeter" title="Link to this definition">¶</a></dt>
+<dd><p>Measures the perimeter of a polygon geometry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>geometry</strong> (<a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><em>QgsGeometry</em></a>) – geometry to measure</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>perimeter of geometry. For geometry collections, any
+non-polygon geometries will be ignored. The units for the
+returned perimeter can be retrieved by calling
+<a class="reference internal" href="#qgis.core.QgsDistanceArea.lengthUnits" title="qgis.core.QgsDistanceArea.lengthUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">lengthUnits()</span></code></a>.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.lengthUnits" title="qgis.core.QgsDistanceArea.lengthUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">lengthUnits()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.measureArea" title="qgis.core.QgsDistanceArea.measureArea"><code class="xref py py-func docutils literal notranslate"><span class="pre">measureArea()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.measurePerimeter" title="qgis.core.QgsDistanceArea.measurePerimeter"><code class="xref py py-func docutils literal notranslate"><span class="pre">measurePerimeter()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsCsException.html#qgis.core.QgsCsException" title="qgis.core.QgsCsException"><strong>QgsCsException</strong></a> – if a transformation error occurs while
+calculating the perimeter</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.measurePolygon">
+<span class="sig-name descname"><span class="pre">measurePolygon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L230"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.measurePolygon" title="Link to this definition">¶</a></dt>
+<dd><p>Measures the area of the polygon described by a set of points.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsCsException.html#qgis.core.QgsCsException" title="qgis.core.QgsCsException"><strong>QgsCsException</strong></a> – if a transformation error occurs while
+calculating the area.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>points</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><em>QgsPointXY</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.setEllipsoid">
+<span class="sig-name descname"><span class="pre">setEllipsoid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ellipsoid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L98"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.setEllipsoid" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the <code class="docutils literal notranslate"><span class="pre">ellipsoid</span></code> by its acronym. Known ellipsoid acronyms can be
+retrieved using <a class="reference internal" href="QgsEllipsoidUtils.html#qgis.core.QgsEllipsoidUtils.acronyms" title="qgis.core.QgsEllipsoidUtils.acronyms"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsEllipsoidUtils.acronyms()</span></code></a>. Calculations
+will only use the ellipsoid if a valid ellipsoid has been set.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if ellipsoid was successfully set</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoid" title="qgis.core.QgsDistanceArea.ellipsoid"><code class="xref py py-func docutils literal notranslate"><span class="pre">ellipsoid()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.willUseEllipsoid" title="qgis.core.QgsDistanceArea.willUseEllipsoid"><code class="xref py py-func docutils literal notranslate"><span class="pre">willUseEllipsoid()</span></code></a></p>
+</div>
+<p>setEllipsoid(self, semiMajor: float, semiMinor: float) -&gt; bool
+Sets ellipsoid by supplied radii. Calculations will only use the
+ellipsoid if a valid ellipsoid been set.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if ellipsoid was successfully set</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoid" title="qgis.core.QgsDistanceArea.ellipsoid"><code class="xref py py-func docutils literal notranslate"><span class="pre">ellipsoid()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.willUseEllipsoid" title="qgis.core.QgsDistanceArea.willUseEllipsoid"><code class="xref py py-func docutils literal notranslate"><span class="pre">willUseEllipsoid()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ellipsoid</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.setSourceCrs">
+<span class="sig-name descname"><span class="pre">setSourceCrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">crs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateTransformContext.html#qgis.core.QgsCoordinateTransformContext" title="qgis.core.QgsCoordinateTransformContext"><span class="pre">QgsCoordinateTransformContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L73"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.setSourceCrs" title="Link to this definition">¶</a></dt>
+<dd><p>Sets source spatial reference system <code class="docutils literal notranslate"><span class="pre">crs</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.sourceCrs" title="qgis.core.QgsDistanceArea.sourceCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">sourceCrs()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>crs</strong> (<a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><em>QgsCoordinateReferenceSystem</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsCoordinateTransformContext.html#qgis.core.QgsCoordinateTransformContext" title="qgis.core.QgsCoordinateTransformContext"><em>QgsCoordinateTransformContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.sourceCrs">
+<span class="sig-name descname"><span class="pre">sourceCrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L80"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.sourceCrs" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the source spatial reference system.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.setSourceCrs" title="qgis.core.QgsDistanceArea.setSourceCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSourceCrs()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoidCrs" title="qgis.core.QgsDistanceArea.ellipsoidCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">ellipsoidCrs()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem">QgsCoordinateReferenceSystem</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.splitGeometryAtAntimeridian">
+<span class="sig-name descname"><span class="pre">splitGeometryAtAntimeridian</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><span class="pre">QgsGeometry</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><span class="pre">QgsGeometry</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L359"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.splitGeometryAtAntimeridian" title="Link to this definition">¶</a></dt>
+<dd><p>Splits a (Multi)LineString <code class="docutils literal notranslate"><span class="pre">geometry</span></code> at the antimeridian (longitude
++/- 180 degrees). The returned geometry will always be a multi-part
+geometry.</p>
+<p>Whenever line segments in the input geometry cross the antimeridian,
+they will be split into two segments, with the latitude of the
+breakpoint being determined using a geodesic line connecting the points
+either side of this segment.</p>
+<p>The ellipsoid settings defined on this <a class="reference internal" href="#qgis.core.QgsDistanceArea" title="qgis.core.QgsDistanceArea"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDistanceArea</span></code></a> object will be
+used during the calculations.</p>
+<p><code class="docutils literal notranslate"><span class="pre">geometry</span></code> must be in the <a class="reference internal" href="#qgis.core.QgsDistanceArea.sourceCrs" title="qgis.core.QgsDistanceArea.sourceCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">sourceCrs()</span></code></a> of
+this <a class="reference internal" href="#qgis.core.QgsDistanceArea" title="qgis.core.QgsDistanceArea"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDistanceArea</span></code></a> object. The returned geometry will also be in this
+same CRS.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">geometry</span></code> contains M or Z values, these will be linearly
+interpolated for the new vertices created at the antimeridian.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Non-(Multi)LineString geometries will be returned unchanged.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.latitudeGeodesicCrossesAntimeridian" title="qgis.core.QgsDistanceArea.latitudeGeodesicCrossesAntimeridian"><code class="xref py py-func docutils literal notranslate"><span class="pre">latitudeGeodesicCrossesAntimeridian()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.6.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>geometry</strong> (<a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><em>QgsGeometry</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry">QgsGeometry</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsDistanceArea.willUseEllipsoid">
+<span class="sig-name descname"><span class="pre">willUseEllipsoid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsdistancearea.h#L67"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsDistanceArea.willUseEllipsoid" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether calculations will use the ellipsoid. Calculations will
+only use the ellipsoid if a valid <a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoid" title="qgis.core.QgsDistanceArea.ellipsoid"><code class="xref py py-func docutils literal notranslate"><span class="pre">ellipsoid()</span></code></a>
+has been set.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsDistanceArea.ellipsoid" title="qgis.core.QgsDistanceArea.ellipsoid"><code class="xref py py-func docutils literal notranslate"><span class="pre">ellipsoid()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

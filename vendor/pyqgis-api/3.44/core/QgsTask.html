@@ -1,0 +1,903 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsTask</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsTask.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsTaskManager" href="QgsTaskManager.html" />
+    <link rel="prev" title="Class: QgsTableCell" href="QgsTableCell.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsTask</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsTask">
+<span id="class-qgstask"></span><h1>Class: QgsTask<a class="headerlink" href="#module-QgsTask" title="Link to this heading">¶</a></h1>
+<p>Abstract base class for long running background tasks.</p>
+<p>Tasks can be controlled directly, or added to a
+<a class="reference internal" href="QgsTaskManager.html#module-QgsTaskManager" title="QgsTaskManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTaskManager</span></code></a> for automatic management.</p>
+<p>Derived classes should implement the process they want to execute in the
+background within the <a class="reference internal" href="#qgis.core.QgsTask.run" title="qgis.core.QgsTask.run"><code class="xref py py-func docutils literal notranslate"><span class="pre">run()</span></code></a> method. This method will be called
+when the task commences (ie via calling <a class="reference internal" href="#qgis.core.QgsTask.run" title="qgis.core.QgsTask.run"><code class="xref py py-func docutils literal notranslate"><span class="pre">run()</span></code></a> ).</p>
+<p>Long running tasks should periodically check the <a class="reference internal" href="#qgis.core.QgsTask.isCanceled" title="qgis.core.QgsTask.isCanceled"><code class="xref py py-func docutils literal notranslate"><span class="pre">isCanceled()</span></code></a>
+flag to detect if the task has been canceled via some external event. If
+this flag is <code class="docutils literal notranslate"><span class="pre">True</span></code> then the task should clean up and terminate at the
+earliest possible convenience.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="#qgis.core.QgsTask.run" title="qgis.core.QgsTask.run"><code class="xref py py-func docutils literal notranslate"><span class="pre">run()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsTask-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-a4401ab0ea6d3272e40ac2ba0edadd959a48bad0.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsTask</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsCopyFileTask.html#qgis.core.QgsCopyFileTask" title="qgis.core.QgsCopyFileTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCopyFileTask</span></code></a></p></td>
+<td><p>Task to copy a file on disk.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsMapHitTestTask.html#qgis.core.QgsMapHitTestTask" title="qgis.core.QgsMapHitTestTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapHitTestTask</span></code></a></p></td>
+<td><p>Executes a <a class="reference internal" href="QgsMapHitTest.html#module-QgsMapHitTest" title="QgsMapHitTest"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapHitTest</span></code></a> in a background thread.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsMapRendererTask.html#qgis.core.QgsMapRendererTask" title="qgis.core.QgsMapRendererTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapRendererTask</span></code></a></p></td>
+<td><p><a class="reference internal" href="#module-QgsTask" title="QgsTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTask</span></code></a> task which draws a map to an image file or a painter as a background task.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsNetworkContentFetcherTask.html#qgis.core.QgsNetworkContentFetcherTask" title="qgis.core.QgsNetworkContentFetcherTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsNetworkContentFetcherTask</span></code></a></p></td>
+<td><p>Handles HTTP network content fetching in a background task.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsPointCloudLayerExporterTask.html#qgis.core.QgsPointCloudLayerExporterTask" title="qgis.core.QgsPointCloudLayerExporterTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointCloudLayerExporterTask</span></code></a></p></td>
+<td><p><a class="reference internal" href="#module-QgsTask" title="QgsTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTask</span></code></a> task which performs a <a class="reference internal" href="QgsPointCloudLayerExporter.html#module-QgsPointCloudLayerExporter" title="QgsPointCloudLayerExporter"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointCloudLayerExporter</span></code></a> layer export operation as a background task.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsProcessingAlgRunnerTask.html#qgis.core.QgsProcessingAlgRunnerTask" title="qgis.core.QgsProcessingAlgRunnerTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProcessingAlgRunnerTask</span></code></a></p></td>
+<td><p><a class="reference internal" href="#module-QgsTask" title="QgsTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTask</span></code></a> task which runs a <a class="reference internal" href="QgsProcessingAlgorithm.html#module-QgsProcessingAlgorithm" title="QgsProcessingAlgorithm"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProcessingAlgorithm</span></code></a> in a background task.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsProfileExporterTask.html#qgis.core.QgsProfileExporterTask" title="qgis.core.QgsProfileExporterTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProfileExporterTask</span></code></a></p></td>
+<td><p>Handles exports of elevation profiles in various formats in a background task.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsProviderSublayerTask.html#qgis.core.QgsProviderSublayerTask" title="qgis.core.QgsProviderSublayerTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProviderSublayerTask</span></code></a></p></td>
+<td><p>A <a class="reference internal" href="#module-QgsTask" title="QgsTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTask</span></code></a> which retrieves sublayer details for a URI.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsProxyProgressTask.html#qgis.core.QgsProxyProgressTask" title="qgis.core.QgsProxyProgressTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProxyProgressTask</span></code></a></p></td>
+<td><p>A <a class="reference internal" href="#module-QgsTask" title="QgsTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTask</span></code></a> shell which proxies progress reports.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsRasterFileWriterTask.html#qgis.core.QgsRasterFileWriterTask" title="qgis.core.QgsRasterFileWriterTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRasterFileWriterTask</span></code></a></p></td>
+<td><p><a class="reference internal" href="#module-QgsTask" title="QgsTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTask</span></code></a> task which performs a <a class="reference internal" href="QgsRasterFileWriter.html#module-QgsRasterFileWriter" title="QgsRasterFileWriter"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRasterFileWriter</span></code></a> layer saving operation as a background task.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsTaskWithSerialSubTasks.html#qgis.core.QgsTaskWithSerialSubTasks" title="qgis.core.QgsTaskWithSerialSubTasks"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTaskWithSerialSubTasks</span></code></a></p></td>
+<td><p>A task that is composed of sub-tasks to be executed in a serial way.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsVectorFileWriterTask.html#qgis.core.QgsVectorFileWriterTask" title="qgis.core.QgsVectorFileWriterTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorFileWriterTask</span></code></a></p></td>
+<td><p><a class="reference internal" href="#module-QgsTask" title="QgsTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTask</span></code></a> task which performs a <a class="reference internal" href="QgsVectorFileWriter.html#module-QgsVectorFileWriter" title="QgsVectorFileWriter"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorFileWriter</span></code></a> layer saving operation as a background task.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsVectorLayerExporterTask.html#qgis.core.QgsVectorLayerExporterTask" title="qgis.core.QgsVectorLayerExporterTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorLayerExporterTask</span></code></a></p></td>
+<td><p><a class="reference internal" href="#module-QgsTask" title="QgsTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTask</span></code></a> task which performs a <a class="reference internal" href="QgsVectorLayerExporter.html#module-QgsVectorLayerExporter" title="QgsVectorLayerExporter"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorLayerExporter</span></code></a> layer export operation as a background task.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsVectorLayerFeatureCounter.html#qgis.core.QgsVectorLayerFeatureCounter" title="qgis.core.QgsVectorLayerFeatureCounter"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorLayerFeatureCounter</span></code></a></p></td>
+<td><p>Counts the features in a <a class="reference internal" href="QgsVectorLayer.html#module-QgsVectorLayer" title="QgsVectorLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorLayer</span></code></a> in task.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsVirtualLayerTask.html#qgis.core.QgsVirtualLayerTask" title="qgis.core.QgsVirtualLayerTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVirtualLayerTask</span></code></a></p></td>
+<td><p>Initializes a virtual layer with postpone mode activated and reloads the data in a separate thread.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsTaskWrapper.html#qgis.core.QgsTaskWrapper" title="qgis.core.QgsTaskWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTaskWrapper</span></code></a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../analysis/QgsVectorWarperTask.html#qgis.analysis.QgsVectorWarperTask" title="qgis.analysis.QgsVectorWarperTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorWarperTask</span></code></a></p></td>
+<td><p>A task for warping a vector layer in a background thread.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTask.__init__" title="qgis.core.QgsTask.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTask.Flag" title="qgis.core.QgsTask.Flag"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Flag</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTask.Flags" title="qgis.core.QgsTask.Flags"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Flags</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTask.SubTaskDependency" title="qgis.core.QgsTask.SubTaskDependency"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SubTaskDependency</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTask.TaskStatus" title="qgis.core.QgsTask.TaskStatus"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TaskStatus</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTask.run" title="qgis.core.QgsTask.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run</span></code></a></p></td>
+<td><p>Performs the task's operation.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTask.addSubTask" title="qgis.core.QgsTask.addSubTask"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addSubTask</span></code></a></p></td>
+<td><p>Adds a subtask to this task.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTask.canCancel" title="qgis.core.QgsTask.canCancel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">canCancel</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the task can be canceled.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTask.dependentLayers" title="qgis.core.QgsTask.dependentLayers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dependentLayers</span></code></a></p></td>
+<td><p>Returns the list of layers on which the task depends.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTask.description" title="qgis.core.QgsTask.description"><code class="xref py py-obj docutils literal notranslate"><span class="pre">description</span></code></a></p></td>
+<td><p>Returns the task's description.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTask.elapsedTime" title="qgis.core.QgsTask.elapsedTime"><code class="xref py py-obj docutils literal notranslate"><span class="pre">elapsedTime</span></code></a></p></td>
+<td><p>Returns the elapsed time since the task commenced, in milliseconds.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTask.flags" title="qgis.core.QgsTask.flags"><code class="xref py py-obj docutils literal notranslate"><span class="pre">flags</span></code></a></p></td>
+<td><p>Returns the flags associated with the task.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTask.hold" title="qgis.core.QgsTask.hold"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hold</span></code></a></p></td>
+<td><p>Places the task on hold.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTask.isActive" title="qgis.core.QgsTask.isActive"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isActive</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the task is active, ie it is not complete and has not been canceled.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTask.isCanceled" title="qgis.core.QgsTask.isCanceled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isCanceled</span></code></a></p></td>
+<td><p>Will return <code class="docutils literal notranslate"><span class="pre">True</span></code> if task should terminate ASAP.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTask.progress" title="qgis.core.QgsTask.progress"><code class="xref py py-obj docutils literal notranslate"><span class="pre">progress</span></code></a></p></td>
+<td><p>Returns the task's progress (between 0.0 and 100.0)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTask.setDependentLayers" title="qgis.core.QgsTask.setDependentLayers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setDependentLayers</span></code></a></p></td>
+<td><p>Sets a list of layers on which the task depends.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTask.setDescription" title="qgis.core.QgsTask.setDescription"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setDescription</span></code></a></p></td>
+<td><p>Sets the task's <cite>description</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTask.setProgress" title="qgis.core.QgsTask.setProgress"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setProgress</span></code></a></p></td>
+<td><p>Sets the task's current progress.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTask.status" title="qgis.core.QgsTask.status"><code class="xref py py-obj docutils literal notranslate"><span class="pre">status</span></code></a></p></td>
+<td><p>Returns the current task status.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTask.unhold" title="qgis.core.QgsTask.unhold"><code class="xref py py-obj docutils literal notranslate"><span class="pre">unhold</span></code></a></p></td>
+<td><p>Releases the task from being held.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTask.waitForFinished" title="qgis.core.QgsTask.waitForFinished"><code class="xref py py-obj docutils literal notranslate"><span class="pre">waitForFinished</span></code></a></p></td>
+<td><p>Blocks the current thread until the task finishes or a maximum of <cite>timeout</cite> milliseconds.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsTask. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTask.cancel" title="qgis.core.QgsTask.cancel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cancel</span></code></a></p></td>
+<td><p>Notifies the task that it should terminate.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTask.finished" title="qgis.core.QgsTask.finished"><code class="xref py py-obj docutils literal notranslate"><span class="pre">finished</span></code></a></p></td>
+<td><p>If the task is managed by a <a class="reference internal" href="QgsTaskManager.html#module-QgsTaskManager" title="QgsTaskManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTaskManager</span></code></a>, this will be called after the task has finished (whether through successful completion or via early termination).</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTask.fromFunction" title="qgis.core.QgsTask.fromFunction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fromFunction</span></code></a></p></td>
+<td><p>Creates a new <a class="reference internal" href="#qgis.core.QgsTask" title="qgis.core.QgsTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTask</span></code></a> task from a python function.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTask.begun" title="qgis.core.QgsTask.begun"><code class="xref py py-obj docutils literal notranslate"><span class="pre">begun</span></code></a></p></td>
+<td><p>Will be emitted by task to indicate its commencement.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTask.progressChanged" title="qgis.core.QgsTask.progressChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">progressChanged</span></code></a></p></td>
+<td><p>Will be emitted by task when its progress changes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTask.statusChanged" title="qgis.core.QgsTask.statusChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">statusChanged</span></code></a></p></td>
+<td><p>Will be emitted by task when its status changes.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTask.taskCompleted" title="qgis.core.QgsTask.taskCompleted"><code class="xref py py-obj docutils literal notranslate"><span class="pre">taskCompleted</span></code></a></p></td>
+<td><p>Will be emitted by task to indicate its successful completion.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTask.taskTerminated" title="qgis.core.QgsTask.taskTerminated"><code class="xref py py-obj docutils literal notranslate"><span class="pre">taskTerminated</span></code></a></p></td>
+<td><p>Will be emitted by task if it has terminated for any reason other then completion (e.g., when a task has been canceled or encountered an internal error).</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTask.AllFlags" title="qgis.core.QgsTask.AllFlags"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AllFlags</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTask.CanCancel" title="qgis.core.QgsTask.CanCancel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CanCancel</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTask.CancelWithoutPrompt" title="qgis.core.QgsTask.CancelWithoutPrompt"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CancelWithoutPrompt</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTask.Complete" title="qgis.core.QgsTask.Complete"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Complete</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTask.Hidden" title="qgis.core.QgsTask.Hidden"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Hidden</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTask.OnHold" title="qgis.core.QgsTask.OnHold"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OnHold</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTask.ParentDependsOnSubTask" title="qgis.core.QgsTask.ParentDependsOnSubTask"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ParentDependsOnSubTask</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTask.Queued" title="qgis.core.QgsTask.Queued"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Queued</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTask.Running" title="qgis.core.QgsTask.Running"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Running</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTask.Silent" title="qgis.core.QgsTask.Silent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Silent</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsTask.SubTaskIndependent" title="qgis.core.QgsTask.SubTaskIndependent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SubTaskIndependent</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsTask.Terminated" title="qgis.core.QgsTask.Terminated"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Terminated</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsTask">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsTask</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L54"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QObject</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flags</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsTask.Flags" title="qgis.core.QgsTask.Flags"><span class="pre">QgsTask.Flags</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#qgis.core.QgsTask.Flag" title="qgis.core.QgsTask.Flag"><span class="pre">QgsTask.Flag</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsTask.AllFlags</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsTask.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for QgsTask.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>description</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>) – text description of task</p></li>
+<li><p><strong>flags</strong> (<em>Union</em><em>[</em><a class="reference internal" href="#qgis.core.QgsTask.Flags" title="qgis.core.QgsTask.Flags"><em>QgsTask.Flags</em></a><em>, </em><a class="reference internal" href="#qgis.core.QgsTask.Flag" title="qgis.core.QgsTask.Flag"><em>QgsTask.Flag</em></a><em>] </em><em>= QgsTask.AllFlags</em>) – task flags</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.AllFlags">
+<span class="sig-name descname"><span class="pre">AllFlags</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.core.QgsTask.AllFlags" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.CanCancel">
+<span class="sig-name descname"><span class="pre">CanCancel</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.core.QgsTask.CanCancel" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.CancelWithoutPrompt">
+<span class="sig-name descname"><span class="pre">CancelWithoutPrompt</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#qgis.core.QgsTask.CancelWithoutPrompt" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.Complete">
+<span class="sig-name descname"><span class="pre">Complete</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#qgis.core.QgsTask.Complete" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.Flag">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Flag</span></span><a class="headerlink" href="#qgis.core.QgsTask.Flag" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.Flags">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Flags</span></span><a class="headerlink" href="#qgis.core.QgsTask.Flags" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Flags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsTask.Flags" title="qgis.core.QgsTask.Flags"><span class="pre">QgsTask.Flags</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#qgis.core.QgsTask.Flag" title="qgis.core.QgsTask.Flag"><span class="pre">QgsTask.Flag</span></a></span></em><span class="sig-paren">)</span></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Flags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsTask.Flags" title="qgis.core.QgsTask.Flags"><span class="pre">QgsTask.Flags</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.Hidden">
+<span class="sig-name descname"><span class="pre">Hidden</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#qgis.core.QgsTask.Hidden" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.OnHold">
+<span class="sig-name descname"><span class="pre">OnHold</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.core.QgsTask.OnHold" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.ParentDependsOnSubTask">
+<span class="sig-name descname"><span class="pre">ParentDependsOnSubTask</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.core.QgsTask.ParentDependsOnSubTask" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.Queued">
+<span class="sig-name descname"><span class="pre">Queued</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.core.QgsTask.Queued" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.Running">
+<span class="sig-name descname"><span class="pre">Running</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.core.QgsTask.Running" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.Silent">
+<span class="sig-name descname"><span class="pre">Silent</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">16</span></span><a class="headerlink" href="#qgis.core.QgsTask.Silent" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.SubTaskDependency">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SubTaskDependency</span></span><a class="headerlink" href="#qgis.core.QgsTask.SubTaskDependency" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.SubTaskIndependent">
+<span class="sig-name descname"><span class="pre">SubTaskIndependent</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.core.QgsTask.SubTaskIndependent" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.TaskStatus">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">TaskStatus</span></span><a class="headerlink" href="#qgis.core.QgsTask.TaskStatus" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.Terminated">
+<span class="sig-name descname"><span class="pre">Terminated</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#qgis.core.QgsTask.Terminated" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.addSubTask">
+<span class="sig-name descname"><span class="pre">addSubTask</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subTask</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsTask" title="qgis.core.QgsTask"><span class="pre">QgsTask</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dependencies</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#qgis.core.QgsTask" title="qgis.core.QgsTask"><span class="pre">QgsTask</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subTaskDependency</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsTask.SubTaskDependency" title="qgis.core.QgsTask.SubTaskDependency"><span class="pre">QgsTask.SubTaskDependency</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsTask.SubTaskIndependent</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L193"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask.addSubTask" title="Link to this definition">¶</a></dt>
+<dd><p>Adds a subtask to this task.</p>
+<p>Subtasks allow a single task to be created which consists of multiple
+smaller tasks. Subtasks are not visible or indepedently controllable by
+users. Ownership of the subtask is transferred. Subtasks can have an
+optional list of dependent tasks, which must be completed before the
+subtask can begin. By default subtasks are considered independent of the
+parent task, ie they can be run either before, after, or at the same
+time as the parent task. This behavior can be overridden through the
+subTaskDependency argument. Note that subtasks should NEVER be dependent
+on their parent task, and violating this constraint will prevent the
+task from completing successfully.</p>
+<p>The parent task must be added to a <a class="reference internal" href="QgsTaskManager.html#module-QgsTaskManager" title="QgsTaskManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTaskManager</span></code></a> for
+subtasks to be utilized. Subtasks should not be added manually to a
+<a class="reference internal" href="QgsTaskManager.html#module-QgsTaskManager" title="QgsTaskManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTaskManager</span></code></a>, rather, only the parent task should be added
+to the manager.</p>
+<p>Subtasks can be nested, ie a subtask can legally be a parent task itself
+with its own set of subtasks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>subTask</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="#qgis.core.QgsTask" title="qgis.core.QgsTask"><em>QgsTask</em></a><em>]</em>)</p></li>
+<li><p><strong>dependencies</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="#qgis.core.QgsTask" title="qgis.core.QgsTask"><em>QgsTask</em></a><em>] </em><em>=</em><em> [</em><em>]</em>)</p></li>
+<li><p><strong>subTaskDependency</strong> (<em>QgsTask.SubTaskDependency = QgsTask.SubTaskIndependent</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.begun">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">begun</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L244"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask.begun" title="Link to this definition">¶</a></dt>
+<dd><p>Will be emitted by task to indicate its commencement.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>derived classes should not emit this signal directly, it will automatically
+be emitted when the task begins</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.canCancel">
+<span class="sig-name descname"><span class="pre">canCancel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L106"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask.canCancel" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the task can be canceled.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.cancel">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">cancel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L147"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask.cancel" title="Link to this definition">¶</a></dt>
+<dd><p>Notifies the task that it should terminate. Calling this is not
+guaranteed to immediately end the task, rather it sets the
+<a class="reference internal" href="#qgis.core.QgsTask.isCanceled" title="qgis.core.QgsTask.isCanceled"><code class="xref py py-func docutils literal notranslate"><span class="pre">isCanceled()</span></code></a> flag which task subclasses can check and
+terminate their operations at an appropriate time. Any subtasks owned by
+this task will also be canceled. Derived classes must ensure that the
+base class implementation is called from any overridden version.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsTask.isCanceled" title="qgis.core.QgsTask.isCanceled"><code class="xref py py-func docutils literal notranslate"><span class="pre">isCanceled()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.dependentLayers">
+<span class="sig-name descname"><span class="pre">dependentLayers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsTask.dependentLayers" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of layers on which the task depends. The task will
+automatically be canceled if any of these layers are about to be
+removed.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsTask.setDependentLayers" title="qgis.core.QgsTask.setDependentLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">setDependentLayers()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer">QgsMapLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.description">
+<span class="sig-name descname"><span class="pre">description</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L122"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask.description" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the task’s description.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.elapsedTime">
+<span class="sig-name descname"><span class="pre">elapsedTime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L136"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask.elapsedTime" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the elapsed time since the task commenced, in milliseconds.</p>
+<p>The value is undefined for tasks which have not begun.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.finished">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">finished</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">result</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L284"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask.finished" title="Link to this definition">¶</a></dt>
+<dd><p>If the task is managed by a <a class="reference internal" href="QgsTaskManager.html#module-QgsTaskManager" title="QgsTaskManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTaskManager</span></code></a>, this will be
+called after the task has finished (whether through successful
+completion or via early termination). The result argument reflects
+whether the task was successfully completed or not. This method is
+always called from the main thread, so it is safe to create widgets and
+perform other operations which require the main thread. However, the GUI
+will be blocked for the duration of this method so tasks should avoid
+performing any lengthy operations here.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>result</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.flags">
+<span class="sig-name descname"><span class="pre">flags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsTask.Flags" title="qgis.core.QgsTask.Flags"><span class="pre">QgsTask.Flags</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L94"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask.flags" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the flags associated with the task.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#qgis.core.QgsTask.Flags" title="qgis.core.QgsTask.Flags">QgsTask.Flags</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.fromFunction">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fromFunction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">function</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_finished</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flags</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsTask" title="qgis._core.QgsTask"><span class="pre">QgsTask</span></a></span></span><a class="headerlink" href="#qgis.core.QgsTask.fromFunction" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a new <a class="reference internal" href="#qgis.core.QgsTask" title="qgis.core.QgsTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTask</span></code></a> task from a python function.</p>
+<section id="example">
+<h4>Example<a class="headerlink" href="#example" title="Link to this heading">¶</a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">calculate</span><span class="p">(</span><span class="n">task</span><span class="p">):</span>
+    <span class="c1"># pretend this is some complex maths and stuff we want</span>
+    <span class="c1"># to run in the background</span>
+    <span class="k">return</span> <span class="mi">5</span><span class="o">*</span><span class="mi">6</span>
+
+<span class="k">def</span> <span class="nf">calculation_finished</span><span class="p">(</span><span class="n">exception</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">exception</span><span class="p">:</span>
+        <span class="n">iface</span><span class="o">.</span><span class="n">messageBar</span><span class="p">()</span><span class="o">.</span><span class="n">pushMessage</span><span class="p">(</span>
+            <span class="s1">&#39;the magic number is </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">iface</span><span class="o">.</span><span class="n">messageBar</span><span class="p">()</span><span class="o">.</span><span class="n">pushMessage</span><span class="p">(</span>
+            <span class="nb">str</span><span class="p">(</span><span class="n">exception</span><span class="p">))</span>
+
+<span class="n">task</span> <span class="o">=</span> <span class="n">QgsTask</span><span class="o">.</span><span class="n">fromFunction</span><span class="p">(</span><span class="s1">&#39;my task&#39;</span><span class="p">,</span> <span class="n">calculate</span><span class="p">,</span>
+        <span class="n">on_finished</span><span class="o">=</span><span class="n">calculation_finished</span><span class="p">)</span>
+<span class="n">QgsApplication</span><span class="o">.</span><span class="n">taskManager</span><span class="p">()</span><span class="o">.</span><span class="n">addTask</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.hold">
+<span class="sig-name descname"><span class="pre">hold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L156"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask.hold" title="Link to this definition">¶</a></dt>
+<dd><p>Places the task on hold. If the task in not queued (ie it is already
+running or has finished) then calling this has no effect. Calling this
+method only has an effect for tasks which are managed by a
+<a class="reference internal" href="QgsTaskManager.html#module-QgsTaskManager" title="QgsTaskManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTaskManager</span></code></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsTask.unhold" title="qgis.core.QgsTask.unhold"><code class="xref py py-func docutils literal notranslate"><span class="pre">unhold()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.isActive">
+<span class="sig-name descname"><span class="pre">isActive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L112"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask.isActive" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the task is active, ie it is not complete and has
+not been canceled.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.isCanceled">
+<span class="sig-name descname"><span class="pre">isCanceled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L291"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask.isCanceled" title="Link to this definition">¶</a></dt>
+<dd><p>Will return <code class="docutils literal notranslate"><span class="pre">True</span></code> if task should terminate ASAP. If the task reports
+the CanCancel flag, then derived classes’ <a class="reference internal" href="#qgis.core.QgsTask.run" title="qgis.core.QgsTask.run"><code class="xref py py-func docutils literal notranslate"><span class="pre">run()</span></code></a>
+methods should periodically check this and terminate in a safe manner.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.progress">
+<span class="sig-name descname"><span class="pre">progress</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L127"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask.progress" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the task’s progress (between 0.0 and 100.0)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.progressChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">progressChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">progress</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L229"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask.progressChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Will be emitted by task when its progress changes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>progress</strong> (<em>float</em>) – percent of progress, from 0.0 - 100.0</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>derived classes should not emit this signal directly, instead they should call
+<a class="reference internal" href="#qgis.core.QgsTask.setProgress" title="qgis.core.QgsTask.setProgress"><code class="xref py py-func docutils literal notranslate"><span class="pre">setProgress()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.run">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L272"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask.run" title="Link to this definition">¶</a></dt>
+<dd><p>Performs the task’s operation. This method will be called when the task
+commences (ie via calling <code class="xref py py-func docutils literal notranslate"><span class="pre">start()</span></code> ), and subclasses
+should implement the operation they wish to perform in the background
+within this method.</p>
+<p>A task must return a boolean value to indicate whether the task was
+completed successfully or terminated before completion.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.setDependentLayers">
+<span class="sig-name descname"><span class="pre">setDependentLayers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dependentLayers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L201"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask.setDependentLayers" title="Link to this definition">¶</a></dt>
+<dd><p>Sets a list of layers on which the task depends. The task will
+automatically be canceled if any of these layers are about to be
+removed.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsTask.dependentLayers" title="qgis.core.QgsTask.dependentLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">dependentLayers()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dependentLayers</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><em>QgsMapLayer</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.setDescription">
+<span class="sig-name descname"><span class="pre">setDescription</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L101"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask.setDescription" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the task’s <code class="docutils literal notranslate"><span class="pre">description</span></code>. This must be called before adding the
+task to a <a class="reference internal" href="QgsTaskManager.html#module-QgsTaskManager" title="QgsTaskManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTaskManager</span></code></a>, changing the description after
+queuing the task has no effect.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>description</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.setProgress">
+<span class="sig-name descname"><span class="pre">setProgress</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">progress</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L300"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask.setProgress" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the task’s current progress. The derived class should call this
+method whenever the task wants to update its progress. Calling will
+automatically emit the progressChanged signal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>progress</strong> (<em>float</em>) – percent of progress, from 0.0 - 100.0</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.status">
+<span class="sig-name descname"><span class="pre">status</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsTask.TaskStatus" title="qgis.core.QgsTask.TaskStatus"><span class="pre">QgsTask.TaskStatus</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L117"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask.status" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the current task status.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#qgis.core.QgsTask.TaskStatus" title="qgis.core.QgsTask.TaskStatus">QgsTask.TaskStatus</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.statusChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">statusChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L237"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask.statusChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Will be emitted by task when its status changes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>status</strong> (<em>int</em>) – new task status</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>derived classes should not emit this signal directly, it will automatically
+be emitted</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.taskCompleted">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">taskCompleted</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L251"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask.taskCompleted" title="Link to this definition">¶</a></dt>
+<dd><p>Will be emitted by task to indicate its successful completion.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>derived classes should not emit this signal directly, it will automatically
+be emitted</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.taskTerminated">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">taskTerminated</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L260"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask.taskTerminated" title="Link to this definition">¶</a></dt>
+<dd><p>Will be emitted by task if it has terminated for any reason other then
+completion (e.g., when a task has been canceled or encountered an
+internal error).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>derived classes should not emit this signal directly, it will automatically
+be emitted</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.unhold">
+<span class="sig-name descname"><span class="pre">unhold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L164"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask.unhold" title="Link to this definition">¶</a></dt>
+<dd><p>Releases the task from being held. For tasks managed by a
+<a class="reference internal" href="QgsTaskManager.html#module-QgsTaskManager" title="QgsTaskManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTaskManager</span></code></a> calling this will re-add them to the queue.
+If the task in not currently being held then calling this has no effect.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsTask.hold" title="qgis.core.QgsTask.hold"><code class="xref py py-func docutils literal notranslate"><span class="pre">hold()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsTask.waitForFinished">
+<span class="sig-name descname"><span class="pre">waitForFinished</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">30000</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgstaskmanager.h#L219"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsTask.waitForFinished" title="Link to this definition">¶</a></dt>
+<dd><p>Blocks the current thread until the task finishes or a maximum of
+<code class="docutils literal notranslate"><span class="pre">timeout</span></code> milliseconds. If <code class="docutils literal notranslate"><span class="pre">timeout</span></code> is <code class="docutils literal notranslate"><span class="pre">0</span></code> the thread will be
+blocked forever. In case of a timeout, the task will still be running.
+In case the task already is finished, the method will return immediately
+while returning <code class="docutils literal notranslate"><span class="pre">``True``</span></code>.</p>
+<p>The result will be <code class="docutils literal notranslate"><span class="pre">False</span></code> if the wait timed out and <code class="docutils literal notranslate"><span class="pre">True</span></code> in any
+other case.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>timeout</strong> (<em>int = 30000</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

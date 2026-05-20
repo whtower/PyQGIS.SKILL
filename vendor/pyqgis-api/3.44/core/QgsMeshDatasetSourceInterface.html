@@ -1,0 +1,600 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsMeshDatasetSourceInterface</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsMeshDatasetSourceInterface.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsMeshDatasetValue" href="QgsMeshDatasetValue.html" />
+    <link rel="prev" title="Class: QgsMeshDatasetMetadata" href="QgsMeshDatasetMetadata.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsMeshDatasetSourceInterface</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsMeshDatasetSourceInterface">
+<span id="class-qgsmeshdatasetsourceinterface"></span><h1>Class: QgsMeshDatasetSourceInterface<a class="headerlink" href="#module-QgsMeshDatasetSourceInterface" title="Link to this heading">¶</a></h1>
+<p>Interface for mesh datasets and dataset groups.</p>
+<p>Dataset is a collection of vector or scalar values on vertices or faces
+of the mesh. Based on the underlying data provider/format, whole dataset
+is either stored in memory or read on demand</p>
+<p>Datasets are grouped in the dataset groups. A dataset group represents a
+measured quantity (e.g. depth or wind speed), dataset represents values
+of the quantity in a particular time.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The API is considered EXPERIMENTAL and can be changed without a notice</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.</span></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.addDataset" title="qgis.core.QgsMeshDatasetSourceInterface.addDataset"><code class="xref py py-func docutils literal notranslate"><span class="pre">addDataset()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.areFacesActive" title="qgis.core.QgsMeshDatasetSourceInterface.areFacesActive"><code class="xref py py-func docutils literal notranslate"><span class="pre">areFacesActive()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.dataset3dValues" title="qgis.core.QgsMeshDatasetSourceInterface.dataset3dValues"><code class="xref py py-func docutils literal notranslate"><span class="pre">dataset3dValues()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetCount" title="qgis.core.QgsMeshDatasetSourceInterface.datasetCount"><code class="xref py py-func docutils literal notranslate"><span class="pre">datasetCount()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetGroupCount" title="qgis.core.QgsMeshDatasetSourceInterface.datasetGroupCount"><code class="xref py py-func docutils literal notranslate"><span class="pre">datasetGroupCount()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetGroupMetadata" title="qgis.core.QgsMeshDatasetSourceInterface.datasetGroupMetadata"><code class="xref py py-func docutils literal notranslate"><span class="pre">datasetGroupMetadata()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetMetadata" title="qgis.core.QgsMeshDatasetSourceInterface.datasetMetadata"><code class="xref py py-func docutils literal notranslate"><span class="pre">datasetMetadata()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetValue" title="qgis.core.QgsMeshDatasetSourceInterface.datasetValue"><code class="xref py py-func docutils literal notranslate"><span class="pre">datasetValue()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetValues" title="qgis.core.QgsMeshDatasetSourceInterface.datasetValues"><code class="xref py py-func docutils literal notranslate"><span class="pre">datasetValues()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.extraDatasets" title="qgis.core.QgsMeshDatasetSourceInterface.extraDatasets"><code class="xref py py-func docutils literal notranslate"><span class="pre">extraDatasets()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.isFaceActive" title="qgis.core.QgsMeshDatasetSourceInterface.isFaceActive"><code class="xref py py-func docutils literal notranslate"><span class="pre">isFaceActive()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.persistDatasetGroup" title="qgis.core.QgsMeshDatasetSourceInterface.persistDatasetGroup"><code class="xref py py-func docutils literal notranslate"><span class="pre">persistDatasetGroup()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsMeshDatasetSourceInterface-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-73b220086e4de1890a8dddde080d79edd21cc774.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsMeshDatasetSourceInterface</p></object></div>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsMeshDataProvider.html#qgis.core.QgsMeshDataProvider" title="qgis.core.QgsMeshDataProvider"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMeshDataProvider</span></code></a></p></td>
+<td><p>Base class for providing data for <a class="reference internal" href="QgsMeshLayer.html#module-QgsMeshLayer" title="QgsMeshLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMeshLayer</span></code></a>.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.addDataset" title="qgis.core.QgsMeshDatasetSourceInterface.addDataset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addDataset</span></code></a></p></td>
+<td><p>Associate dataset with the mesh</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.areFacesActive" title="qgis.core.QgsMeshDatasetSourceInterface.areFacesActive"><code class="xref py py-obj docutils literal notranslate"><span class="pre">areFacesActive</span></code></a></p></td>
+<td><p>Returns whether the faces are active for particular dataset</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.dataset3dValues" title="qgis.core.QgsMeshDatasetSourceInterface.dataset3dValues"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dataset3dValues</span></code></a></p></td>
+<td><p>Returns N vector/scalar values from the face index from the dataset for 3d stacked meshes</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetCount" title="qgis.core.QgsMeshDatasetSourceInterface.datasetCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetCount</span></code></a></p></td>
+<td><p>Returns number of datasets loaded in the group</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetGroupCount" title="qgis.core.QgsMeshDatasetSourceInterface.datasetGroupCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetGroupCount</span></code></a></p></td>
+<td><p>Returns number of datasets groups loaded</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetGroupMetadata" title="qgis.core.QgsMeshDatasetSourceInterface.datasetGroupMetadata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetGroupMetadata</span></code></a></p></td>
+<td><p>Returns dataset group metadata</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetMetadata" title="qgis.core.QgsMeshDatasetSourceInterface.datasetMetadata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetMetadata</span></code></a></p></td>
+<td><p>Returns dataset metadata</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetValue" title="qgis.core.QgsMeshDatasetSourceInterface.datasetValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetValue</span></code></a></p></td>
+<td><p>Returns vector/scalar value associated with the index from the dataset To read multiple continuous values, use <code class="xref py py-func docutils literal notranslate"><span class="pre">datasetValues()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetValues" title="qgis.core.QgsMeshDatasetSourceInterface.datasetValues"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetValues</span></code></a></p></td>
+<td><p>Returns N vector/scalar values from the index from the dataset</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.extraDatasets" title="qgis.core.QgsMeshDatasetSourceInterface.extraDatasets"><code class="xref py py-obj docutils literal notranslate"><span class="pre">extraDatasets</span></code></a></p></td>
+<td><p>Returns list of additional dataset file URIs added using <code class="xref py py-func docutils literal notranslate"><span class="pre">addDataset()</span></code> calls.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.isFaceActive" title="qgis.core.QgsMeshDatasetSourceInterface.isFaceActive"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isFaceActive</span></code></a></p></td>
+<td><p>Returns whether the face is active for particular dataset</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.persistDatasetGroup" title="qgis.core.QgsMeshDatasetSourceInterface.persistDatasetGroup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">persistDatasetGroup</span></code></a></p></td>
+<td><p>Creates a new dataset group from a data and persists it into a destination path</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetIndexAtTime" title="qgis.core.QgsMeshDatasetSourceInterface.datasetIndexAtTime"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetIndexAtTime</span></code></a></p></td>
+<td><p>Returns the dataset index of the dataset in a specific dataset group at <cite>time</cite> from the <cite>reference</cite> time</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetIndexInTimeInterval" title="qgis.core.QgsMeshDatasetSourceInterface.datasetIndexInTimeInterval"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetIndexInTimeInterval</span></code></a></p></td>
+<td><p>Returns a list of dataset indexes of the dataset in a specific dataset group that are between <cite>time1</cite> and <cite>time2</cite> from the <cite>reference</cite> time</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetSourceInterface">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsMeshDatasetSourceInterface</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataprovider.h#L206"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetSourceInterface" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetSourceInterface.addDataset">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">addDataset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataprovider.h#L217"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetSourceInterface.addDataset" title="Link to this definition">¶</a></dt>
+<dd><p>Associate dataset with the mesh</p>
+<p>emits dataChanged when successful</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetSourceInterface.areFacesActive">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">areFacesActive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">faceIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshDataBlock.html#qgis.core.QgsMeshDataBlock" title="qgis.core.QgsMeshDataBlock"><span class="pre">QgsMeshDataBlock</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataprovider.h#L310"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetSourceInterface.areFacesActive" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether the faces are active for particular dataset</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.6.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>index</strong> (<a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><em>QgsMeshDatasetIndex</em></a>)</p></li>
+<li><p><strong>faceIndex</strong> (<em>int</em>)</p></li>
+<li><p><strong>count</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsMeshDataBlock.html#qgis.core.QgsMeshDataBlock" title="qgis.core.QgsMeshDataBlock">QgsMeshDataBlock</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetSourceInterface.dataset3dValues">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dataset3dValues</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">faceIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMesh3DDataBlock.html#qgis.core.QgsMesh3DDataBlock" title="qgis.core.QgsMesh3DDataBlock"><span class="pre">QgsMesh3DDataBlock</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataprovider.h#L291"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetSourceInterface.dataset3dValues" title="Link to this definition">¶</a></dt>
+<dd><p>Returns N vector/scalar values from the face index from the dataset for
+3d stacked meshes</p>
+<p>See <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMeshDatasetMetadata.isVector()</span></code> to check if the
+returned value is vector or scalar</p>
+<p>returns invalid block for DataOnFaces and DataOnVertices.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetValues" title="qgis.core.QgsMeshDatasetSourceInterface.datasetValues"><code class="xref py py-func docutils literal notranslate"><span class="pre">datasetValues()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>index</strong> (<a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><em>QgsMeshDatasetIndex</em></a>)</p></li>
+<li><p><strong>faceIndex</strong> (<em>int</em>)</p></li>
+<li><p><strong>count</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsMesh3DDataBlock.html#qgis.core.QgsMesh3DDataBlock" title="qgis.core.QgsMesh3DDataBlock">QgsMesh3DDataBlock</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetSourceInterface.datasetCount">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">datasetCount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groupIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataprovider.h#L237"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetCount" title="Link to this definition">¶</a></dt>
+<dd><p>Returns number of datasets loaded in the group</p>
+<p>datasetCount(self, index: <a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMeshDatasetIndex</span></code></a>) -&gt; int
+Returns number of datasets loaded in the group</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>groupIndex</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetSourceInterface.datasetGroupCount">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">datasetGroupCount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataprovider.h#L227"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetGroupCount" title="Link to this definition">¶</a></dt>
+<dd><p>Returns number of datasets groups loaded</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetSourceInterface.datasetGroupMetadata">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">datasetGroupMetadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groupIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshDatasetGroupMetadata.html#qgis.core.QgsMeshDatasetGroupMetadata" title="qgis.core.QgsMeshDatasetGroupMetadata"><span class="pre">QgsMeshDatasetGroupMetadata</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataprovider.h#L247"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetGroupMetadata" title="Link to this definition">¶</a></dt>
+<dd><p>Returns dataset group metadata</p>
+<p>datasetGroupMetadata(self, index: <a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMeshDatasetIndex</span></code></a>) -&gt; QgsMeshDatasetGroupMetadata
+Returns dataset group metadata</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>groupIndex</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsMeshDatasetGroupMetadata.html#qgis.core.QgsMeshDatasetGroupMetadata" title="qgis.core.QgsMeshDatasetGroupMetadata">QgsMeshDatasetGroupMetadata</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetSourceInterface.datasetIndexAtTime">
+<span class="sig-name descname"><span class="pre">datasetIndexAtTime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">referenceTime</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDateTime</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">datetime.datetime</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groupIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDataProviderTemporalCapabilities.html#qgis.core.QgsMeshDataProviderTemporalCapabilities.MatchingTemporalDatasetMethod" title="qgis.core.QgsMeshDataProviderTemporalCapabilities.MatchingTemporalDatasetMethod"><span class="pre">QgsMeshDataProviderTemporalCapabilities.MatchingTemporalDatasetMethod</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataprovider.h#L394"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetIndexAtTime" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the dataset index of the dataset in a specific dataset group at
+<code class="docutils literal notranslate"><span class="pre">time</span></code> from the <code class="docutils literal notranslate"><span class="pre">reference</span></code> time</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>referenceTime</strong> (<em>Union</em><em>[</em><em>QDateTime</em><em>, </em><em>datetime.datetime</em><em>]</em>) – the reference time from where to find the dataset</p></li>
+<li><p><strong>groupIndex</strong> (<em>int</em>) – the index of the dataset group</p></li>
+<li><p><strong>time</strong> (<em>int</em>) – the relative time from reference time</p></li>
+<li><p><strong>method</strong> (<a class="reference internal" href="QgsMeshDataProviderTemporalCapabilities.html#qgis.core.QgsMeshDataProviderTemporalCapabilities.MatchingTemporalDatasetMethod" title="qgis.core.QgsMeshDataProviderTemporalCapabilities.MatchingTemporalDatasetMethod"><em>QgsMeshDataProviderTemporalCapabilities.MatchingTemporalDatasetMethod</em></a>) – the method used to check the time</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex">QgsMeshDatasetIndex</a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the dataset index</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetSourceInterface.datasetIndexInTimeInterval">
+<span class="sig-name descname"><span class="pre">datasetIndexInTimeInterval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">referenceTime</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDateTime</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">datetime.datetime</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groupIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetIndexInTimeInterval" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of dataset indexes of the dataset in a specific dataset
+group that are between <code class="docutils literal notranslate"><span class="pre">time1</span></code> and <code class="docutils literal notranslate"><span class="pre">time2</span></code> from the <code class="docutils literal notranslate"><span class="pre">reference</span></code>
+time</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>referenceTime</strong> (<em>Union</em><em>[</em><em>QDateTime</em><em>, </em><em>datetime.datetime</em><em>]</em>) – the reference time from where to find the dataset</p></li>
+<li><p><strong>groupIndex</strong> (<em>int</em>) – the index of the dataset group</p></li>
+<li><p><strong>time1</strong> (<em>int</em>) – the first relative time of the time intervale from
+reference time</p></li>
+<li><p><strong>time2</strong> (<em>int</em>) – the second relative time of the time intervale from
+reference time</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex">QgsMeshDatasetIndex</a>]</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the dataset index</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetSourceInterface.datasetMetadata">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">datasetMetadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshDatasetMetadata.html#qgis.core.QgsMeshDatasetMetadata" title="qgis.core.QgsMeshDatasetMetadata"><span class="pre">QgsMeshDatasetMetadata</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataprovider.h#L252"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetMetadata" title="Link to this definition">¶</a></dt>
+<dd><p>Returns dataset metadata</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><em>QgsMeshDatasetIndex</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsMeshDatasetMetadata.html#qgis.core.QgsMeshDatasetMetadata" title="qgis.core.QgsMeshDatasetMetadata">QgsMeshDatasetMetadata</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetSourceInterface.datasetValue">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">datasetValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">valueIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshDatasetValue.html#qgis.core.QgsMeshDatasetValue" title="qgis.core.QgsMeshDatasetValue"><span class="pre">QgsMeshDatasetValue</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataprovider.h#L265"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetValue" title="Link to this definition">¶</a></dt>
+<dd><p>Returns vector/scalar value associated with the index from the dataset
+To read multiple continuous values, use
+<a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetValues" title="qgis.core.QgsMeshDatasetSourceInterface.datasetValues"><code class="xref py py-func docutils literal notranslate"><span class="pre">datasetValues()</span></code></a></p>
+<p>See <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMeshDatasetMetadata.isVector()</span></code> or
+<a class="reference internal" href="QgsMeshDataBlock.html#qgis.core.QgsMeshDataBlock.type" title="qgis.core.QgsMeshDataBlock.type"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMeshDataBlock.type()</span></code></a> to check if the returned value is
+vector or scalar</p>
+<p>Returns invalid value for DataOnVolumes</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetValues" title="qgis.core.QgsMeshDatasetSourceInterface.datasetValues"><code class="xref py py-func docutils literal notranslate"><span class="pre">datasetValues()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>index</strong> (<a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><em>QgsMeshDatasetIndex</em></a>)</p></li>
+<li><p><strong>valueIndex</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsMeshDatasetValue.html#qgis.core.QgsMeshDatasetValue" title="qgis.core.QgsMeshDatasetValue">QgsMeshDatasetValue</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetSourceInterface.datasetValues">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">datasetValues</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">valueIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshDataBlock.html#qgis.core.QgsMeshDataBlock" title="qgis.core.QgsMeshDataBlock"><span class="pre">QgsMeshDataBlock</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataprovider.h#L278"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetSourceInterface.datasetValues" title="Link to this definition">¶</a></dt>
+<dd><p>Returns N vector/scalar values from the index from the dataset</p>
+<p>See <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMeshDatasetMetadata.isVector()</span></code> or
+<a class="reference internal" href="QgsMeshDataBlock.html#qgis.core.QgsMeshDataBlock.type" title="qgis.core.QgsMeshDataBlock.type"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMeshDataBlock.type()</span></code></a> to check if the returned value is
+vector or scalar</p>
+<p>Returns invalid block for DataOnVolumes. Use
+<code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMeshLayerUtils.datasetValues()</span></code> if you need block for any
+type of data type</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.6.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>index</strong> (<a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><em>QgsMeshDatasetIndex</em></a>)</p></li>
+<li><p><strong>valueIndex</strong> (<em>int</em>)</p></li>
+<li><p><strong>count</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsMeshDataBlock.html#qgis.core.QgsMeshDataBlock" title="qgis.core.QgsMeshDataBlock">QgsMeshDataBlock</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetSourceInterface.extraDatasets">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">extraDatasets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataprovider.h#L222"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetSourceInterface.extraDatasets" title="Link to this definition">¶</a></dt>
+<dd><p>Returns list of additional dataset file URIs added using
+<a class="reference internal" href="#qgis.core.QgsMeshDatasetSourceInterface.addDataset" title="qgis.core.QgsMeshDatasetSourceInterface.addDataset"><code class="xref py py-func docutils literal notranslate"><span class="pre">addDataset()</span></code></a> calls.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetSourceInterface.isFaceActive">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">isFaceActive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">faceIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataprovider.h#L303"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetSourceInterface.isFaceActive" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether the face is active for particular dataset</p>
+<p>For example to represent the situation when F1 and F3 are flooded, but
+F2 is dry, some solvers store water depth on vertices V1-V8 (all
+non-zero values) and set active flag for F2 to <code class="docutils literal notranslate"><span class="pre">False</span></code>. V1 —- V2
+—- V5—–V7 | F1 | F2 | F3 | V3 —- V4 —- V6—–V8</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>index</strong> (<a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><em>QgsMeshDatasetIndex</em></a>)</p></li>
+<li><p><strong>faceIndex</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetSourceInterface.persistDatasetGroup">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">persistDatasetGroup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">meta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDatasetGroupMetadata.html#qgis.core.QgsMeshDatasetGroupMetadata" title="qgis.core.QgsMeshDatasetGroupMetadata"><span class="pre">QgsMeshDatasetGroupMetadata</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">datasetValues</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsMeshDataBlock.html#qgis.core.QgsMeshDataBlock" title="qgis.core.QgsMeshDataBlock"><span class="pre">QgsMeshDataBlock</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">datasetActive</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsMeshDataBlock.html#qgis.core.QgsMeshDataBlock" title="qgis.core.QgsMeshDataBlock"><span class="pre">QgsMeshDataBlock</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">times</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataprovider.h#L378"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetSourceInterface.persistDatasetGroup" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a new dataset group from a data and persists it into a
+destination path</p>
+<p>On success, the mesh’s dataset group count is changed</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – destination path of the stored file in form
+DRIVER_NAME:path</p></li>
+<li><p><strong>meta</strong> (<a class="reference internal" href="QgsMeshDatasetGroupMetadata.html#qgis.core.QgsMeshDatasetGroupMetadata" title="qgis.core.QgsMeshDatasetGroupMetadata"><em>QgsMeshDatasetGroupMetadata</em></a>) – new group’s metadata</p></li>
+<li><p><strong>datasetValues</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="QgsMeshDataBlock.html#qgis.core.QgsMeshDataBlock" title="qgis.core.QgsMeshDataBlock"><em>QgsMeshDataBlock</em></a><em>]</em>) – scalar/vector values for all datasets and all
+faces/vertices in the group</p></li>
+<li><p><strong>datasetActive</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="QgsMeshDataBlock.html#qgis.core.QgsMeshDataBlock" title="qgis.core.QgsMeshDataBlock"><em>QgsMeshDataBlock</em></a><em>]</em>) – active flag values for all datasets in the group.
+Empty array represents can be used when all faces
+are active</p></li>
+<li><p><strong>times</strong> (<em>Iterable</em><em>[</em><em>float</em><em>]</em>) – times in hours for all datasets in the group</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> on failure, <code class="docutils literal notranslate"><span class="pre">False</span></code> on success</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Doesn’t work if there is “:” in the path (e.g. Windows system)</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.6.</span></p>
+</div>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.12.3.</span></p>
+</div>
+<p>persistDatasetGroup(self, outputFilePath: Optional[str], outputDriver: Optional[str], meta: <a class="reference internal" href="QgsMeshDatasetGroupMetadata.html#qgis.core.QgsMeshDatasetGroupMetadata" title="qgis.core.QgsMeshDatasetGroupMetadata"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMeshDatasetGroupMetadata</span></code></a>, datasetValues: Iterable[QgsMeshDataBlock], datasetActive: Iterable[QgsMeshDataBlock], times: Iterable[float]) -&gt; bool
+Creates a new dataset group from a data and persists it into a
+destination path</p>
+<p>On success, the mesh’s dataset group count is changed</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>outputFilePath</strong> – destination path of the stored file</p></li>
+<li><p><strong>outputDriver</strong> – output driver name</p></li>
+<li><p><strong>meta</strong> – new group’s metadata</p></li>
+<li><p><strong>datasetValues</strong> – scalar/vector values for all datasets and all
+faces/vertices in the group</p></li>
+<li><p><strong>datasetActive</strong> – active flag values for all datasets in the group.
+Empty array represents can be used when all faces
+are active</p></li>
+<li><p><strong>times</strong> – times in hours for all datasets in the group</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> on failure, <code class="docutils literal notranslate"><span class="pre">False</span></code> on success</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.3.</span></p>
+</div>
+<p>persistDatasetGroup(self, outputFilePath: Optional[str], outputDriver: Optional[str], source: Optional[QgsMeshDatasetSourceInterface], datasetGroupIndex: int) -&gt; bool
+Saves a an existing dataset group provided by <code class="docutils literal notranslate"><span class="pre">source</span></code> to a file with
+a specified driver</p>
+<p>On success, the mesh’s dataset group count is changed</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>outputFilePath</strong> – destination path of the stored file</p></li>
+<li><p><strong>outputDriver</strong> – output driver name</p></li>
+<li><p><strong>source</strong> – source of the dataset group</p></li>
+<li><p><strong>datasetGroupIndex</strong> – index of the dataset group in the <code class="docutils literal notranslate"><span class="pre">source</span></code></p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> on failure, <code class="docutils literal notranslate"><span class="pre">False</span></code> on success</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,646 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsBookmarkManager</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsBookmarkManager.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsBookmarkManagerModel" href="QgsBookmarkManagerModel.html" />
+    <link rel="prev" title="Class: QgsBookmark" href="QgsBookmark.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsBookmarkManager</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsBookmarkManager">
+<span id="class-qgsbookmarkmanager"></span><h1>Class: QgsBookmarkManager<a class="headerlink" href="#module-QgsBookmarkManager" title="Link to this heading">¶</a></h1>
+<p>Manages storage of a set of bookmarks.</p>
+<p><a class="reference internal" href="#module-QgsBookmarkManager" title="QgsBookmarkManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsBookmarkManager</span></code></a> handles the storage, serializing and
+deserializing of geographic bookmarks. Usually this class is not
+constructed directly, but rather accessed through a
+<a class="reference internal" href="QgsProject.html#module-QgsProject" title="QgsProject"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProject</span></code></a> via <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsProject.bookmarkManager()</span></code>, or
+via the application-wide bookmark store at
+<code class="xref py py-func docutils literal notranslate"><span class="pre">QgsApplication.bookmarkManager()</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<p><a class="reference external" href="QgsBookmarkManager-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-395c58e54da69a21f3c8d2e679987e3c02338a28.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsBookmarkManager</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.__init__" title="qgis.core.QgsBookmarkManager.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.addBookmark" title="qgis.core.QgsBookmarkManager.addBookmark"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addBookmark</span></code></a></p></td>
+<td><p>Adds a <cite>bookmark</cite> to the manager.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.bookmarkById" title="qgis.core.QgsBookmarkManager.bookmarkById"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bookmarkById</span></code></a></p></td>
+<td><p>Returns the bookmark with a matching <cite>id</cite>, or an empty bookmark if no matching bookmarks were found.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.bookmarks" title="qgis.core.QgsBookmarkManager.bookmarks"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bookmarks</span></code></a></p></td>
+<td><p>Returns a list of all bookmarks contained in the manager.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.bookmarksByGroup" title="qgis.core.QgsBookmarkManager.bookmarksByGroup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bookmarksByGroup</span></code></a></p></td>
+<td><p>Returns a list of bookmark with a matching <cite>group</cite>, or an empty list if no matching bookmarks were found.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.clear" title="qgis.core.QgsBookmarkManager.clear"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clear</span></code></a></p></td>
+<td><p>Removes and deletes all bookmarks from the manager.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.groups" title="qgis.core.QgsBookmarkManager.groups"><code class="xref py py-obj docutils literal notranslate"><span class="pre">groups</span></code></a></p></td>
+<td><p>Returns a list of all bookmark groups contained in the manager.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.importFromFile" title="qgis.core.QgsBookmarkManager.importFromFile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">importFromFile</span></code></a></p></td>
+<td><p>Imports the bookmarks from an xml file at the specified <cite>path</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.initialize" title="qgis.core.QgsBookmarkManager.initialize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">initialize</span></code></a></p></td>
+<td><p>Initializes the bookmark manager.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.moveBookmark" title="qgis.core.QgsBookmarkManager.moveBookmark"><code class="xref py py-obj docutils literal notranslate"><span class="pre">moveBookmark</span></code></a></p></td>
+<td><p>Moves the bookmark with matching <cite>id</cite> from this manager to a <cite>destination</cite> manager.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.readXml" title="qgis.core.QgsBookmarkManager.readXml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">readXml</span></code></a></p></td>
+<td><p>Reads the manager's state from a DOM element, restoring all bookmarks present in the XML document.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.removeBookmark" title="qgis.core.QgsBookmarkManager.removeBookmark"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeBookmark</span></code></a></p></td>
+<td><p>Removes the bookmark with matching <cite>id</cite> from the manager.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.renameGroup" title="qgis.core.QgsBookmarkManager.renameGroup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">renameGroup</span></code></a></p></td>
+<td><p>Renames an existing group from <cite>oldName</cite> to <cite>newName</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.updateBookmark" title="qgis.core.QgsBookmarkManager.updateBookmark"><code class="xref py py-obj docutils literal notranslate"><span class="pre">updateBookmark</span></code></a></p></td>
+<td><p>Updates the definition of a <cite>bookmark</cite> in the manager.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.writeXml" title="qgis.core.QgsBookmarkManager.writeXml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">writeXml</span></code></a></p></td>
+<td><p>Returns a DOM element representing the state of the manager.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.createProjectBasedManager" title="qgis.core.QgsBookmarkManager.createProjectBasedManager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createProjectBasedManager</span></code></a></p></td>
+<td><p>Returns a newly created <a class="reference internal" href="#qgis.core.QgsBookmarkManager" title="qgis.core.QgsBookmarkManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsBookmarkManager</span></code></a> using a project-based bookmark store, linked to the specified <cite>project</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.exportToFile" title="qgis.core.QgsBookmarkManager.exportToFile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">exportToFile</span></code></a></p></td>
+<td><p>Exports all bookmarks from a list of <cite>managers</cite> to an xml file at the specified <cite>path</cite>.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.bookmarkAboutToBeAdded" title="qgis.core.QgsBookmarkManager.bookmarkAboutToBeAdded"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bookmarkAboutToBeAdded</span></code></a></p></td>
+<td><p>Emitted when a bookmark is about to be added to the manager</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.bookmarkAboutToBeRemoved" title="qgis.core.QgsBookmarkManager.bookmarkAboutToBeRemoved"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bookmarkAboutToBeRemoved</span></code></a></p></td>
+<td><p>Emitted when a bookmark is about to be removed from the manager</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.bookmarkAdded" title="qgis.core.QgsBookmarkManager.bookmarkAdded"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bookmarkAdded</span></code></a></p></td>
+<td><p>Emitted when a bookmark has been added to the manager</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.bookmarkChanged" title="qgis.core.QgsBookmarkManager.bookmarkChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bookmarkChanged</span></code></a></p></td>
+<td><p>Emitted when a bookmark is changed</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.bookmarkRemoved" title="qgis.core.QgsBookmarkManager.bookmarkRemoved"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bookmarkRemoved</span></code></a></p></td>
+<td><p>Emitted when a bookmark was removed from the manager</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsBookmarkManager">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsBookmarkManager</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsbookmarkmanager.h#L170"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBookmarkManager" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QObject</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBookmarkManager.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QObject</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsBookmarkManager.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for QgsBookmarkManager, with the specified <code class="docutils literal notranslate"><span class="pre">parent</span></code>
+object.</p>
+<p>This constructor creates a bookmark manager which stores bookmarks in an
+XML file. A call to <a class="reference internal" href="#qgis.core.QgsBookmarkManager.initialize" title="qgis.core.QgsBookmarkManager.initialize"><code class="xref py py-func docutils literal notranslate"><span class="pre">initialize()</span></code></a> is
+required to initialize the manager and set the corresponding file path.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> (<em>Optional</em><em>[</em><em>QObject</em><em>] </em><em>= None</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBookmarkManager.addBookmark">
+<span class="sig-name descname"><span class="pre">addBookmark</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bookmark</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsBookmark.html#qgis.core.QgsBookmark" title="qgis.core.QgsBookmark"><span class="pre">QgsBookmark</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsbookmarkmanager.h#L210"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBookmarkManager.addBookmark" title="Link to this definition">¶</a></dt>
+<dd><p>Adds a <code class="docutils literal notranslate"><span class="pre">bookmark</span></code> to the manager.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>bookmark</strong> (<a class="reference internal" href="QgsBookmark.html#qgis.core.QgsBookmark" title="qgis.core.QgsBookmark"><em>QgsBookmark</em></a>) – the bookmark to add</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(str, Optional[bool])</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>The bookmark’s ID (or newly generated ID, if no ID was
+originally set and one was automatically generated)</p></li>
+<li><p>ok: <code class="docutils literal notranslate"><span class="pre">True</span></code> if the bookmark was successfully added, or
+<code class="docutils literal notranslate"><span class="pre">False</span></code> if the bookmark could not be added (eg as a result
+of a duplicate bookmark ID).</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.removeBookmark" title="qgis.core.QgsBookmarkManager.removeBookmark"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeBookmark()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.bookmarkAdded" title="qgis.core.QgsBookmarkManager.bookmarkAdded"><code class="xref py py-func docutils literal notranslate"><span class="pre">bookmarkAdded()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsBookmarkManager.bookmarkAboutToBeAdded">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bookmarkAboutToBeAdded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsbookmarkmanager.h#L316"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBookmarkManager.bookmarkAboutToBeAdded" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when a bookmark is about to be added to the manager</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>id</strong> (<em>str</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsBookmarkManager.bookmarkAboutToBeRemoved">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bookmarkAboutToBeRemoved</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsbookmarkmanager.h#L325"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBookmarkManager.bookmarkAboutToBeRemoved" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when a bookmark is about to be removed from the manager</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>id</strong> (<em>str</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsBookmarkManager.bookmarkAdded">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bookmarkAdded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsbookmarkmanager.h#L319"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBookmarkManager.bookmarkAdded" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when a bookmark has been added to the manager</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>id</strong> (<em>str</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBookmarkManager.bookmarkById">
+<span class="sig-name descname"><span class="pre">bookmarkById</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsBookmark.html#qgis.core.QgsBookmark" title="qgis.core.QgsBookmark"><span class="pre">QgsBookmark</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsbookmarkmanager.h#L264"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBookmarkManager.bookmarkById" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the bookmark with a matching <code class="docutils literal notranslate"><span class="pre">id</span></code>, or an empty bookmark if no
+matching bookmarks were found.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>id</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsBookmark.html#qgis.core.QgsBookmark" title="qgis.core.QgsBookmark">QgsBookmark</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsBookmarkManager.bookmarkChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bookmarkChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsbookmarkmanager.h#L328"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBookmarkManager.bookmarkChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when a bookmark is changed</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>id</strong> (<em>str</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsBookmarkManager.bookmarkRemoved">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bookmarkRemoved</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsbookmarkmanager.h#L322"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBookmarkManager.bookmarkRemoved" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when a bookmark was removed from the manager</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>id</strong> (<em>str</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBookmarkManager.bookmarks">
+<span class="sig-name descname"><span class="pre">bookmarks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsBookmark.html#qgis.core.QgsBookmark" title="qgis.core.QgsBookmark"><span class="pre">QgsBookmark</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsBookmarkManager.bookmarks" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of all bookmarks contained in the manager.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="QgsBookmark.html#qgis.core.QgsBookmark" title="qgis.core.QgsBookmark">QgsBookmark</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBookmarkManager.bookmarksByGroup">
+<span class="sig-name descname"><span class="pre">bookmarksByGroup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsBookmark.html#qgis.core.QgsBookmark" title="qgis.core.QgsBookmark"><span class="pre">QgsBookmark</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsBookmarkManager.bookmarksByGroup" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of bookmark with a matching <code class="docutils literal notranslate"><span class="pre">group</span></code>, or an empty list
+if no matching bookmarks were found.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>group</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsBookmark.html#qgis.core.QgsBookmark" title="qgis.core.QgsBookmark">QgsBookmark</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBookmarkManager.clear">
+<span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsbookmarkmanager.h#L242"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBookmarkManager.clear" title="Link to this definition">¶</a></dt>
+<dd><p>Removes and deletes all bookmarks from the manager.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.removeBookmark" title="qgis.core.QgsBookmarkManager.removeBookmark"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeBookmark()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBookmarkManager.createProjectBasedManager">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">createProjectBasedManager</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><span class="pre">QgsProject</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsBookmarkManager" title="qgis.core.QgsBookmarkManager"><span class="pre">QgsBookmarkManager</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsbookmarkmanager.h#L181"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBookmarkManager.createProjectBasedManager" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a newly created <a class="reference internal" href="#qgis.core.QgsBookmarkManager" title="qgis.core.QgsBookmarkManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsBookmarkManager</span></code></a> using a project-based
+bookmark store, linked to the specified <code class="docutils literal notranslate"><span class="pre">project</span></code>.</p>
+<p>The returned object is parented to the <code class="docutils literal notranslate"><span class="pre">project</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>project</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><em>QgsProject</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="#qgis.core.QgsBookmarkManager" title="qgis.core.QgsBookmarkManager">QgsBookmarkManager</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBookmarkManager.exportToFile">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">exportToFile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">managers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#qgis.core.QgsBookmarkManager" title="qgis.core.QgsBookmarkManager"><span class="pre">QgsBookmarkManager</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsbookmarkmanager.h#L301"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBookmarkManager.exportToFile" title="Link to this definition">¶</a></dt>
+<dd><p>Exports all bookmarks from a list of <code class="docutils literal notranslate"><span class="pre">managers</span></code> to an xml file at the
+specified <code class="docutils literal notranslate"><span class="pre">path</span></code>.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">group</span></code> is set then only bookmarks from the matching group will be
+exported.</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the export was successful.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.importFromFile" title="qgis.core.QgsBookmarkManager.importFromFile"><code class="xref py py-func docutils literal notranslate"><span class="pre">importFromFile()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>managers</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="#qgis.core.QgsBookmarkManager" title="qgis.core.QgsBookmarkManager"><em>QgsBookmarkManager</em></a><em>]</em>)</p></li>
+<li><p><strong>group</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBookmarkManager.groups">
+<span class="sig-name descname"><span class="pre">groups</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsbookmarkmanager.h#L247"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBookmarkManager.groups" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of all bookmark groups contained in the manager.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBookmarkManager.importFromFile">
+<span class="sig-name descname"><span class="pre">importFromFile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsbookmarkmanager.h#L311"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBookmarkManager.importFromFile" title="Link to this definition">¶</a></dt>
+<dd><p>Imports the bookmarks from an xml file at the specified <code class="docutils literal notranslate"><span class="pre">path</span></code>.</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the import was successful.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.exportToFile" title="qgis.core.QgsBookmarkManager.exportToFile"><code class="xref py py-func docutils literal notranslate"><span class="pre">exportToFile()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBookmarkManager.initialize">
+<span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filePath</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsbookmarkmanager.h#L196"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBookmarkManager.initialize" title="Link to this definition">¶</a></dt>
+<dd><p>Initializes the bookmark manager.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>filePath</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBookmarkManager.moveBookmark">
+<span class="sig-name descname"><span class="pre">moveBookmark</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">destination</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsBookmarkManager" title="qgis.core.QgsBookmarkManager"><span class="pre">QgsBookmarkManager</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsbookmarkmanager.h#L290"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBookmarkManager.moveBookmark" title="Link to this definition">¶</a></dt>
+<dd><p>Moves the bookmark with matching <code class="docutils literal notranslate"><span class="pre">id</span></code> from this manager to a
+<code class="docutils literal notranslate"><span class="pre">destination</span></code> manager.</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the bookmark was successfully moved.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>destination</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="#qgis.core.QgsBookmarkManager" title="qgis.core.QgsBookmarkManager"><em>QgsBookmarkManager</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBookmarkManager.readXml">
+<span class="sig-name descname"><span class="pre">readXml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomElement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomDocument</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsbookmarkmanager.h#L277"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBookmarkManager.readXml" title="Link to this definition">¶</a></dt>
+<dd><p>Reads the manager’s state from a DOM element, restoring all bookmarks
+present in the XML document.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.writeXml" title="qgis.core.QgsBookmarkManager.writeXml"><code class="xref py py-func docutils literal notranslate"><span class="pre">writeXml()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>element</strong> (<em>QDomElement</em>)</p></li>
+<li><p><strong>doc</strong> (<em>QDomDocument</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBookmarkManager.removeBookmark">
+<span class="sig-name descname"><span class="pre">removeBookmark</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsbookmarkmanager.h#L223"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBookmarkManager.removeBookmark" title="Link to this definition">¶</a></dt>
+<dd><p>Removes the bookmark with matching <code class="docutils literal notranslate"><span class="pre">id</span></code> from the manager.</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the removal was successful, or <code class="docutils literal notranslate"><span class="pre">False</span></code> if the
+removal failed (eg as a result of removing a bookmark which is not
+contained in the manager).</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.addBookmark" title="qgis.core.QgsBookmarkManager.addBookmark"><code class="xref py py-func docutils literal notranslate"><span class="pre">addBookmark()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.bookmarkRemoved" title="qgis.core.QgsBookmarkManager.bookmarkRemoved"><code class="xref py py-func docutils literal notranslate"><span class="pre">bookmarkRemoved()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.bookmarkAboutToBeRemoved" title="qgis.core.QgsBookmarkManager.bookmarkAboutToBeRemoved"><code class="xref py py-func docutils literal notranslate"><span class="pre">bookmarkAboutToBeRemoved()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.clear" title="qgis.core.QgsBookmarkManager.clear"><code class="xref py py-func docutils literal notranslate"><span class="pre">clear()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>id</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBookmarkManager.renameGroup">
+<span class="sig-name descname"><span class="pre">renameGroup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">oldName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">newName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsbookmarkmanager.h#L253"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBookmarkManager.renameGroup" title="Link to this definition">¶</a></dt>
+<dd><p>Renames an existing group from <code class="docutils literal notranslate"><span class="pre">oldName</span></code> to <code class="docutils literal notranslate"><span class="pre">newName</span></code>. This updates
+all existing bookmarks to reflect the new name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>oldName</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>newName</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBookmarkManager.updateBookmark">
+<span class="sig-name descname"><span class="pre">updateBookmark</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bookmark</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsBookmark.html#qgis.core.QgsBookmark" title="qgis.core.QgsBookmark"><span class="pre">QgsBookmark</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsbookmarkmanager.h#L236"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBookmarkManager.updateBookmark" title="Link to this definition">¶</a></dt>
+<dd><p>Updates the definition of a <code class="docutils literal notranslate"><span class="pre">bookmark</span></code> in the manager.</p>
+<p>Replaces the current definition of the bookmark with matching ID in the
+manager with a new definition (new bookmark name or extent).</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the bookmark was successfully updated, or <code class="docutils literal notranslate"><span class="pre">False</span></code>
+if the bookmark could not be updated (eg bookmark is not stored in the
+manager).</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.bookmarkChanged" title="qgis.core.QgsBookmarkManager.bookmarkChanged"><code class="xref py py-func docutils literal notranslate"><span class="pre">bookmarkChanged()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>bookmark</strong> (<a class="reference internal" href="QgsBookmark.html#qgis.core.QgsBookmark" title="qgis.core.QgsBookmark"><em>QgsBookmark</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsBookmarkManager.writeXml">
+<span class="sig-name descname"><span class="pre">writeXml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomDocument</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QDomElement</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsbookmarkmanager.h#L283"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsBookmarkManager.writeXml" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a DOM element representing the state of the manager.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsBookmarkManager.readXml" title="qgis.core.QgsBookmarkManager.readXml"><code class="xref py py-func docutils literal notranslate"><span class="pre">readXml()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>doc</strong> (<em>QDomDocument</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QDomElement</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

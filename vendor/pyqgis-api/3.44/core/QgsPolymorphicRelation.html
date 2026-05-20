@@ -1,0 +1,670 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsPolymorphicRelation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsPolymorphicRelation.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsPostgresStringUtils" href="QgsPostgresStringUtils.html" />
+    <link rel="prev" title="Class: QgsPolyhedralSurface" href="QgsPolyhedralSurface.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsPolymorphicRelation</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsPolymorphicRelation">
+<span id="class-qgspolymorphicrelation"></span><h1>Class: QgsPolymorphicRelation<a class="headerlink" href="#module-QgsPolymorphicRelation" title="Link to this heading">¶</a></h1>
+<p>A relation where the referenced (parent) layer is calculated based on
+fields from the referencing (child) layer.</p>
+<p>A polymorphic relation consists of the same properties like a normal
+relation except for the referenced (parent) layer which is calculated
+based on one or several fields of the referencing (child) layer.</p>
+<p>In its most simple form, the referencing layer will just insert the
+layer name of the referenced layer into this field. To be more precise,
+a polymorphic relation is a set of normal relations having the same
+referencing layer but having the referenced layer dynamically defined.
+The polymorphic setting of the layer is solved by using an expression
+which has to match some properties of the the referenced layer like the
+table name, schema, uri, layer id, …</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.</span></p>
+</div>
+<p><a class="reference external" href="QgsPolymorphicRelation-all-members.html">List of all members, including inherited members</a></p>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.__init__" title="qgis.core.QgsPolymorphicRelation.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.addFieldPair" title="qgis.core.QgsPolymorphicRelation.addFieldPair"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addFieldPair</span></code></a></p></td>
+<td><p>Add a field pair which is part of this relation The first element of each pair are the field names of the foreign key.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.fieldPairs" title="qgis.core.QgsPolymorphicRelation.fieldPairs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fieldPairs</span></code></a></p></td>
+<td><p>Returns the field pairs which form this relation The first element of each pair are the field names of the foreign key.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.generateId" title="qgis.core.QgsPolymorphicRelation.generateId"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generateId</span></code></a></p></td>
+<td><p>Generate a (project-wide) unique id for this relation</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.generateRelations" title="qgis.core.QgsPolymorphicRelation.generateRelations"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generateRelations</span></code></a></p></td>
+<td><p>Returns a list of generated relations, based on the currently set <code class="xref py py-func docutils literal notranslate"><span class="pre">referencedLayerIds()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.hasEqualDefinition" title="qgis.core.QgsPolymorphicRelation.hasEqualDefinition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hasEqualDefinition</span></code></a></p></td>
+<td><p>Compares the two <a class="reference internal" href="QgsRelation.html#module-QgsRelation" title="QgsRelation"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRelation</span></code></a>, ignoring the name and the ID.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.id" title="qgis.core.QgsPolymorphicRelation.id"><code class="xref py py-obj docutils literal notranslate"><span class="pre">id</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.isValid" title="qgis.core.QgsPolymorphicRelation.isValid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isValid</span></code></a></p></td>
+<td><p>Returns the validity of this relation.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.layerRepresentation" title="qgis.core.QgsPolymorphicRelation.layerRepresentation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">layerRepresentation</span></code></a></p></td>
+<td><p>Returns layer representation as evaluated string</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.name" title="qgis.core.QgsPolymorphicRelation.name"><code class="xref py py-obj docutils literal notranslate"><span class="pre">name</span></code></a></p></td>
+<td><p>Returns a human readable name for this relation.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.referencedFields" title="qgis.core.QgsPolymorphicRelation.referencedFields"><code class="xref py py-obj docutils literal notranslate"><span class="pre">referencedFields</span></code></a></p></td>
+<td><p>Returns a list of attributes used to form the referenced fields (most likely primary key) on the referenced (parent) layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.referencedLayerExpression" title="qgis.core.QgsPolymorphicRelation.referencedLayerExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">referencedLayerExpression</span></code></a></p></td>
+<td><p>Returns the expression to identify the parent layer</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.referencedLayerField" title="qgis.core.QgsPolymorphicRelation.referencedLayerField"><code class="xref py py-obj docutils literal notranslate"><span class="pre">referencedLayerField</span></code></a></p></td>
+<td><p>Returns the field in the referencing layer where the referenced layer identifier is stored</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.referencedLayerIds" title="qgis.core.QgsPolymorphicRelation.referencedLayerIds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">referencedLayerIds</span></code></a></p></td>
+<td><p>Returns a list of layer ids to be used as potential referenced layers</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.referencingFields" title="qgis.core.QgsPolymorphicRelation.referencingFields"><code class="xref py py-obj docutils literal notranslate"><span class="pre">referencingFields</span></code></a></p></td>
+<td><p>Returns a list of attributes used to form the referencing fields (foreign key) on the referencing (child) layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.referencingLayer" title="qgis.core.QgsPolymorphicRelation.referencingLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">referencingLayer</span></code></a></p></td>
+<td><p>Access the referencing (child) layer This is the layer which has the field(s) which point to another layer</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.referencingLayerId" title="qgis.core.QgsPolymorphicRelation.referencingLayerId"><code class="xref py py-obj docutils literal notranslate"><span class="pre">referencingLayerId</span></code></a></p></td>
+<td><p>Access the referencing (child) layer's id This is the layer which has the field(s) which point to another layer</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.setId" title="qgis.core.QgsPolymorphicRelation.setId"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setId</span></code></a></p></td>
+<td><p>Set an id for this relation</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.setName" title="qgis.core.QgsPolymorphicRelation.setName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setName</span></code></a></p></td>
+<td><p>Set a name for this relation</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.setReferencedLayerExpression" title="qgis.core.QgsPolymorphicRelation.setReferencedLayerExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setReferencedLayerExpression</span></code></a></p></td>
+<td><p>Sets the <cite>expression</cite> to identify the parent layer</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.setReferencedLayerField" title="qgis.core.QgsPolymorphicRelation.setReferencedLayerField"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setReferencedLayerField</span></code></a></p></td>
+<td><p>Sets the field in the referencing layer where the referenced layer identifier is stored</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.setReferencedLayerIds" title="qgis.core.QgsPolymorphicRelation.setReferencedLayerIds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setReferencedLayerIds</span></code></a></p></td>
+<td><p>Sets a list of layer ids to be used as potential referenced layers</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.setReferencingLayer" title="qgis.core.QgsPolymorphicRelation.setReferencingLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setReferencingLayer</span></code></a></p></td>
+<td><p>Set the referencing (child) layer id.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.setRelationStrength" title="qgis.core.QgsPolymorphicRelation.setRelationStrength"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setRelationStrength</span></code></a></p></td>
+<td><p>Sets the relation strength for all the generated normal relations</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.strength" title="qgis.core.QgsPolymorphicRelation.strength"><code class="xref py py-obj docutils literal notranslate"><span class="pre">strength</span></code></a></p></td>
+<td><p>Returns the relation strength for all the generated normal relations</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.updateRelationStatus" title="qgis.core.QgsPolymorphicRelation.updateRelationStatus"><code class="xref py py-obj docutils literal notranslate"><span class="pre">updateRelationStatus</span></code></a></p></td>
+<td><p>Updates the validity status of this relation.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.writeXml" title="qgis.core.QgsPolymorphicRelation.writeXml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">writeXml</span></code></a></p></td>
+<td><p>Writes a relation to an XML structure.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.createFromXml" title="qgis.core.QgsPolymorphicRelation.createFromXml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createFromXml</span></code></a></p></td>
+<td><p>Creates a relation from an XML structure.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsPolymorphicRelation</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L52"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Default constructor. Creates an invalid relation.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRelationContext.html#qgis.core.QgsRelationContext" title="qgis.core.QgsRelationContext"><span class="pre">QgsRelationContext</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Constructor with context. Creates an invalid relation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsRelationContext.html#qgis.core.QgsRelationContext" title="qgis.core.QgsRelationContext"><em>QgsRelationContext</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation" title="qgis.core.QgsPolymorphicRelation"><span class="pre">QgsPolymorphicRelation</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Copies a relation. This makes a shallow copy, relations are implicitly
+shared and only duplicated when the copy is changed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>other</strong> (<a class="reference internal" href="#qgis.core.QgsPolymorphicRelation" title="qgis.core.QgsPolymorphicRelation"><em>QgsPolymorphicRelation</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.addFieldPair">
+<span class="sig-name descname"><span class="pre">addFieldPair</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">referencingField</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">referencedField</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L132"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.addFieldPair" title="Link to this definition">¶</a></dt>
+<dd><p>Add a field pair which is part of this relation The first element of
+each pair are the field names of the foreign key. The second element of
+each pair are the field names of the matching primary key.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>referencingField</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – The field name on the referencing (child) layer
+(FK)</p></li>
+<li><p><strong>referencedField</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – The field name on the referenced (parent) layer
+(PK)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.createFromXml">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">createFromXml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomNode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">relationContext</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRelationContext.html#qgis.core.QgsRelationContext" title="qgis.core.QgsRelationContext"><span class="pre">QgsRelationContext</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsRelationContext()</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation" title="qgis.core.QgsPolymorphicRelation"><span class="pre">QgsPolymorphicRelation</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L99"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.createFromXml" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a relation from an XML structure. Used for reading .qgs
+projects.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>node</strong> (<em>QDomNode</em>) – The dom node containing the relation information</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>) – to pass project translator</p></li>
+<li><p><strong>relationContext</strong> (<a class="reference internal" href="QgsRelationContext.html#qgis.core.QgsRelationContext" title="qgis.core.QgsRelationContext"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRelationContext</span></code></a> = QgsRelationContext()) – a relation context</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation" title="qgis.core.QgsPolymorphicRelation">QgsPolymorphicRelation</a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A relation</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.fieldPairs">
+<span class="sig-name descname"><span class="pre">fieldPairs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.fieldPairs" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the field pairs which form this relation The first element of
+each pair are the field names of the foreign key. The second element of
+each pair are the field names of the matching primary key.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, str]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The fields forming the relation</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.generateId">
+<span class="sig-name descname"><span class="pre">generateId</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L163"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.generateId" title="Link to this definition">¶</a></dt>
+<dd><p>Generate a (project-wide) unique id for this relation</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.generateRelations">
+<span class="sig-name descname"><span class="pre">generateRelations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsRelation.html#qgis.core.QgsRelation" title="qgis.core.QgsRelation"><span class="pre">QgsRelation</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.generateRelations" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of generated relations, based on the currently set
+<a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.referencedLayerIds" title="qgis.core.QgsPolymorphicRelation.referencedLayerIds"><code class="xref py py-func docutils literal notranslate"><span class="pre">referencedLayerIds()</span></code></a></p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="QgsRelation.html#qgis.core.QgsRelation" title="qgis.core.QgsRelation">QgsRelation</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.hasEqualDefinition">
+<span class="sig-name descname"><span class="pre">hasEqualDefinition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation" title="qgis.core.QgsPolymorphicRelation"><span class="pre">QgsPolymorphicRelation</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L232"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.hasEqualDefinition" title="Link to this definition">¶</a></dt>
+<dd><p>Compares the two <a class="reference internal" href="QgsRelation.html#module-QgsRelation" title="QgsRelation"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRelation</span></code></a>, ignoring the name and the ID.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>other</strong> (<a class="reference internal" href="#qgis.core.QgsPolymorphicRelation" title="qgis.core.QgsPolymorphicRelation"><em>QgsPolymorphicRelation</em></a>) – The other relation</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if they are similar</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.id">
+<span class="sig-name descname"><span class="pre">id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L158"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.id" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The id</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.isValid">
+<span class="sig-name descname"><span class="pre">isValid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L224"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.isValid" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the validity of this relation. Don’t use the information if it’s
+not valid. A relation is considered valid if both referenced and
+referencig layers are valid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the relation is valid</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.layerRepresentation">
+<span class="sig-name descname"><span class="pre">layerRepresentation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L278"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.layerRepresentation" title="Link to this definition">¶</a></dt>
+<dd><p>Returns layer representation as evaluated string</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L151"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.name" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a human readable name for this relation. Mostly used as title
+for the children.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPolymorphicRelation.id" title="qgis.core.QgsPolymorphicRelation.id"><code class="xref py py-func docutils literal notranslate"><span class="pre">id()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A name</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.referencedFields">
+<span class="sig-name descname"><span class="pre">referencedFields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layerId</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L208"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.referencedFields" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of attributes used to form the referenced fields (most
+likely primary key) on the referenced (parent) layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[int]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A list of attributes</p>
+</dd>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>layerId</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.referencedLayerExpression">
+<span class="sig-name descname"><span class="pre">referencedLayerExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L258"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.referencedLayerExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the expression to identify the parent layer</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.referencedLayerField">
+<span class="sig-name descname"><span class="pre">referencedLayerField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L248"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.referencedLayerField" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the field in the referencing layer where the referenced layer
+identifier is stored</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.referencedLayerIds">
+<span class="sig-name descname"><span class="pre">referencedLayerIds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L268"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.referencedLayerIds" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of layer ids to be used as potential referenced layers</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.referencingFields">
+<span class="sig-name descname"><span class="pre">referencingFields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L216"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.referencingFields" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of attributes used to form the referencing fields
+(foreign key) on the referencing (child) layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[int]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A list of attributes</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.referencingLayer">
+<span class="sig-name descname"><span class="pre">referencingLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L179"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.referencingLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Access the referencing (child) layer This is the layer which has the
+field(s) which point to another layer</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer">QgsVectorLayer</a>]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The referencing layer</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.referencingLayerId">
+<span class="sig-name descname"><span class="pre">referencingLayerId</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L171"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.referencingLayerId" title="Link to this definition">¶</a></dt>
+<dd><p>Access the referencing (child) layer’s id This is the layer which has
+the field(s) which point to another layer</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The id of the referencing layer</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.setId">
+<span class="sig-name descname"><span class="pre">setId</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L112"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.setId" title="Link to this definition">¶</a></dt>
+<dd><p>Set an id for this relation</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>id</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.setName">
+<span class="sig-name descname"><span class="pre">setName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L117"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.setName" title="Link to this definition">¶</a></dt>
+<dd><p>Set a name for this relation</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.setReferencedLayerExpression">
+<span class="sig-name descname"><span class="pre">setReferencedLayerExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expression</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L253"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.setReferencedLayerExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the <code class="docutils literal notranslate"><span class="pre">expression</span></code> to identify the parent layer</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>expression</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.setReferencedLayerField">
+<span class="sig-name descname"><span class="pre">setReferencedLayerField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">referencedLayerField</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L243"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.setReferencedLayerField" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the field in the referencing layer where the referenced layer
+identifier is stored</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>referencedLayerField</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.setReferencedLayerIds">
+<span class="sig-name descname"><span class="pre">setReferencedLayerIds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">childRelationIds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L263"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.setReferencedLayerIds" title="Link to this definition">¶</a></dt>
+<dd><p>Sets a list of layer ids to be used as potential referenced layers</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>childRelationIds</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.setReferencingLayer">
+<span class="sig-name descname"><span class="pre">setReferencingLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L122"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.setReferencingLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Set the referencing (child) layer id. This layer will be searched in the
+registry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>id</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.setRelationStrength">
+<span class="sig-name descname"><span class="pre">setRelationStrength</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relationStrength</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RelationshipStrength" title="qgis.core.Qgis.RelationshipStrength"><span class="pre">Qgis.RelationshipStrength</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L288"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.setRelationStrength" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the relation strength for all the generated normal relations</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>relationStrength</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.RelationshipStrength" title="qgis.core.Qgis.RelationshipStrength"><em>Qgis.RelationshipStrength</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.strength">
+<span class="sig-name descname"><span class="pre">strength</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RelationshipStrength" title="qgis.core.Qgis.RelationshipStrength"><span class="pre">Qgis.RelationshipStrength</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L283"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.strength" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the relation strength for all the generated normal relations</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RelationshipStrength" title="qgis.core.Qgis.RelationshipStrength">Qgis.RelationshipStrength</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.updateRelationStatus">
+<span class="sig-name descname"><span class="pre">updateRelationStatus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L238"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.updateRelationStatus" title="Link to this definition">¶</a></dt>
+<dd><p>Updates the validity status of this relation. Will be called internally
+whenever a member is changed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPolymorphicRelation.writeXml">
+<span class="sig-name descname"><span class="pre">writeXml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomNode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomDocument</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgspolymorphicrelation.h#L107"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPolymorphicRelation.writeXml" title="Link to this definition">¶</a></dt>
+<dd><p>Writes a relation to an XML structure. Used for saving .qgs projects</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>node</strong> (<em>QDomNode</em>) – The parent node in which the relation will be created</p></li>
+<li><p><strong>doc</strong> (<em>QDomDocument</em>) – The document in which the relation will be saved</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

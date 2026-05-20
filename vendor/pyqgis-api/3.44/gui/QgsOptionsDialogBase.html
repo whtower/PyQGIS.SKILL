@@ -1,0 +1,520 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsOptionsDialogBase</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestgui/QgsOptionsDialogBase.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsOptionsDialogHighlightButton" href="QgsOptionsDialogHighlightButton.html" />
+    <link rel="prev" title="Class: QgsOpacityWidget" href="QgsOpacityWidget.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../core/index.html">core</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">gui</a></li>
+      <li class="breadcrumb-item active">Class: QgsOptionsDialogBase</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsOptionsDialogBase">
+<span id="class-qgsoptionsdialogbase"></span><h1>Class: QgsOptionsDialogBase<a class="headerlink" href="#module-QgsOptionsDialogBase" title="Link to this heading">¶</a></h1>
+<p>A base dialog for options and properties dialogs that offers vertical
+tabs.</p>
+<p>It handles saving/restoring of geometry, splitter and current tab
+states, switching vertical tabs between icon/text to icon-only modes
+(splitter collapsed to left), and connecting QDialogButtonBox’s
+accepted/rejected signals to dialog’s accept/reject slots</p>
+<p>To use:</p>
+<ul class="simple">
+<li><p>Start with copy of qgsoptionsdialog_template.ui and build
+options/properties dialog.</p></li>
+<li><p>In source file for dialog, inherit this class instead of QDialog, then
+in constructor: … setupUi( this ); // set up .ui file objects
+initOptionsBase( <code class="docutils literal notranslate"><span class="pre">False</span></code> ); // set up this class to use .ui objects,
+optionally restoring base ui … <a class="reference internal" href="#qgis.gui.QgsOptionsDialogBase.restoreOptionsBaseUi" title="qgis.gui.QgsOptionsDialogBase.restoreOptionsBaseUi"><code class="xref py py-func docutils literal notranslate"><span class="pre">restoreOptionsBaseUi()</span></code></a>; //
+restore the base ui with initOptionsBase or use this later on</p></li>
+</ul>
+<p><a class="reference external" href="QgsOptionsDialogBase-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-5145ce6d529ed9d740b39d897e5f65bec54d4aea.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.gui.QgsOptionsDialogBase</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qdialog.html">QDialog</a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qwidget.html">QWidget</a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qpaintdevice.html">QPaintDevice</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsLayerPropertiesDialog.html#qgis.gui.QgsLayerPropertiesDialog" title="qgis.gui.QgsLayerPropertiesDialog"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayerPropertiesDialog</span></code></a></p></td>
+<td><p>Base class for “layer properties” dialogs, containing common utilities for handling functionality in these dialogs.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsOptionsDialogBase.__init__" title="qgis.gui.QgsOptionsDialogBase.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsOptionsDialogBase.addPage" title="qgis.gui.QgsOptionsDialogBase.addPage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addPage</span></code></a></p></td>
+<td><p>Adds a new page to the dialog pages.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsOptionsDialogBase.iconOnly" title="qgis.gui.QgsOptionsDialogBase.iconOnly"><code class="xref py py-obj docutils literal notranslate"><span class="pre">iconOnly</span></code></a></p></td>
+<td><p>Determine if the options list is in icon only mode</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsOptionsDialogBase.initOptionsBase" title="qgis.gui.QgsOptionsDialogBase.initOptionsBase"><code class="xref py py-obj docutils literal notranslate"><span class="pre">initOptionsBase</span></code></a></p></td>
+<td><p>Set up the base ui connections for vertical tabs.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsOptionsDialogBase.insertPage" title="qgis.gui.QgsOptionsDialogBase.insertPage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">insertPage</span></code></a></p></td>
+<td><p>Inserts a new page into the dialog pages.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsOptionsDialogBase.registerTextSearchWidgets" title="qgis.gui.QgsOptionsDialogBase.registerTextSearchWidgets"><code class="xref py py-obj docutils literal notranslate"><span class="pre">registerTextSearchWidgets</span></code></a></p></td>
+<td><p>register widgets in the dialog to search for text in it it is automatically called if a line edit has &quot;mSearchLineEdit&quot; as object name.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsOptionsDialogBase.resizeAlltabs" title="qgis.gui.QgsOptionsDialogBase.resizeAlltabs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resizeAlltabs</span></code></a></p></td>
+<td><p>Resizes all tabs when the dialog is resized</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsOptionsDialogBase.restoreLastPage" title="qgis.gui.QgsOptionsDialogBase.restoreLastPage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">restoreLastPage</span></code></a></p></td>
+<td><p>Refocus the active tab from the last time the dialog was shown.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsOptionsDialogBase.restoreOptionsBaseUi" title="qgis.gui.QgsOptionsDialogBase.restoreOptionsBaseUi"><code class="xref py py-obj docutils literal notranslate"><span class="pre">restoreOptionsBaseUi</span></code></a></p></td>
+<td><p>Restore the base ui.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsOptionsDialogBase.searchText" title="qgis.gui.QgsOptionsDialogBase.searchText"><code class="xref py py-obj docutils literal notranslate"><span class="pre">searchText</span></code></a></p></td>
+<td><p>searchText searches for a text in all the pages of the stacked widget and highlight the results</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsOptionsDialogBase.setCurrentPage" title="qgis.gui.QgsOptionsDialogBase.setCurrentPage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setCurrentPage</span></code></a></p></td>
+<td><p>Sets the dialog <cite>page</cite> (by object name) to show.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsOptionsDialogBase.setSettings" title="qgis.gui.QgsOptionsDialogBase.setSettings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setSettings</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsOptionsDialogBase.warnAboutMissingObjects" title="qgis.gui.QgsOptionsDialogBase.warnAboutMissingObjects"><code class="xref py py-obj docutils literal notranslate"><span class="pre">warnAboutMissingObjects</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsOptionsDialogBase. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsOptionsDialogBase.optionsStackedWidget_CurrentChanged" title="qgis.gui.QgsOptionsDialogBase.optionsStackedWidget_CurrentChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">optionsStackedWidget_CurrentChanged</span></code></a></p></td>
+<td><p>Select relevant tab on current page change</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsOptionsDialogBase.optionsStackedWidget_WidgetRemoved" title="qgis.gui.QgsOptionsDialogBase.optionsStackedWidget_WidgetRemoved"><code class="xref py py-obj docutils literal notranslate"><span class="pre">optionsStackedWidget_WidgetRemoved</span></code></a></p></td>
+<td><p>Remove tab and unregister widgets on page remove</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsOptionsDialogBase.updateOptionsListVerticalTabs" title="qgis.gui.QgsOptionsDialogBase.updateOptionsListVerticalTabs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">updateOptionsListVerticalTabs</span></code></a></p></td>
+<td><p>Update tabs on the splitter move</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsOptionsDialogBase.updateWindowTitle" title="qgis.gui.QgsOptionsDialogBase.updateWindowTitle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">updateWindowTitle</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.gui.QgsOptionsDialogBase">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.gui.</span></span><span class="sig-name descname"><span class="pre">QgsOptionsDialogBase</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsoptionsdialogbase.h#L86"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsOptionsDialogBase" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QDialog</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsOptionsDialogBase.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">settingsKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fl</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Qt.WindowFlags</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.WindowType</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qt.WindowFlags()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsSettings.html#qgis.core.QgsSettings" title="qgis.core.QgsSettings"><span class="pre">QgsSettings</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.gui.QgsOptionsDialogBase.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>settingsKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – <a class="reference internal" href="../core/QgsSettings.html#module-QgsSettings" title="QgsSettings"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsSettings</span></code></a> subgroup key for
+saving/restore ui states, e.g. “ProjectProperties”.</p></li>
+<li><p><strong>parent</strong> (<em>Optional</em><em>[</em><em>QWidget</em><em>] </em><em>= None</em>) – parent object (owner)</p></li>
+<li><p><strong>fl</strong> (<em>Union</em><em>[</em><em>Qt.WindowFlags</em><em>, </em><em>Qt.WindowType</em><em>] </em><em>= Qt.WindowFlags</em><em>(</em><em>)</em>) – widget flags</p></li>
+<li><p><strong>settings</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsSettings.html#qgis.core.QgsSettings" title="qgis.core.QgsSettings"><em>QgsSettings</em></a><em>] </em><em>= None</em>) – custom <a class="reference internal" href="../core/QgsSettings.html#module-QgsSettings" title="QgsSettings"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsSettings</span></code></a> pointer</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsOptionsDialogBase.addPage">
+<span class="sig-name descname"><span class="pre">addPage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tooltip</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">icon</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QIcon</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">widget</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsoptionsdialogbase.h#L160"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsOptionsDialogBase.addPage" title="Link to this definition">¶</a></dt>
+<dd><p>Adds a new page to the dialog pages.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">tooltip</span></code> and <code class="docutils literal notranslate"><span class="pre">icon</span></code> arguments dictate the page list
+item title, tooltip and icon respectively.</p>
+<p>The page content is specified via the <code class="docutils literal notranslate"><span class="pre">widget</span></code> argument. Ownership of
+<code class="docutils literal notranslate"><span class="pre">widget</span></code> is transferred to the dialog.</p>
+<p>Since QGIS 3.22, the optional <code class="docutils literal notranslate"><span class="pre">path</span></code> argument can be used to set the
+path of the item’s entry in the tree view (for dialogs which show a tree
+view of options pages only).</p>
+<p>Since QGIS 3.32, the optional <code class="docutils literal notranslate"><span class="pre">key</span></code> argument can be used to set an
+untranslated key that <code class="docutils literal notranslate"><span class="pre">path</span></code> can refer to in following calls. Default
+to <code class="docutils literal notranslate"><span class="pre">title</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsOptionsDialogBase.insertPage" title="qgis.gui.QgsOptionsDialogBase.insertPage"><code class="xref py py-func docutils literal notranslate"><span class="pre">insertPage()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>title</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>tooltip</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>icon</strong> (<em>QIcon</em>)</p></li>
+<li><p><strong>widget</strong> (<em>Optional</em><em>[</em><em>QWidget</em><em>]</em>)</p></li>
+<li><p><strong>path</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>] </em><em>=</em><em> [</em><em>]</em>)</p></li>
+<li><p><strong>key</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsOptionsDialogBase.iconOnly">
+<span class="sig-name descname"><span class="pre">iconOnly</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsoptionsdialogbase.h#L135"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsOptionsDialogBase.iconOnly" title="Link to this definition">¶</a></dt>
+<dd><p>Determine if the options list is in icon only mode</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsOptionsDialogBase.initOptionsBase">
+<span class="sig-name descname"><span class="pre">initOptionsBase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">restoreUi</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsoptionsdialogbase.h#L106"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsOptionsDialogBase.initOptionsBase" title="Link to this definition">¶</a></dt>
+<dd><p>Set up the base ui connections for vertical tabs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>restoreUi</strong> (<em>bool = True</em>) – Whether to restore the base ui at this time.</p></li>
+<li><p><strong>title</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>) – the window title</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsOptionsDialogBase.insertPage">
+<span class="sig-name descname"><span class="pre">insertPage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tooltip</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">icon</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QIcon</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">widget</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">before</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsoptionsdialogbase.h#L181"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsOptionsDialogBase.insertPage" title="Link to this definition">¶</a></dt>
+<dd><p>Inserts a new page into the dialog pages.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">tooltip</span></code> and <code class="docutils literal notranslate"><span class="pre">icon</span></code> arguments dictate the page list
+item title, tooltip and icon respectively.</p>
+<p>The page content is specified via the <code class="docutils literal notranslate"><span class="pre">widget</span></code> argument. Ownership of
+<code class="docutils literal notranslate"><span class="pre">widget</span></code> is transferred to the dialog.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">before</span></code> argument specifies the object name of an existing page.
+The new page will be inserted directly before the matching page.</p>
+<p>Since QGIS 3.22, the optional <code class="docutils literal notranslate"><span class="pre">path</span></code> argument can be used to set the
+path of the item’s entry in the tree view (for dialogs which show a tree
+view of options pages only).</p>
+<p>Since QGIS 3.32, the optional <code class="docutils literal notranslate"><span class="pre">key</span></code> argument can be used to set an
+untranslated key that <code class="docutils literal notranslate"><span class="pre">path</span></code> can refer to in following calls. Default
+to <code class="docutils literal notranslate"><span class="pre">title</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsOptionsDialogBase.addPage" title="qgis.gui.QgsOptionsDialogBase.addPage"><code class="xref py py-func docutils literal notranslate"><span class="pre">addPage()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>title</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>tooltip</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>icon</strong> (<em>QIcon</em>)</p></li>
+<li><p><strong>widget</strong> (<em>Optional</em><em>[</em><em>QWidget</em><em>]</em>)</p></li>
+<li><p><strong>before</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>path</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>] </em><em>=</em><em> [</em><em>]</em>)</p></li>
+<li><p><strong>key</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsOptionsDialogBase.optionsStackedWidget_CurrentChanged">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">optionsStackedWidget_CurrentChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsoptionsdialogbase.h#L195"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsOptionsDialogBase.optionsStackedWidget_CurrentChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Select relevant tab on current page change</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<em>int</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsOptionsDialogBase.optionsStackedWidget_WidgetRemoved">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">optionsStackedWidget_WidgetRemoved</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsoptionsdialogbase.h#L197"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsOptionsDialogBase.optionsStackedWidget_WidgetRemoved" title="Link to this definition">¶</a></dt>
+<dd><p>Remove tab and unregister widgets on page remove</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<em>int</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsOptionsDialogBase.registerTextSearchWidgets">
+<span class="sig-name descname"><span class="pre">registerTextSearchWidgets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsoptionsdialogbase.h#L211"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsOptionsDialogBase.registerTextSearchWidgets" title="Link to this definition">¶</a></dt>
+<dd><p>register widgets in the dialog to search for text in it it is
+automatically called if a line edit has “mSearchLineEdit” as object
+name.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsOptionsDialogBase.resizeAlltabs">
+<span class="sig-name descname"><span class="pre">resizeAlltabs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsoptionsdialogbase.h#L130"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsOptionsDialogBase.resizeAlltabs" title="Link to this definition">¶</a></dt>
+<dd><p>Resizes all tabs when the dialog is resized</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<em>int</em>) – current tab index</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsOptionsDialogBase.restoreLastPage">
+<span class="sig-name descname"><span class="pre">restoreLastPage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsoptionsdialogbase.h#L123"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsOptionsDialogBase.restoreLastPage" title="Link to this definition">¶</a></dt>
+<dd><p>Refocus the active tab from the last time the dialog was shown.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsOptionsDialogBase.restoreOptionsBaseUi">
+<span class="sig-name descname"><span class="pre">restoreOptionsBaseUi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsoptionsdialogbase.h#L116"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsOptionsDialogBase.restoreOptionsBaseUi" title="Link to this definition">¶</a></dt>
+<dd><p>Restore the base ui. Sometimes useful to do at end of subclass’s
+constructor.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>title</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>) – the window title (it does not need to be defined if
+previously given to
+<a class="reference internal" href="#qgis.gui.QgsOptionsDialogBase.initOptionsBase" title="qgis.gui.QgsOptionsDialogBase.initOptionsBase"><code class="xref py py-func docutils literal notranslate"><span class="pre">initOptionsBase()</span></code></a>;</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsOptionsDialogBase.searchText">
+<span class="sig-name descname"><span class="pre">searchText</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsoptionsdialogbase.h#L189"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsOptionsDialogBase.searchText" title="Link to this definition">¶</a></dt>
+<dd><p>searchText searches for a text in all the pages of the stacked widget
+and highlight the results</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – the text to search</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsOptionsDialogBase.setCurrentPage">
+<span class="sig-name descname"><span class="pre">setCurrentPage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">page</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsoptionsdialogbase.h#L142"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsOptionsDialogBase.setCurrentPage" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the dialog <code class="docutils literal notranslate"><span class="pre">page</span></code> (by object name) to show.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>page</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsOptionsDialogBase.setSettings">
+<span class="sig-name descname"><span class="pre">setSettings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsSettings.html#qgis.core.QgsSettings" title="qgis.core.QgsSettings"><span class="pre">QgsSettings</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsoptionsdialogbase.h#L109"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsOptionsDialogBase.setSettings" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>settings</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsSettings.html#qgis.core.QgsSettings" title="qgis.core.QgsSettings"><em>QgsSettings</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsOptionsDialogBase.updateOptionsListVerticalTabs">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">updateOptionsListVerticalTabs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsoptionsdialogbase.h#L193"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsOptionsDialogBase.updateOptionsListVerticalTabs" title="Link to this definition">¶</a></dt>
+<dd><p>Update tabs on the splitter move</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsOptionsDialogBase.updateWindowTitle">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">updateWindowTitle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsoptionsdialogbase.h#L205"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsOptionsDialogBase.updateWindowTitle" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsOptionsDialogBase.warnAboutMissingObjects">
+<span class="sig-name descname"><span class="pre">warnAboutMissingObjects</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsoptionsdialogbase.h#L199"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsOptionsDialogBase.warnAboutMissingObjects" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

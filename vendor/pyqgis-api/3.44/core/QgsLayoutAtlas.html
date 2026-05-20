@@ -1,0 +1,1022 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsLayoutAtlas</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsLayoutAtlas.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsLayoutChecker" href="QgsLayoutChecker.html" />
+    <link rel="prev" title="Class: QgsLayoutAligner" href="QgsLayoutAligner.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsLayoutAtlas</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsLayoutAtlas">
+<span id="class-qgslayoutatlas"></span><h1>Class: QgsLayoutAtlas<a class="headerlink" href="#module-QgsLayoutAtlas" title="Link to this heading">¶</a></h1>
+<p>Used to render <a class="reference internal" href="QgsLayout.html#module-QgsLayout" title="QgsLayout"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayout</span></code></a> as an atlas, by iterating over the
+features from an associated vector layer.</p>
+<p><a class="reference internal" href="#module-QgsLayoutAtlas" title="QgsLayoutAtlas"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayoutAtlas</span></code></a> implement the
+<a class="reference internal" href="QgsAbstractLayoutIterator.html#module-QgsAbstractLayoutIterator" title="QgsAbstractLayoutIterator"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAbstractLayoutIterator</span></code></a> interface, allowing them to be
+used directly with <a class="reference internal" href="QgsLayoutExporter.html#module-QgsLayoutExporter" title="QgsLayoutExporter"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayoutExporter</span></code></a> to automatically output
+all pages from the atlas.</p>
+<p>For <a class="reference internal" href="QgsPrintLayout.html#module-QgsPrintLayout" title="QgsPrintLayout"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPrintLayout</span></code></a> layouts, it is not necessary to manually
+construct a <a class="reference internal" href="#module-QgsLayoutAtlas" title="QgsLayoutAtlas"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayoutAtlas</span></code></a> object. Instead, the atlas
+attached to the print layout should be used. This can be retrieved by
+calling <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsPrintLayout.atlas()</span></code>.</p>
+<p><a class="reference external" href="QgsLayoutAtlas-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-60543f49323eaec076cf57c8e9c2c4acb7a9b4ee.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsLayoutAtlas</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsAbstractLayoutIterator.html#qgis.core.QgsAbstractLayoutIterator" title="qgis.core.QgsAbstractLayoutIterator"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAbstractLayoutIterator</span></code></a></p></td>
+<td><p>An abstract base class for <a class="reference internal" href="QgsLayout.html#module-QgsLayout" title="QgsLayout"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayout</span></code></a> based classes which can be exported by <a class="reference internal" href="QgsLayoutExporter.html#module-QgsLayoutExporter" title="QgsLayoutExporter"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayoutExporter</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsLayoutSerializableObject.html#qgis.core.QgsLayoutSerializableObject" title="qgis.core.QgsLayoutSerializableObject"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayoutSerializableObject</span></code></a></p></td>
+<td><p>An interface for layout objects which can be stored and read from DOM elements.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsLayoutUndoObjectInterface.html#qgis.core.QgsLayoutUndoObjectInterface" title="qgis.core.QgsLayoutUndoObjectInterface"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayoutUndoObjectInterface</span></code></a></p></td>
+<td><p>Interface for layout objects which support undo/redo commands.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsExpressionContextGenerator.html#qgis.core.QgsExpressionContextGenerator" title="qgis.core.QgsExpressionContextGenerator"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsExpressionContextGenerator</span></code></a></p></td>
+<td><p>Abstract interface for generating an expression context.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.__init__" title="qgis.core.QgsLayoutAtlas.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.coverageLayer" title="qgis.core.QgsLayoutAtlas.coverageLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">coverageLayer</span></code></a></p></td>
+<td><p>Returns the coverage layer used for the atlas features.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.currentFeatureNumber" title="qgis.core.QgsLayoutAtlas.currentFeatureNumber"><code class="xref py py-obj docutils literal notranslate"><span class="pre">currentFeatureNumber</span></code></a></p></td>
+<td><p>Returns the current feature number, where a value of 0 corresponds to the first feature.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.currentFilename" title="qgis.core.QgsLayoutAtlas.currentFilename"><code class="xref py py-obj docutils literal notranslate"><span class="pre">currentFilename</span></code></a></p></td>
+<td><p>Returns the current feature filename.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.enabled" title="qgis.core.QgsLayoutAtlas.enabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">enabled</span></code></a></p></td>
+<td><p>Returns whether the atlas generation is enabled</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.filenameExpression" title="qgis.core.QgsLayoutAtlas.filenameExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">filenameExpression</span></code></a></p></td>
+<td><p>Returns the filename expression used for generating output filenames for each atlas page.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.filterExpression" title="qgis.core.QgsLayoutAtlas.filterExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">filterExpression</span></code></a></p></td>
+<td><p>Returns the expression used for filtering features in the coverage layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.filterFeatures" title="qgis.core.QgsLayoutAtlas.filterFeatures"><code class="xref py py-obj docutils literal notranslate"><span class="pre">filterFeatures</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if features should be filtered in the coverage layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.first" title="qgis.core.QgsLayoutAtlas.first"><code class="xref py py-obj docutils literal notranslate"><span class="pre">first</span></code></a></p></td>
+<td><p>Seeks to the first feature, returning <code class="docutils literal notranslate"><span class="pre">False</span></code> if no feature was found.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.hideCoverage" title="qgis.core.QgsLayoutAtlas.hideCoverage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hideCoverage</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the atlas is set to hide the coverage layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.last" title="qgis.core.QgsLayoutAtlas.last"><code class="xref py py-obj docutils literal notranslate"><span class="pre">last</span></code></a></p></td>
+<td><p>Seeks to the last feature, returning <code class="docutils literal notranslate"><span class="pre">False</span></code> if no feature was found.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.nameForPage" title="qgis.core.QgsLayoutAtlas.nameForPage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">nameForPage</span></code></a></p></td>
+<td><p>Returns the calculated name for a specified atlas <cite>page</cite> number.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.pageNameExpression" title="qgis.core.QgsLayoutAtlas.pageNameExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pageNameExpression</span></code></a></p></td>
+<td><p>Returns the expression (or field name) used for calculating the page name.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.previous" title="qgis.core.QgsLayoutAtlas.previous"><code class="xref py py-obj docutils literal notranslate"><span class="pre">previous</span></code></a></p></td>
+<td><p>Iterates to the previous feature, returning <code class="docutils literal notranslate"><span class="pre">False</span></code> if no previous feature exists.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.refreshCurrentFeature" title="qgis.core.QgsLayoutAtlas.refreshCurrentFeature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">refreshCurrentFeature</span></code></a></p></td>
+<td><p>Refreshes the current atlas feature, by refetching its attributes from the vector layer provider</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.seekTo" title="qgis.core.QgsLayoutAtlas.seekTo"><code class="xref py py-obj docutils literal notranslate"><span class="pre">seekTo</span></code></a></p></td>
+<td><p>Seeks to the specified <cite>feature</cite> number.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setCoverageLayer" title="qgis.core.QgsLayoutAtlas.setCoverageLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setCoverageLayer</span></code></a></p></td>
+<td><p>Sets the coverage <cite>layer</cite> to use for the atlas features.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setEnabled" title="qgis.core.QgsLayoutAtlas.setEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setEnabled</span></code></a></p></td>
+<td><p>Sets whether the atlas is <cite>enabled</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setFilenameExpression" title="qgis.core.QgsLayoutAtlas.setFilenameExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setFilenameExpression</span></code></a></p></td>
+<td><p>Sets the filename <cite>expression</cite> used for generating output filenames for each atlas page.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setFilterExpression" title="qgis.core.QgsLayoutAtlas.setFilterExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setFilterExpression</span></code></a></p></td>
+<td><p>Sets the <cite>expression</cite> used for filtering features in the coverage layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setFilterFeatures" title="qgis.core.QgsLayoutAtlas.setFilterFeatures"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setFilterFeatures</span></code></a></p></td>
+<td><p>Sets whether features should be <cite>filtered</cite> in the coverage layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setHideCoverage" title="qgis.core.QgsLayoutAtlas.setHideCoverage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setHideCoverage</span></code></a></p></td>
+<td><p>Sets whether the coverage layer should be hidden in map items in the layouts.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setPageNameExpression" title="qgis.core.QgsLayoutAtlas.setPageNameExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setPageNameExpression</span></code></a></p></td>
+<td><p>Sets the <cite>expression</cite> (or field name) used for calculating the page name.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setSortAscending" title="qgis.core.QgsLayoutAtlas.setSortAscending"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setSortAscending</span></code></a></p></td>
+<td><p>Sets whether features should be sorted in an ascending order.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setSortExpression" title="qgis.core.QgsLayoutAtlas.setSortExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setSortExpression</span></code></a></p></td>
+<td><p>Sets the <cite>expression</cite> (or field name) to use for sorting features.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setSortFeatures" title="qgis.core.QgsLayoutAtlas.setSortFeatures"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setSortFeatures</span></code></a></p></td>
+<td><p>Sets whether features should be sorted in the atlas.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.sortAscending" title="qgis.core.QgsLayoutAtlas.sortAscending"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sortAscending</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if features should be sorted in an ascending order.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.sortExpression" title="qgis.core.QgsLayoutAtlas.sortExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sortExpression</span></code></a></p></td>
+<td><p>Returns the expression (or field name) to use for sorting features.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.sortFeatures" title="qgis.core.QgsLayoutAtlas.sortFeatures"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sortFeatures</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if features should be sorted in the atlas.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.updateFeatures" title="qgis.core.QgsLayoutAtlas.updateFeatures"><code class="xref py py-obj docutils literal notranslate"><span class="pre">updateFeatures</span></code></a></p></td>
+<td><p>Requeries the current atlas coverage layer and applies filtering and sorting.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.changed" title="qgis.core.QgsLayoutAtlas.changed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">changed</span></code></a></p></td>
+<td><p>Emitted when one of the atlas parameters changes.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.coverageLayerChanged" title="qgis.core.QgsLayoutAtlas.coverageLayerChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">coverageLayerChanged</span></code></a></p></td>
+<td><p>Emitted when the coverage layer for the atlas changes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.featureChanged" title="qgis.core.QgsLayoutAtlas.featureChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">featureChanged</span></code></a></p></td>
+<td><p>Emitted when the current atlas <cite>feature</cite> changes.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.messagePushed" title="qgis.core.QgsLayoutAtlas.messagePushed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">messagePushed</span></code></a></p></td>
+<td><p>Emitted when the atlas has an updated status bar <cite>message</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.numberFeaturesChanged" title="qgis.core.QgsLayoutAtlas.numberFeaturesChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">numberFeaturesChanged</span></code></a></p></td>
+<td><p>Emitted when the number of features for the atlas changes.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.renderBegun" title="qgis.core.QgsLayoutAtlas.renderBegun"><code class="xref py py-obj docutils literal notranslate"><span class="pre">renderBegun</span></code></a></p></td>
+<td><p>Emitted when atlas rendering has begun.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.renderEnded" title="qgis.core.QgsLayoutAtlas.renderEnded"><code class="xref py py-obj docutils literal notranslate"><span class="pre">renderEnded</span></code></a></p></td>
+<td><p>Emitted when atlas rendering has ended.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.toggled" title="qgis.core.QgsLayoutAtlas.toggled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">toggled</span></code></a></p></td>
+<td><p>Emitted when atlas is enabled or disabled.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsLayoutAtlas</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L40"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QObject</span></code>, <a class="reference internal" href="QgsAbstractLayoutIterator.html#qgis.core.QgsAbstractLayoutIterator" title="qgis._core.QgsAbstractLayoutIterator"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAbstractLayoutIterator</span></code></a>, <a class="reference internal" href="QgsLayoutSerializableObject.html#qgis.core.QgsLayoutSerializableObject" title="qgis._core.QgsLayoutSerializableObject"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayoutSerializableObject</span></code></a>, <a class="reference internal" href="QgsExpressionContextGenerator.html#qgis.core.QgsExpressionContextGenerator" title="qgis._core.QgsExpressionContextGenerator"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsExpressionContextGenerator</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLayout.html#qgis.core.QgsLayout" title="qgis.core.QgsLayout"><span class="pre">QgsLayout</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for new QgsLayoutAtlas.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>layout</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsLayout.html#qgis.core.QgsLayout" title="qgis.core.QgsLayout"><em>QgsLayout</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.changed">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">changed</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L314"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.changed" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when one of the atlas parameters changes.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.coverageLayer">
+<span class="sig-name descname"><span class="pre">coverageLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L115"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.coverageLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the coverage layer used for the atlas features.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setCoverageLayer" title="qgis.core.QgsLayoutAtlas.setCoverageLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">setCoverageLayer()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer">QgsVectorLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.coverageLayerChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">coverageLayerChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L320"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.coverageLayerChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the coverage layer for the atlas changes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>layer</strong> (<a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.currentFeatureNumber">
+<span class="sig-name descname"><span class="pre">currentFeatureNumber</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L253"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.currentFeatureNumber" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the current feature number, where a value of 0 corresponds to
+the first feature.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.currentFilename">
+<span class="sig-name descname"><span class="pre">currentFilename</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L109"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.currentFilename" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the current feature filename.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.filenameExpression" title="qgis.core.QgsLayoutAtlas.filenameExpression"><code class="xref py py-func docutils literal notranslate"><span class="pre">filenameExpression()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setFilenameExpression" title="qgis.core.QgsLayoutAtlas.setFilenameExpression"><code class="xref py py-func docutils literal notranslate"><span class="pre">setFilenameExpression()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.enabled">
+<span class="sig-name descname"><span class="pre">enabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L66"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.enabled" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether the atlas generation is enabled</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setEnabled" title="qgis.core.QgsLayoutAtlas.setEnabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">setEnabled()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.featureChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">featureChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feature</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><span class="pre">QgsFeature</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L331"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.featureChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the current atlas <code class="docutils literal notranslate"><span class="pre">feature</span></code> changes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feature</strong> (<a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><em>QgsFeature</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.filenameExpression">
+<span class="sig-name descname"><span class="pre">filenameExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L92"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.filenameExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the filename expression used for generating output filenames for
+each atlas page.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setFilenameExpression" title="qgis.core.QgsLayoutAtlas.setFilenameExpression"><code class="xref py py-func docutils literal notranslate"><span class="pre">setFilenameExpression()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.currentFilename" title="qgis.core.QgsLayoutAtlas.currentFilename"><code class="xref py py-func docutils literal notranslate"><span class="pre">currentFilename()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.filterExpression">
+<span class="sig-name descname"><span class="pre">filterExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L224"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.filterExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the expression used for filtering features in the coverage
+layer.</p>
+<p>This property has no effect is <a class="reference internal" href="#qgis.core.QgsLayoutAtlas.filterFeatures" title="qgis.core.QgsLayoutAtlas.filterFeatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">filterFeatures()</span></code></a>
+is <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setFilterExpression" title="qgis.core.QgsLayoutAtlas.setFilterExpression"><code class="xref py py-func docutils literal notranslate"><span class="pre">setFilterExpression()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.filterFeatures" title="qgis.core.QgsLayoutAtlas.filterFeatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">filterFeatures()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.filterFeatures">
+<span class="sig-name descname"><span class="pre">filterFeatures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L207"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.filterFeatures" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if features should be filtered in the coverage layer.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.filterExpression" title="qgis.core.QgsLayoutAtlas.filterExpression"><code class="xref py py-func docutils literal notranslate"><span class="pre">filterExpression()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setFilterExpression" title="qgis.core.QgsLayoutAtlas.setFilterExpression"><code class="xref py py-func docutils literal notranslate"><span class="pre">setFilterExpression()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.first">
+<span class="sig-name descname"><span class="pre">first</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L286"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.first" title="Link to this definition">¶</a></dt>
+<dd><p>Seeks to the first feature, returning <code class="docutils literal notranslate"><span class="pre">False</span></code> if no feature was found.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><code class="xref py py-func docutils literal notranslate"><span class="pre">next()</span></code></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.previous" title="qgis.core.QgsLayoutAtlas.previous"><code class="xref py py-func docutils literal notranslate"><span class="pre">previous()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.last" title="qgis.core.QgsLayoutAtlas.last"><code class="xref py py-func docutils literal notranslate"><span class="pre">last()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.seekTo" title="qgis.core.QgsLayoutAtlas.seekTo"><code class="xref py py-func docutils literal notranslate"><span class="pre">seekTo()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.hideCoverage">
+<span class="sig-name descname"><span class="pre">hideCoverage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L78"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.hideCoverage" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the atlas is set to hide the coverage layer.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setHideCoverage" title="qgis.core.QgsLayoutAtlas.setHideCoverage"><code class="xref py py-func docutils literal notranslate"><span class="pre">setHideCoverage()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.last">
+<span class="sig-name descname"><span class="pre">last</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L277"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.last" title="Link to this definition">¶</a></dt>
+<dd><p>Seeks to the last feature, returning <code class="docutils literal notranslate"><span class="pre">False</span></code> if no feature was found.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><code class="xref py py-func docutils literal notranslate"><span class="pre">next()</span></code></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.previous" title="qgis.core.QgsLayoutAtlas.previous"><code class="xref py py-func docutils literal notranslate"><span class="pre">previous()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.first" title="qgis.core.QgsLayoutAtlas.first"><code class="xref py py-func docutils literal notranslate"><span class="pre">first()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.seekTo" title="qgis.core.QgsLayoutAtlas.seekTo"><code class="xref py py-func docutils literal notranslate"><span class="pre">seekTo()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.messagePushed">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">messagePushed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L323"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.messagePushed" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the atlas has an updated status bar <code class="docutils literal notranslate"><span class="pre">message</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>message</strong> (<em>str</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.nameForPage">
+<span class="sig-name descname"><span class="pre">nameForPage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">page</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L140"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.nameForPage" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the calculated name for a specified atlas <code class="docutils literal notranslate"><span class="pre">page</span></code> number. Page
+numbers start at 0.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.pageNameExpression" title="qgis.core.QgsLayoutAtlas.pageNameExpression"><code class="xref py py-func docutils literal notranslate"><span class="pre">pageNameExpression()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>page</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.numberFeaturesChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">numberFeaturesChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">numFeatures</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L328"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.numberFeaturesChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the number of features for the atlas changes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>numFeatures</strong> (<em>int</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.pageNameExpression">
+<span class="sig-name descname"><span class="pre">pageNameExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L128"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.pageNameExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the expression (or field name) used for calculating the page
+name.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setPageNameExpression" title="qgis.core.QgsLayoutAtlas.setPageNameExpression"><code class="xref py py-func docutils literal notranslate"><span class="pre">setPageNameExpression()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.nameForPage" title="qgis.core.QgsLayoutAtlas.nameForPage"><code class="xref py py-func docutils literal notranslate"><span class="pre">nameForPage()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.previous">
+<span class="sig-name descname"><span class="pre">previous</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L268"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.previous" title="Link to this definition">¶</a></dt>
+<dd><p>Iterates to the previous feature, returning <code class="docutils literal notranslate"><span class="pre">False</span></code> if no previous
+feature exists.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><code class="xref py py-func docutils literal notranslate"><span class="pre">next()</span></code></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.last" title="qgis.core.QgsLayoutAtlas.last"><code class="xref py py-func docutils literal notranslate"><span class="pre">last()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.first" title="qgis.core.QgsLayoutAtlas.first"><code class="xref py py-func docutils literal notranslate"><span class="pre">first()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.seekTo" title="qgis.core.QgsLayoutAtlas.seekTo"><code class="xref py py-func docutils literal notranslate"><span class="pre">seekTo()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.refreshCurrentFeature">
+<span class="sig-name descname"><span class="pre">refreshCurrentFeature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L309"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.refreshCurrentFeature" title="Link to this definition">¶</a></dt>
+<dd><p>Refreshes the current atlas feature, by refetching its attributes from
+the vector layer provider</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.renderBegun">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">renderBegun</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L334"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.renderBegun" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when atlas rendering has begun.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.renderEnded">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">renderEnded</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L337"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.renderEnded" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when atlas rendering has ended.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.seekTo">
+<span class="sig-name descname"><span class="pre">seekTo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L304"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.seekTo" title="Link to this definition">¶</a></dt>
+<dd><p>Seeks to the specified <code class="docutils literal notranslate"><span class="pre">feature</span></code> number.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.first" title="qgis.core.QgsLayoutAtlas.first"><code class="xref py py-func docutils literal notranslate"><span class="pre">first()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.previous" title="qgis.core.QgsLayoutAtlas.previous"><code class="xref py py-func docutils literal notranslate"><span class="pre">previous()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><code class="xref py py-func docutils literal notranslate"><span class="pre">next()</span></code></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.last" title="qgis.core.QgsLayoutAtlas.last"><code class="xref py py-func docutils literal notranslate"><span class="pre">last()</span></code></a></p>
+</div>
+<p>seekTo(self, feature: <a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeature</span></code></a>) -&gt; bool
+Seeks to the specified <code class="docutils literal notranslate"><span class="pre">feature</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.first" title="qgis.core.QgsLayoutAtlas.first"><code class="xref py py-func docutils literal notranslate"><span class="pre">first()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.previous" title="qgis.core.QgsLayoutAtlas.previous"><code class="xref py py-func docutils literal notranslate"><span class="pre">previous()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><code class="xref py py-func docutils literal notranslate"><span class="pre">next()</span></code></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.last" title="qgis.core.QgsLayoutAtlas.last"><code class="xref py py-func docutils literal notranslate"><span class="pre">last()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feature</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.setCoverageLayer">
+<span class="sig-name descname"><span class="pre">setCoverageLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L121"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.setCoverageLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the coverage <code class="docutils literal notranslate"><span class="pre">layer</span></code> to use for the atlas features.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.coverageLayer" title="qgis.core.QgsLayoutAtlas.coverageLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">coverageLayer()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.setEnabled">
+<span class="sig-name descname"><span class="pre">setEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L72"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.setEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether the atlas is <code class="docutils literal notranslate"><span class="pre">enabled</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.enabled" title="qgis.core.QgsLayoutAtlas.enabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">enabled()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.setFilenameExpression">
+<span class="sig-name descname"><span class="pre">setFilenameExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expression</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L102"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.setFilenameExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the filename <code class="docutils literal notranslate"><span class="pre">expression</span></code> used for generating output filenames
+for each atlas page. If an invalid expression is passed, <code class="docutils literal notranslate"><span class="pre">False</span></code> will
+be returned and <code class="docutils literal notranslate"><span class="pre">errorString</span></code> will be set to the expression error.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.filenameExpression" title="qgis.core.QgsLayoutAtlas.filenameExpression"><code class="xref py py-func docutils literal notranslate"><span class="pre">filenameExpression()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.currentFilename" title="qgis.core.QgsLayoutAtlas.currentFilename"><code class="xref py py-func docutils literal notranslate"><span class="pre">currentFilename()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>expression</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, str)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.setFilterExpression">
+<span class="sig-name descname"><span class="pre">setFilterExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expression</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L237"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.setFilterExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the <code class="docutils literal notranslate"><span class="pre">expression</span></code> used for filtering features in the coverage
+layer.</p>
+<p>This property has no effect is <a class="reference internal" href="#qgis.core.QgsLayoutAtlas.filterFeatures" title="qgis.core.QgsLayoutAtlas.filterFeatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">filterFeatures()</span></code></a>
+is <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<p>If an invalid expression is passed, <code class="docutils literal notranslate"><span class="pre">False</span></code> will be returned and
+<code class="docutils literal notranslate"><span class="pre">errorString</span></code> will be set to the expression error.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.filterExpression" title="qgis.core.QgsLayoutAtlas.filterExpression"><code class="xref py py-func docutils literal notranslate"><span class="pre">filterExpression()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setFilterFeatures" title="qgis.core.QgsLayoutAtlas.setFilterFeatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">setFilterFeatures()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>expression</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, str)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.setFilterFeatures">
+<span class="sig-name descname"><span class="pre">setFilterFeatures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filtered</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L214"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.setFilterFeatures" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether features should be <code class="docutils literal notranslate"><span class="pre">filtered</span></code> in the coverage layer.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.filterFeatures" title="qgis.core.QgsLayoutAtlas.filterFeatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">filterFeatures()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setFilterExpression" title="qgis.core.QgsLayoutAtlas.setFilterExpression"><code class="xref py py-func docutils literal notranslate"><span class="pre">setFilterExpression()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>filtered</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.setHideCoverage">
+<span class="sig-name descname"><span class="pre">setHideCoverage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hide</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L84"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.setHideCoverage" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether the coverage layer should be hidden in map items in the
+layouts.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.hideCoverage" title="qgis.core.QgsLayoutAtlas.hideCoverage"><code class="xref py py-func docutils literal notranslate"><span class="pre">hideCoverage()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>hide</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.setPageNameExpression">
+<span class="sig-name descname"><span class="pre">setPageNameExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expression</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L134"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.setPageNameExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the <code class="docutils literal notranslate"><span class="pre">expression</span></code> (or field name) used for calculating the page
+name.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.pageNameExpression" title="qgis.core.QgsLayoutAtlas.pageNameExpression"><code class="xref py py-func docutils literal notranslate"><span class="pre">pageNameExpression()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>expression</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.setSortAscending">
+<span class="sig-name descname"><span class="pre">setSortAscending</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ascending</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L178"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.setSortAscending" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether features should be sorted in an ascending order.</p>
+<p>This property has no effect is <a class="reference internal" href="#qgis.core.QgsLayoutAtlas.sortFeatures" title="qgis.core.QgsLayoutAtlas.sortFeatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">sortFeatures()</span></code></a>
+is <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setSortFeatures" title="qgis.core.QgsLayoutAtlas.setSortFeatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSortFeatures()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.sortAscending" title="qgis.core.QgsLayoutAtlas.sortAscending"><code class="xref py py-func docutils literal notranslate"><span class="pre">sortAscending()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setSortExpression" title="qgis.core.QgsLayoutAtlas.setSortExpression"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSortExpression()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ascending</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.setSortExpression">
+<span class="sig-name descname"><span class="pre">setSortExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expression</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L200"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.setSortExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the <code class="docutils literal notranslate"><span class="pre">expression</span></code> (or field name) to use for sorting features.</p>
+<p>This property has no effect is <a class="reference internal" href="#qgis.core.QgsLayoutAtlas.sortFeatures" title="qgis.core.QgsLayoutAtlas.sortFeatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">sortFeatures()</span></code></a>
+is <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setSortFeatures" title="qgis.core.QgsLayoutAtlas.setSortFeatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSortFeatures()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setSortAscending" title="qgis.core.QgsLayoutAtlas.setSortAscending"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSortAscending()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.sortExpression" title="qgis.core.QgsLayoutAtlas.sortExpression"><code class="xref py py-func docutils literal notranslate"><span class="pre">sortExpression()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>expression</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.setSortFeatures">
+<span class="sig-name descname"><span class="pre">setSortFeatures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L156"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.setSortFeatures" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether features should be sorted in the atlas.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.sortFeatures" title="qgis.core.QgsLayoutAtlas.sortFeatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">sortFeatures()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setSortAscending" title="qgis.core.QgsLayoutAtlas.setSortAscending"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSortAscending()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setSortExpression" title="qgis.core.QgsLayoutAtlas.setSortExpression"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSortExpression()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.sortAscending">
+<span class="sig-name descname"><span class="pre">sortAscending</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L167"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.sortAscending" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if features should be sorted in an ascending order.</p>
+<p>This property has no effect is <a class="reference internal" href="#qgis.core.QgsLayoutAtlas.sortFeatures" title="qgis.core.QgsLayoutAtlas.sortFeatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">sortFeatures()</span></code></a>
+is <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.sortFeatures" title="qgis.core.QgsLayoutAtlas.sortFeatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">sortFeatures()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setSortAscending" title="qgis.core.QgsLayoutAtlas.setSortAscending"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSortAscending()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.sortExpression" title="qgis.core.QgsLayoutAtlas.sortExpression"><code class="xref py py-func docutils literal notranslate"><span class="pre">sortExpression()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.sortExpression">
+<span class="sig-name descname"><span class="pre">sortExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L189"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.sortExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the expression (or field name) to use for sorting features.</p>
+<p>This property has no effect is <a class="reference internal" href="#qgis.core.QgsLayoutAtlas.sortFeatures" title="qgis.core.QgsLayoutAtlas.sortFeatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">sortFeatures()</span></code></a>
+is <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.sortFeatures" title="qgis.core.QgsLayoutAtlas.sortFeatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">sortFeatures()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.sortAscending" title="qgis.core.QgsLayoutAtlas.sortAscending"><code class="xref py py-func docutils literal notranslate"><span class="pre">sortAscending()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setSortExpression" title="qgis.core.QgsLayoutAtlas.setSortExpression"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSortExpression()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.sortFeatures">
+<span class="sig-name descname"><span class="pre">sortFeatures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L148"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.sortFeatures" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if features should be sorted in the atlas.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.setSortFeatures" title="qgis.core.QgsLayoutAtlas.setSortFeatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSortFeatures()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.sortAscending" title="qgis.core.QgsLayoutAtlas.sortAscending"><code class="xref py py-func docutils literal notranslate"><span class="pre">sortAscending()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsLayoutAtlas.sortExpression" title="qgis.core.QgsLayoutAtlas.sortExpression"><code class="xref py py-func docutils literal notranslate"><span class="pre">sortExpression()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.toggled">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">toggled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L317"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.toggled" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when atlas is enabled or disabled.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsLayoutAtlas.updateFeatures">
+<span class="sig-name descname"><span class="pre">updateFeatures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/layout/qgslayoutatlas.h#L243"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsLayoutAtlas.updateFeatures" title="Link to this definition">¶</a></dt>
+<dd><p>Requeries the current atlas coverage layer and applies filtering and
+sorting. Returns number of matching features.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

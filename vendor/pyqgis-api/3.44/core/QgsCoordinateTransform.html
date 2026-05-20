@@ -1,0 +1,1222 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsCoordinateTransform</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsCoordinateTransform.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsCoordinateTransformContext" href="QgsCoordinateTransformContext.html" />
+    <link rel="prev" title="Class: QgsCoordinateReferenceSystemUtils" href="QgsCoordinateReferenceSystemUtils.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsCoordinateTransform</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsCoordinateTransform">
+<span id="class-qgscoordinatetransform"></span><h1>Class: QgsCoordinateTransform<a class="headerlink" href="#module-QgsCoordinateTransform" title="Link to this heading">¶</a></h1>
+<p>Handles coordinate transforms between two coordinate systems.</p>
+<p>This class can convert map coordinates to a different coordinate
+reference system. It is normally associated with a map layer and is used
+to transform between the layer’s coordinate system and the coordinate
+system of the map canvas, although it can be used in a more general
+sense to transform coordinates.</p>
+<p>When used to transform between a layer and the map canvas, all
+references to source and destination coordinate systems refer to layer
+and map canvas respectively. All operations are from the perspective of
+the layer. For example, a forward transformation transforms coordinates
+from the layer’s coordinate system to the map canvas.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Since QGIS 3.0 <a class="reference internal" href="QgsCoordinateReferenceSystem.html#module-QgsCoordinateReferenceSystem" title="QgsCoordinateReferenceSystem"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCoordinateReferenceSystem</span></code></a> objects are implicitly shared.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Since QGIS 3.20 The <a class="reference internal" href="#module-QgsCoordinateTransform" title="QgsCoordinateTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCoordinateTransform</span></code></a> class can perform time-dependent transformations
+between a static and dynamic CRS based on either the source OR destination CRS coordinate epoch,
+however dynamic CRS to dynamic CRS transformations are not currently supported.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="QgsDatumTransform.html#module-QgsDatumTransform" title="QgsDatumTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDatumTransform</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="QgsCoordinateTransformContext.html#module-QgsCoordinateTransformContext" title="QgsCoordinateTransformContext"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCoordinateTransformContext</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsCoordinateTransform-all-members.html">List of all members, including inherited members</a></p>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.__init__" title="qgis.core.QgsCoordinateTransform.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.allowFallbackTransforms" title="qgis.core.QgsCoordinateTransform.allowFallbackTransforms"><code class="xref py py-obj docutils literal notranslate"><span class="pre">allowFallbackTransforms</span></code></a></p></td>
+<td><p>Returns whether &quot;ballpark&quot; fallback transformations will be used in the case that the specified coordinate operation fails (such as when coordinates from outside a required grid shift file are transformed).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.context" title="qgis.core.QgsCoordinateTransform.context"><code class="xref py py-obj docutils literal notranslate"><span class="pre">context</span></code></a></p></td>
+<td><p>Returns the context in which the coordinate transform will be calculated.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.coordinateOperation" title="qgis.core.QgsCoordinateTransform.coordinateOperation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">coordinateOperation</span></code></a></p></td>
+<td><p>Returns a Proj string representing the coordinate operation which will be used to transform coordinates.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.destinationCrs" title="qgis.core.QgsCoordinateTransform.destinationCrs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">destinationCrs</span></code></a></p></td>
+<td><p>Returns the destination coordinate reference system, which the transform will transform coordinates to.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.destinationDatumTransformId" title="qgis.core.QgsCoordinateTransform.destinationDatumTransformId"><code class="xref py py-obj docutils literal notranslate"><span class="pre">destinationDatumTransformId</span></code></a></p></td>
+<td><p>Returns the ID of the datum transform to use when projecting to the destination CRS.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.disableFallbackOperationHandler" title="qgis.core.QgsCoordinateTransform.disableFallbackOperationHandler"><code class="xref py py-obj docutils literal notranslate"><span class="pre">disableFallbackOperationHandler</span></code></a></p></td>
+<td><p>Sets whether the default fallback operation handler is disabled for this transform instance.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.fallbackOperationOccurred" title="qgis.core.QgsCoordinateTransform.fallbackOperationOccurred"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fallbackOperationOccurred</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if a fallback operation occurred for the most recent transform.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.hasVerticalComponent" title="qgis.core.QgsCoordinateTransform.hasVerticalComponent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hasVerticalComponent</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the transform includes a vertical component, i.e. if both the <code class="xref py py-func docutils literal notranslate"><span class="pre">sourceCrs()</span></code> and <code class="xref py py-func docutils literal notranslate"><span class="pre">destinationCrs()</span></code> have a vertical axis.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.instantiatedCoordinateOperationDetails" title="qgis.core.QgsCoordinateTransform.instantiatedCoordinateOperationDetails"><code class="xref py py-obj docutils literal notranslate"><span class="pre">instantiatedCoordinateOperationDetails</span></code></a></p></td>
+<td><p>Returns the transform details representing the coordinate operation which is being used to transform coordinates.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.isShortCircuited" title="qgis.core.QgsCoordinateTransform.isShortCircuited"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isShortCircuited</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the transform short circuits because the source and destination are equivalent.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.isValid" title="qgis.core.QgsCoordinateTransform.isValid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isValid</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the coordinate transform is valid, ie both the source and destination CRS have been set and are valid.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.scaleFactor" title="qgis.core.QgsCoordinateTransform.scaleFactor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scaleFactor</span></code></a></p></td>
+<td><p>Computes an <em>estimated</em> conversion factor between source and destination units:</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setAllowFallbackTransforms" title="qgis.core.QgsCoordinateTransform.setAllowFallbackTransforms"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setAllowFallbackTransforms</span></code></a></p></td>
+<td><p>Sets whether &quot;ballpark&quot; fallback transformations can be used in the case that the specified coordinate operation fails (such as when coordinates from outside a required grid shift file are transformed).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setBallparkTransformsAreAppropriate" title="qgis.core.QgsCoordinateTransform.setBallparkTransformsAreAppropriate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setBallparkTransformsAreAppropriate</span></code></a></p></td>
+<td><p>Sets whether approximate &quot;ballpark&quot; results are appropriate for this coordinate transform.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setContext" title="qgis.core.QgsCoordinateTransform.setContext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setContext</span></code></a></p></td>
+<td><p>Sets the <cite>context</cite> in which the coordinate transform should be calculated.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setCoordinateOperation" title="qgis.core.QgsCoordinateTransform.setCoordinateOperation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setCoordinateOperation</span></code></a></p></td>
+<td><p>Sets a Proj string representing the coordinate <cite>operation</cite> which will be used to transform coordinates.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setDestinationCrs" title="qgis.core.QgsCoordinateTransform.setDestinationCrs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setDestinationCrs</span></code></a></p></td>
+<td><p>Sets the destination coordinate reference system.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setDestinationDatumTransformId" title="qgis.core.QgsCoordinateTransform.setDestinationDatumTransformId"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setDestinationDatumTransformId</span></code></a></p></td>
+<td><p>Sets the <cite>datumId</cite> ID of the datum transform to use when projecting to the destination CRS.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setSourceCrs" title="qgis.core.QgsCoordinateTransform.setSourceCrs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setSourceCrs</span></code></a></p></td>
+<td><p>Sets the source coordinate reference system.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setSourceDatumTransformId" title="qgis.core.QgsCoordinateTransform.setSourceDatumTransformId"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setSourceDatumTransformId</span></code></a></p></td>
+<td><p>Sets the <cite>datumId</cite> ID of the datum transform to use when projecting from the source CRS.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.sourceCrs" title="qgis.core.QgsCoordinateTransform.sourceCrs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sourceCrs</span></code></a></p></td>
+<td><p>Returns the source coordinate reference system, which the transform will transform coordinates from.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.sourceDatumTransformId" title="qgis.core.QgsCoordinateTransform.sourceDatumTransformId"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sourceDatumTransformId</span></code></a></p></td>
+<td><p>Returns the ID of the datum transform to use when projecting from the source CRS.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.transform" title="qgis.core.QgsCoordinateTransform.transform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transform</span></code></a></p></td>
+<td><p>Transform the point from the source CRS to the destination CRS.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.transformBoundingBox" title="qgis.core.QgsCoordinateTransform.transformBoundingBox"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transformBoundingBox</span></code></a></p></td>
+<td><p>Transforms a rectangle from the source CRS to the destination CRS.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.transformCoords" title="qgis.core.QgsCoordinateTransform.transformCoords"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transformCoords</span></code></a></p></td>
+<td><p>Transform an array of coordinates to the destination CRS.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.transformInPlace" title="qgis.core.QgsCoordinateTransform.transformInPlace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transformInPlace</span></code></a></p></td>
+<td><p>Transforms an array of x, y and z double coordinates in place, from the source CRS to the destination CRS.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.transformPolygon" title="qgis.core.QgsCoordinateTransform.transformPolygon"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transformPolygon</span></code></a></p></td>
+<td><p>Transforms a polygon to the destination coordinate system.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.invalidateCache" title="qgis.core.QgsCoordinateTransform.invalidateCache"><code class="xref py py-obj docutils literal notranslate"><span class="pre">invalidateCache</span></code></a></p></td>
+<td><p>Clears the internal cache used to initialize QgsCoordinateTransform objects.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.isTransformationPossible" title="qgis.core.QgsCoordinateTransform.isTransformationPossible"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isTransformationPossible</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if it is theoretically possible to transform between <cite>source</cite> and <cite>destination</cite> CRSes.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsCoordinateTransform</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L57"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Default constructor, creates an invalid QgsCoordinateTransform.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">destination</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateTransformContext.html#qgis.core.QgsCoordinateTransformContext" title="qgis.core.QgsCoordinateTransformContext"><span class="pre">QgsCoordinateTransformContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">flags</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.CoordinateTransformationFlags" title="qgis.core.Qgis.CoordinateTransformationFlags"><span class="pre">Qgis.CoordinateTransformationFlags</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.CoordinateTransformationFlag" title="qgis.core.Qgis.CoordinateTransformationFlag"><span class="pre">Qgis.CoordinateTransformationFlag</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qgis.CoordinateTransformationFlags()</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Constructs a QgsCoordinateTransform to transform from the <code class="docutils literal notranslate"><span class="pre">source</span></code> to
+<code class="docutils literal notranslate"><span class="pre">destination</span></code> coordinate reference system.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">context</span></code> argument specifies the context under which the transform
+will be applied, and is used for calculating necessary datum transforms
+to utilize.</p>
+<p>Python scripts should generally use the constructor variant which
+accepts a <a class="reference internal" href="QgsProject.html#module-QgsProject" title="QgsProject"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProject</span></code></a> instance instead of this constructor.</p>
+<p>Since QGIS 3.26 the optional <code class="docutils literal notranslate"><span class="pre">flags</span></code> argument can be used to specify
+flags which dictate the behavior of the transformation.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Since QGIS 3.20 The QgsCoordinateTransform class can perform time-dependent transformations
+between a static and dynamic CRS based on either the source OR destination CRS coordinate epoch,
+however dynamic CRS to dynamic CRS transformations are not currently supported.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Do NOT use an empty/default constructed <code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCoordinateTransformContext`()</span>
+<span class="pre">object</span> <span class="pre">when</span> <span class="pre">creating</span> <span class="pre">QgsCoordinateTransform</span> <span class="pre">objects.</span> <span class="pre">This</span> <span class="pre">prevents</span> <span class="pre">correct</span>
+<span class="pre">datum</span> <span class="pre">transform</span> <span class="pre">handling</span> <span class="pre">and</span> <span class="pre">may</span> <span class="pre">result</span> <span class="pre">in</span> <span class="pre">inaccurate</span> <span class="pre">transformations.</span> <span class="pre">Always</span>
+<span class="pre">ensure</span> <span class="pre">that</span> <span class="pre">the</span> <span class="pre">:py:class:`QgsCoordinateTransformContext</span></code> object is correctly retrieved
+based on the current code context, or use the constructor variant which
+accepts a <a class="reference internal" href="QgsProject.html#module-QgsProject" title="QgsProject"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProject</span></code></a> argument instead.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>source</strong> (<a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><em>QgsCoordinateReferenceSystem</em></a>)</p></li>
+<li><p><strong>destination</strong> (<a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><em>QgsCoordinateReferenceSystem</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsCoordinateTransformContext.html#qgis.core.QgsCoordinateTransformContext" title="qgis.core.QgsCoordinateTransformContext"><em>QgsCoordinateTransformContext</em></a>)</p></li>
+<li><p><strong>flags</strong> (<em>Union</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.CoordinateTransformationFlags" title="qgis.core.Qgis.CoordinateTransformationFlags"><em>Qgis.CoordinateTransformationFlags</em></a><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.CoordinateTransformationFlag" title="qgis.core.Qgis.CoordinateTransformationFlag"><em>Qgis.CoordinateTransformationFlag</em></a><em>] </em><em>= Qgis.CoordinateTransformationFlags</em><em>(</em><em>)</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">destination</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">project</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><span class="pre">QgsProject</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flags</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.CoordinateTransformationFlags" title="qgis.core.Qgis.CoordinateTransformationFlags"><span class="pre">Qgis.CoordinateTransformationFlags</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.CoordinateTransformationFlag" title="qgis.core.Qgis.CoordinateTransformationFlag"><span class="pre">Qgis.CoordinateTransformationFlag</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qgis.CoordinateTransformationFlags()</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Constructs a QgsCoordinateTransform to transform from the <code class="docutils literal notranslate"><span class="pre">source</span></code> to
+<code class="docutils literal notranslate"><span class="pre">destination</span></code> coordinate reference system, when used with the given
+<code class="docutils literal notranslate"><span class="pre">project</span></code>.</p>
+<p>No reference to <code class="docutils literal notranslate"><span class="pre">project</span></code> is stored or utilized outside of the
+constructor, and it is used to retrieve the project’s transform context
+only.</p>
+<p>Python scripts should utilize the <a class="reference internal" href="QgsProject.html#qgis.core.QgsProject.instance" title="qgis.core.QgsProject.instance"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsProject.instance()</span></code></a>
+project instance when creating QgsCoordinateTransform. This will ensure
+that any datum transforms defined in the project will be correctly
+respected during coordinate transforms. E.g.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">transform</span> <span class="o">=</span> <span class="n">QgsCoordinateTransform</span><span class="p">(</span><span class="n">QgsCoordinateReferenceSystem</span><span class="p">(</span><span class="s2">&quot;EPSG:3111&quot;</span><span class="p">),</span>
+                                   <span class="n">QgsCoordinateReferenceSystem</span><span class="p">(</span><span class="s2">&quot;EPSG:4326&quot;</span><span class="p">),</span> <span class="n">QgsProject</span><span class="o">.</span><span class="n">instance</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>Since QGIS 3.26 the optional <code class="docutils literal notranslate"><span class="pre">flags</span></code> argument can be used to specify
+flags which dictate the behavior of the transformation.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Since QGIS 3.20 The QgsCoordinateTransform class can perform time-dependent transformations
+between a static and dynamic CRS based on either the source OR destination CRS coordinate epoch,
+however dynamic CRS to dynamic CRS transformations are not currently supported.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>source</strong> (<a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><em>QgsCoordinateReferenceSystem</em></a>)</p></li>
+<li><p><strong>destination</strong> (<a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><em>QgsCoordinateReferenceSystem</em></a>)</p></li>
+<li><p><strong>project</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><em>QgsProject</em></a><em>]</em>)</p></li>
+<li><p><strong>flags</strong> (<em>Union</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.CoordinateTransformationFlags" title="qgis.core.Qgis.CoordinateTransformationFlags"><em>Qgis.CoordinateTransformationFlags</em></a><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.CoordinateTransformationFlag" title="qgis.core.Qgis.CoordinateTransformationFlag"><em>Qgis.CoordinateTransformationFlag</em></a><em>] </em><em>= Qgis.CoordinateTransformationFlags</em><em>(</em><em>)</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">destination</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sourceDatumTransformId</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">destinationDatumTransformId</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Constructs a QgsCoordinateTransform to transform from the <code class="docutils literal notranslate"><span class="pre">source</span></code> to
+<code class="docutils literal notranslate"><span class="pre">destination</span></code> coordinate reference system, with the specified datum
+transforms (see <a class="reference internal" href="QgsDatumTransform.html#module-QgsDatumTransform" title="QgsDatumTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDatumTransform</span></code></a>).</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.40: </span>Will be removed in QGIS 4.0. Use the constructor with a <a class="reference internal" href="QgsCoordinateTransformContext.html#module-QgsCoordinateTransformContext" title="QgsCoordinateTransformContext"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCoordinateTransformContext</span></code></a> argument instead.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>source</strong> (<a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><em>QgsCoordinateReferenceSystem</em></a>)</p></li>
+<li><p><strong>destination</strong> (<a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><em>QgsCoordinateReferenceSystem</em></a>)</p></li>
+<li><p><strong>sourceDatumTransformId</strong> (<em>int</em>)</p></li>
+<li><p><strong>destinationDatumTransformId</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">o</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsCoordinateTransform" title="qgis.core.QgsCoordinateTransform"><span class="pre">QgsCoordinateTransform</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>o</strong> (<a class="reference internal" href="#qgis.core.QgsCoordinateTransform" title="qgis.core.QgsCoordinateTransform"><em>QgsCoordinateTransform</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.TransformDirection">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">TransformDirection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.TransformDirection" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>Indicates the direction (forward or inverse) of a transform.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">Forward</span></code>: Forward transform (from source to destination)</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsCoordinateTransform.ForwardTransform</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Reverse</span></code>: Reverse/inverse transform (from destination to source)</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsCoordinateTransform.ReverseTransform</span></code> in older QGIS releases.</p>
+</li>
+</ul>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.allowFallbackTransforms">
+<span class="sig-name descname"><span class="pre">allowFallbackTransforms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L461"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.allowFallbackTransforms" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether “ballpark” fallback transformations will be used in the
+case that the specified coordinate operation fails (such as when
+coordinates from outside a required grid shift file are transformed).
+See <a class="reference internal" href="#qgis.core.QgsCoordinateTransform.fallbackOperationOccurred" title="qgis.core.QgsCoordinateTransform.fallbackOperationOccurred"><code class="xref py py-func docutils literal notranslate"><span class="pre">fallbackOperationOccurred()</span></code></a> for
+further details.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Requires Proj 6.0 or later. Builds based on earlier Proj versions will ignore this setting.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setAllowFallbackTransforms" title="qgis.core.QgsCoordinateTransform.setAllowFallbackTransforms"><code class="xref py py-func docutils literal notranslate"><span class="pre">setAllowFallbackTransforms()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setBallparkTransformsAreAppropriate" title="qgis.core.QgsCoordinateTransform.setBallparkTransformsAreAppropriate"><code class="xref py py-func docutils literal notranslate"><span class="pre">setBallparkTransformsAreAppropriate()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.context">
+<span class="sig-name descname"><span class="pre">context</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsCoordinateTransformContext.html#qgis.core.QgsCoordinateTransformContext" title="qgis.core.QgsCoordinateTransformContext"><span class="pre">QgsCoordinateTransformContext</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L195"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.context" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the context in which the coordinate transform will be
+calculated.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setContext" title="qgis.core.QgsCoordinateTransform.setContext"><code class="xref py py-func docutils literal notranslate"><span class="pre">setContext()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsCoordinateTransformContext.html#qgis.core.QgsCoordinateTransformContext" title="qgis.core.QgsCoordinateTransformContext">QgsCoordinateTransformContext</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.coordinateOperation">
+<span class="sig-name descname"><span class="pre">coordinateOperation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L402"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.coordinateOperation" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a Proj string representing the coordinate operation which will
+be used to transform coordinates.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The string returned by this method gives the desired coordinate operation string, based on
+the state of the <a class="reference internal" href="QgsCoordinateTransformContext.html#module-QgsCoordinateTransformContext" title="QgsCoordinateTransformContext"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCoordinateTransformContext</span></code></a> object given in the <a class="reference internal" href="#module-QgsCoordinateTransform" title="QgsCoordinateTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCoordinateTransform</span></code></a>’s constructor.
+It may be an empty string if no explicit coordinate operation is required. In order to determine the
+ACTUAL coordinate operation which is being used by the transform, use the <a class="reference internal" href="#qgis.core.QgsCoordinateTransform.instantiatedCoordinateOperationDetails" title="qgis.core.QgsCoordinateTransform.instantiatedCoordinateOperationDetails"><code class="xref py py-func docutils literal notranslate"><span class="pre">instantiatedCoordinateOperationDetails()</span></code></a> call instead.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Requires Proj 6.0 or later. Builds based on earlier Proj versions will always return
+an empty string, and the deprecated <a class="reference internal" href="#qgis.core.QgsCoordinateTransform.sourceDatumTransformId" title="qgis.core.QgsCoordinateTransform.sourceDatumTransformId"><code class="xref py py-func docutils literal notranslate"><span class="pre">sourceDatumTransformId()</span></code></a> or <a class="reference internal" href="#qgis.core.QgsCoordinateTransform.destinationDatumTransformId" title="qgis.core.QgsCoordinateTransform.destinationDatumTransformId"><code class="xref py py-func docutils literal notranslate"><span class="pre">destinationDatumTransformId()</span></code></a> methods should be used instead.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.instantiatedCoordinateOperationDetails" title="qgis.core.QgsCoordinateTransform.instantiatedCoordinateOperationDetails"><code class="xref py py-func docutils literal notranslate"><span class="pre">instantiatedCoordinateOperationDetails()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setCoordinateOperation" title="qgis.core.QgsCoordinateTransform.setCoordinateOperation"><code class="xref py py-func docutils literal notranslate"><span class="pre">setCoordinateOperation()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.8.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.destinationCrs">
+<span class="sig-name descname"><span class="pre">destinationCrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L211"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.destinationCrs" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the destination coordinate reference system, which the transform
+will transform coordinates to.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setDestinationCrs" title="qgis.core.QgsCoordinateTransform.setDestinationCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">setDestinationCrs()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.sourceCrs" title="qgis.core.QgsCoordinateTransform.sourceCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">sourceCrs()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem">QgsCoordinateReferenceSystem</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.destinationDatumTransformId">
+<span class="sig-name descname"><span class="pre">destinationDatumTransformId</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L565"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.destinationDatumTransformId" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the ID of the datum transform to use when projecting to the
+destination CRS.</p>
+<p>This is usually calculated automatically from the transform’s
+<a class="reference internal" href="QgsCoordinateTransformContext.html#module-QgsCoordinateTransformContext" title="QgsCoordinateTransformContext"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCoordinateTransformContext</span></code></a>, but can be manually
+overwritten by a call to
+<a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setDestinationDatumTransformId" title="qgis.core.QgsCoordinateTransform.setDestinationDatumTransformId"><code class="xref py py-func docutils literal notranslate"><span class="pre">setDestinationDatumTransformId()</span></code></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="QgsDatumTransform.html#module-QgsDatumTransform" title="QgsDatumTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDatumTransform</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setDestinationDatumTransformId" title="qgis.core.QgsCoordinateTransform.setDestinationDatumTransformId"><code class="xref py py-func docutils literal notranslate"><span class="pre">setDestinationDatumTransformId()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.sourceDatumTransformId" title="qgis.core.QgsCoordinateTransform.sourceDatumTransformId"><code class="xref py py-func docutils literal notranslate"><span class="pre">sourceDatumTransformId()</span></code></a></p>
+</div>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.40: </span>Unused on builds based on Proj 6.0 or later.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.disableFallbackOperationHandler">
+<span class="sig-name descname"><span class="pre">disableFallbackOperationHandler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">disabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L510"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.disableFallbackOperationHandler" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether the default fallback operation handler is disabled for this
+transform instance.</p>
+<p>If the default handler is <code class="docutils literal notranslate"><span class="pre">disabled</span></code> then it is possible to determine
+whether a fallback operation occurred by testing
+<a class="reference internal" href="#qgis.core.QgsCoordinateTransform.fallbackOperationOccurred" title="qgis.core.QgsCoordinateTransform.fallbackOperationOccurred"><code class="xref py py-func docutils literal notranslate"><span class="pre">fallbackOperationOccurred()</span></code></a> immediately
+after a transformation.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This setting applies to a single instance of a coordinate transform only,
+and is not copied when a coordinate transform object is copied or assigned.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Requires Proj 6.0 or later. Builds based on earlier Proj versions will never perform fallback operations.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.fallbackOperationOccurred" title="qgis.core.QgsCoordinateTransform.fallbackOperationOccurred"><code class="xref py py-func docutils literal notranslate"><span class="pre">fallbackOperationOccurred()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>disabled</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.fallbackOperationOccurred">
+<span class="sig-name descname"><span class="pre">fallbackOperationOccurred</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L520"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.fallbackOperationOccurred" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if a fallback operation occurred for the most recent
+transform.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Requires Proj 6.0 or later. Builds based on earlier Proj versions will never perform fallback operations.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.disableFallbackOperationHandler" title="qgis.core.QgsCoordinateTransform.disableFallbackOperationHandler"><code class="xref py py-func docutils literal notranslate"><span class="pre">disableFallbackOperationHandler()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.hasVerticalComponent">
+<span class="sig-name descname"><span class="pre">hasVerticalComponent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L384"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.hasVerticalComponent" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the transform includes a vertical component, i.e. if
+both the <a class="reference internal" href="#qgis.core.QgsCoordinateTransform.sourceCrs" title="qgis.core.QgsCoordinateTransform.sourceCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">sourceCrs()</span></code></a> and
+<a class="reference internal" href="#qgis.core.QgsCoordinateTransform.destinationCrs" title="qgis.core.QgsCoordinateTransform.destinationCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">destinationCrs()</span></code></a> have a vertical axis.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.40.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.instantiatedCoordinateOperationDetails">
+<span class="sig-name descname"><span class="pre">instantiatedCoordinateOperationDetails</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsDatumTransform.html#qgis.core.QgsDatumTransform.TransformDetails" title="qgis.core.QgsDatumTransform.TransformDetails"><span class="pre">QgsDatumTransform.TransformDetails</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L417"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.instantiatedCoordinateOperationDetails" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the transform details representing the coordinate operation
+which is being used to transform coordinates.</p>
+<p>This may differ from the result returned by
+<a class="reference internal" href="#qgis.core.QgsCoordinateTransform.coordinateOperation" title="qgis.core.QgsCoordinateTransform.coordinateOperation"><code class="xref py py-func docutils literal notranslate"><span class="pre">coordinateOperation()</span></code></a> if the desired
+coordinate operation was not successfully instantiated.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Requires Proj 6.0 or later. Builds based on earlier Proj versions will always return
+an empty result, and the deprecated <a class="reference internal" href="#qgis.core.QgsCoordinateTransform.sourceDatumTransformId" title="qgis.core.QgsCoordinateTransform.sourceDatumTransformId"><code class="xref py py-func docutils literal notranslate"><span class="pre">sourceDatumTransformId()</span></code></a> or <a class="reference internal" href="#qgis.core.QgsCoordinateTransform.destinationDatumTransformId" title="qgis.core.QgsCoordinateTransform.destinationDatumTransformId"><code class="xref py py-func docutils literal notranslate"><span class="pre">destinationDatumTransformId()</span></code></a> methods should be used instead.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.coordinateOperation" title="qgis.core.QgsCoordinateTransform.coordinateOperation"><code class="xref py py-func docutils literal notranslate"><span class="pre">coordinateOperation()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.2.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsDatumTransform.html#qgis.core.QgsDatumTransform.TransformDetails" title="qgis.core.QgsDatumTransform.TransformDetails">QgsDatumTransform.TransformDetails</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.invalidateCache">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">invalidateCache</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L602"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.invalidateCache" title="Link to this definition">¶</a></dt>
+<dd><p>Clears the internal cache used to initialize QgsCoordinateTransform
+objects. This should be called whenever the srs database has been
+modified in order to ensure that outdated CRS transforms are not
+created.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.isShortCircuited">
+<span class="sig-name descname"><span class="pre">isShortCircuited</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L376"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.isShortCircuited" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the transform short circuits because the source and
+destination are equivalent.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.isTransformationPossible">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">isTransformationPossible</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">destination</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L158"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.isTransformationPossible" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if it is theoretically possible to transform between
+<code class="docutils literal notranslate"><span class="pre">source</span></code> and <code class="docutils literal notranslate"><span class="pre">destination</span></code> CRSes.</p>
+<p>For example, will return <code class="docutils literal notranslate"><span class="pre">False</span></code> if <code class="docutils literal notranslate"><span class="pre">source</span></code> and <code class="docutils literal notranslate"><span class="pre">destination</span></code>
+relate to different celestial bodies and a transformation between them
+will never be possible.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This method tests only if it is theoretically possible to transform between the CRSes, not whether a
+transform can actually be constructed on the system. It is possible that this method may return <code class="docutils literal notranslate"><span class="pre">True</span></code>,
+yet construction of a matching <a class="reference internal" href="#qgis.core.QgsCoordinateTransform" title="qgis.core.QgsCoordinateTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCoordinateTransform</span></code></a> fails (e.g. due to missing grid shift files on the system).</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>source</strong> (<a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><em>QgsCoordinateReferenceSystem</em></a>)</p></li>
+<li><p><strong>destination</strong> (<a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><em>QgsCoordinateReferenceSystem</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.isValid">
+<span class="sig-name descname"><span class="pre">isValid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L164"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.isValid" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the coordinate transform is valid, ie both the
+source and destination CRS have been set and are valid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.scaleFactor">
+<span class="sig-name descname"><span class="pre">scaleFactor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">referenceExtent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><span class="pre">QgsRectangle</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L614"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.scaleFactor" title="Link to this definition">¶</a></dt>
+<dd><p>Computes an <em>estimated</em> conversion factor between source and destination
+units:</p>
+<p>sourceUnits * scaleFactor = destinationUnits</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>referenceExtent</strong> (<a class="reference internal" href="QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><em>QgsRectangle</em></a>) – A reference extent based on which to perform the
+computation</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.setAllowFallbackTransforms">
+<span class="sig-name descname"><span class="pre">setAllowFallbackTransforms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allowed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L448"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.setAllowFallbackTransforms" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether “ballpark” fallback transformations can be used in the case
+that the specified coordinate operation fails (such as when coordinates
+from outside a required grid shift file are transformed). See
+<a class="reference internal" href="#qgis.core.QgsCoordinateTransform.fallbackOperationOccurred" title="qgis.core.QgsCoordinateTransform.fallbackOperationOccurred"><code class="xref py py-func docutils literal notranslate"><span class="pre">fallbackOperationOccurred()</span></code></a> for further
+details.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Requires Proj 6.0 or later. Builds based on earlier Proj versions will ignore this setting.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If <a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setBallparkTransformsAreAppropriate" title="qgis.core.QgsCoordinateTransform.setBallparkTransformsAreAppropriate"><code class="xref py py-func docutils literal notranslate"><span class="pre">setBallparkTransformsAreAppropriate()</span></code></a> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code>, this setting will be ignored
+and fallback transformations will always be permitted.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.allowFallbackTransforms" title="qgis.core.QgsCoordinateTransform.allowFallbackTransforms"><code class="xref py py-func docutils literal notranslate"><span class="pre">allowFallbackTransforms()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setBallparkTransformsAreAppropriate" title="qgis.core.QgsCoordinateTransform.setBallparkTransformsAreAppropriate"><code class="xref py py-func docutils literal notranslate"><span class="pre">setBallparkTransformsAreAppropriate()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>allowed</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.setBallparkTransformsAreAppropriate">
+<span class="sig-name descname"><span class="pre">setBallparkTransformsAreAppropriate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">appropriate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L494"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.setBallparkTransformsAreAppropriate" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether approximate “ballpark” results are appropriate for this
+coordinate transform.</p>
+<p>When a coordinate transform is only being used to generate ballpark
+results then the <code class="docutils literal notranslate"><span class="pre">appropriate</span></code> argument should be set to <code class="docutils literal notranslate"><span class="pre">True</span></code>.
+This indicates that its perfectable acceptable (and even expected!) for
+the transform to use fallback coordinate operations in the case that the
+preferred or user-specified operation fails (such as when coordinates
+from outside of a grid shift file’s extent are transformed).</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">appropriate</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, then no warnings will be generated
+when the transform falls back to a default operation, which may
+introduce inaccuracies when compared to the default/specified coordinate
+operation.</p>
+<p>This should be set when a transform expects that coordinates outside of
+the direct area of use while be transformed, e.g. when transforming from
+a global extent to a CRS with a localized area of use.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">appropriate</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code> (the default behavior), then transforms
+MAY STILL fallback to default operations when the preferred or
+user-specified operation fails, however whenever this occurs a
+user-visible warning will be generated.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">appropriate</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, then this setting overrides
+<a class="reference internal" href="#qgis.core.QgsCoordinateTransform.allowFallbackTransforms" title="qgis.core.QgsCoordinateTransform.allowFallbackTransforms"><code class="xref py py-func docutils literal notranslate"><span class="pre">allowFallbackTransforms()</span></code></a> and fallback
+transforms will always be allowed when required.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This setting applies to a single instance of a coordinate transform only,
+and is not copied when a coordinate transform object is copied or assigned.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Requires Proj 6.0 or later. Builds based on earlier Proj versions will ignore this setting.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>appropriate</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.setContext">
+<span class="sig-name descname"><span class="pre">setContext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateTransformContext.html#qgis.core.QgsCoordinateTransformContext" title="qgis.core.QgsCoordinateTransformContext"><span class="pre">QgsCoordinateTransformContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L187"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.setContext" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the <code class="docutils literal notranslate"><span class="pre">context</span></code> in which the coordinate transform should be
+calculated.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.context" title="qgis.core.QgsCoordinateTransform.context"><code class="xref py py-func docutils literal notranslate"><span class="pre">context()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsCoordinateTransformContext.html#qgis.core.QgsCoordinateTransformContext" title="qgis.core.QgsCoordinateTransformContext"><em>QgsCoordinateTransformContext</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.setCoordinateOperation">
+<span class="sig-name descname"><span class="pre">setCoordinateOperation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">operation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L432"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.setCoordinateOperation" title="Link to this definition">¶</a></dt>
+<dd><p>Sets a Proj string representing the coordinate <code class="docutils literal notranslate"><span class="pre">operation</span></code> which will
+be used to transform coordinates.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>It is the caller’s responsibility to ensure that <code class="docutils literal notranslate"><span class="pre">operation</span></code> is a valid Proj
+coordinate operation string.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Requires Proj 6.0 or later. Builds based on earlier Proj versions will ignore this setting,
+and the deprecated <a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setSourceDatumTransformId" title="qgis.core.QgsCoordinateTransform.setSourceDatumTransformId"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSourceDatumTransformId()</span></code></a> or <a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setDestinationDatumTransformId" title="qgis.core.QgsCoordinateTransform.setDestinationDatumTransformId"><code class="xref py py-func docutils literal notranslate"><span class="pre">setDestinationDatumTransformId()</span></code></a> methods should be used instead.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.coordinateOperation" title="qgis.core.QgsCoordinateTransform.coordinateOperation"><code class="xref py py-func docutils literal notranslate"><span class="pre">coordinateOperation()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.8.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>operation</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.setDestinationCrs">
+<span class="sig-name descname"><span class="pre">setDestinationCrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">crs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L180"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.setDestinationCrs" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the destination coordinate reference system.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>crs</strong> (<a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><em>QgsCoordinateReferenceSystem</em></a>) – CRS to transform coordinates to</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.destinationCrs" title="qgis.core.QgsCoordinateTransform.destinationCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">destinationCrs()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setSourceCrs" title="qgis.core.QgsCoordinateTransform.setSourceCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSourceCrs()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.setDestinationDatumTransformId">
+<span class="sig-name descname"><span class="pre">setDestinationDatumTransformId</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">datumId</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L580"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.setDestinationDatumTransformId" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the <code class="docutils literal notranslate"><span class="pre">datumId</span></code> ID of the datum transform to use when projecting to
+the destination CRS.</p>
+<p>This is usually calculated automatically from the transform’s
+<a class="reference internal" href="QgsCoordinateTransformContext.html#module-QgsCoordinateTransformContext" title="QgsCoordinateTransformContext"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCoordinateTransformContext</span></code></a>. Calling this method will
+overwrite any automatically calculated datum transform.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="QgsDatumTransform.html#module-QgsDatumTransform" title="QgsDatumTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDatumTransform</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.destinationDatumTransformId" title="qgis.core.QgsCoordinateTransform.destinationDatumTransformId"><code class="xref py py-func docutils literal notranslate"><span class="pre">destinationDatumTransformId()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setSourceDatumTransformId" title="qgis.core.QgsCoordinateTransform.setSourceDatumTransformId"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSourceDatumTransformId()</span></code></a></p>
+</div>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.40: </span>Unused on builds based on Proj 6.0 or later.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>datumId</strong> (<em>int</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.setSourceCrs">
+<span class="sig-name descname"><span class="pre">setSourceCrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">crs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L172"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.setSourceCrs" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the source coordinate reference system.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>crs</strong> (<a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><em>QgsCoordinateReferenceSystem</em></a>) – CRS to transform coordinates from</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.sourceCrs" title="qgis.core.QgsCoordinateTransform.sourceCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">sourceCrs()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setDestinationCrs" title="qgis.core.QgsCoordinateTransform.setDestinationCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">setDestinationCrs()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.setSourceDatumTransformId">
+<span class="sig-name descname"><span class="pre">setSourceDatumTransformId</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">datumId</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L550"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.setSourceDatumTransformId" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the <code class="docutils literal notranslate"><span class="pre">datumId</span></code> ID of the datum transform to use when projecting
+from the source CRS.</p>
+<p>This is usually calculated automatically from the transform’s
+<a class="reference internal" href="QgsCoordinateTransformContext.html#module-QgsCoordinateTransformContext" title="QgsCoordinateTransformContext"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCoordinateTransformContext</span></code></a>. Calling this method will
+overwrite any automatically calculated datum transform.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="QgsDatumTransform.html#module-QgsDatumTransform" title="QgsDatumTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDatumTransform</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.sourceDatumTransformId" title="qgis.core.QgsCoordinateTransform.sourceDatumTransformId"><code class="xref py py-func docutils literal notranslate"><span class="pre">sourceDatumTransformId()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setDestinationDatumTransformId" title="qgis.core.QgsCoordinateTransform.setDestinationDatumTransformId"><code class="xref py py-func docutils literal notranslate"><span class="pre">setDestinationDatumTransformId()</span></code></a></p>
+</div>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.40: </span>Unused on builds based on Proj 6.0 or later.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>datumId</strong> (<em>int</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.sourceCrs">
+<span class="sig-name descname"><span class="pre">sourceCrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L203"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.sourceCrs" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the source coordinate reference system, which the transform will
+transform coordinates from.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setSourceCrs" title="qgis.core.QgsCoordinateTransform.setSourceCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSourceCrs()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.destinationCrs" title="qgis.core.QgsCoordinateTransform.destinationCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">destinationCrs()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem">QgsCoordinateReferenceSystem</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.sourceDatumTransformId">
+<span class="sig-name descname"><span class="pre">sourceDatumTransformId</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L535"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.sourceDatumTransformId" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the ID of the datum transform to use when projecting from the
+source CRS.</p>
+<p>This is usually calculated automatically from the transform’s
+<a class="reference internal" href="QgsCoordinateTransformContext.html#module-QgsCoordinateTransformContext" title="QgsCoordinateTransformContext"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCoordinateTransformContext</span></code></a>, but can be manually
+overwritten by a call to
+<a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setSourceDatumTransformId" title="qgis.core.QgsCoordinateTransform.setSourceDatumTransformId"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSourceDatumTransformId()</span></code></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="QgsDatumTransform.html#module-QgsDatumTransform" title="QgsDatumTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDatumTransform</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.setSourceDatumTransformId" title="qgis.core.QgsCoordinateTransform.setSourceDatumTransformId"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSourceDatumTransformId()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCoordinateTransform.destinationDatumTransformId" title="qgis.core.QgsCoordinateTransform.destinationDatumTransformId"><code class="xref py py-func docutils literal notranslate"><span class="pre">destinationDatumTransformId()</span></code></a></p>
+</div>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.40: </span>Unused on builds based on Proj 6.0 or later.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.transform">
+<span class="sig-name descname"><span class="pre">transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.TransformDirection" title="qgis.core.Qgis.TransformDirection"><span class="pre">Qgis.TransformDirection</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qgis.TransformDirection.Forward</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L358"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.transform" title="Link to this definition">¶</a></dt>
+<dd><p>Transform the point from the source CRS to the destination CRS. If the
+direction is ForwardTransform then coordinates are transformed from
+source to destination, otherwise points are transformed from destination
+to source CRS.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>point</strong> (<a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><em>QgsPointXY</em></a>) – point to transform</p></li>
+<li><p><strong>direction</strong> (<em>Qgis.TransformDirection = Qgis.TransformDirection.Forward</em>) – transform direction (defaults to ForwardTransform)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>transformed point</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsCsException.html#qgis.core.QgsCsException" title="qgis.core.QgsCsException"><strong>QgsCsException</strong></a> – if the transformation fails</p>
+</dd>
+</dl>
+<p>transform(self, x: float, y: float, direction: Qgis.TransformDirection = Qgis.TransformDirection.Forward) -&gt; QgsPointXY
+Transform the point specified by x,y from the source CRS to the
+destination CRS. If the direction is ForwardTransform then coordinates
+are transformed from source to destination, otherwise points are
+transformed from destination to source CRS.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> – x coordinate of point to transform</p></li>
+<li><p><strong>y</strong> – y coordinate of point to transform</p></li>
+<li><p><strong>direction</strong> – transform direction (defaults to ForwardTransform)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>transformed point</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsCsException.html#qgis.core.QgsCsException" title="qgis.core.QgsCsException"><strong>QgsCsException</strong></a> – if the transformation fails</p>
+</dd>
+</dl>
+<p>transform(self, point: <a class="reference internal" href="QgsVector3D.html#qgis.core.QgsVector3D" title="qgis.core.QgsVector3D"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVector3D</span></code></a>, direction: Qgis.TransformDirection = Qgis.TransformDirection.Forward) -&gt; QgsVector3D
+Transform the point specified in 3D coordinates from the source CRS to
+the destination CRS. If the direction is ForwardTransform then
+coordinates are transformed from source to destination, otherwise points
+are transformed from destination to source CRS.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>point</strong> – coordinates of point to transform</p></li>
+<li><p><strong>direction</strong> – transform direction (defaults to ForwardTransform)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>transformed point</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsCsException.html#qgis.core.QgsCsException" title="qgis.core.QgsCsException"><strong>QgsCsException</strong></a> – if the transformation fails</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.</span></p>
+</div>
+<p>transform(self, rectangle: <a class="reference internal" href="QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRectangle</span></code></a>, direction: Qgis.TransformDirection = Qgis.TransformDirection.Forward) -&gt; QgsRectangle
+Transforms a rectangle to the destination CRS. If the direction is
+ForwardTransform then coordinates are transformed from source to
+destination, otherwise points are transformed from destination to source
+CRS.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rectangle</strong> – rectangle to transform</p></li>
+<li><p><strong>direction</strong> – transform direction (defaults to ForwardTransform)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY">QgsPointXY</a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>transformed rectangle</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsCsException.html#qgis.core.QgsCsException" title="qgis.core.QgsCsException"><strong>QgsCsException</strong></a> – if the transformation fails</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.transformBoundingBox">
+<span class="sig-name descname"><span class="pre">transformBoundingBox</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rectangle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><span class="pre">QgsRectangle</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.TransformDirection" title="qgis.core.Qgis.TransformDirection"><span class="pre">Qgis.TransformDirection</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qgis.TransformDirection.Forward</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">handle180Crossover</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><span class="pre">QgsRectangle</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L263"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.transformBoundingBox" title="Link to this definition">¶</a></dt>
+<dd><p>Transforms a rectangle from the source CRS to the destination CRS. If
+the direction is ForwardTransform then coordinates are transformed from
+source to destination, otherwise points are transformed from destination
+to source CRS. This method assumes that the rectangle is a bounding box,
+and creates a bounding box in the projected CRS, such that all points
+from the source rectangle are within the returned rectangle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rectangle</strong> (<a class="reference internal" href="QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><em>QgsRectangle</em></a>) – rectangle to transform</p></li>
+<li><p><strong>direction</strong> (<em>Qgis.TransformDirection = Qgis.TransformDirection.Forward</em>) – transform direction (defaults to ForwardTransform)</p></li>
+<li><p><strong>handle180Crossover</strong> (<em>bool = False</em>) – set to <code class="docutils literal notranslate"><span class="pre">True</span></code> if destination CRS is
+geographic and handling of extents crossing
+the 180 degree longitude line is required</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle">QgsRectangle</a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>rectangle in destination CRS</p>
+</dd>
+</dl>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Do not call this method if the transformation involves geocentric CRS – in this situation transformation of a 2D bounding box is meaningless! Calling this method with a geocentric CRS will result in a <a class="reference internal" href="QgsCsException.html#module-QgsCsException" title="QgsCsException"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCsException</span></code></a> being thrown.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsCsException.html#qgis.core.QgsCsException" title="qgis.core.QgsCsException"><strong>QgsCsException</strong></a> – if the transformation fails</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.transformCoords">
+<span class="sig-name descname"><span class="pre">transformCoords</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">numPoint</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.TransformDirection" title="qgis.core.Qgis.TransformDirection"><span class="pre">Qgis.TransformDirection</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qgis.TransformDirection.Forward</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L371"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.transformCoords" title="Link to this definition">¶</a></dt>
+<dd><p>Transform an array of coordinates to the destination CRS. If the
+direction is ForwardTransform then coordinates are transformed from
+source to destination, otherwise points are transformed from destination
+to source CRS.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>numPoint</strong> (<em>int</em>) – number of coordinates in arrays</p></li>
+<li><p><strong>x</strong> – array of x coordinates to transform</p></li>
+<li><p><strong>y</strong> – array of y coordinates to transform</p></li>
+<li><p><strong>z</strong> – array of z coordinates to transform</p></li>
+<li><p><strong>direction</strong> (<em>Qgis.TransformDirection = Qgis.TransformDirection.Forward</em>) – transform direction (defaults to ForwardTransform)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsCsException.html#qgis.core.QgsCsException" title="qgis.core.QgsCsException"><strong>QgsCsException</strong></a> – if the transformation fails</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(Optional[float], Optional[float], Optional[float])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.transformInPlace">
+<span class="sig-name descname"><span class="pre">transformInPlace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.TransformDirection" title="qgis.core.Qgis.TransformDirection"><span class="pre">Qgis.TransformDirection</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qgis.TransformDirection.Forward</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L338"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.transformInPlace" title="Link to this definition">¶</a></dt>
+<dd><p>Transforms an array of x, y and z double coordinates in place, from the
+source CRS to the destination CRS. If the direction is ForwardTransform
+then coordinates are transformed from source to destination, otherwise
+points are transformed from destination to source CRS.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> – array of x coordinates of points to transform</p></li>
+<li><p><strong>y</strong> – array of y coordinates of points to transform</p></li>
+<li><p><strong>z</strong> – array of z coordinates of points to transform. The z
+coordinates of the points must represent height relative to
+the vertical datum of the source CRS (generally ellipsoidal
+heights) and must be expressed in its vertical units
+(generally meters)</p></li>
+<li><p><strong>direction</strong> (<em>Qgis.TransformDirection = Qgis.TransformDirection.Forward</em>) – transform direction (defaults to ForwardTransform)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsCsException.html#qgis.core.QgsCsException" title="qgis.core.QgsCsException"><strong>QgsCsException</strong></a> – if the transformation fails</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(float, float, float)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCoordinateTransform.transformPolygon">
+<span class="sig-name descname"><span class="pre">transformPolygon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">polygon</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPolygonF</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.TransformDirection" title="qgis.core.Qgis.TransformDirection"><span class="pre">Qgis.TransformDirection</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qgis.TransformDirection.Forward</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/proj/qgscoordinatetransform.h#L347"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCoordinateTransform.transformPolygon" title="Link to this definition">¶</a></dt>
+<dd><p>Transforms a polygon to the destination coordinate system.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>polygon</strong> (<em>QPolygonF</em>) – polygon to transform (occurs in place)</p></li>
+<li><p><strong>direction</strong> (<em>Qgis.TransformDirection = Qgis.TransformDirection.Forward</em>) – transform direction (defaults to forward
+transformation)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsCsException.html#qgis.core.QgsCsException" title="qgis.core.QgsCsException"><strong>QgsCsException</strong></a> – if the transformation fails</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

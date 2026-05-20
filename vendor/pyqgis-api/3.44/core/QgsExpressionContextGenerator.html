@@ -1,0 +1,262 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsExpressionContextGenerator</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsExpressionContextGenerator.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsExpressionContextScope" href="QgsExpressionContextScope.html" />
+    <link rel="prev" title="Class: QgsExpressionContext" href="QgsExpressionContext.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsExpressionContextGenerator</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsExpressionContextGenerator">
+<span id="class-qgsexpressioncontextgenerator"></span><h1>Class: QgsExpressionContextGenerator<a class="headerlink" href="#module-QgsExpressionContextGenerator" title="Link to this heading">¶</a></h1>
+<p>Abstract interface for generating an expression context.</p>
+<p>You need to implement this interface in a class and register this class
+with <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsFieldExpressionWidget.registerExpressionGenerator()</span></code>.</p>
+<p>This is used for example in <a class="reference internal" href="../gui/QgsPropertyOverrideButton.html#module-QgsPropertyOverrideButton" title="QgsPropertyOverrideButton"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPropertyOverrideButton</span></code></a> or
+<a class="reference internal" href="../gui/QgsFieldExpressionWidget.html#module-QgsFieldExpressionWidget" title="QgsFieldExpressionWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFieldExpressionWidget</span></code></a> classes which will ask for a new
+<a class="reference internal" href="QgsExpressionContext.html#module-QgsExpressionContext" title="QgsExpressionContext"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsExpressionContext</span></code></a> every time the expression editor is
+opened. This way they are able to provide an up-to-date expression
+editor even when the environment changes.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="#qgis.core.QgsExpressionContextGenerator.createExpressionContext" title="qgis.core.QgsExpressionContextGenerator.createExpressionContext"><code class="xref py py-func docutils literal notranslate"><span class="pre">createExpressionContext()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsExpressionContextGenerator-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-881efb4c5426508ca9762c22e05e559b2701f0c7.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsExpressionContextGenerator</p></object></div>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorLayer</span></code></a></p></td>
+<td><p>Represents a vector layer which manages a vector based dataset.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsLayout.html#qgis.core.QgsLayout" title="qgis.core.QgsLayout"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayout</span></code></a></p></td>
+<td><p>Base class for layouts, which can contain items such as maps, labels, scalebars, etc.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsLayoutAtlas.html#qgis.core.QgsLayoutAtlas" title="qgis.core.QgsLayoutAtlas"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayoutAtlas</span></code></a></p></td>
+<td><p>Used to render <a class="reference internal" href="QgsLayout.html#module-QgsLayout" title="QgsLayout"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayout</span></code></a> as an atlas, by iterating over the features from an associated vector layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsLayoutObject.html#qgis.core.QgsLayoutObject" title="qgis.core.QgsLayoutObject"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayoutObject</span></code></a></p></td>
+<td><p>A base class for objects which belong to a layout.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProject</span></code></a></p></td>
+<td><p>Encapsulates a QGIS project, including sets of map layers and their styles, layouts, annotations, canvases, etc.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../gui/QgsRendererWidget.html#qgis.gui.QgsRendererWidget" title="qgis.gui.QgsRendererWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRendererWidget</span></code></a></p></td>
+<td><p>Base class for renderer settings widgets.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../gui/QgsAbstractProcessingParameterWidgetWrapper.html#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAbstractProcessingParameterWidgetWrapper</span></code></a></p></td>
+<td><p>A widget wrapper for Processing parameter value widgets.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../gui/QgsNumericFormatWidget.html#qgis.gui.QgsNumericFormatWidget" title="qgis.gui.QgsNumericFormatWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsNumericFormatWidget</span></code></a></p></td>
+<td><p>Base class for widgets which allow control over the properties of <a class="reference internal" href="QgsNumericFormat.html#module-QgsNumericFormat" title="QgsNumericFormat"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsNumericFormat</span></code></a> subclasses.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../gui/QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapCanvas</span></code></a></p></td>
+<td><p>Map canvas is a class for displaying all GIS data types on a canvas.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../gui/QgsEditorConfigWidget.html#qgis.gui.QgsEditorConfigWidget" title="qgis.gui.QgsEditorConfigWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsEditorConfigWidget</span></code></a></p></td>
+<td><p>Base class for widgets which configure editor widget types.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../gui/QgsLayerPropertiesWidget.html#qgis.gui.QgsLayerPropertiesWidget" title="qgis.gui.QgsLayerPropertiesWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayerPropertiesWidget</span></code></a></p></td>
+<td><p>A widget which allows configuration of the properties of a single <a class="reference internal" href="QgsSymbolLayer.html#module-QgsSymbolLayer" title="QgsSymbolLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsSymbolLayer</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../gui/QgsProcessingAbstractParameterDefinitionWidget.html#qgis.gui.QgsProcessingAbstractParameterDefinitionWidget" title="qgis.gui.QgsProcessingAbstractParameterDefinitionWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProcessingAbstractParameterDefinitionWidget</span></code></a></p></td>
+<td><p>Abstract base class for widgets which allow users to specify the properties of a Processing parameter.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../gui/QgsProcessingAlgorithmConfigurationWidget.html#qgis.gui.QgsProcessingAlgorithmConfigurationWidget" title="qgis.gui.QgsProcessingAlgorithmConfigurationWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProcessingAlgorithmConfigurationWidget</span></code></a></p></td>
+<td><p>A configuration widget for processing algorithms allows providing additional configuration options directly on algorithm level, in addition to parameters.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../gui/QgsProcessingModelerParameterWidget.html#qgis.gui.QgsProcessingModelerParameterWidget" title="qgis.gui.QgsProcessingModelerParameterWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProcessingModelerParameterWidget</span></code></a></p></td>
+<td><p>A widget for customising the value of Processing algorithm parameters inside a Processing model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../gui/QgsTextFormatWidget.html#qgis.gui.QgsTextFormatWidget" title="qgis.gui.QgsTextFormatWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTextFormatWidget</span></code></a></p></td>
+<td><p>A widget for customizing text formatting settings.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../gui/QgsVectorLayerTemporalPropertiesWidget.html#qgis.gui.QgsVectorLayerTemporalPropertiesWidget" title="qgis.gui.QgsVectorLayerTemporalPropertiesWidget"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorLayerTemporalPropertiesWidget</span></code></a></p></td>
+<td><p>A widget for configuring the temporal properties for a vector layer.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpressionContextGenerator.createExpressionContext" title="qgis.core.QgsExpressionContextGenerator.createExpressionContext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createExpressionContext</span></code></a></p></td>
+<td><p>This method needs to be reimplemented in all classes which implement this interface and return an expression context.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsExpressionContextGenerator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsExpressionContextGenerator</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsexpressioncontextgenerator.h#L35"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpressionContextGenerator" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpressionContextGenerator.createExpressionContext">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">createExpressionContext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsExpressionContext.html#qgis.core.QgsExpressionContext" title="qgis.core.QgsExpressionContext"><span class="pre">QgsExpressionContext</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsexpressioncontextgenerator.h#L44"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpressionContextGenerator.createExpressionContext" title="Link to this definition">¶</a></dt>
+<dd><p>This method needs to be reimplemented in all classes which implement
+this interface and return an expression context.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsExpressionContext.html#qgis.core.QgsExpressionContext" title="qgis.core.QgsExpressionContext">QgsExpressionContext</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

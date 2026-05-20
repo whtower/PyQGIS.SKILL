@@ -1,0 +1,475 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsMultiRenderChecker</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsMultiRenderChecker.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsMultiSurface" href="QgsMultiSurface.html" />
+    <link rel="prev" title="Class: QgsMultiPolygon" href="QgsMultiPolygon.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsMultiRenderChecker</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsMultiRenderChecker">
+<span id="class-qgsmultirenderchecker"></span><h1>Class: QgsMultiRenderChecker<a class="headerlink" href="#module-QgsMultiRenderChecker" title="Link to this heading">¶</a></h1>
+<p>Allows checking rendered images against comparison images.</p>
+<p>Its main purpose is for the unit testing framework.</p>
+<p>It will either:</p>
+<ul class="simple">
+<li><p>take an externally rendered image (<a class="reference internal" href="#qgis.core.QgsMultiRenderChecker.setRenderedImage" title="qgis.core.QgsMultiRenderChecker.setRenderedImage"><code class="xref py py-func docutils literal notranslate"><span class="pre">setRenderedImage()</span></code></a>)</p></li>
+<li><p>render the image based on provided mapSettings (<a class="reference internal" href="#qgis.core.QgsMultiRenderChecker.setMapSettings" title="qgis.core.QgsMultiRenderChecker.setMapSettings"><code class="xref py py-func docutils literal notranslate"><span class="pre">setMapSettings()</span></code></a>)</p></li>
+</ul>
+<p>This image will then be compared against one or several images in a
+folder inside the control directory
+(tests/testdata/control_images/{controlName}).</p>
+<p>There are modes for single and for multiple reference images.</p>
+<ul class="simple">
+<li><p>If there are no subfolders in the control directory, it will assume an
+image with the name {controlImage}.png in the control directory
+itself.</p></li>
+<li><p>If there are subfolders inside the control directory, it will search
+for images with the name {controlImage}.png in every subfolder.</p></li>
+</ul>
+<p>For every control image there may be one or several randomly named
+anomaly images defining allowed anomalies. For every control image, the
+allowed mismatch and color tolerance values will be calculated
+individually.</p>
+<p><a class="reference external" href="QgsMultiRenderChecker-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-1c52cb58925af20e42100d20266da17f394c1ff1.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsMultiRenderChecker</p></object></div>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsLayoutChecker.html#qgis.core.QgsLayoutChecker" title="qgis.core.QgsLayoutChecker"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLayoutChecker</span></code></a></p></td>
+<td><p>Renders a layout to an image and compares with an expected output.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMultiRenderChecker.__init__" title="qgis.core.QgsMultiRenderChecker.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMultiRenderChecker.controlImagePath" title="qgis.core.QgsMultiRenderChecker.controlImagePath"><code class="xref py py-obj docutils literal notranslate"><span class="pre">controlImagePath</span></code></a></p></td>
+<td><p>Returns the path to the control images.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMultiRenderChecker.markdownReport" title="qgis.core.QgsMultiRenderChecker.markdownReport"><code class="xref py py-obj docutils literal notranslate"><span class="pre">markdownReport</span></code></a></p></td>
+<td><p>Returns a markdown report for this test.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMultiRenderChecker.report" title="qgis.core.QgsMultiRenderChecker.report"><code class="xref py py-obj docutils literal notranslate"><span class="pre">report</span></code></a></p></td>
+<td><p>Returns a HTML report for this test.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMultiRenderChecker.runTest" title="qgis.core.QgsMultiRenderChecker.runTest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">runTest</span></code></a></p></td>
+<td><p>Test using renderer to generate the image to be compared.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMultiRenderChecker.setColorTolerance" title="qgis.core.QgsMultiRenderChecker.setColorTolerance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setColorTolerance</span></code></a></p></td>
+<td><p>Set tolerance for color components used by <code class="xref py py-func docutils literal notranslate"><span class="pre">runTest()</span></code> Default value is 0.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMultiRenderChecker.setControlName" title="qgis.core.QgsMultiRenderChecker.setControlName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setControlName</span></code></a></p></td>
+<td><p>Base directory name for the control image (with control image path suffixed) the path to the image will be constructed like this: controlImagePath + '/' + mControlName + '/' + mControlName + '.png'</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMultiRenderChecker.setControlPathPrefix" title="qgis.core.QgsMultiRenderChecker.setControlPathPrefix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setControlPathPrefix</span></code></a></p></td>
+<td><p>Sets the path <cite>prefix</cite> where the control images are kept.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMultiRenderChecker.setExpectFail" title="qgis.core.QgsMultiRenderChecker.setExpectFail"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setExpectFail</span></code></a></p></td>
+<td><p>Sets whether the comparison is expected to fail.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMultiRenderChecker.setFileFunctionLine" title="qgis.core.QgsMultiRenderChecker.setFileFunctionLine"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setFileFunctionLine</span></code></a></p></td>
+<td><p>Sets the source <cite>file</cite>, <cite>function</cite> and <cite>line</cite> from where the test originates.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMultiRenderChecker.setMapSettings" title="qgis.core.QgsMultiRenderChecker.setMapSettings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setMapSettings</span></code></a></p></td>
+<td><p>Set the map settings to use to render the image</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMultiRenderChecker.setRenderedImage" title="qgis.core.QgsMultiRenderChecker.setRenderedImage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setRenderedImage</span></code></a></p></td>
+<td><p>Set the path to the rendered image.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMultiRenderChecker.setSizeTolerance" title="qgis.core.QgsMultiRenderChecker.setSizeTolerance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setSizeTolerance</span></code></a></p></td>
+<td><p>Sets the largest allowable difference in size between the rendered and the expected image.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMultiRenderChecker.drawBackground" title="qgis.core.QgsMultiRenderChecker.drawBackground"><code class="xref py py-obj docutils literal notranslate"><span class="pre">drawBackground</span></code></a></p></td>
+<td><p>Draws a checkboard pattern for image backgrounds, so that opacity is visible without requiring a transparent background for the image</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsMultiRenderChecker">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsMultiRenderChecker</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmultirenderchecker.h#L52"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMultiRenderChecker" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMultiRenderChecker.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsMultiRenderChecker.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for QgsMultiRenderChecker.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsMultiRenderChecker" title="qgis.core.QgsMultiRenderChecker"><span class="pre">QgsMultiRenderChecker</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>a0</strong> (<a class="reference internal" href="#qgis.core.QgsMultiRenderChecker" title="qgis.core.QgsMultiRenderChecker"><em>QgsMultiRenderChecker</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMultiRenderChecker.controlImagePath">
+<span class="sig-name descname"><span class="pre">controlImagePath</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmultirenderchecker.h#L157"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMultiRenderChecker.controlImagePath" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the path to the control images.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMultiRenderChecker.drawBackground">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">drawBackground</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QImage</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmultirenderchecker.h#L163"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMultiRenderChecker.drawBackground" title="Link to this definition">¶</a></dt>
+<dd><p>Draws a checkboard pattern for image backgrounds, so that opacity is
+visible without requiring a transparent background for the image</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>image</strong> (<em>Optional</em><em>[</em><em>QImage</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMultiRenderChecker.markdownReport">
+<span class="sig-name descname"><span class="pre">markdownReport</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmultirenderchecker.h#L152"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMultiRenderChecker.markdownReport" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a markdown report for this test.</p>
+<p>The report will be empty if the test was successfully run.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMultiRenderChecker.report" title="qgis.core.QgsMultiRenderChecker.report"><code class="xref py py-func docutils literal notranslate"><span class="pre">report()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.34.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMultiRenderChecker.report">
+<span class="sig-name descname"><span class="pre">report</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmultirenderchecker.h#L142"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMultiRenderChecker.report" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a HTML report for this test.</p>
+<p>The report will be empty if the test was successfully run.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMultiRenderChecker.markdownReport" title="qgis.core.QgsMultiRenderChecker.markdownReport"><code class="xref py py-func docutils literal notranslate"><span class="pre">markdownReport()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMultiRenderChecker.runTest">
+<span class="sig-name descname"><span class="pre">runTest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">testName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mismatchCount</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmultirenderchecker.h#L133"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMultiRenderChecker.runTest" title="Link to this definition">¶</a></dt>
+<dd><p>Test using renderer to generate the image to be compared.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>testName</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – to be used as the basis for writing a file to e.g.
+/tmp/theTestName.png</p></li>
+<li><p><strong>mismatchCount</strong> (<em>int = 0</em>) – defaults to 0. The number of pixels that are
+allowed to be different from the control image. In
+some cases rendering may be non-deterministic.
+This parameter allows you to account for that by
+providing a tolerance.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>make sure to call setExpectedImage and setMapSettings first</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMultiRenderChecker.setColorTolerance">
+<span class="sig-name descname"><span class="pre">setColorTolerance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colorTolerance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmultirenderchecker.h#L111"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMultiRenderChecker.setColorTolerance" title="Link to this definition">¶</a></dt>
+<dd><p>Set tolerance for color components used by
+<a class="reference internal" href="#qgis.core.QgsMultiRenderChecker.runTest" title="qgis.core.QgsMultiRenderChecker.runTest"><code class="xref py py-func docutils literal notranslate"><span class="pre">runTest()</span></code></a> Default value is 0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>colorTolerance</strong> (<em>int</em>) – The maximum difference for each color component
+including alpha to be considered correct.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMultiRenderChecker.setControlName">
+<span class="sig-name descname"><span class="pre">setControlName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmultirenderchecker.h#L68"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMultiRenderChecker.setControlName" title="Link to this definition">¶</a></dt>
+<dd><p>Base directory name for the control image (with control image path
+suffixed) the path to the image will be constructed like this:
+controlImagePath + ‘/’ + mControlName + ‘/’ + mControlName + ‘.png’</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMultiRenderChecker.setControlPathPrefix">
+<span class="sig-name descname"><span class="pre">setControlPathPrefix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmultirenderchecker.h#L80"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMultiRenderChecker.setControlPathPrefix" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the path <code class="docutils literal notranslate"><span class="pre">prefix</span></code> where the control images are kept.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>prefix</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMultiRenderChecker.setExpectFail">
+<span class="sig-name descname"><span class="pre">setExpectFail</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expectFail</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmultirenderchecker.h#L95"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMultiRenderChecker.setExpectFail" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether the comparison is expected to fail.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>expectFail</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMultiRenderChecker.setFileFunctionLine">
+<span class="sig-name descname"><span class="pre">setFileFunctionLine</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">function</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmultirenderchecker.h#L75"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMultiRenderChecker.setFileFunctionLine" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the source <code class="docutils literal notranslate"><span class="pre">file</span></code>, <code class="docutils literal notranslate"><span class="pre">function</span></code> and <code class="docutils literal notranslate"><span class="pre">line</span></code> from where the test
+originates.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.36.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>function</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>line</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMultiRenderChecker.setMapSettings">
+<span class="sig-name descname"><span class="pre">setMapSettings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapSettings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapSettings.html#qgis.core.QgsMapSettings" title="qgis.core.QgsMapSettings"><span class="pre">QgsMapSettings</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmultirenderchecker.h#L102"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMultiRenderChecker.setMapSettings" title="Link to this definition">¶</a></dt>
+<dd><p>Set the map settings to use to render the image</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>mapSettings</strong> (<a class="reference internal" href="QgsMapSettings.html#qgis.core.QgsMapSettings" title="qgis.core.QgsMapSettings"><em>QgsMapSettings</em></a>) – The map settings</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMultiRenderChecker.setRenderedImage">
+<span class="sig-name descname"><span class="pre">setRenderedImage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">renderedImagePath</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmultirenderchecker.h#L88"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMultiRenderChecker.setRenderedImage" title="Link to this definition">¶</a></dt>
+<dd><p>Set the path to the rendered image. If this is not set or set to an
+empty string, an image will be rendered based on the provided
+mapsettings</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>renderedImagePath</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – A path to the rendered image with which
+control images will be compared</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMultiRenderChecker.setSizeTolerance">
+<span class="sig-name descname"><span class="pre">setSizeTolerance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xTolerance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">yTolerance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsmultirenderchecker.h#L118"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMultiRenderChecker.setSizeTolerance" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the largest allowable difference in size between the rendered and
+the expected image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>xTolerance</strong> (<em>int</em>) – x tolerance in pixels</p></li>
+<li><p><strong>yTolerance</strong> (<em>int</em>) – y tolerance in pixels</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

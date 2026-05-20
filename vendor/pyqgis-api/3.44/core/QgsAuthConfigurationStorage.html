@@ -1,0 +1,1700 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsAuthConfigurationStorage</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsAuthConfigurationStorage.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsAuthConfigurationStorageDb" href="QgsAuthConfigurationStorageDb.html" />
+    <link rel="prev" title="Class: QgsAuthConfigSslServer" href="QgsAuthConfigSslServer.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsAuthConfigurationStorage</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsAuthConfigurationStorage">
+<span id="class-qgsauthconfigurationstorage"></span><h1>Class: QgsAuthConfigurationStorage<a class="headerlink" href="#module-QgsAuthConfigurationStorage" title="Link to this heading">¶</a></h1>
+<p>Abstract class that defines the interface for all authentication
+configuration storage implementations.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.40.</span></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <code class="xref py py-func docutils literal notranslate"><span class="pre">SIP_THROW()</span></code>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.authMethodConfigs" title="qgis.core.QgsAuthConfigurationStorage.authMethodConfigs"><code class="xref py py-func docutils literal notranslate"><span class="pre">authMethodConfigs()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.authSettingExists" title="qgis.core.QgsAuthConfigurationStorage.authSettingExists"><code class="xref py py-func docutils literal notranslate"><span class="pre">authSettingExists()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.certAuthorityExists" title="qgis.core.QgsAuthConfigurationStorage.certAuthorityExists"><code class="xref py py-func docutils literal notranslate"><span class="pre">certAuthorityExists()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.certIdentityExists" title="qgis.core.QgsAuthConfigurationStorage.certIdentityExists"><code class="xref py py-func docutils literal notranslate"><span class="pre">certIdentityExists()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.certTrustPolicyExists" title="qgis.core.QgsAuthConfigurationStorage.certTrustPolicyExists"><code class="xref py py-func docutils literal notranslate"><span class="pre">certTrustPolicyExists()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.description" title="qgis.core.QgsAuthConfigurationStorage.description"><code class="xref py py-func docutils literal notranslate"><span class="pre">description()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.id" title="qgis.core.QgsAuthConfigurationStorage.id"><code class="xref py py-func docutils literal notranslate"><span class="pre">id()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.isReady" title="qgis.core.QgsAuthConfigurationStorage.isReady"><code class="xref py py-func docutils literal notranslate"><span class="pre">isReady()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.loadAuthSetting" title="qgis.core.QgsAuthConfigurationStorage.loadAuthSetting"><code class="xref py py-func docutils literal notranslate"><span class="pre">loadAuthSetting()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.loadCertTrustPolicy" title="qgis.core.QgsAuthConfigurationStorage.loadCertTrustPolicy"><code class="xref py py-func docutils literal notranslate"><span class="pre">loadCertTrustPolicy()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.loadMethodConfig" title="qgis.core.QgsAuthConfigurationStorage.loadMethodConfig"><code class="xref py py-func docutils literal notranslate"><span class="pre">loadMethodConfig()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.methodConfigExists" title="qgis.core.QgsAuthConfigurationStorage.methodConfigExists"><code class="xref py py-func docutils literal notranslate"><span class="pre">methodConfigExists()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.name" title="qgis.core.QgsAuthConfigurationStorage.name"><code class="xref py py-func docutils literal notranslate"><span class="pre">name()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.removeAuthSetting" title="qgis.core.QgsAuthConfigurationStorage.removeAuthSetting"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeAuthSetting()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.removeCertAuthority" title="qgis.core.QgsAuthConfigurationStorage.removeCertAuthority"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeCertAuthority()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.removeCertIdentity" title="qgis.core.QgsAuthConfigurationStorage.removeCertIdentity"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeCertIdentity()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.removeCertTrustPolicy" title="qgis.core.QgsAuthConfigurationStorage.removeCertTrustPolicy"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeCertTrustPolicy()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.removeMethodConfig" title="qgis.core.QgsAuthConfigurationStorage.removeMethodConfig"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeMethodConfig()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.removeSslCertCustomConfig" title="qgis.core.QgsAuthConfigurationStorage.removeSslCertCustomConfig"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeSslCertCustomConfig()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.settingsParameters" title="qgis.core.QgsAuthConfigurationStorage.settingsParameters"><code class="xref py py-func docutils literal notranslate"><span class="pre">settingsParameters()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.sslCertCustomConfigExists" title="qgis.core.QgsAuthConfigurationStorage.sslCertCustomConfigExists"><code class="xref py py-func docutils literal notranslate"><span class="pre">sslCertCustomConfigExists()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.storeAuthSetting" title="qgis.core.QgsAuthConfigurationStorage.storeAuthSetting"><code class="xref py py-func docutils literal notranslate"><span class="pre">storeAuthSetting()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.storeCertAuthority" title="qgis.core.QgsAuthConfigurationStorage.storeCertAuthority"><code class="xref py py-func docutils literal notranslate"><span class="pre">storeCertAuthority()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.storeCertIdentity" title="qgis.core.QgsAuthConfigurationStorage.storeCertIdentity"><code class="xref py py-func docutils literal notranslate"><span class="pre">storeCertIdentity()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.storeCertTrustPolicy" title="qgis.core.QgsAuthConfigurationStorage.storeCertTrustPolicy"><code class="xref py py-func docutils literal notranslate"><span class="pre">storeCertTrustPolicy()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.storeMasterPassword" title="qgis.core.QgsAuthConfigurationStorage.storeMasterPassword"><code class="xref py py-func docutils literal notranslate"><span class="pre">storeMasterPassword()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.storeMethodConfig" title="qgis.core.QgsAuthConfigurationStorage.storeMethodConfig"><code class="xref py py-func docutils literal notranslate"><span class="pre">storeMethodConfig()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.storeSslCertCustomConfig" title="qgis.core.QgsAuthConfigurationStorage.storeSslCertCustomConfig"><code class="xref py py-func docutils literal notranslate"><span class="pre">storeSslCertCustomConfig()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.type" title="qgis.core.QgsAuthConfigurationStorage.type"><code class="xref py py-func docutils literal notranslate"><span class="pre">type()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsAuthConfigurationStorage-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-70d0f1a50981a59a1858024c2bb9e300a425c608.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsAuthConfigurationStorage</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsAuthConfigurationStorageDb.html#qgis.core.QgsAuthConfigurationStorageDb" title="qgis.core.QgsAuthConfigurationStorageDb"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAuthConfigurationStorageDb</span></code></a></p></td>
+<td><p>QSqlDatabase based implementation of <a class="reference internal" href="#module-QgsAuthConfigurationStorage" title="QgsAuthConfigurationStorage"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAuthConfigurationStorage</span></code></a>.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.__init__" title="qgis.core.QgsAuthConfigurationStorage.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.MasterPasswordConfig" title="qgis.core.QgsAuthConfigurationStorage.MasterPasswordConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MasterPasswordConfig</span></code></a></p></td>
+<td><p>Structure that holds the (encrypted) master password elements.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.SettingParameter" title="qgis.core.QgsAuthConfigurationStorage.SettingParameter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SettingParameter</span></code></a></p></td>
+<td><p>Storage configuration setting parameter.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.authMethodConfigs" title="qgis.core.QgsAuthConfigurationStorage.authMethodConfigs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">authMethodConfigs</span></code></a></p></td>
+<td><p>Returns a mapping of authentication configurations available from this storage.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.authSettingExists" title="qgis.core.QgsAuthConfigurationStorage.authSettingExists"><code class="xref py py-obj docutils literal notranslate"><span class="pre">authSettingExists</span></code></a></p></td>
+<td><p>Check if an authentication setting exists in the storage.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.certAuthorityExists" title="qgis.core.QgsAuthConfigurationStorage.certAuthorityExists"><code class="xref py py-obj docutils literal notranslate"><span class="pre">certAuthorityExists</span></code></a></p></td>
+<td><p>Check if a certificate authority exists</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.certIdentityExists" title="qgis.core.QgsAuthConfigurationStorage.certIdentityExists"><code class="xref py py-obj docutils literal notranslate"><span class="pre">certIdentityExists</span></code></a></p></td>
+<td><p>Check if the certificate identity exists</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.certTrustPolicyExists" title="qgis.core.QgsAuthConfigurationStorage.certTrustPolicyExists"><code class="xref py py-obj docutils literal notranslate"><span class="pre">certTrustPolicyExists</span></code></a></p></td>
+<td><p>Check if certificate trust policy exists</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.description" title="qgis.core.QgsAuthConfigurationStorage.description"><code class="xref py py-obj docutils literal notranslate"><span class="pre">description</span></code></a></p></td>
+<td><p>Returns a human readable localized description of the storage implementation (e.g. &quot;Store credentials in a local SQLite database&quot;).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.id" title="qgis.core.QgsAuthConfigurationStorage.id"><code class="xref py py-obj docutils literal notranslate"><span class="pre">id</span></code></a></p></td>
+<td><p>Returns the unique identifier of the storage object.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.isReady" title="qgis.core.QgsAuthConfigurationStorage.isReady"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isReady</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> is the storage is ready to be used.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.loadAuthSetting" title="qgis.core.QgsAuthConfigurationStorage.loadAuthSetting"><code class="xref py py-obj docutils literal notranslate"><span class="pre">loadAuthSetting</span></code></a></p></td>
+<td><p>Load an authentication setting from the storage.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.loadCertTrustPolicy" title="qgis.core.QgsAuthConfigurationStorage.loadCertTrustPolicy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">loadCertTrustPolicy</span></code></a></p></td>
+<td><p>Load certificate trust policy</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.loadMethodConfig" title="qgis.core.QgsAuthConfigurationStorage.loadMethodConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">loadMethodConfig</span></code></a></p></td>
+<td><p>Load an authentication configuration from the database.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.methodConfigExists" title="qgis.core.QgsAuthConfigurationStorage.methodConfigExists"><code class="xref py py-obj docutils literal notranslate"><span class="pre">methodConfigExists</span></code></a></p></td>
+<td><p>Check if an authentication configuration exists in the storage.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.name" title="qgis.core.QgsAuthConfigurationStorage.name"><code class="xref py py-obj docutils literal notranslate"><span class="pre">name</span></code></a></p></td>
+<td><p>Returns a human readable localized short name of the storage implementation (e.g &quot;SQLite&quot;).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.removeAuthSetting" title="qgis.core.QgsAuthConfigurationStorage.removeAuthSetting"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeAuthSetting</span></code></a></p></td>
+<td><p>Remove an authentication setting from the storage.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.removeCertAuthority" title="qgis.core.QgsAuthConfigurationStorage.removeCertAuthority"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeCertAuthority</span></code></a></p></td>
+<td><p>Remove a certificate authority</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.removeCertIdentity" title="qgis.core.QgsAuthConfigurationStorage.removeCertIdentity"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeCertIdentity</span></code></a></p></td>
+<td><p>Remove a certificate identity from the storage.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.removeCertTrustPolicy" title="qgis.core.QgsAuthConfigurationStorage.removeCertTrustPolicy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeCertTrustPolicy</span></code></a></p></td>
+<td><p>Remove certificate trust policy</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.removeMethodConfig" title="qgis.core.QgsAuthConfigurationStorage.removeMethodConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeMethodConfig</span></code></a></p></td>
+<td><p>Removes the authentication configuration with the specified <cite>id</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.removeSslCertCustomConfig" title="qgis.core.QgsAuthConfigurationStorage.removeSslCertCustomConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeSslCertCustomConfig</span></code></a></p></td>
+<td><p>Remove an SSL certificate custom config</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.settingsParameters" title="qgis.core.QgsAuthConfigurationStorage.settingsParameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">settingsParameters</span></code></a></p></td>
+<td><p>Returns a list of the settings accepted by the storage.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.sslCertCustomConfigExists" title="qgis.core.QgsAuthConfigurationStorage.sslCertCustomConfigExists"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sslCertCustomConfigExists</span></code></a></p></td>
+<td><p>Check if SSL certificate custom config exists</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.storeAuthSetting" title="qgis.core.QgsAuthConfigurationStorage.storeAuthSetting"><code class="xref py py-obj docutils literal notranslate"><span class="pre">storeAuthSetting</span></code></a></p></td>
+<td><p>Store an authentication setting in the storage.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.storeCertAuthority" title="qgis.core.QgsAuthConfigurationStorage.storeCertAuthority"><code class="xref py py-obj docutils literal notranslate"><span class="pre">storeCertAuthority</span></code></a></p></td>
+<td><p>Store a certificate authority</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.storeCertIdentity" title="qgis.core.QgsAuthConfigurationStorage.storeCertIdentity"><code class="xref py py-obj docutils literal notranslate"><span class="pre">storeCertIdentity</span></code></a></p></td>
+<td><p>Store a certificate identity in the storage.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.storeCertTrustPolicy" title="qgis.core.QgsAuthConfigurationStorage.storeCertTrustPolicy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">storeCertTrustPolicy</span></code></a></p></td>
+<td><p>Store certificate trust policy</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.storeMasterPassword" title="qgis.core.QgsAuthConfigurationStorage.storeMasterPassword"><code class="xref py py-obj docutils literal notranslate"><span class="pre">storeMasterPassword</span></code></a></p></td>
+<td><p>Store a master password in the database.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.storeMethodConfig" title="qgis.core.QgsAuthConfigurationStorage.storeMethodConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">storeMethodConfig</span></code></a></p></td>
+<td><p>Store an authentication config in the database.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.storeSslCertCustomConfig" title="qgis.core.QgsAuthConfigurationStorage.storeSslCertCustomConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">storeSslCertCustomConfig</span></code></a></p></td>
+<td><p>Store an SSL certificate custom config</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.type" title="qgis.core.QgsAuthConfigurationStorage.type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">type</span></code></a></p></td>
+<td><p>Returns the type of the storage implementation.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.authMethodConfigsWithPayload" title="qgis.core.QgsAuthConfigurationStorage.authMethodConfigsWithPayload"><code class="xref py py-obj docutils literal notranslate"><span class="pre">authMethodConfigsWithPayload</span></code></a></p></td>
+<td><p>Returns a mapping of authentication configurations available from this storage.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.caCerts" title="qgis.core.QgsAuthConfigurationStorage.caCerts"><code class="xref py py-obj docutils literal notranslate"><span class="pre">caCerts</span></code></a></p></td>
+<td><p>Returns the list of CA certificates in the storage</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.caCertsPolicy" title="qgis.core.QgsAuthConfigurationStorage.caCertsPolicy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">caCertsPolicy</span></code></a></p></td>
+<td><p>Returns the map of CA certificates hashes in the storages and their trust policy.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.capabilities" title="qgis.core.QgsAuthConfigurationStorage.capabilities"><code class="xref py py-obj docutils literal notranslate"><span class="pre">capabilities</span></code></a></p></td>
+<td><p>Returns the capabilities of the storage.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.certAuthorityIds" title="qgis.core.QgsAuthConfigurationStorage.certAuthorityIds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">certAuthorityIds</span></code></a></p></td>
+<td><p>Returns the list of certificate authority IDs in the storage.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.certIdentities" title="qgis.core.QgsAuthConfigurationStorage.certIdentities"><code class="xref py py-obj docutils literal notranslate"><span class="pre">certIdentities</span></code></a></p></td>
+<td><p>certIdentities get certificate identities</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.certIdentityIds" title="qgis.core.QgsAuthConfigurationStorage.certIdentityIds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">certIdentityIds</span></code></a></p></td>
+<td><p>certIdentityIds get list of certificate identity ids from database</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.clearMasterPasswords" title="qgis.core.QgsAuthConfigurationStorage.clearMasterPasswords"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clearMasterPasswords</span></code></a></p></td>
+<td><p>Remove all master passwords from the database.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.clearMethodConfigs" title="qgis.core.QgsAuthConfigurationStorage.clearMethodConfigs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clearMethodConfigs</span></code></a></p></td>
+<td><p>Remove all authentications configurations from the storage.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.erase" title="qgis.core.QgsAuthConfigurationStorage.erase"><code class="xref py py-obj docutils literal notranslate"><span class="pre">erase</span></code></a></p></td>
+<td><p>Completely erase the storage removing all configurations/certs/settings etc.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.isEnabled" title="qgis.core.QgsAuthConfigurationStorage.isEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isEnabled</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the storage is enabled.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.isEncrypted" title="qgis.core.QgsAuthConfigurationStorage.isEncrypted"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isEncrypted</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the storage is encrypted.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.loadCertAuthority" title="qgis.core.QgsAuthConfigurationStorage.loadCertAuthority"><code class="xref py py-obj docutils literal notranslate"><span class="pre">loadCertAuthority</span></code></a></p></td>
+<td><p>certAuthority get a certificate authority by <cite>id</cite> (sha hash)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.loadCertIdentity" title="qgis.core.QgsAuthConfigurationStorage.loadCertIdentity"><code class="xref py py-obj docutils literal notranslate"><span class="pre">loadCertIdentity</span></code></a></p></td>
+<td><p>certIdentity get a certificate identity by <cite>id</cite> (sha hash)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.loadCertIdentityBundle" title="qgis.core.QgsAuthConfigurationStorage.loadCertIdentityBundle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">loadCertIdentityBundle</span></code></a></p></td>
+<td><p>Returns a certificate identity bundle by <cite>id</cite> (sha hash).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.loadSslCertCustomConfig" title="qgis.core.QgsAuthConfigurationStorage.loadSslCertCustomConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">loadSslCertCustomConfig</span></code></a></p></td>
+<td><p>Loads an SSL certificate custom config by <cite>id</cite> (sha hash) and <cite>hostport</cite> (host:port)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.loadSslCertCustomConfigByHost" title="qgis.core.QgsAuthConfigurationStorage.loadSslCertCustomConfigByHost"><code class="xref py py-obj docutils literal notranslate"><span class="pre">loadSslCertCustomConfigByHost</span></code></a></p></td>
+<td><p>Loads an SSL certificate custom config by <cite>hostport</cite> (host:port)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.masterPasswords" title="qgis.core.QgsAuthConfigurationStorage.masterPasswords"><code class="xref py py-obj docutils literal notranslate"><span class="pre">masterPasswords</span></code></a></p></td>
+<td><p>Returns the list of (encrypted) master passwords stored in the database.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.setCapabilities" title="qgis.core.QgsAuthConfigurationStorage.setCapabilities"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setCapabilities</span></code></a></p></td>
+<td><p>Set the capabilities of the storage to <cite>capabilities</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.setEnabled" title="qgis.core.QgsAuthConfigurationStorage.setEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setEnabled</span></code></a></p></td>
+<td><p>Set the storage enabled status to <cite>enabled</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.setError" title="qgis.core.QgsAuthConfigurationStorage.setError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setError</span></code></a></p></td>
+<td><p>Set the last error message to <cite>error</cite> with message level <cite>level</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.settings" title="qgis.core.QgsAuthConfigurationStorage.settings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">settings</span></code></a></p></td>
+<td><p>Returns the settings of the storage.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.sslCertCustomConfigIds" title="qgis.core.QgsAuthConfigurationStorage.sslCertCustomConfigIds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sslCertCustomConfigIds</span></code></a></p></td>
+<td><p>Returns the list of SSL certificate custom config ids.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.sslCertCustomConfigs" title="qgis.core.QgsAuthConfigurationStorage.sslCertCustomConfigs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sslCertCustomConfigs</span></code></a></p></td>
+<td><p>sslCertCustomConfigs get SSL certificate custom configs</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsAuthConfigurationStorage. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.initialize" title="qgis.core.QgsAuthConfigurationStorage.initialize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">initialize</span></code></a></p></td>
+<td><p>Initializes the storage.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.isReadOnly" title="qgis.core.QgsAuthConfigurationStorage.isReadOnly"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isReadOnly</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the storage is read-only, <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.lastError" title="qgis.core.QgsAuthConfigurationStorage.lastError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lastError</span></code></a></p></td>
+<td><p>Returns the last error message.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.loggerTag" title="qgis.core.QgsAuthConfigurationStorage.loggerTag"><code class="xref py py-obj docutils literal notranslate"><span class="pre">loggerTag</span></code></a></p></td>
+<td><p>Returns the logger tag for the storage.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.setReadOnly" title="qgis.core.QgsAuthConfigurationStorage.setReadOnly"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setReadOnly</span></code></a></p></td>
+<td><p>Utility method to unset all editing capabilities.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.authSettingsChanged" title="qgis.core.QgsAuthConfigurationStorage.authSettingsChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">authSettingsChanged</span></code></a></p></td>
+<td><p>Emitted when the storage auth settings table was changed.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.certAuthorityChanged" title="qgis.core.QgsAuthConfigurationStorage.certAuthorityChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">certAuthorityChanged</span></code></a></p></td>
+<td><p>Emitted when the storage cert authority table was changed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.certIdentityChanged" title="qgis.core.QgsAuthConfigurationStorage.certIdentityChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">certIdentityChanged</span></code></a></p></td>
+<td><p>Emitted when the storage cert identity table was changed.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.masterPasswordChanged" title="qgis.core.QgsAuthConfigurationStorage.masterPasswordChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">masterPasswordChanged</span></code></a></p></td>
+<td><p>Emitted when the storage master password table was changed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.messageLog" title="qgis.core.QgsAuthConfigurationStorage.messageLog"><code class="xref py py-obj docutils literal notranslate"><span class="pre">messageLog</span></code></a></p></td>
+<td><p>Custom logging signal to relay to console output and <a class="reference internal" href="QgsMessageLog.html#module-QgsMessageLog" title="QgsMessageLog"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMessageLog</span></code></a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.methodConfigChanged" title="qgis.core.QgsAuthConfigurationStorage.methodConfigChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">methodConfigChanged</span></code></a></p></td>
+<td><p>Emitted when the storage method config table was changed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.readOnlyChanged" title="qgis.core.QgsAuthConfigurationStorage.readOnlyChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">readOnlyChanged</span></code></a></p></td>
+<td><p>Emitted when the storage read-only status was changed.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.sslCertCustomConfigChanged" title="qgis.core.QgsAuthConfigurationStorage.sslCertCustomConfigChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sslCertCustomConfigChanged</span></code></a></p></td>
+<td><p>Emitted when the storage ssl cert custom config table was changed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.sslCertTrustPolicyChanged" title="qgis.core.QgsAuthConfigurationStorage.sslCertTrustPolicyChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sslCertTrustPolicyChanged</span></code></a></p></td>
+<td><p>Emitted when the storage ssl cert trust policy table was changed.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.storageChanged" title="qgis.core.QgsAuthConfigurationStorage.storageChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">storageChanged</span></code></a></p></td>
+<td><p>Emitted when the storage was updated.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsAuthConfigurationStorage</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L36"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QObject</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">settings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a new authentication configuration storage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>settings</strong> (<em>dict</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>) – Implementation-specific configuration settings.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.MasterPasswordConfig">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MasterPasswordConfig</span></span><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.MasterPasswordConfig" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Structure that holds the (encrypted) master password elements.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.MasterPasswordConfig.civ">
+<span class="sig-name descname"><span class="pre">civ</span></span><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.MasterPasswordConfig.civ" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.MasterPasswordConfig.hash">
+<span class="sig-name descname"><span class="pre">hash</span></span><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.MasterPasswordConfig.hash" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.MasterPasswordConfig.salt">
+<span class="sig-name descname"><span class="pre">salt</span></span><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.MasterPasswordConfig.salt" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.SettingParameter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SettingParameter</span></span><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.SettingParameter" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Storage configuration setting parameter.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.SettingParameter.description">
+<span class="sig-name descname"><span class="pre">description</span></span><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.SettingParameter.description" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.SettingParameter.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.SettingParameter.name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.SettingParameter.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.SettingParameter.type" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.authMethodConfigs">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">authMethodConfigs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allowedMethods</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[]</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="QgsAuthMethodConfig.html#qgis.core.QgsAuthMethodConfig" title="qgis.core.QgsAuthMethodConfig"><span class="pre">QgsAuthMethodConfig</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L165"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.authMethodConfigs" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a mapping of authentication configurations available from this
+storage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>allowedMethods</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>] </em><em>=</em><em> [</em><em>]</em>) – Optional filter to return only configurations for
+specific authentication methods.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, <a class="reference internal" href="QgsAuthMethodConfig.html#qgis.core.QgsAuthMethodConfig" title="qgis.core.QgsAuthMethodConfig">QgsAuthMethodConfig</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.authMethodConfigsWithPayload">
+<span class="sig-name descname"><span class="pre">authMethodConfigsWithPayload</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="QgsAuthMethodConfig.html#qgis.core.QgsAuthMethodConfig" title="qgis.core.QgsAuthMethodConfig"><span class="pre">QgsAuthMethodConfig</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L175"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.authMethodConfigsWithPayload" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a mapping of authentication configurations available from this
+storage. The encrypted payload is added to the configuration as
+“encrypted_payload” key.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This convenience method is used by the authentication manager to retrieve the configurations
+and check if it can decrypt all of them, it is faster than retrieve all the configurations one
+by one.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, <a class="reference internal" href="QgsAuthMethodConfig.html#qgis.core.QgsAuthMethodConfig" title="qgis.core.QgsAuthMethodConfig">QgsAuthMethodConfig</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.authSettingExists">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">authSettingExists</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L242"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.authSettingExists" title="Link to this definition">¶</a></dt>
+<dd><p>Check if an authentication setting exists in the storage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>key</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – Setting key.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the setting exists, <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.authSettingsChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">authSettingsChanged</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L525"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.authSettingsChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the storage auth settings table was changed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.caCerts">
+<span class="sig-name descname"><span class="pre">caCerts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">QSslCertificate</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.caCerts" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of CA certificates in the storage</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[QSslCertificate]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>list of CA certificates</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.caCertsPolicy">
+<span class="sig-name descname"><span class="pre">caCertsPolicy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="QgsAuthCertUtils.html#qgis.core.QgsAuthCertUtils.CertTrustPolicy" title="qgis.core.QgsAuthCertUtils.CertTrustPolicy"><span class="pre">QgsAuthCertUtils.CertTrustPolicy</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.caCertsPolicy" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the map of CA certificates hashes in the storages and their
+trust policy.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, <a class="reference internal" href="QgsAuthCertUtils.html#qgis.core.QgsAuthCertUtils.CertTrustPolicy" title="qgis.core.QgsAuthCertUtils.CertTrustPolicy">QgsAuthCertUtils.CertTrustPolicy</a>]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>map of CA certificates hashes and their trust policy</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.capabilities">
+<span class="sig-name descname"><span class="pre">capabilities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.AuthConfigurationStorageCapabilities" title="qgis.core.Qgis.AuthConfigurationStorageCapabilities"><span class="pre">Qgis.AuthConfigurationStorageCapabilities</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L119"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.capabilities" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the capabilities of the storage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.AuthConfigurationStorageCapabilities" title="qgis.core.Qgis.AuthConfigurationStorageCapabilities">Qgis.AuthConfigurationStorageCapabilities</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.certAuthorityChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">certAuthorityChanged</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L543"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.certAuthorityChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the storage cert authority table was changed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.certAuthorityExists">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">certAuthorityExists</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cert</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QSslCertificate</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L395"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.certAuthorityExists" title="Link to this definition">¶</a></dt>
+<dd><p>Check if a certificate authority exists</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cert</strong> (<em>QSslCertificate</em>) – Certificate authority</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the certificate authority exists, <code class="docutils literal notranslate"><span class="pre">False</span></code>
+otherwise</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.certAuthorityIds">
+<span class="sig-name descname"><span class="pre">certAuthorityIds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L379"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.certAuthorityIds" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of certificate authority IDs in the storage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>list of certificate authority IDs</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.certIdentities">
+<span class="sig-name descname"><span class="pre">certIdentities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">QSslCertificate</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.certIdentities" title="Link to this definition">¶</a></dt>
+<dd><p>certIdentities get certificate identities</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[QSslCertificate]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>list of certificates</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.certIdentityChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">certIdentityChanged</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L538"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.certIdentityChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the storage cert identity table was changed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.certIdentityExists">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">certIdentityExists</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L299"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.certIdentityExists" title="Link to this definition">¶</a></dt>
+<dd><p>Check if the certificate identity exists</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>id</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – Certificate identity id</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the certificate identity exists, <code class="docutils literal notranslate"><span class="pre">False</span></code>
+otherwise</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.certIdentityIds">
+<span class="sig-name descname"><span class="pre">certIdentityIds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L291"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.certIdentityIds" title="Link to this definition">¶</a></dt>
+<dd><p>certIdentityIds get list of certificate identity ids from database</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>list of certificate ids</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.certTrustPolicyExists">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">certTrustPolicyExists</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cert</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QSslCertificate</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L450"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.certTrustPolicyExists" title="Link to this definition">¶</a></dt>
+<dd><p>Check if certificate trust policy exists</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cert</strong> (<em>QSslCertificate</em>) – Certificate</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the certificate trust policy exists, <code class="docutils literal notranslate"><span class="pre">False</span></code>
+otherwise</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.clearMasterPasswords">
+<span class="sig-name descname"><span class="pre">clearMasterPasswords</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L474"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.clearMasterPasswords" title="Link to this definition">¶</a></dt>
+<dd><p>Remove all master passwords from the database.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if operation succeeded</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.clearMethodConfigs">
+<span class="sig-name descname"><span class="pre">clearMethodConfigs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L489"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.clearMethodConfigs" title="Link to this definition">¶</a></dt>
+<dd><p>Remove all authentications configurations from the storage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if authentications configurations were removed,
+<code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This method does not remove certificate and other assets.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.description">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">description</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L87"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.description" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a human readable localized description of the storage
+implementation (e.g. “Store credentials in a local SQLite database”).
+This description is displayed to the user.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.erase">
+<span class="sig-name descname"><span class="pre">erase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L481"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.erase" title="Link to this definition">¶</a></dt>
+<dd><p>Completely erase the storage removing all configurations/certs/settings
+etc.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if storage was completely erased, <code class="docutils literal notranslate"><span class="pre">False</span></code> if any
+error occurred.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage (e.g. the storage is
+read-only).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.id">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L93"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.id" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the unique identifier of the storage object. The id is used to
+uniquely identify the storage object (e.g. the path or the connection
+URI to a storage configuration).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.initialize">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L103"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.initialize" title="Link to this definition">¶</a></dt>
+<dd><p>Initializes the storage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the storage was successfully initialized, <code class="docutils literal notranslate"><span class="pre">False</span></code>
+otherwise. If the storage is already initialized, this method
+does nothing and returns <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The default implementation does nothing and returns <code class="docutils literal notranslate"><span class="pre">True</span></code>.
+This method is called by the authentication manager when the storage is added to the manager.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.isEnabled">
+<span class="sig-name descname"><span class="pre">isEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L139"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.isEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the storage is enabled.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.isEncrypted">
+<span class="sig-name descname"><span class="pre">isEncrypted</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L134"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.isEncrypted" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the storage is encrypted.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.isReadOnly">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">isReadOnly</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L158"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.isReadOnly" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the storage is read-only, <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.setReadOnly" title="qgis.core.QgsAuthConfigurationStorage.setReadOnly"><code class="xref py py-func docutils literal notranslate"><span class="pre">setReadOnly()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.isReady">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">isReady</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L114"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.isReady" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> is the storage is ready to be used.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This method should be called after the <a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.initialize" title="qgis.core.QgsAuthConfigurationStorage.initialize"><code class="xref py py-func docutils literal notranslate"><span class="pre">initialize()</span></code></a> method to check whether the initialization was properly completed.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.lastError">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">lastError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L108"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.lastError" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the last error message.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.loadAuthSetting">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">loadAuthSetting</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L226"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.loadAuthSetting" title="Link to this definition">¶</a></dt>
+<dd><p>Load an authentication setting from the storage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>key</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – Setting key.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Setting value.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.loadCertAuthority">
+<span class="sig-name descname"><span class="pre">loadCertAuthority</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QSslCertificate</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L387"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.loadCertAuthority" title="Link to this definition">¶</a></dt>
+<dd><p>certAuthority get a certificate authority by <code class="docutils literal notranslate"><span class="pre">id</span></code> (sha hash)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>id</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – sha hash</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QSslCertificate</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>a (possibly empty) certificate</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.loadCertIdentity">
+<span class="sig-name descname"><span class="pre">loadCertIdentity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QSslCertificate</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L269"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.loadCertIdentity" title="Link to this definition">¶</a></dt>
+<dd><p>certIdentity get a certificate identity by <code class="docutils literal notranslate"><span class="pre">id</span></code> (sha hash)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>id</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – sha hash of the cert</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QSslCertificate</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the certificate</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.loadCertIdentityBundle">
+<span class="sig-name descname"><span class="pre">loadCertIdentityBundle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">QSslCertificate</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.loadCertIdentityBundle" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a certificate identity bundle by <code class="docutils literal notranslate"><span class="pre">id</span></code> (sha hash).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>id</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – sha shash</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[QSslCertificate, str]</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>a pair with the certificate and its SSL key as an encrypted
+string</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.loadCertTrustPolicy">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">loadCertTrustPolicy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cert</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QSslCertificate</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsAuthCertUtils.html#qgis.core.QgsAuthCertUtils.CertTrustPolicy" title="qgis.core.QgsAuthCertUtils.CertTrustPolicy"><span class="pre">QgsAuthCertUtils.CertTrustPolicy</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L434"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.loadCertTrustPolicy" title="Link to this definition">¶</a></dt>
+<dd><p>Load certificate trust policy</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cert</strong> (<em>QSslCertificate</em>) – Certificate</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsAuthCertUtils.html#qgis.core.QgsAuthCertUtils.CertTrustPolicy" title="qgis.core.QgsAuthCertUtils.CertTrustPolicy">QgsAuthCertUtils.CertTrustPolicy</a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Trust policy</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.loadMethodConfig">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">loadMethodConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">full</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L185"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.loadMethodConfig" title="Link to this definition">¶</a></dt>
+<dd><p>Load an authentication configuration from the database.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – Configuration id.</p></li>
+<li><p><strong>full</strong> (<em>bool = False</em>) – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, the full configuration is loaded and the
+(possibly encrypted) payload is populated, otherwise only
+the configuration metadata is loaded.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(<a class="reference internal" href="QgsAuthMethodConfig.html#qgis.core.QgsAuthMethodConfig" title="qgis.core.QgsAuthMethodConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAuthMethodConfig</span></code></a>, str)</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>Authentication configuration metadata.</p></li>
+<li><p>payload: (possibly encrypted) payload.</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.loadSslCertCustomConfig">
+<span class="sig-name descname"><span class="pre">loadSslCertCustomConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hostport</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsAuthConfigSslServer.html#qgis.core.QgsAuthConfigSslServer" title="qgis.core.QgsAuthConfigSslServer"><span class="pre">QgsAuthConfigSslServer</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L324"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.loadSslCertCustomConfig" title="Link to this definition">¶</a></dt>
+<dd><p>Loads an SSL certificate custom config by <code class="docutils literal notranslate"><span class="pre">id</span></code> (sha hash) and
+<code class="docutils literal notranslate"><span class="pre">hostport</span></code> (host:port)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – sha hash</p></li>
+<li><p><strong>hostport</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – string host:port</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsAuthConfigSslServer.html#qgis.core.QgsAuthConfigSslServer" title="qgis.core.QgsAuthConfigSslServer">QgsAuthConfigSslServer</a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>a SSL certificate custom config</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.loadSslCertCustomConfigByHost">
+<span class="sig-name descname"><span class="pre">loadSslCertCustomConfigByHost</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hostport</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsAuthConfigSslServer.html#qgis.core.QgsAuthConfigSslServer" title="qgis.core.QgsAuthConfigSslServer"><span class="pre">QgsAuthConfigSslServer</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L332"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.loadSslCertCustomConfigByHost" title="Link to this definition">¶</a></dt>
+<dd><p>Loads an SSL certificate custom config by <code class="docutils literal notranslate"><span class="pre">hostport</span></code> (host:port)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>hostport</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – host:port</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsAuthConfigSslServer.html#qgis.core.QgsAuthConfigSslServer" title="qgis.core.QgsAuthConfigSslServer">QgsAuthConfigSslServer</a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>a SSL certificate custom config</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.loggerTag">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">loggerTag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L579"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.loggerTag" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the logger tag for the storage. The default implementation
+returns the literal “Auth storage” followed by the storage name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.masterPasswordChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">masterPasswordChanged</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L520"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.masterPasswordChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the storage master password table was changed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.masterPasswords">
+<span class="sig-name descname"><span class="pre">masterPasswords</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.MasterPasswordConfig" title="qgis.core.QgsAuthConfigurationStorage.MasterPasswordConfig"><span class="pre">QgsAuthConfigurationStorage.MasterPasswordConfig</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.masterPasswords" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of (encrypted) master passwords stored in the database.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.MasterPasswordConfig" title="qgis.core.QgsAuthConfigurationStorage.MasterPasswordConfig">QgsAuthConfigurationStorage.MasterPasswordConfig</a>]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>list of master passwords</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.messageLog">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">messageLog</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QStringLiteral('Authentication')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.MessageLevel" title="qgis.core.Qgis.MessageLevel"><span class="pre">Qgis.MessageLevel</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qgis.MessageLevel.Info</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L501"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.messageLog" title="Link to this definition">¶</a></dt>
+<dd><p>Custom logging signal to relay to console output and
+<a class="reference internal" href="QgsMessageLog.html#module-QgsMessageLog" title="QgsMessageLog"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMessageLog</span></code></a></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>message</strong> (<em>str</em>) – Message to send</p></li>
+<li><p><strong>tag</strong> (<em>str = QStringLiteral</em><em>( </em><em>&quot;Authentication&quot;</em><em> )</em>) – Associated tag (title)</p></li>
+<li><p><strong>level</strong> (<em>Qgis.MessageLevel = Qgis.MessageLevel.Info</em>) – Message log level</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="QgsMessageLog.html#module-QgsMessageLog" title="QgsMessageLog"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMessageLog</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.methodConfigChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">methodConfigChanged</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L515"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.methodConfigChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the storage method config table was changed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.methodConfigExists">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">methodConfigExists</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L209"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.methodConfigExists" title="Link to this definition">¶</a></dt>
+<dd><p>Check if an authentication configuration exists in the storage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>id</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – Configuration id.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the configuration exists, <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.name">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L74"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.name" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a human readable localized short name of the storage
+implementation (e.g “SQLite”). This name is displayed to the user and
+used to identify the storage implementation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.readOnlyChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">readOnlyChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">readOnly</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L530"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.readOnlyChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the storage read-only status was changed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>readOnly</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.removeAuthSetting">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">removeAuthSetting</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L234"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.removeAuthSetting" title="Link to this definition">¶</a></dt>
+<dd><p>Remove an authentication setting from the storage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>key</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – Setting key.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether operation succeeded</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.removeCertAuthority">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">removeCertAuthority</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cert</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QSslCertificate</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L403"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.removeCertAuthority" title="Link to this definition">¶</a></dt>
+<dd><p>Remove a certificate authority</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cert</strong> (<em>QSslCertificate</em>) – Certificate authority</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether operation succeeded</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.removeCertIdentity">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">removeCertIdentity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cert</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QSslCertificate</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L307"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.removeCertIdentity" title="Link to this definition">¶</a></dt>
+<dd><p>Remove a certificate identity from the storage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cert</strong> (<em>QSslCertificate</em>) – Certificate.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether operation succeeded</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+<p>removeCertIdentity(self, id: Optional[str]) -&gt; bool
+Remove a certificate identity from the storage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>id</strong> – Certificate identity id</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether operation succeeded</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.removeCertTrustPolicy">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">removeCertTrustPolicy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cert</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QSslCertificate</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L442"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.removeCertTrustPolicy" title="Link to this definition">¶</a></dt>
+<dd><p>Remove certificate trust policy</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cert</strong> (<em>QSslCertificate</em>) – Certificate</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether operation succeeded</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.removeMethodConfig">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">removeMethodConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L201"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.removeMethodConfig" title="Link to this definition">¶</a></dt>
+<dd><p>Removes the authentication configuration with the specified <code class="docutils literal notranslate"><span class="pre">id</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the configuration was removed, <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>id</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.removeSslCertCustomConfig">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">removeSslCertCustomConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hostport</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L364"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.removeSslCertCustomConfig" title="Link to this definition">¶</a></dt>
+<dd><p>Remove an SSL certificate custom config</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – sha hash</p></li>
+<li><p><strong>hostport</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – host:port</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether operation succeeded</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.setCapabilities">
+<span class="sig-name descname"><span class="pre">setCapabilities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">capabilities</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.AuthConfigurationStorageCapabilities" title="qgis.core.Qgis.AuthConfigurationStorageCapabilities"><span class="pre">Qgis.AuthConfigurationStorageCapabilities</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.AuthConfigurationStorageCapability" title="qgis.core.Qgis.AuthConfigurationStorageCapability"><span class="pre">Qgis.AuthConfigurationStorageCapability</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L562"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.setCapabilities" title="Link to this definition">¶</a></dt>
+<dd><p>Set the capabilities of the storage to <code class="docutils literal notranslate"><span class="pre">capabilities</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>capabilities</strong> (<em>Union</em><em>[</em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.AuthConfigurationStorageCapabilities" title="qgis.core.Qgis.AuthConfigurationStorageCapabilities"><em>Qgis.AuthConfigurationStorageCapabilities</em></a><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.AuthConfigurationStorageCapability" title="qgis.core.Qgis.AuthConfigurationStorageCapability"><em>Qgis.AuthConfigurationStorageCapability</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.setEnabled">
+<span class="sig-name descname"><span class="pre">setEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L145"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.setEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Set the storage enabled status to <code class="docutils literal notranslate"><span class="pre">enabled</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is a user-controlled setting: the storage may be enabled but not ready to be used.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.setError">
+<span class="sig-name descname"><span class="pre">setError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.MessageLevel" title="qgis.core.Qgis.MessageLevel"><span class="pre">Qgis.MessageLevel</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qgis.MessageLevel.Critical</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L567"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.setError" title="Link to this definition">¶</a></dt>
+<dd><p>Set the last error message to <code class="docutils literal notranslate"><span class="pre">error</span></code> with message level <code class="docutils literal notranslate"><span class="pre">level</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>error</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>level</strong> (<em>Qgis.MessageLevel = Qgis.MessageLevel.Critical</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.setReadOnly">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setReadOnly</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">readOnly</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L152"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.setReadOnly" title="Link to this definition">¶</a></dt>
+<dd><p>Utility method to unset all editing capabilities.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This method does not alter existing capabilities, make sure subclasses recompute capabilities if needed.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>readOnly</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.settings">
+<span class="sig-name descname"><span class="pre">settings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.settings" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the settings of the storage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, <a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.settingsParameters">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">settingsParameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.SettingParameter" title="qgis.core.QgsAuthConfigurationStorage.SettingParameter"><span class="pre">QgsAuthConfigurationStorage.SettingParameter</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.settingsParameters" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of the settings accepted by the storage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.SettingParameter" title="qgis.core.QgsAuthConfigurationStorage.SettingParameter">QgsAuthConfigurationStorage.SettingParameter</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.sslCertCustomConfigChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sslCertCustomConfigChanged</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L548"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.sslCertCustomConfigChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the storage ssl cert custom config table was changed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.sslCertCustomConfigExists">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sslCertCustomConfigExists</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hostport</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L355"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.sslCertCustomConfigExists" title="Link to this definition">¶</a></dt>
+<dd><p>Check if SSL certificate custom config exists</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – sha hash</p></li>
+<li><p><strong>hostport</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – host:port</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the SSL certificate custom config exists, <code class="docutils literal notranslate"><span class="pre">False</span></code>
+otherwise</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.sslCertCustomConfigIds">
+<span class="sig-name descname"><span class="pre">sslCertCustomConfigIds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L346"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.sslCertCustomConfigIds" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of SSL certificate custom config ids.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>list of SSL certificate custom config ids</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.sslCertCustomConfigs">
+<span class="sig-name descname"><span class="pre">sslCertCustomConfigs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsAuthConfigSslServer.html#qgis.core.QgsAuthConfigSslServer" title="qgis.core.QgsAuthConfigSslServer"><span class="pre">QgsAuthConfigSslServer</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.sslCertCustomConfigs" title="Link to this definition">¶</a></dt>
+<dd><p>sslCertCustomConfigs get SSL certificate custom configs</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="QgsAuthConfigSslServer.html#qgis.core.QgsAuthConfigSslServer" title="qgis.core.QgsAuthConfigSslServer">QgsAuthConfigSslServer</a>]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>list of SSL certificate custom config</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.sslCertTrustPolicyChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sslCertTrustPolicyChanged</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L553"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.sslCertTrustPolicyChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the storage ssl cert trust policy table was changed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.storageChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">storageChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L510"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.storageChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the storage was updated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>id</strong> (<em>str</em>) – The storage id</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is a generic changed signal and it is normally
+emitted together with the dedicated signals which are
+provided for specific changes on the individual tables.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.storeAuthSetting">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">storeAuthSetting</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L218"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.storeAuthSetting" title="Link to this definition">¶</a></dt>
+<dd><p>Store an authentication setting in the storage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>key</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – Setting key.</p></li>
+<li><p><strong>value</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – Setting value.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether operation succeeded</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.storeCertAuthority">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">storeCertAuthority</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cert</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QSslCertificate</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L372"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.storeCertAuthority" title="Link to this definition">¶</a></dt>
+<dd><p>Store a certificate authority</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cert</strong> (<em>QSslCertificate</em>) – Certificate authority</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether operation succeeded</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.storeCertIdentity">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">storeCertIdentity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cert</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QSslCertificate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keyPem</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L253"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.storeCertIdentity" title="Link to this definition">¶</a></dt>
+<dd><p>Store a certificate identity in the storage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cert</strong> (<em>QSslCertificate</em>) – Certificate.</p></li>
+<li><p><strong>keyPem</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – SSL key in PEM format.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether operation succeeded</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.storeCertTrustPolicy">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">storeCertTrustPolicy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cert</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QSslCertificate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">policy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsAuthCertUtils.html#qgis.core.QgsAuthCertUtils.CertTrustPolicy" title="qgis.core.QgsAuthCertUtils.CertTrustPolicy"><span class="pre">QgsAuthCertUtils.CertTrustPolicy</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L426"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.storeCertTrustPolicy" title="Link to this definition">¶</a></dt>
+<dd><p>Store certificate trust policy</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cert</strong> (<em>QSslCertificate</em>) – Certificate</p></li>
+<li><p><strong>policy</strong> (<a class="reference internal" href="QgsAuthCertUtils.html#qgis.core.QgsAuthCertUtils.CertTrustPolicy" title="qgis.core.QgsAuthCertUtils.CertTrustPolicy"><em>QgsAuthCertUtils.CertTrustPolicy</em></a>) – Trust policy</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether operation succeeded</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.storeMasterPassword">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">storeMasterPassword</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.MasterPasswordConfig" title="qgis.core.QgsAuthConfigurationStorage.MasterPasswordConfig"><span class="pre">QgsAuthConfigurationStorage.MasterPasswordConfig</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L467"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.storeMasterPassword" title="Link to this definition">¶</a></dt>
+<dd><p>Store a master password in the database.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>config</strong> (<a class="reference internal" href="#qgis.core.QgsAuthConfigurationStorage.MasterPasswordConfig" title="qgis.core.QgsAuthConfigurationStorage.MasterPasswordConfig"><em>QgsAuthConfigurationStorage.MasterPasswordConfig</em></a>) – Master password configuration.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if operation succeeded</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.storeMethodConfig">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">storeMethodConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsAuthMethodConfig.html#qgis.core.QgsAuthMethodConfig" title="qgis.core.QgsAuthMethodConfig"><span class="pre">QgsAuthMethodConfig</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L194"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.storeMethodConfig" title="Link to this definition">¶</a></dt>
+<dd><p>Store an authentication config in the database.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>config</strong> (<a class="reference internal" href="QgsAuthMethodConfig.html#qgis.core.QgsAuthMethodConfig" title="qgis.core.QgsAuthMethodConfig"><em>QgsAuthMethodConfig</em></a>) – Authentication configuration.</p></li>
+<li><p><strong>payload</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – payload to store (possibly encrypted).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether operation succeeded</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.storeSslCertCustomConfig">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">storeSslCertCustomConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsAuthConfigSslServer.html#qgis.core.QgsAuthConfigSslServer" title="qgis.core.QgsAuthConfigSslServer"><span class="pre">QgsAuthConfigSslServer</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L315"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.storeSslCertCustomConfig" title="Link to this definition">¶</a></dt>
+<dd><p>Store an SSL certificate custom config</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>config</strong> (<a class="reference internal" href="QgsAuthConfigSslServer.html#qgis.core.QgsAuthConfigSslServer" title="qgis.core.QgsAuthConfigSslServer"><em>QgsAuthConfigSslServer</em></a>) – SSL certificate custom config</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether operation succeeded</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsNotSupportedException.html#qgis.core.QgsNotSupportedException" title="qgis.core.QgsNotSupportedException"><strong>QgsNotSupportedException</strong></a> – if the operation is not supported by
+the storage.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthConfigurationStorage.type">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthconfigurationstorage.h#L81"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthConfigurationStorage.type" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the type of the storage implementation. The type is used to
+identify the storage implementation internally (e.g. “sqlite”). A valid
+type must be ASCII alphanumeric and contain no spaces.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,1686 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsExpression</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsExpression.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsExpressionBasedNumericFormat" href="QgsExpressionBasedNumericFormat.html" />
+    <link rel="prev" title="Class: QgsExifTools" href="QgsExifTools.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsExpression</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsExpression">
+<span id="class-qgsexpression"></span><h1>Class: QgsExpression<a class="headerlink" href="#module-QgsExpression" title="Link to this heading">¶</a></h1>
+<p>Handles parsing and evaluation of expressions (formerly called “search
+strings”).</p>
+<p>The expressions try to follow both syntax and semantics of SQL
+expressions.</p>
+<p>Usage:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">exp</span> <span class="o">=</span> <span class="n">QgsExpression</span><span class="p">(</span><span class="s2">&quot;gid*2 &gt; 10 and type not in (&#39;D&#39;,&#39;F&#39;)&quot;</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">exp</span><span class="o">.</span><span class="n">hasParserError</span><span class="p">():</span>
+    <span class="c1"># show error message with parserErrorString() and exit</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">exp</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">feature</span><span class="p">,</span> <span class="n">fields</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">exp</span><span class="o">.</span><span class="n">hasEvalError</span><span class="p">():</span>
+    <span class="c1"># show error message with evalErrorString()</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="c1"># examine the result</span>
+</pre></div>
+</div>
+<section id="three-value-logic">
+<h2>Three Value Logic<a class="headerlink" href="#three-value-logic" title="Link to this heading">¶</a></h2>
+<p>Similarly to SQL, this class supports three-value logic:
+true/false/unknown. Unknown value may be a result of operations with
+missing data (NULL). Please note that NULL is different value than zero
+or an empty string. For example 3 &gt; NULL returns unknown.</p>
+<p>There is no special (three-value) ‘boolean’ type: true/false is
+represented as 1/0 integer, unknown value is represented the same way as
+NULL values: NULL QVariant.</p>
+</section>
+<section id="performance">
+<h2>Performance<a class="headerlink" href="#performance" title="Link to this heading">¶</a></h2>
+<p>For better performance with many evaluations you may first call
+prepare(fields) function to find out indices of columns and then
+repeatedly call evaluate(feature).</p>
+</section>
+<section id="type-conversion">
+<h2>Type conversion<a class="headerlink" href="#type-conversion" title="Link to this heading">¶</a></h2>
+<p>Operators and functions that expect arguments to be of a particular type
+automatically convert the arguments to that type, e.g. sin(‘2.1’) will
+convert the argument to a double, length(123) will first convert the
+number to a string. Explicit conversion can be achieved with to_int,
+to_real, to_string functions. If implicit or explicit conversion is
+invalid, the evaluation returns an error. Comparison operators do
+numeric comparison in case both operators are numeric (int/double) or
+they can be converted to numeric types.</p>
+</section>
+<section id="implicit-sharing">
+<h2>Implicit sharing<a class="headerlink" href="#implicit-sharing" title="Link to this heading">¶</a></h2>
+<p>This class is implicitly shared, copying has a very low overhead. It is
+normally preferable to call <cite>QgsExpression( otherExpression )</cite> instead
+of <cite>QgsExpression( otherExpression.expression() )</cite>. A deep copy will
+only be made when <a class="reference internal" href="#qgis.core.QgsExpression.prepare" title="qgis.core.QgsExpression.prepare"><code class="xref py py-func docutils literal notranslate"><span class="pre">prepare()</span></code></a> is called. For usage this means
+mainly, that you should normally keep an unprepared master copy of a
+<a class="reference internal" href="#module-QgsExpression" title="QgsExpression"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsExpression</span></code></a> and whenever using it with a particular
+<a class="reference internal" href="QgsFeatureIterator.html#module-QgsFeatureIterator" title="QgsFeatureIterator"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeatureIterator</span></code></a> copy it just before and prepare it using
+the same context as the iterator.</p>
+<p>Implicit sharing was added in 2.14</p>
+<p><a class="reference external" href="QgsExpression-all-members.html">List of all members, including inherited members</a></p>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.__init__" title="qgis.core.QgsExpression.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.ParserError" title="qgis.core.QgsExpression.ParserError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ParserError</span></code></a></p></td>
+<td><p>Details about any parser errors that were found when parsing the expression.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.SpatialOperator" title="qgis.core.QgsExpression.SpatialOperator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SpatialOperator</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.BuiltinFunctions" title="qgis.core.QgsExpression.BuiltinFunctions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BuiltinFunctions</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.Functions" title="qgis.core.QgsExpression.Functions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Functions</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.areaUnits" title="qgis.core.QgsExpression.areaUnits"><code class="xref py py-obj docutils literal notranslate"><span class="pre">areaUnits</span></code></a></p></td>
+<td><p>Returns the desired areal units for calculations involving <code class="xref py py-func docutils literal notranslate"><span class="pre">geomCalculator()</span></code>, e.g., &quot;$area&quot;.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.distanceUnits" title="qgis.core.QgsExpression.distanceUnits"><code class="xref py py-obj docutils literal notranslate"><span class="pre">distanceUnits</span></code></a></p></td>
+<td><p>Returns the desired distance units for calculations involving <code class="xref py py-func docutils literal notranslate"><span class="pre">geomCalculator()</span></code>, e.g., &quot;$length&quot; and &quot;$perimeter&quot;.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.dump" title="qgis.core.QgsExpression.dump"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dump</span></code></a></p></td>
+<td><p>Returns an expression string, constructed from the internal abstract syntax tree.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.evalErrorString" title="qgis.core.QgsExpression.evalErrorString"><code class="xref py py-obj docutils literal notranslate"><span class="pre">evalErrorString</span></code></a></p></td>
+<td><p>Returns evaluation error</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.evaluate" title="qgis.core.QgsExpression.evaluate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">evaluate</span></code></a></p></td>
+<td><p>Evaluate the feature and return the result.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.expression" title="qgis.core.QgsExpression.expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">expression</span></code></a></p></td>
+<td><p>Returns the original, unmodified expression string.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.geomCalculator" title="qgis.core.QgsExpression.geomCalculator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">geomCalculator</span></code></a></p></td>
+<td><p>Returns calculator used for distance and area calculations (used by $length, $area and $perimeter functions only)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.hasEvalError" title="qgis.core.QgsExpression.hasEvalError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hasEvalError</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if an error occurred when evaluating last input</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.hasParserError" title="qgis.core.QgsExpression.hasParserError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hasParserError</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if an error occurred when parsing the input expression</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.isField" title="qgis.core.QgsExpression.isField"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isField</span></code></a></p></td>
+<td><p>Checks whether an expression consists only of a single field reference</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.isValid" title="qgis.core.QgsExpression.isValid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isValid</span></code></a></p></td>
+<td><p>Checks if this expression is valid.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.needsGeometry" title="qgis.core.QgsExpression.needsGeometry"><code class="xref py py-obj docutils literal notranslate"><span class="pre">needsGeometry</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the expression uses feature geometry for some computation</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.parserErrorString" title="qgis.core.QgsExpression.parserErrorString"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parserErrorString</span></code></a></p></td>
+<td><p>Returns parser error</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.parserErrors" title="qgis.core.QgsExpression.parserErrors"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parserErrors</span></code></a></p></td>
+<td><p>Returns parser error details including location of error.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.prepare" title="qgis.core.QgsExpression.prepare"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prepare</span></code></a></p></td>
+<td><p>Gets the expression ready for evaluation - find out column indexes.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.referencedAttributeIndexes" title="qgis.core.QgsExpression.referencedAttributeIndexes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">referencedAttributeIndexes</span></code></a></p></td>
+<td><p>Returns a list of field name indexes obtained from the provided fields.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.referencedColumns" title="qgis.core.QgsExpression.referencedColumns"><code class="xref py py-obj docutils literal notranslate"><span class="pre">referencedColumns</span></code></a></p></td>
+<td><p>Gets list of columns referenced by the expression.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.referencedFunctions" title="qgis.core.QgsExpression.referencedFunctions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">referencedFunctions</span></code></a></p></td>
+<td><p>Returns a list of the names of all functions which are used in this expression.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.referencedVariables" title="qgis.core.QgsExpression.referencedVariables"><code class="xref py py-obj docutils literal notranslate"><span class="pre">referencedVariables</span></code></a></p></td>
+<td><p>Returns a list of all variables which are used in this expression.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.rootNode" title="qgis.core.QgsExpression.rootNode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rootNode</span></code></a></p></td>
+<td><p>Returns the root node of the expression.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.setAreaUnits" title="qgis.core.QgsExpression.setAreaUnits"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setAreaUnits</span></code></a></p></td>
+<td><p>Sets the desired areal units for calculations involving <code class="xref py py-func docutils literal notranslate"><span class="pre">geomCalculator()</span></code>, e.g., &quot;$area&quot;.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.setDistanceUnits" title="qgis.core.QgsExpression.setDistanceUnits"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setDistanceUnits</span></code></a></p></td>
+<td><p>Sets the desired distance units for calculations involving <code class="xref py py-func docutils literal notranslate"><span class="pre">geomCalculator()</span></code>, e.g., &quot;$length&quot; and &quot;$perimeter&quot;.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.setEvalErrorString" title="qgis.core.QgsExpression.setEvalErrorString"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setEvalErrorString</span></code></a></p></td>
+<td><p>Sets evaluation error (used internally by evaluation functions)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.setExpression" title="qgis.core.QgsExpression.setExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setExpression</span></code></a></p></td>
+<td><p>Set the expression string, will reset the whole internal structure.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.setGeomCalculator" title="qgis.core.QgsExpression.setGeomCalculator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setGeomCalculator</span></code></a></p></td>
+<td><p>Sets the geometry calculator used for distance and area calculations in expressions.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.addVariableHelpText" title="qgis.core.QgsExpression.addVariableHelpText"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addVariableHelpText</span></code></a></p></td>
+<td><p>Adds a help string for a custom variable.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.attemptReduceToInClause" title="qgis.core.QgsExpression.attemptReduceToInClause"><code class="xref py py-obj docutils literal notranslate"><span class="pre">attemptReduceToInClause</span></code></a></p></td>
+<td><p>Attempts to reduce a list of expressions to a single &quot;field IN (val1, val2, .</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.checkExpression" title="qgis.core.QgsExpression.checkExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">checkExpression</span></code></a></p></td>
+<td><p>Tests whether a string is a valid expression.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.cleanRegisteredFunctions" title="qgis.core.QgsExpression.cleanRegisteredFunctions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cleanRegisteredFunctions</span></code></a></p></td>
+<td><p>Deletes all registered functions whose ownership have been transferred to the expression engine.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.createFieldEqualityExpression" title="qgis.core.QgsExpression.createFieldEqualityExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createFieldEqualityExpression</span></code></a></p></td>
+<td><p>Create an expression allowing to evaluate if a field is equal to a value.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.evaluateToDouble" title="qgis.core.QgsExpression.evaluateToDouble"><code class="xref py py-obj docutils literal notranslate"><span class="pre">evaluateToDouble</span></code></a></p></td>
+<td><p>Attempts to evaluate a text string as an expression to a resultant double value.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.expressionToLayerFieldIndex" title="qgis.core.QgsExpression.expressionToLayerFieldIndex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">expressionToLayerFieldIndex</span></code></a></p></td>
+<td><p>Attempts to resolve an expression to a field index from the given <cite>layer</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.formatPreviewString" title="qgis.core.QgsExpression.formatPreviewString"><code class="xref py py-obj docutils literal notranslate"><span class="pre">formatPreviewString</span></code></a></p></td>
+<td><p>Formats an expression result for friendly display to the user.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.formatVariableHelp" title="qgis.core.QgsExpression.formatVariableHelp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">formatVariableHelp</span></code></a></p></td>
+<td><p>Returns formatted help text for a variable.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.functionCount" title="qgis.core.QgsExpression.functionCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">functionCount</span></code></a></p></td>
+<td><p>Returns the number of functions defined in the parser</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.functionIndex" title="qgis.core.QgsExpression.functionIndex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">functionIndex</span></code></a></p></td>
+<td><p>Returns index of the function in Functions array</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.group" title="qgis.core.QgsExpression.group"><code class="xref py py-obj docutils literal notranslate"><span class="pre">group</span></code></a></p></td>
+<td><p>Returns the translated name for a function group.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.helpText" title="qgis.core.QgsExpression.helpText"><code class="xref py py-obj docutils literal notranslate"><span class="pre">helpText</span></code></a></p></td>
+<td><p>Returns the help text for a specified function.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.isFieldEqualityExpression" title="qgis.core.QgsExpression.isFieldEqualityExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isFieldEqualityExpression</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the given <cite>expression</cite> is a simple &quot;field=value&quot; type expression.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.isFunctionName" title="qgis.core.QgsExpression.isFunctionName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isFunctionName</span></code></a></p></td>
+<td><p>tells whether the identifier is a name of existing function</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.quoteFieldExpression" title="qgis.core.QgsExpression.quoteFieldExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">quoteFieldExpression</span></code></a></p></td>
+<td><p>Validate if the expression is a field in the <cite>layer</cite> and ensure it is quoted.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.quotedColumnRef" title="qgis.core.QgsExpression.quotedColumnRef"><code class="xref py py-obj docutils literal notranslate"><span class="pre">quotedColumnRef</span></code></a></p></td>
+<td><p>Returns a quoted column reference (in double quotes)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.quotedString" title="qgis.core.QgsExpression.quotedString"><code class="xref py py-obj docutils literal notranslate"><span class="pre">quotedString</span></code></a></p></td>
+<td><p>Returns a quoted version of a string (in single quotes)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.quotedValue" title="qgis.core.QgsExpression.quotedValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">quotedValue</span></code></a></p></td>
+<td><p>Returns a string representation of a literal value, including appropriate quotations where required.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.registerFunction" title="qgis.core.QgsExpression.registerFunction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">registerFunction</span></code></a></p></td>
+<td><p>Registers a function to the expression engine.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.replaceExpressionText" title="qgis.core.QgsExpression.replaceExpressionText"><code class="xref py py-obj docutils literal notranslate"><span class="pre">replaceExpressionText</span></code></a></p></td>
+<td><p>This function replaces each expression between [% and %] in the string with the result of its evaluation with the specified context</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.tags" title="qgis.core.QgsExpression.tags"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tags</span></code></a></p></td>
+<td><p>Returns a string list of search tags for a specified function.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.unregisterFunction" title="qgis.core.QgsExpression.unregisterFunction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">unregisterFunction</span></code></a></p></td>
+<td><p>Unregisters a function from the expression engine.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.variableHelpText" title="qgis.core.QgsExpression.variableHelpText"><code class="xref py py-obj docutils literal notranslate"><span class="pre">variableHelpText</span></code></a></p></td>
+<td><p>Returns the help text for a specified variable.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.soBbox" title="qgis.core.QgsExpression.soBbox"><code class="xref py py-obj docutils literal notranslate"><span class="pre">soBbox</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.soContains" title="qgis.core.QgsExpression.soContains"><code class="xref py py-obj docutils literal notranslate"><span class="pre">soContains</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.soCrosses" title="qgis.core.QgsExpression.soCrosses"><code class="xref py py-obj docutils literal notranslate"><span class="pre">soCrosses</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.soDisjoint" title="qgis.core.QgsExpression.soDisjoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">soDisjoint</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.soEquals" title="qgis.core.QgsExpression.soEquals"><code class="xref py py-obj docutils literal notranslate"><span class="pre">soEquals</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.soIntersects" title="qgis.core.QgsExpression.soIntersects"><code class="xref py py-obj docutils literal notranslate"><span class="pre">soIntersects</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.soOverlaps" title="qgis.core.QgsExpression.soOverlaps"><code class="xref py py-obj docutils literal notranslate"><span class="pre">soOverlaps</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.soTouches" title="qgis.core.QgsExpression.soTouches"><code class="xref py py-obj docutils literal notranslate"><span class="pre">soTouches</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsExpression.soWithin" title="qgis.core.QgsExpression.soWithin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">soWithin</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsExpression</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L189"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsExpression.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a new expression based on the provided string. The string will
+immediately be parsed. For optimization
+<a class="reference internal" href="#qgis.core.QgsExpression.prepare" title="qgis.core.QgsExpression.prepare"><code class="xref py py-func docutils literal notranslate"><span class="pre">prepare()</span></code></a> should always be called before every
+loop in which this expression is used.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>expr</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsExpression" title="qgis.core.QgsExpression"><span class="pre">QgsExpression</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Create a copy of this expression. This is preferred over recreating an
+expression from a string since it does not need to be re-parsed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>other</strong> (<a class="reference internal" href="#qgis.core.QgsExpression" title="qgis.core.QgsExpression"><em>QgsExpression</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Create an empty expression.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.BuiltinFunctions">
+<span class="sig-name descname"><span class="pre">BuiltinFunctions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsExpression.BuiltinFunctions" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.Functions">
+<span class="sig-name descname"><span class="pre">Functions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsExpressionFunction.html#qgis.core.QgsExpressionFunction" title="qgis.core.QgsExpressionFunction"><span class="pre">QgsExpressionFunction</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsExpression.Functions" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="QgsExpressionFunction.html#qgis.core.QgsExpressionFunction" title="qgis.core.QgsExpressionFunction">QgsExpressionFunction</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.ParserError">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ParserError</span></span><a class="headerlink" href="#qgis.core.QgsExpression.ParserError" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Details about any parser errors that were found when parsing the expression.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.ParserError.FunctionInvalidParams">
+<span class="sig-name descname"><span class="pre">FunctionInvalidParams</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#qgis.core.QgsExpression.ParserError.FunctionInvalidParams" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.ParserError.FunctionNamedArgsError">
+<span class="sig-name descname"><span class="pre">FunctionNamedArgsError</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#qgis.core.QgsExpression.ParserError.FunctionNamedArgsError" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.ParserError.FunctionUnknown">
+<span class="sig-name descname"><span class="pre">FunctionUnknown</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.core.QgsExpression.ParserError.FunctionUnknown" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.ParserError.FunctionWrongArgs">
+<span class="sig-name descname"><span class="pre">FunctionWrongArgs</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.core.QgsExpression.ParserError.FunctionWrongArgs" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.ParserError.ParserErrorType">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ParserErrorType</span></span><a class="headerlink" href="#qgis.core.QgsExpression.ParserError.ParserErrorType" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.ParserError.Unknown">
+<span class="sig-name descname"><span class="pre">Unknown</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.core.QgsExpression.ParserError.Unknown" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.ParserError.errorMsg">
+<span class="sig-name descname"><span class="pre">errorMsg</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#qgis.core.QgsExpression.ParserError.errorMsg" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.ParserError.errorType">
+<span class="sig-name descname"><span class="pre">errorType</span></span><a class="headerlink" href="#qgis.core.QgsExpression.ParserError.errorType" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.ParserError.firstColumn">
+<span class="sig-name descname"><span class="pre">firstColumn</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#qgis.core.QgsExpression.ParserError.firstColumn" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.ParserError.firstLine">
+<span class="sig-name descname"><span class="pre">firstLine</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#qgis.core.QgsExpression.ParserError.firstLine" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.ParserError.lastColumn">
+<span class="sig-name descname"><span class="pre">lastColumn</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#qgis.core.QgsExpression.ParserError.lastColumn" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.ParserError.lastLine">
+<span class="sig-name descname"><span class="pre">lastLine</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#qgis.core.QgsExpression.ParserError.lastLine" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.SpatialOperator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SpatialOperator</span></span><a class="headerlink" href="#qgis.core.QgsExpression.SpatialOperator" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.addVariableHelpText">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">addVariableHelpText</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L713"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.addVariableHelpText" title="Link to this definition">¶</a></dt>
+<dd><p>Adds a help string for a custom variable.</p>
+<p>The specified variable <code class="docutils literal notranslate"><span class="pre">name</span></code> should not have an existing help string
+set. If a help string is already present then <code class="docutils literal notranslate"><span class="pre">False</span></code> will be returned
+and no changes will occur.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – variable name</p></li>
+<li><p><strong>description</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – the help string to add. This is user visible, and
+should be a translated string.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the help string was successfully added</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.variableHelpText" title="qgis.core.QgsExpression.variableHelpText"><code class="xref py py-func docutils literal notranslate"><span class="pre">variableHelpText()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.areaUnits">
+<span class="sig-name descname"><span class="pre">areaUnits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.AreaUnit" title="qgis.core.Qgis.AreaUnit"><span class="pre">Qgis.AreaUnit</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L539"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.areaUnits" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the desired areal units for calculations involving
+<a class="reference internal" href="#qgis.core.QgsExpression.geomCalculator" title="qgis.core.QgsExpression.geomCalculator"><code class="xref py py-func docutils literal notranslate"><span class="pre">geomCalculator()</span></code></a>, e.g., “$area”.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>areas are only converted when a <a class="reference internal" href="#qgis.core.QgsExpression.geomCalculator" title="qgis.core.QgsExpression.geomCalculator"><code class="xref py py-func docutils literal notranslate"><span class="pre">geomCalculator()</span></code></a> has been set</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.setAreaUnits" title="qgis.core.QgsExpression.setAreaUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">setAreaUnits()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.distanceUnits" title="qgis.core.QgsExpression.distanceUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">distanceUnits()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.AreaUnit" title="qgis.core.Qgis.AreaUnit">Qgis.AreaUnit</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.attemptReduceToInClause">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">attemptReduceToInClause</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expressions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L796"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.attemptReduceToInClause" title="Link to this definition">¶</a></dt>
+<dd><p>Attempts to reduce a list of expressions to a single “field IN (val1,
+val2, … )” type expression.</p>
+<p>This will only be possible if all the input expressions form simple
+“field=value” OR “field IN (value1, value2)” expressions, and all
+reference the same field name.</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the given <code class="docutils literal notranslate"><span class="pre">expressions</span></code> could be converted to an
+IN type expression.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>expressions</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em>) – expressions to test</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, str)</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the expression was converted to a field IN type
+expression</p></li>
+<li><p>result: the calculated “field IN (…)” expression, wherever
+possible</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.checkExpression">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">checkExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsExpressionContext.html#qgis.core.QgsExpressionContext" title="qgis.core.QgsExpressionContext"><span class="pre">QgsExpressionContext</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L468"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.checkExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Tests whether a string is a valid expression.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>text</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – string to test</p></li>
+<li><p><strong>context</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsExpressionContext.html#qgis.core.QgsExpressionContext" title="qgis.core.QgsExpressionContext"><em>QgsExpressionContext</em></a><em>]</em>) – optional expression context</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, str)</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if string is a valid expression</p></li>
+<li><p>errorMessage: will be filled with any error message from the
+validation</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.cleanRegisteredFunctions">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">cleanRegisteredFunctions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L620"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.cleanRegisteredFunctions" title="Link to this definition">¶</a></dt>
+<dd><p>Deletes all registered functions whose ownership have been transferred
+to the expression engine.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.createFieldEqualityExpression">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">createFieldEqualityExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fieldName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fieldType</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QMetaType.Type</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QMetaType.Type.UnknownType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L768"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.createFieldEqualityExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Create an expression allowing to evaluate if a field is equal to a
+value. The value may be null.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fieldName</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – the name of the field</p></li>
+<li><p><strong>value</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>) – the value of the field</p></li>
+<li><p><strong>fieldType</strong> (<em>QMetaType.Type = QMetaType.Type.UnknownType</em>) – the type of the field on the left side used to quote
+the value. If not given, the value type is used
+instead</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the expression to evaluate field equality</p>
+</dd>
+</dl>
+<p>createFieldEqualityExpression(fieldName: Optional[str], value: Any, fieldType: QVariant.Type) -&gt; str
+Create an expression allowing to evaluate if a field is equal to a
+value. The value may be null.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fieldName</strong> – the name of the field</p></li>
+<li><p><strong>value</strong> – the value of the field</p></li>
+<li><p><strong>fieldType</strong> – the type of the field on the left side used to quote
+the value. If not given, the value type is used
+instead</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the expression to evaluate field equality</p>
+</dd>
+</dl>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.38: </span>Use the method with a QMetaType.Type argument instead.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.distanceUnits">
+<span class="sig-name descname"><span class="pre">distanceUnits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.DistanceUnit" title="qgis.core.Qgis.DistanceUnit"><span class="pre">Qgis.DistanceUnit</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L521"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.distanceUnits" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the desired distance units for calculations involving
+<a class="reference internal" href="#qgis.core.QgsExpression.geomCalculator" title="qgis.core.QgsExpression.geomCalculator"><code class="xref py py-func docutils literal notranslate"><span class="pre">geomCalculator()</span></code></a>, e.g., “$length” and
+“$perimeter”.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>distances are only converted when a <a class="reference internal" href="#qgis.core.QgsExpression.geomCalculator" title="qgis.core.QgsExpression.geomCalculator"><code class="xref py py-func docutils literal notranslate"><span class="pre">geomCalculator()</span></code></a> has been set</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.setDistanceUnits" title="qgis.core.QgsExpression.setDistanceUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">setDistanceUnits()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.areaUnits" title="qgis.core.QgsExpression.areaUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">areaUnits()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.DistanceUnit" title="qgis.core.Qgis.DistanceUnit">Qgis.DistanceUnit</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.dump">
+<span class="sig-name descname"><span class="pre">dump</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L489"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.dump" title="Link to this definition">¶</a></dt>
+<dd><p>Returns an expression string, constructed from the internal abstract
+syntax tree. This does not contain any nice whitespace formatting or
+comments. In general it is preferable to use
+<a class="reference internal" href="#qgis.core.QgsExpression.expression" title="qgis.core.QgsExpression.expression"><code class="xref py py-func docutils literal notranslate"><span class="pre">expression()</span></code></a> instead.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.evalErrorString">
+<span class="sig-name descname"><span class="pre">evalErrorString</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L422"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.evalErrorString" title="Link to this definition">¶</a></dt>
+<dd><p>Returns evaluation error</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.evaluate">
+<span class="sig-name descname"><span class="pre">evaluate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L417"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.evaluate" title="Link to this definition">¶</a></dt>
+<dd><p>Evaluate the feature and return the result.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>this method does not expect that <a class="reference internal" href="#qgis.core.QgsExpression.prepare" title="qgis.core.QgsExpression.prepare"><code class="xref py py-func docutils literal notranslate"><span class="pre">prepare()</span></code></a> has been called on this instance</p>
+</div>
+<p>evaluate(self, context: Optional[QgsExpressionContext]) -&gt; Any
+Evaluate the expression against the specified context and return the
+result.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> – context for evaluating expression</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.prepare" title="qgis.core.QgsExpression.prepare"><code class="xref py py-func docutils literal notranslate"><span class="pre">prepare()</span></code></a> should be called before calling this method.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.evaluateToDouble">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">evaluateToDouble</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fallbackValue</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L582"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.evaluateToDouble" title="Link to this definition">¶</a></dt>
+<dd><p>Attempts to evaluate a text string as an expression to a resultant
+double value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>text</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – text to evaluate as expression</p></li>
+<li><p><strong>fallbackValue</strong> (<em>float</em>) – value to return if text can not be evaluated as a
+double</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>evaluated double value, or fallback value</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>this method is inefficient for bulk evaluation of expressions, it is intended
+for one-off evaluations only.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.expression">
+<span class="sig-name descname"><span class="pre">expression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L481"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.expression" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the original, unmodified expression string. If there was none
+supplied because it was constructed by sole API calls,
+<a class="reference internal" href="#qgis.core.QgsExpression.dump" title="qgis.core.QgsExpression.dump"><code class="xref py py-func docutils literal notranslate"><span class="pre">dump()</span></code></a> will be used to create one instead.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.expressionToLayerFieldIndex">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">expressionToLayerFieldIndex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expression</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L445"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.expressionToLayerFieldIndex" title="Link to this definition">¶</a></dt>
+<dd><p>Attempts to resolve an expression to a field index from the given
+<code class="docutils literal notranslate"><span class="pre">layer</span></code>.</p>
+<p>Given a string which may either directly match a field name from a
+layer, OR may be an expression which consists only of a single field
+reference for that layer, this method will return the corresponding
+field index.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>field index if found, or -1 if <code class="docutils literal notranslate"><span class="pre">expression</span></code> does not
+represent a field from the layer.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.isField" title="qgis.core.QgsExpression.isField"><code class="xref py py-func docutils literal notranslate"><span class="pre">isField()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>expression</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.formatPreviewString">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">formatPreviewString</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">htmlOutput</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maximumPreviewLength</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">60</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L747"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.formatPreviewString" title="Link to this definition">¶</a></dt>
+<dd><p>Formats an expression result for friendly display to the user. Truncates
+the result to a sensible length, and presents text representations of
+non numeric/text types (e.g., geometries and features).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>) – expression result to format</p></li>
+<li><p><strong>htmlOutput</strong> (<em>bool = True</em>) – set to <code class="docutils literal notranslate"><span class="pre">True</span></code> to allow HTML formatting, or
+<code class="docutils literal notranslate"><span class="pre">False</span></code> for plain text output</p></li>
+<li><p><strong>maximumPreviewLength</strong> (<em>int = 60</em>) – define the maximum character length of the
+preview</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>formatted string, may contain HTML formatting characters if
+<code class="docutils literal notranslate"><span class="pre">htmlOutput</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.formatVariableHelp">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">formatVariableHelp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showValue</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L731"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.formatVariableHelp" title="Link to this definition">¶</a></dt>
+<dd><p>Returns formatted help text for a variable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>description</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – translated description of variable</p></li>
+<li><p><strong>showValue</strong> (<em>bool = True</em>) – set to <code class="docutils literal notranslate"><span class="pre">True</span></code> to include current value of variable
+in help text</p></li>
+<li><p><strong>value</strong> (<em>Any = None</em>) – current value of variable to show in help text</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.helpText" title="qgis.core.QgsExpression.helpText"><code class="xref py py-func docutils literal notranslate"><span class="pre">helpText()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.variableHelpText" title="qgis.core.QgsExpression.variableHelpText"><code class="xref py py-func docutils literal notranslate"><span class="pre">variableHelpText()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.functionCount">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">functionCount</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L632"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.functionCount" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the number of functions defined in the parser</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The number of function defined in the parser.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.functionIndex">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">functionIndex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L626"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.functionIndex" title="Link to this definition">¶</a></dt>
+<dd><p>Returns index of the function in Functions array</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.geomCalculator">
+<span class="sig-name descname"><span class="pre">geomCalculator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsDistanceArea.html#qgis.core.QgsDistanceArea" title="qgis.core.QgsDistanceArea"><span class="pre">QgsDistanceArea</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L498"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.geomCalculator" title="Link to this definition">¶</a></dt>
+<dd><p>Returns calculator used for distance and area calculations (used by
+$length, $area and $perimeter functions only)</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.setGeomCalculator" title="qgis.core.QgsExpression.setGeomCalculator"><code class="xref py py-func docutils literal notranslate"><span class="pre">setGeomCalculator()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.distanceUnits" title="qgis.core.QgsExpression.distanceUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">distanceUnits()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.areaUnits" title="qgis.core.QgsExpression.areaUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">areaUnits()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsDistanceArea.html#qgis.core.QgsDistanceArea" title="qgis.core.QgsDistanceArea">QgsDistanceArea</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.group">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">group</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">group</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L737"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.group" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the translated name for a function group.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>group</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – untranslated group name</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.hasEvalError">
+<span class="sig-name descname"><span class="pre">hasEvalError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L420"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.hasEvalError" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if an error occurred when evaluating last input</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.hasParserError">
+<span class="sig-name descname"><span class="pre">hasParserError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L292"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.hasParserError" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if an error occurred when parsing the input expression</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.helpText">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">helpText</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L692"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.helpText" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the help text for a specified function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – function name</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.variableHelpText" title="qgis.core.QgsExpression.variableHelpText"><code class="xref py py-func docutils literal notranslate"><span class="pre">variableHelpText()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.formatVariableHelp" title="qgis.core.QgsExpression.formatVariableHelp"><code class="xref py py-func docutils literal notranslate"><span class="pre">formatVariableHelp()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.isField">
+<span class="sig-name descname"><span class="pre">isField</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L431"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.isField" title="Link to this definition">¶</a></dt>
+<dd><p>Checks whether an expression consists only of a single field reference</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.expressionToLayerFieldIndex" title="qgis.core.QgsExpression.expressionToLayerFieldIndex"><code class="xref py py-func docutils literal notranslate"><span class="pre">expressionToLayerFieldIndex()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.isFieldEqualityExpression">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">isFieldEqualityExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expression</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L780"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.isFieldEqualityExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the given <code class="docutils literal notranslate"><span class="pre">expression</span></code> is a simple “field=value”
+type expression.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>expression</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – expression to test</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, str, <a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a>)</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the expression is a field equality expression</p></li>
+<li><p>field: the field name if the expression is a field equality
+expression</p></li>
+<li><p>value: the value if the expression is a field equality
+expression</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.isFunctionName">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">isFunctionName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L623"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.isFunctionName" title="Link to this definition">¶</a></dt>
+<dd><p>tells whether the identifier is a name of existing function</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.isValid">
+<span class="sig-name descname"><span class="pre">isValid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L289"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.isValid" title="Link to this definition">¶</a></dt>
+<dd><p>Checks if this expression is valid. A valid expression could be parsed
+but does not necessarily evaluate properly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.needsGeometry">
+<span class="sig-name descname"><span class="pre">needsGeometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L402"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.needsGeometry" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the expression uses feature geometry for some
+computation</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.parserErrorString">
+<span class="sig-name descname"><span class="pre">parserErrorString</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L294"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.parserErrorString" title="Link to this definition">¶</a></dt>
+<dd><p>Returns parser error</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.parserErrors">
+<span class="sig-name descname"><span class="pre">parserErrors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#qgis.core.QgsExpression.ParserError" title="qgis.core.QgsExpression.ParserError"><span class="pre">QgsExpression.ParserError</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsExpression.parserErrors" title="Link to this definition">¶</a></dt>
+<dd><p>Returns parser error details including location of error.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="#qgis.core.QgsExpression.ParserError" title="qgis.core.QgsExpression.ParserError">QgsExpression.ParserError</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.prepare">
+<span class="sig-name descname"><span class="pre">prepare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsExpressionContext.html#qgis.core.QgsExpressionContext" title="qgis.core.QgsExpressionContext"><span class="pre">QgsExpressionContext</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L312"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.prepare" title="Link to this definition">¶</a></dt>
+<dd><p>Gets the expression ready for evaluation - find out column indexes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsExpressionContext.html#qgis.core.QgsExpressionContext" title="qgis.core.QgsExpressionContext"><em>QgsExpressionContext</em></a><em>]</em>) – context for preparing expression</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.quoteFieldExpression">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">quoteFieldExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expression</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L459"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.quoteFieldExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Validate if the expression is a field in the <code class="docutils literal notranslate"><span class="pre">layer</span></code> and ensure it is
+quoted.</p>
+<p>Given a string which may either directly match a field name from a
+layer, OR may be an expression which consists only of a single field
+reference for that layer, this method will return the quoted field.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the <code class="docutils literal notranslate"><span class="pre">expression</span></code> if not a field or quotes are not required,
+otherwise returns a quoted field.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.expressionToLayerFieldIndex" title="qgis.core.QgsExpression.expressionToLayerFieldIndex"><code class="xref py py-func docutils literal notranslate"><span class="pre">expressionToLayerFieldIndex()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.24.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>expression</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.quotedColumnRef">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">quotedColumnRef</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L639"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.quotedColumnRef" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a quoted column reference (in double quotes)</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.quotedString" title="qgis.core.QgsExpression.quotedString"><code class="xref py py-func docutils literal notranslate"><span class="pre">quotedString()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.quotedValue" title="qgis.core.QgsExpression.quotedValue"><code class="xref py py-func docutils literal notranslate"><span class="pre">quotedValue()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.quotedString">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">quotedString</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L646"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.quotedString" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a quoted version of a string (in single quotes)</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.quotedValue" title="qgis.core.QgsExpression.quotedValue"><code class="xref py py-func docutils literal notranslate"><span class="pre">quotedValue()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.quotedColumnRef" title="qgis.core.QgsExpression.quotedColumnRef"><code class="xref py py-func docutils literal notranslate"><span class="pre">quotedColumnRef()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.quotedValue">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">quotedValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L676"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.quotedValue" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a string representation of a literal value, including
+appropriate quotations where required.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>) – value to convert to a string representation</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.quotedString" title="qgis.core.QgsExpression.quotedString"><code class="xref py py-func docutils literal notranslate"><span class="pre">quotedString()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.quotedColumnRef" title="qgis.core.QgsExpression.quotedColumnRef"><code class="xref py py-func docutils literal notranslate"><span class="pre">quotedColumnRef()</span></code></a></p>
+</div>
+<p>quotedValue(value: Any, type: QMetaType.Type) -&gt; str
+Returns a string representation of a literal value, including
+appropriate quotations where required.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> – value to convert to a string representation</p></li>
+<li><p><strong>type</strong> – value type</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.quotedString" title="qgis.core.QgsExpression.quotedString"><code class="xref py py-func docutils literal notranslate"><span class="pre">quotedString()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.quotedColumnRef" title="qgis.core.QgsExpression.quotedColumnRef"><code class="xref py py-func docutils literal notranslate"><span class="pre">quotedColumnRef()</span></code></a></p>
+</div>
+<p>quotedValue(value: Any, type: QVariant.Type) -&gt; str
+Returns a string representation of a literal value, including
+appropriate quotations where required.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> – value to convert to a string representation</p></li>
+<li><p><strong>type</strong> – value type</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.quotedString" title="qgis.core.QgsExpression.quotedString"><code class="xref py py-func docutils literal notranslate"><span class="pre">quotedString()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.quotedColumnRef" title="qgis.core.QgsExpression.quotedColumnRef"><code class="xref py py-func docutils literal notranslate"><span class="pre">quotedColumnRef()</span></code></a></p>
+</div>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.38: </span>Use the method with a QMetaType.Type argument instead.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.referencedAttributeIndexes">
+<span class="sig-name descname"><span class="pre">referencedAttributeIndexes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><span class="pre">QgsFields</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></span><a class="headerlink" href="#qgis.core.QgsExpression.referencedAttributeIndexes" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of field name indexes obtained from the provided fields.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If the expression has been prepared via a call to <a class="reference internal" href="#qgis.core.QgsExpression.prepare" title="qgis.core.QgsExpression.prepare"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsExpression.prepare()</span></code></a>,
+or a call to <a class="reference internal" href="QgsExpressionNode.html#qgis.core.QgsExpressionNode.prepare" title="qgis.core.QgsExpressionNode.prepare"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsExpressionNode.prepare()</span></code></a> for a node has been made, then parts of
+the expression may have been determined to evaluate to a static pre-calculatable value.
+In this case the results will omit attribute indices which are used by these
+pre-calculated nodes, regardless of their actual referenced columns.
+If you are seeking to use these functions to introspect an expression you must
+take care to do this with an unprepared expression.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fields</strong> (<a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><em>QgsFields</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.referencedColumns">
+<span class="sig-name descname"><span class="pre">referencedColumns</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsExpression.referencedColumns" title="Link to this definition">¶</a></dt>
+<dd><p>Gets list of columns referenced by the expression.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the returned list contains the <a class="reference internal" href="QgsFeatureRequest.html#module-QgsFeatureRequest" title="QgsFeatureRequest"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeatureRequest</span></code></a>.AllAttributes constant then
+all attributes from the layer are required for evaluation of the expression.
+<a class="reference internal" href="QgsFeatureRequest.html#module-QgsFeatureRequest" title="QgsFeatureRequest"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeatureRequest</span></code></a>.setSubsetOfAttributes automatically handles this case.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If the expression has been prepared via a call to <a class="reference internal" href="#qgis.core.QgsExpression.prepare" title="qgis.core.QgsExpression.prepare"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsExpression.prepare()</span></code></a>,
+or a call to <a class="reference internal" href="QgsExpressionNode.html#qgis.core.QgsExpressionNode.prepare" title="qgis.core.QgsExpressionNode.prepare"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsExpressionNode.prepare()</span></code></a> for a node has been made, then parts of
+the expression may have been determined to evaluate to a static pre-calculatable value.
+In this case the results will omit attribute indices which are used by these
+pre-calculated nodes, regardless of their actual referenced columns.
+If you are seeking to use these functions to introspect an expression you must
+take care to do this with an unprepared expression.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.referencedAttributeIndexes" title="qgis.core.QgsExpression.referencedAttributeIndexes"><code class="xref py py-func docutils literal notranslate"><span class="pre">referencedAttributeIndexes()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.referencedFunctions">
+<span class="sig-name descname"><span class="pre">referencedFunctions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsExpression.referencedFunctions" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of the names of all functions which are used in this
+expression.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In contrast to the <a class="reference internal" href="#qgis.core.QgsExpression.referencedColumns" title="qgis.core.QgsExpression.referencedColumns"><code class="xref py py-func docutils literal notranslate"><span class="pre">referencedColumns()</span></code></a> function this method
+is not affected by any previous calls to <a class="reference internal" href="#qgis.core.QgsExpression.prepare" title="qgis.core.QgsExpression.prepare"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsExpression.prepare()</span></code></a>,
+or <a class="reference internal" href="QgsExpressionNode.html#qgis.core.QgsExpressionNode.prepare" title="qgis.core.QgsExpressionNode.prepare"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsExpressionNode.prepare()</span></code></a>.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.referencedVariables">
+<span class="sig-name descname"><span class="pre">referencedVariables</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsExpression.referencedVariables" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of all variables which are used in this expression. If
+the list contains an empty string, there is a variable name used which
+is determined at runtime.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In contrast to the <a class="reference internal" href="#qgis.core.QgsExpression.referencedColumns" title="qgis.core.QgsExpression.referencedColumns"><code class="xref py py-func docutils literal notranslate"><span class="pre">referencedColumns()</span></code></a> function this method
+is not affected by any previous calls to <a class="reference internal" href="#qgis.core.QgsExpression.prepare" title="qgis.core.QgsExpression.prepare"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsExpression.prepare()</span></code></a>,
+or <a class="reference internal" href="QgsExpressionNode.html#qgis.core.QgsExpressionNode.prepare" title="qgis.core.QgsExpressionNode.prepare"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsExpressionNode.prepare()</span></code></a>.</p>
+</div>
+<p>referencedVariables(text: Optional[str]) -&gt; set[str]
+This function returns variables in each expression between [% and %].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> – The source string in which variables should be searched.</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.registerFunction">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">registerFunction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">function</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsExpressionFunction.html#qgis.core.QgsExpressionFunction" title="qgis.core.QgsExpressionFunction"><span class="pre">QgsExpressionFunction</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transferOwnership</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L608"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.registerFunction" title="Link to this definition">¶</a></dt>
+<dd><p>Registers a function to the expression engine. This is required to allow
+expressions to utilize the function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>function</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsExpressionFunction.html#qgis.core.QgsExpressionFunction" title="qgis.core.QgsExpressionFunction"><em>QgsExpressionFunction</em></a><em>]</em>) – function to register</p></li>
+<li><p><strong>transferOwnership</strong> (<em>bool = False</em>) – set to <code class="docutils literal notranslate"><span class="pre">True</span></code> to transfer ownership of
+function to expression engine</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> on successful registration</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.unregisterFunction" title="qgis.core.QgsExpression.unregisterFunction"><code class="xref py py-func docutils literal notranslate"><span class="pre">unregisterFunction()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.replaceExpressionText">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">replaceExpressionText</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsExpressionContext.html#qgis.core.QgsExpressionContext" title="qgis.core.QgsExpressionContext"><span class="pre">QgsExpressionContext</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distanceArea</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsDistanceArea.html#qgis.core.QgsDistanceArea" title="qgis.core.QgsDistanceArea"><span class="pre">QgsDistanceArea</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L561"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.replaceExpressionText" title="Link to this definition">¶</a></dt>
+<dd><p>This function replaces each expression between [% and %] in the string
+with the result of its evaluation with the specified context</p>
+<p>Additional substitutions can be passed through the substitutionMap
+parameter</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>action</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – The source string in which placeholders should be
+replaced.</p></li>
+<li><p><strong>context</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsExpressionContext.html#qgis.core.QgsExpressionContext" title="qgis.core.QgsExpressionContext"><em>QgsExpressionContext</em></a><em>]</em>) – Expression context</p></li>
+<li><p><strong>distanceArea</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsDistanceArea.html#qgis.core.QgsDistanceArea" title="qgis.core.QgsDistanceArea"><em>QgsDistanceArea</em></a><em>] </em><em>= None</em>) – Optional <a class="reference internal" href="QgsDistanceArea.html#module-QgsDistanceArea" title="QgsDistanceArea"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDistanceArea</span></code></a>. If specified,
+the <a class="reference internal" href="QgsDistanceArea.html#module-QgsDistanceArea" title="QgsDistanceArea"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDistanceArea</span></code></a> is used for
+distance and area conversion</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.rootNode">
+<span class="sig-name descname"><span class="pre">rootNode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsExpressionNode.html#qgis.core.QgsExpressionNode" title="qgis.core.QgsExpressionNode"><span class="pre">QgsExpressionNode</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L306"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.rootNode" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the root node of the expression.</p>
+<p>The root node is <code class="docutils literal notranslate"><span class="pre">None</span></code> if parsing has failed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsExpressionNode.html#qgis.core.QgsExpressionNode" title="qgis.core.QgsExpressionNode">QgsExpressionNode</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.setAreaUnits">
+<span class="sig-name descname"><span class="pre">setAreaUnits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.AreaUnit" title="qgis.core.Qgis.AreaUnit"><span class="pre">Qgis.AreaUnit</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L549"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.setAreaUnits" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the desired areal units for calculations involving
+<a class="reference internal" href="#qgis.core.QgsExpression.geomCalculator" title="qgis.core.QgsExpression.geomCalculator"><code class="xref py py-func docutils literal notranslate"><span class="pre">geomCalculator()</span></code></a>, e.g., “$area”. If distance
+units are set to <a class="reference internal" href="QgsUnitTypes.html#module-QgsUnitTypes" title="QgsUnitTypes"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsUnitTypes</span></code></a>.AreaUnknownUnit (default),
+<a class="reference internal" href="#qgis.core.QgsExpression.prepare" title="qgis.core.QgsExpression.prepare"><code class="xref py py-func docutils literal notranslate"><span class="pre">prepare()</span></code></a> will read variables from the
+expression context (“project_distance_units”) to determine distance
+units.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>areas are only converted when a <a class="reference internal" href="#qgis.core.QgsExpression.geomCalculator" title="qgis.core.QgsExpression.geomCalculator"><code class="xref py py-func docutils literal notranslate"><span class="pre">geomCalculator()</span></code></a> has been set</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.areaUnits" title="qgis.core.QgsExpression.areaUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">areaUnits()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.setDistanceUnits" title="qgis.core.QgsExpression.setDistanceUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">setDistanceUnits()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>unit</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.AreaUnit" title="qgis.core.Qgis.AreaUnit"><em>Qgis.AreaUnit</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.setDistanceUnits">
+<span class="sig-name descname"><span class="pre">setDistanceUnits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.DistanceUnit" title="qgis.core.Qgis.DistanceUnit"><span class="pre">Qgis.DistanceUnit</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L531"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.setDistanceUnits" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the desired distance units for calculations involving
+<a class="reference internal" href="#qgis.core.QgsExpression.geomCalculator" title="qgis.core.QgsExpression.geomCalculator"><code class="xref py py-func docutils literal notranslate"><span class="pre">geomCalculator()</span></code></a>, e.g., “$length” and
+“$perimeter”. If distance units are set to
+<a class="reference internal" href="QgsUnitTypes.html#module-QgsUnitTypes" title="QgsUnitTypes"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsUnitTypes</span></code></a>.DistanceUnknownUnit (default),
+<a class="reference internal" href="#qgis.core.QgsExpression.prepare" title="qgis.core.QgsExpression.prepare"><code class="xref py py-func docutils literal notranslate"><span class="pre">prepare()</span></code></a> will read variables from the
+expression context (“project_distance_units”) to determine distance
+units.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>distances are only converted when a <a class="reference internal" href="#qgis.core.QgsExpression.geomCalculator" title="qgis.core.QgsExpression.geomCalculator"><code class="xref py py-func docutils literal notranslate"><span class="pre">geomCalculator()</span></code></a> has been set</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.distanceUnits" title="qgis.core.QgsExpression.distanceUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">distanceUnits()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.setAreaUnits" title="qgis.core.QgsExpression.setAreaUnits"><code class="xref py py-func docutils literal notranslate"><span class="pre">setAreaUnits()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>unit</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.DistanceUnit" title="qgis.core.Qgis.DistanceUnit"><em>Qgis.DistanceUnit</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.setEvalErrorString">
+<span class="sig-name descname"><span class="pre">setEvalErrorString</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">str</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L424"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.setEvalErrorString" title="Link to this definition">¶</a></dt>
+<dd><p>Sets evaluation error (used internally by evaluation functions)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>str</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.setExpression">
+<span class="sig-name descname"><span class="pre">setExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expression</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L474"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.setExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Set the expression string, will reset the whole internal structure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>expression</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.setGeomCalculator">
+<span class="sig-name descname"><span class="pre">setGeomCalculator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsDistanceArea.html#qgis.core.QgsDistanceArea" title="qgis.core.QgsDistanceArea"><span class="pre">QgsDistanceArea</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L513"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.setGeomCalculator" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the geometry calculator used for distance and area calculations in
+expressions. (used by $length, $area and $perimeter functions only). If
+the geometry calculator is set to <code class="docutils literal notranslate"><span class="pre">None</span></code> (default),
+<a class="reference internal" href="#qgis.core.QgsExpression.prepare" title="qgis.core.QgsExpression.prepare"><code class="xref py py-func docutils literal notranslate"><span class="pre">prepare()</span></code></a> will read variables from the
+expression context (“project_ellipsoid”, “_project_transform_context”
+and “_layer_crs”) to build a geometry calculator. If these variables
+does not exist and if <a class="reference internal" href="#qgis.core.QgsExpression.setGeomCalculator" title="qgis.core.QgsExpression.setGeomCalculator"><code class="xref py py-func docutils literal notranslate"><span class="pre">setGeomCalculator()</span></code></a> is not
+called, all distance and area calculations are performed using simple
+Cartesian methods (ie no ellipsoidal calculations).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>calc</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsDistanceArea.html#qgis.core.QgsDistanceArea" title="qgis.core.QgsDistanceArea"><em>QgsDistanceArea</em></a><em>]</em>) – geometry calculator. Ownership is not transferred. Set to
+<code class="docutils literal notranslate"><span class="pre">None</span></code> to force Cartesian calculations.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.geomCalculator" title="qgis.core.QgsExpression.geomCalculator"><code class="xref py py-func docutils literal notranslate"><span class="pre">geomCalculator()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.soBbox">
+<span class="sig-name descname"><span class="pre">soBbox</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.core.QgsExpression.soBbox" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.soContains">
+<span class="sig-name descname"><span class="pre">soContains</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.core.QgsExpression.soContains" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.soCrosses">
+<span class="sig-name descname"><span class="pre">soCrosses</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#qgis.core.QgsExpression.soCrosses" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.soDisjoint">
+<span class="sig-name descname"><span class="pre">soDisjoint</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#qgis.core.QgsExpression.soDisjoint" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.soEquals">
+<span class="sig-name descname"><span class="pre">soEquals</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#qgis.core.QgsExpression.soEquals" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.soIntersects">
+<span class="sig-name descname"><span class="pre">soIntersects</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.core.QgsExpression.soIntersects" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.soOverlaps">
+<span class="sig-name descname"><span class="pre">soOverlaps</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></span><a class="headerlink" href="#qgis.core.QgsExpression.soOverlaps" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.soTouches">
+<span class="sig-name descname"><span class="pre">soTouches</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">7</span></span><a class="headerlink" href="#qgis.core.QgsExpression.soTouches" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.soWithin">
+<span class="sig-name descname"><span class="pre">soWithin</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#qgis.core.QgsExpression.soWithin" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.tags">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">tags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L699"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.tags" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a string list of search tags for a specified function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – function name</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.unregisterFunction">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">unregisterFunction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L615"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.unregisterFunction" title="Link to this definition">¶</a></dt>
+<dd><p>Unregisters a function from the expression engine. The function will no
+longer be usable in expressions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – function name</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.registerFunction" title="qgis.core.QgsExpression.registerFunction"><code class="xref py py-func docutils literal notranslate"><span class="pre">registerFunction()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsExpression.variableHelpText">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">variableHelpText</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">variableName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/expression/qgsexpression.h#L721"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsExpression.variableHelpText" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the help text for a specified variable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>variableName</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – name of variable</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.helpText" title="qgis.core.QgsExpression.helpText"><code class="xref py py-func docutils literal notranslate"><span class="pre">helpText()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsExpression.addVariableHelpText" title="qgis.core.QgsExpression.addVariableHelpText"><code class="xref py py-func docutils literal notranslate"><span class="pre">addVariableHelpText()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

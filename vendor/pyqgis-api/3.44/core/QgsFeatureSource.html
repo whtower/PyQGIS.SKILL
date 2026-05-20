@@ -1,0 +1,564 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsFeatureSource</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsFeatureSource.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsFeatureStore" href="QgsFeatureStore.html" />
+    <link rel="prev" title="Class: QgsFeatureSink" href="QgsFeatureSink.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsFeatureSource</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsFeatureSource">
+<span id="class-qgsfeaturesource"></span><h1>Class: QgsFeatureSource<a class="headerlink" href="#module-QgsFeatureSource" title="Link to this heading">¶</a></h1>
+<p>An interface for objects which provide features via a getFeatures
+method.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="#qgis.core.QgsFeatureSource.featureCount" title="qgis.core.QgsFeatureSource.featureCount"><code class="xref py py-func docutils literal notranslate"><span class="pre">featureCount()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsFeatureSource.fields" title="qgis.core.QgsFeatureSource.fields"><code class="xref py py-func docutils literal notranslate"><span class="pre">fields()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsFeatureSource.getFeatures" title="qgis.core.QgsFeatureSource.getFeatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">getFeatures()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsFeatureSource.sourceCrs" title="qgis.core.QgsFeatureSource.sourceCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">sourceCrs()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsFeatureSource.sourceName" title="qgis.core.QgsFeatureSource.sourceName"><code class="xref py py-func docutils literal notranslate"><span class="pre">sourceName()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsFeatureSource.wkbType" title="qgis.core.QgsFeatureSource.wkbType"><code class="xref py py-func docutils literal notranslate"><span class="pre">wkbType()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsFeatureSource-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-1c2063289158d27a8ebf10c292f19b5304dd26e5.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsFeatureSource</p></object></div>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorLayer</span></code></a></p></td>
+<td><p>Represents a vector layer which manages a vector based dataset.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsProcessingFeatureSource.html#qgis.core.QgsProcessingFeatureSource" title="qgis.core.QgsProcessingFeatureSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProcessingFeatureSource</span></code></a></p></td>
+<td><p><a class="reference internal" href="#module-QgsFeatureSource" title="QgsFeatureSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeatureSource</span></code></a> subclass which proxies methods to an underlying <a class="reference internal" href="#module-QgsFeatureSource" title="QgsFeatureSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeatureSource</span></code></a>, modifying results according to the settings in a <a class="reference internal" href="QgsProcessingContext.html#module-QgsProcessingContext" title="QgsProcessingContext"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProcessingContext</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsVectorDataProvider.html#qgis.core.QgsVectorDataProvider" title="qgis.core.QgsVectorDataProvider"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorDataProvider</span></code></a></p></td>
+<td><p>Base class for vector data providers.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsVectorLayerSelectedFeatureSource.html#qgis.core.QgsVectorLayerSelectedFeatureSource" title="qgis.core.QgsVectorLayerSelectedFeatureSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorLayerSelectedFeatureSource</span></code></a></p></td>
+<td><p><a class="reference internal" href="#module-QgsFeatureSource" title="QgsFeatureSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeatureSource</span></code></a> subclass for the selected features from a <a class="reference internal" href="QgsVectorLayer.html#module-QgsVectorLayer" title="QgsVectorLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorLayer</span></code></a>.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsFeatureSource.featureCount" title="qgis.core.QgsFeatureSource.featureCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">featureCount</span></code></a></p></td>
+<td><p>Returns the number of features contained in the source, or -1 if the feature count is unknown.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsFeatureSource.fields" title="qgis.core.QgsFeatureSource.fields"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fields</span></code></a></p></td>
+<td><p>Returns the fields associated with features in the source.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsFeatureSource.getFeatures" title="qgis.core.QgsFeatureSource.getFeatures"><code class="xref py py-obj docutils literal notranslate"><span class="pre">getFeatures</span></code></a></p></td>
+<td><p>Returns an iterator for the features in the source.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsFeatureSource.sourceCrs" title="qgis.core.QgsFeatureSource.sourceCrs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sourceCrs</span></code></a></p></td>
+<td><p>Returns the coordinate reference system for features in the source.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsFeatureSource.sourceName" title="qgis.core.QgsFeatureSource.sourceName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sourceName</span></code></a></p></td>
+<td><p>Returns a friendly display name for the source.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsFeatureSource.wkbType" title="qgis.core.QgsFeatureSource.wkbType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">wkbType</span></code></a></p></td>
+<td><p>Returns the geometry type for features returned by this source.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsFeatureSource.materialize" title="qgis.core.QgsFeatureSource.materialize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">materialize</span></code></a></p></td>
+<td><p>Materializes a <cite>request</cite> (query) made against this feature source, by running it over the source and returning a new memory based vector layer containing the result.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsFeatureSource. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsFeatureSource.allFeatureIds" title="qgis.core.QgsFeatureSource.allFeatureIds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">allFeatureIds</span></code></a></p></td>
+<td><p>Returns a list of all feature IDs for features present in the source.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsFeatureSource.hasFeatures" title="qgis.core.QgsFeatureSource.hasFeatures"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hasFeatures</span></code></a></p></td>
+<td><p>Determines if there are any features available in the source.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsFeatureSource.hasSpatialIndex" title="qgis.core.QgsFeatureSource.hasSpatialIndex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hasSpatialIndex</span></code></a></p></td>
+<td><p>Returns an enum value representing the presence of a valid spatial index on the source, if it can be determined.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsFeatureSource.maximumValue" title="qgis.core.QgsFeatureSource.maximumValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">maximumValue</span></code></a></p></td>
+<td><p>Returns the maximum value for an attribute column or an invalid variant in case of error.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsFeatureSource.minimumValue" title="qgis.core.QgsFeatureSource.minimumValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">minimumValue</span></code></a></p></td>
+<td><p>Returns the minimum value for an attribute column or an invalid variant in case of error.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsFeatureSource.sourceExtent" title="qgis.core.QgsFeatureSource.sourceExtent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sourceExtent</span></code></a></p></td>
+<td><p>Returns the extent of all geometries from the source.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsFeatureSource.sourceExtent3D" title="qgis.core.QgsFeatureSource.sourceExtent3D"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sourceExtent3D</span></code></a></p></td>
+<td><p>Returns the 3D extent of all geometries from the source.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsFeatureSource.uniqueValues" title="qgis.core.QgsFeatureSource.uniqueValues"><code class="xref py py-obj docutils literal notranslate"><span class="pre">uniqueValues</span></code></a></p></td>
+<td><p>Returns the set of unique values contained within the specified <cite>fieldIndex</cite> from this source.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsFeatureSource">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsFeatureSource</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsfeaturesource.h#L36"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsFeatureSource" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsFeatureSource.FeatureAvailability">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FeatureAvailability</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsFeatureSource.FeatureAvailability" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>Possible return value for <a class="reference internal" href="#qgis.core.QgsFeatureSource.hasFeatures" title="qgis.core.QgsFeatureSource.hasFeatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsFeatureSource.hasFeatures()</span></code></a> to determine if a source is empty.</p>
+<p>It is implemented as a three-value logic, so it can return if
+there are features available for sure, if there are no features
+available for sure or if there might be features available but
+there is no guarantee for this.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Prior to QGIS 3.36 this was available as <a class="reference internal" href="#module-QgsFeatureSource" title="QgsFeatureSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeatureSource</span></code></a>.FeatureAvailability</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.36.</span></p>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NoFeaturesAvailable</span></code>: There are certainly no features available in this source</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FeaturesAvailable</span></code>: There is at least one feature available in this source</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FeaturesMaybeAvailable</span></code>: There may be features available in this source</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsFeatureSource.SpatialIndexPresence">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SpatialIndexPresence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsFeatureSource.SpatialIndexPresence" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>Enumeration of spatial index presence states.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Prior to QGIS 3.36 this was available as <a class="reference internal" href="#module-QgsFeatureSource" title="QgsFeatureSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeatureSource</span></code></a>.SpatialIndexPresence</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.36.</span></p>
+</div>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">Unknown</span></code>: Spatial index presence cannot be determined, index may or may not exist</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsFeatureSource.SpatialIndexUnknown</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NotPresent</span></code>: No spatial index exists for the source</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsFeatureSource.SpatialIndexNotPresent</span></code> in older QGIS releases.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Present</span></code>: A valid spatial index exists for the source</p>
+<p>Available as <code class="docutils literal notranslate"><span class="pre">QgsFeatureSource.SpatialIndexPresent</span></code> in older QGIS releases.</p>
+</li>
+</ul>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsFeatureSource.allFeatureIds">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">allFeatureIds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsfeaturesource.h#L146"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsFeatureSource.allFeatureIds" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of all feature IDs for features present in the source.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsFeatureSource.featureCount">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">featureCount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#qgis.core.QgsFeatureSource.featureCount" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the number of features contained in the source, or -1 if the
+feature count is unknown.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsFeatureSource.fields">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><span class="pre">QgsFields</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsfeaturesource.h#L62"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsFeatureSource.fields" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the fields associated with features in the source.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields">QgsFields</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsFeatureSource.getFeatures">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">getFeatures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFeatureRequest.html#qgis.core.QgsFeatureRequest" title="qgis.core.QgsFeatureRequest"><span class="pre">QgsFeatureRequest</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsFeatureRequest()</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsFeatureIterator.html#qgis.core.QgsFeatureIterator" title="qgis.core.QgsFeatureIterator"><span class="pre">QgsFeatureIterator</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsfeaturesource.h#L47"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsFeatureSource.getFeatures" title="Link to this definition">¶</a></dt>
+<dd><p>Returns an iterator for the features in the source. An optional
+<code class="docutils literal notranslate"><span class="pre">request</span></code> can be used to optimise the returned iterator, eg by
+restricting the returned attributes or geometry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> (<a class="reference internal" href="QgsFeatureRequest.html#qgis.core.QgsFeatureRequest" title="qgis.core.QgsFeatureRequest"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeatureRequest</span></code></a> = QgsFeatureRequest())</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsFeatureIterator.html#qgis.core.QgsFeatureIterator" title="qgis.core.QgsFeatureIterator">QgsFeatureIterator</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsFeatureSource.hasFeatures">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">hasFeatures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.FeatureAvailability" title="qgis.core.Qgis.FeatureAvailability"><span class="pre">Qgis.FeatureAvailability</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsfeaturesource.h#L98"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsFeatureSource.hasFeatures" title="Link to this definition">¶</a></dt>
+<dd><p>Determines if there are any features available in the source.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.FeatureAvailability" title="qgis.core.Qgis.FeatureAvailability">Qgis.FeatureAvailability</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsFeatureSource.hasSpatialIndex">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">hasSpatialIndex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SpatialIndexPresence" title="qgis.core.Qgis.SpatialIndexPresence"><span class="pre">Qgis.SpatialIndexPresence</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsfeaturesource.h#L182"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsFeatureSource.hasSpatialIndex" title="Link to this definition">¶</a></dt>
+<dd><p>Returns an enum value representing the presence of a valid spatial index
+on the source, if it can be determined.</p>
+<p>If QgsFeatureSource.SpatialIndexUnknown is returned then the presence of
+an index cannot be determined.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.1.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SpatialIndexPresence" title="qgis.core.Qgis.SpatialIndexPresence">Qgis.SpatialIndexPresence</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsFeatureSource.materialize">
+<span class="sig-name descname"><span class="pre">materialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFeatureRequest.html#qgis.core.QgsFeatureRequest" title="qgis.core.QgsFeatureRequest"><span class="pre">QgsFeatureRequest</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">feedback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><span class="pre">QgsFeedback</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsfeaturesource.h#L170"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsFeatureSource.materialize" title="Link to this definition">¶</a></dt>
+<dd><p>Materializes a <code class="docutils literal notranslate"><span class="pre">request</span></code> (query) made against this feature source, by
+running it over the source and returning a new memory based vector layer
+containing the result. All settings from feature <code class="docutils literal notranslate"><span class="pre">request</span></code> will be
+honored.</p>
+<p>If a subset of attributes has been set for the request, then only those
+selected fields will be present in the output layer.</p>
+<p>The CRS for the output layer will match the input layer, unless
+<a class="reference internal" href="QgsFeatureRequest.html#qgis.core.QgsFeatureRequest.setDestinationCrs" title="qgis.core.QgsFeatureRequest.setDestinationCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsFeatureRequest.setDestinationCrs()</span></code></a> has been called with a
+valid <a class="reference internal" href="QgsCoordinateReferenceSystem.html#module-QgsCoordinateReferenceSystem" title="QgsCoordinateReferenceSystem"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCoordinateReferenceSystem</span></code></a>. In this case the output
+layer will match the <a class="reference internal" href="QgsFeatureRequest.html#qgis.core.QgsFeatureRequest.destinationCrs" title="qgis.core.QgsFeatureRequest.destinationCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsFeatureRequest.destinationCrs()</span></code></a> CRS.</p>
+<p>The returned layer WKB type will match
+<a class="reference internal" href="#qgis.core.QgsFeatureSource.wkbType" title="qgis.core.QgsFeatureSource.wkbType"><code class="xref py py-func docutils literal notranslate"><span class="pre">wkbType()</span></code></a>, unless the
+<a class="reference internal" href="QgsFeatureRequest.html#module-QgsFeatureRequest" title="QgsFeatureRequest"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFeatureRequest</span></code></a>.NoGeometry flag is set on the <code class="docutils literal notranslate"><span class="pre">request</span></code>.
+In that case the returned layer will not be a spatial layer.</p>
+<p>An optional <code class="docutils literal notranslate"><span class="pre">feedback</span></code> argument can be used to cancel the
+materialization before it has fully completed.</p>
+<p>The returned value is a new instance and the caller takes responsibility
+for its ownership.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> (<a class="reference internal" href="QgsFeatureRequest.html#qgis.core.QgsFeatureRequest" title="qgis.core.QgsFeatureRequest"><em>QgsFeatureRequest</em></a>)</p></li>
+<li><p><strong>feedback</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><em>QgsFeedback</em></a><em>] </em><em>= None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer">QgsVectorLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsFeatureSource.maximumValue">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">maximumValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fieldIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsfeaturesource.h#L126"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsFeatureSource.maximumValue" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the maximum value for an attribute column or an invalid variant
+in case of error. The base class implementation uses a non-optimised
+approach of looping through all features in the source.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsFeatureSource.minimumValue" title="qgis.core.QgsFeatureSource.minimumValue"><code class="xref py py-func docutils literal notranslate"><span class="pre">minimumValue()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsFeatureSource.uniqueValues" title="qgis.core.QgsFeatureSource.uniqueValues"><code class="xref py py-func docutils literal notranslate"><span class="pre">uniqueValues()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fieldIndex</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsFeatureSource.minimumValue">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">minimumValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fieldIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsfeaturesource.h#L117"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsFeatureSource.minimumValue" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the minimum value for an attribute column or an invalid variant
+in case of error. The base class implementation uses a non-optimised
+approach of looping through all features in the source.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsFeatureSource.maximumValue" title="qgis.core.QgsFeatureSource.maximumValue"><code class="xref py py-func docutils literal notranslate"><span class="pre">maximumValue()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsFeatureSource.uniqueValues" title="qgis.core.QgsFeatureSource.uniqueValues"><code class="xref py py-func docutils literal notranslate"><span class="pre">uniqueValues()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fieldIndex</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsFeatureSource.sourceCrs">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sourceCrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsfeaturesource.h#L57"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsFeatureSource.sourceCrs" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the coordinate reference system for features in the source.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem">QgsCoordinateReferenceSystem</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsFeatureSource.sourceExtent">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sourceExtent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><span class="pre">QgsRectangle</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsfeaturesource.h#L133"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsFeatureSource.sourceExtent" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the extent of all geometries from the source. The base class
+implementation uses a non-optimised approach of looping through all
+features in the source.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle">QgsRectangle</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsFeatureSource.sourceExtent3D">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sourceExtent3D</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsBox3D.html#qgis.core.QgsBox3D" title="qgis.core.QgsBox3D"><span class="pre">QgsBox3D</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsfeaturesource.h#L141"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsFeatureSource.sourceExtent3D" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the 3D extent of all geometries from the source. The base class
+implementation uses a non-optimised approach of looping through all
+features in the source.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.36.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsBox3D.html#qgis.core.QgsBox3D" title="qgis.core.QgsBox3D">QgsBox3D</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsFeatureSource.sourceName">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sourceName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsfeaturesource.h#L52"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsFeatureSource.sourceName" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a friendly display name for the source. The returned value can
+be an empty string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsFeatureSource.uniqueValues">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">uniqueValues</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fieldIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">set</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsFeatureSource.uniqueValues" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the set of unique values contained within the specified
+<code class="docutils literal notranslate"><span class="pre">fieldIndex</span></code> from this source. If specified, the <code class="docutils literal notranslate"><span class="pre">limit</span></code> option can
+be used to limit the number of returned values. The base class
+implementation uses a non-optimised approach of looping through all
+features in the source.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsFeatureSource.minimumValue" title="qgis.core.QgsFeatureSource.minimumValue"><code class="xref py py-func docutils literal notranslate"><span class="pre">minimumValue()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsFeatureSource.maximumValue" title="qgis.core.QgsFeatureSource.maximumValue"><code class="xref py py-func docutils literal notranslate"><span class="pre">maximumValue()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fieldIndex</strong> (<em>int</em>)</p></li>
+<li><p><strong>limit</strong> (<em>int = -1</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>set[<a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsFeatureSource.wkbType">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">wkbType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.WkbType" title="qgis.core.Qgis.WkbType"><span class="pre">Qgis.WkbType</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsfeaturesource.h#L67"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsFeatureSource.wkbType" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the geometry type for features returned by this source.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.WkbType" title="qgis.core.Qgis.WkbType">Qgis.WkbType</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

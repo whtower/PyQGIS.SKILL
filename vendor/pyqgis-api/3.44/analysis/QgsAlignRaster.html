@@ -1,0 +1,732 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsAlignRaster</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestanalysis/QgsAlignRaster.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsAlignRasterData" href="QgsAlignRasterData.html" />
+    <link rel="prev" title="analysis" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../core/index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">analysis</a></li>
+      <li class="breadcrumb-item active">Class: QgsAlignRaster</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsAlignRaster">
+<span id="class-qgsalignraster"></span><h1>Class: QgsAlignRaster<a class="headerlink" href="#module-QgsAlignRaster" title="Link to this heading">¶</a></h1>
+<p>Takes one or more raster layers and warps (resamples) them to a common
+grid.</p>
+<p>The aligned rasters will have the same:</p>
+<ul class="simple">
+<li><p>coordinate reference system</p></li>
+<li><p>cell size and raster size</p></li>
+<li><p>offset of the raster grid</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <code class="xref py py-func docutils literal notranslate"><span class="pre">progress()</span></code></p>
+</div>
+<p><a class="reference external" href="QgsAlignRaster-all-members.html">List of all members, including inherited members</a></p>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.ProgressHandler" title="qgis.analysis.QgsAlignRaster.ProgressHandler"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ProgressHandler</span></code></a></p></td>
+<td><p>Helper struct to be sub-classed for progress reporting</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.RasterInfo" title="qgis.analysis.QgsAlignRaster.RasterInfo"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RasterInfo</span></code></a></p></td>
+<td><p>Utility class for gathering information about rasters</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.alignedRasterExtent" title="qgis.analysis.QgsAlignRaster.alignedRasterExtent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">alignedRasterExtent</span></code></a></p></td>
+<td><p>Returns the expected extent of the resulting aligned raster</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.alignedRasterSize" title="qgis.analysis.QgsAlignRaster.alignedRasterSize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">alignedRasterSize</span></code></a></p></td>
+<td><p>Returns the expected size of the resulting aligned raster</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.cellSize" title="qgis.analysis.QgsAlignRaster.cellSize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cellSize</span></code></a></p></td>
+<td><p>Gets output cell size</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.checkInputParameters" title="qgis.analysis.QgsAlignRaster.checkInputParameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">checkInputParameters</span></code></a></p></td>
+<td><p>Determine destination extent from the input rasters and calculate derived values</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.clipExtent" title="qgis.analysis.QgsAlignRaster.clipExtent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clipExtent</span></code></a></p></td>
+<td><p>Gets clipping extent (region of interest).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.createAndWarp" title="qgis.analysis.QgsAlignRaster.createAndWarp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createAndWarp</span></code></a></p></td>
+<td><p>Internal function for processing of one raster (1.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.destinationCrs" title="qgis.analysis.QgsAlignRaster.destinationCrs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">destinationCrs</span></code></a></p></td>
+<td><p>Gets the output CRS in WKT format</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.dump" title="qgis.analysis.QgsAlignRaster.dump"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dump</span></code></a></p></td>
+<td><p>write contents of the object to standard error stream - for debugging</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.errorMessage" title="qgis.analysis.QgsAlignRaster.errorMessage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">errorMessage</span></code></a></p></td>
+<td><p>Returns the error from a previous <code class="xref py py-func docutils literal notranslate"><span class="pre">run()</span></code> call.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.gridOffset" title="qgis.analysis.QgsAlignRaster.gridOffset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gridOffset</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.progressHandler" title="qgis.analysis.QgsAlignRaster.progressHandler"><code class="xref py py-obj docutils literal notranslate"><span class="pre">progressHandler</span></code></a></p></td>
+<td><p>Gets associated progress handler.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.rasters" title="qgis.analysis.QgsAlignRaster.rasters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rasters</span></code></a></p></td>
+<td><p>Gets list of rasters that will be aligned</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.run" title="qgis.analysis.QgsAlignRaster.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run</span></code></a></p></td>
+<td><p>Run the alignment process</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.setCellSize" title="qgis.analysis.QgsAlignRaster.setCellSize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setCellSize</span></code></a></p></td>
+<td><p>Sets output cell size</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.setClipExtent" title="qgis.analysis.QgsAlignRaster.setClipExtent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setClipExtent</span></code></a></p></td>
+<td><p>Configure clipping extent (region of interest).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.setDestinationCrs" title="qgis.analysis.QgsAlignRaster.setDestinationCrs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setDestinationCrs</span></code></a></p></td>
+<td><p>Sets the output CRS in WKT format</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.setGridOffset" title="qgis.analysis.QgsAlignRaster.setGridOffset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setGridOffset</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.setParametersFromRaster" title="qgis.analysis.QgsAlignRaster.setParametersFromRaster"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setParametersFromRaster</span></code></a></p></td>
+<td><p>Set destination CRS, cell size and grid offset from a raster file.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.setProgressHandler" title="qgis.analysis.QgsAlignRaster.setProgressHandler"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setProgressHandler</span></code></a></p></td>
+<td><p>Assign a progress handler instance.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.setRasters" title="qgis.analysis.QgsAlignRaster.setRasters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setRasters</span></code></a></p></td>
+<td><p>Sets list of rasters that will be aligned</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.suggestedReferenceLayer" title="qgis.analysis.QgsAlignRaster.suggestedReferenceLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">suggestedReferenceLayer</span></code></a></p></td>
+<td><p>Returns the index of the layer which has smallest cell size (returns -1 on error)</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.suggestedWarpOutput" title="qgis.analysis.QgsAlignRaster.suggestedWarpOutput"><code class="xref py py-obj docutils literal notranslate"><span class="pre">suggestedWarpOutput</span></code></a></p></td>
+<td><p>Determine suggested output of raster warp to a different CRS.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.analysis.</span></span><span class="sig-name descname"><span class="pre">QgsAlignRaster</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/raster/qgsalignraster.h#L45"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsAlignRaster" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.Item">
+<span class="sig-name descname"><span class="pre">Item</span></span><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.Item" title="Link to this definition">¶</a></dt>
+<dd><p>alias of <a class="reference internal" href="../core/QgsAlignRasterData.html#qgis.core.QgsAlignRasterData.RasterItem" title="qgis._core.QgsAlignRasterData.RasterItem"><code class="xref py py-class docutils literal notranslate"><span class="pre">RasterItem</span></code></a></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.ProgressHandler">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ProgressHandler</span></span><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.ProgressHandler" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Helper struct to be sub-classed for progress reporting</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.ProgressHandler.progress">
+<span class="sig-name descname"><span class="pre">progress</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">complete</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.ProgressHandler.progress" title="Link to this definition">¶</a></dt>
+<dd><p>Method to be overridden for progress reporting.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>complete</strong> (<em>float</em>) – Overall progress of the alignment operation</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">False</span></code> if the execution should be canceled, <code class="docutils literal notranslate"><span class="pre">True</span></code>
+otherwise</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.RasterInfo">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RasterInfo</span></span><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.RasterInfo" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Utility class for gathering information about rasters</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.RasterInfo.bandCount">
+<span class="sig-name descname"><span class="pre">bandCount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.RasterInfo.bandCount" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the number of raster bands in the file</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.RasterInfo.cellSize">
+<span class="sig-name descname"><span class="pre">cellSize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QSizeF</span></span></span><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.RasterInfo.cellSize" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the cell size in map units</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QSizeF</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.RasterInfo.crs">
+<span class="sig-name descname"><span class="pre">crs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.RasterInfo.crs" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the CRS in WKT format</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.RasterInfo.dump">
+<span class="sig-name descname"><span class="pre">dump</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.RasterInfo.dump" title="Link to this definition">¶</a></dt>
+<dd><p>Write contents of the object to standard error stream - for debugging</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.RasterInfo.extent">
+<span class="sig-name descname"><span class="pre">extent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><span class="pre">QgsRectangle</span></a></span></span><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.RasterInfo.extent" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the extent of the raster</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../core/QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle">QgsRectangle</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.RasterInfo.gridOffset">
+<span class="sig-name descname"><span class="pre">gridOffset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QPointF</span></span></span><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.RasterInfo.gridOffset" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the grid offset</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QPointF</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.RasterInfo.identify">
+<span class="sig-name descname"><span class="pre">identify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">my</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.RasterInfo.identify" title="Link to this definition">¶</a></dt>
+<dd><p>Gets raster value at the given coordinates (from the first band)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mx</strong> (<em>float</em>)</p></li>
+<li><p><strong>my</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.RasterInfo.isValid">
+<span class="sig-name descname"><span class="pre">isValid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.RasterInfo.isValid" title="Link to this definition">¶</a></dt>
+<dd><p>Check whether the given path is a valid raster</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.RasterInfo.origin">
+<span class="sig-name descname"><span class="pre">origin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QPointF</span></span></span><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.RasterInfo.origin" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the origin of the raster</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QPointF</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.RasterInfo.rasterSize">
+<span class="sig-name descname"><span class="pre">rasterSize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QSize</span></span></span><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.RasterInfo.rasterSize" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the size of the raster grid in pixels</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QSize</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.ResampleAlg">
+<span class="sig-name descname"><span class="pre">ResampleAlg</span></span><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.ResampleAlg" title="Link to this definition">¶</a></dt>
+<dd><p>alias of <a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.GdalResampleAlgorithm" title="qgis._core.Qgis.GdalResampleAlgorithm"><code class="xref py py-class docutils literal notranslate"><span class="pre">GdalResampleAlgorithm</span></code></a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.alignedRasterExtent">
+<span class="sig-name descname"><span class="pre">alignedRasterExtent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><span class="pre">QgsRectangle</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/raster/qgsalignraster.h#L212"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.alignedRasterExtent" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the expected extent of the resulting aligned raster</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>first need to run <a class="reference internal" href="#qgis.analysis.QgsAlignRaster.checkInputParameters" title="qgis.analysis.QgsAlignRaster.checkInputParameters"><code class="xref py py-func docutils literal notranslate"><span class="pre">checkInputParameters()</span></code></a> which returns with success</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../core/QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle">QgsRectangle</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.alignedRasterSize">
+<span class="sig-name descname"><span class="pre">alignedRasterSize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QSize</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/raster/qgsalignraster.h#L206"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.alignedRasterSize" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the expected size of the resulting aligned raster</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>first need to run <a class="reference internal" href="#qgis.analysis.QgsAlignRaster.checkInputParameters" title="qgis.analysis.QgsAlignRaster.checkInputParameters"><code class="xref py py-func docutils literal notranslate"><span class="pre">checkInputParameters()</span></code></a> which returns with success</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QSize</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.cellSize">
+<span class="sig-name descname"><span class="pre">cellSize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QSizeF</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/raster/qgsalignraster.h#L152"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.cellSize" title="Link to this definition">¶</a></dt>
+<dd><p>Gets output cell size</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QSizeF</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.checkInputParameters">
+<span class="sig-name descname"><span class="pre">checkInputParameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/raster/qgsalignraster.h#L200"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.checkInputParameters" title="Link to this definition">¶</a></dt>
+<dd><p>Determine destination extent from the input rasters and calculate
+derived values</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> on success, sets error on error (see
+<a class="reference internal" href="#qgis.analysis.QgsAlignRaster.errorMessage" title="qgis.analysis.QgsAlignRaster.errorMessage"><code class="xref py py-func docutils literal notranslate"><span class="pre">errorMessage()</span></code></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.clipExtent">
+<span class="sig-name descname"><span class="pre">clipExtent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><span class="pre">QgsRectangle</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/raster/qgsalignraster.h#L175"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.clipExtent" title="Link to this definition">¶</a></dt>
+<dd><p>Gets clipping extent (region of interest). No extra clipping is done if
+the rectangle is null</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../core/QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle">QgsRectangle</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.createAndWarp">
+<span class="sig-name descname"><span class="pre">createAndWarp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raster</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsAlignRasterData.html#qgis.analysis.QgsAlignRasterData.RasterItem" title="qgis.analysis.QgsAlignRasterData.RasterItem"><span class="pre">QgsAlignRasterData.RasterItem</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/raster/qgsalignraster.h#L234"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.createAndWarp" title="Link to this definition">¶</a></dt>
+<dd><p>Internal function for processing of one raster (1. create output, 2. do
+the alignment)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>raster</strong> (<a class="reference internal" href="QgsAlignRasterData.html#qgis.analysis.QgsAlignRasterData.RasterItem" title="qgis.analysis.QgsAlignRasterData.RasterItem"><em>QgsAlignRasterData.RasterItem</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.destinationCrs">
+<span class="sig-name descname"><span class="pre">destinationCrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/raster/qgsalignraster.h#L157"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.destinationCrs" title="Link to this definition">¶</a></dt>
+<dd><p>Gets the output CRS in WKT format</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.dump">
+<span class="sig-name descname"><span class="pre">dump</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/raster/qgsalignraster.h#L227"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.dump" title="Link to this definition">¶</a></dt>
+<dd><p>write contents of the object to standard error stream - for debugging</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.errorMessage">
+<span class="sig-name descname"><span class="pre">errorMessage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/raster/qgsalignraster.h#L224"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.errorMessage" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the error from a previous <a class="reference internal" href="#qgis.analysis.QgsAlignRaster.run" title="qgis.analysis.QgsAlignRaster.run"><code class="xref py py-func docutils literal notranslate"><span class="pre">run()</span></code></a> call.
+Error message is empty if <a class="reference internal" href="#qgis.analysis.QgsAlignRaster.run" title="qgis.analysis.QgsAlignRaster.run"><code class="xref py py-func docutils literal notranslate"><span class="pre">run()</span></code></a> succeeded
+(returned <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.gridOffset">
+<span class="sig-name descname"><span class="pre">gridOffset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QPointF</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/raster/qgsalignraster.h#L141"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.gridOffset" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QPointF</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.progressHandler">
+<span class="sig-name descname"><span class="pre">progressHandler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.ProgressHandler" title="qgis.analysis.QgsAlignRaster.ProgressHandler"><span class="pre">QgsAlignRaster.ProgressHandler</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/raster/qgsalignraster.h#L129"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.progressHandler" title="Link to this definition">¶</a></dt>
+<dd><p>Gets associated progress handler. May be <code class="docutils literal notranslate"><span class="pre">None</span></code> (default)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="#qgis.analysis.QgsAlignRaster.ProgressHandler" title="qgis.analysis.QgsAlignRaster.ProgressHandler">QgsAlignRaster.ProgressHandler</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.rasters">
+<span class="sig-name descname"><span class="pre">rasters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsAlignRasterData.html#qgis.analysis.QgsAlignRasterData.RasterItem" title="qgis.analysis.QgsAlignRasterData.RasterItem"><span class="pre">QgsAlignRasterData.RasterItem</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/raster/qgsalignraster.h#L134"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.rasters" title="Link to this definition">¶</a></dt>
+<dd><p>Gets list of rasters that will be aligned</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="QgsAlignRasterData.html#qgis.analysis.QgsAlignRasterData.RasterItem" title="qgis.analysis.QgsAlignRasterData.RasterItem">QgsAlignRasterData.RasterItem</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/raster/qgsalignraster.h#L218"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.run" title="Link to this definition">¶</a></dt>
+<dd><p>Run the alignment process</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> on success, sets error on error (see
+<a class="reference internal" href="#qgis.analysis.QgsAlignRaster.errorMessage" title="qgis.analysis.QgsAlignRaster.errorMessage"><code class="xref py py-func docutils literal notranslate"><span class="pre">errorMessage()</span></code></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.setCellSize">
+<span class="sig-name descname"><span class="pre">setCellSize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/raster/qgsalignraster.h#L150"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.setCellSize" title="Link to this definition">¶</a></dt>
+<dd><p>Sets output cell size</p>
+<p>setCellSize(self, size: QSizeF)
+Sets output cell size</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>float</em>)</p></li>
+<li><p><strong>y</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.setClipExtent">
+<span class="sig-name descname"><span class="pre">setClipExtent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xmin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ymin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xmax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ymax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/raster/qgsalignraster.h#L169"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.setClipExtent" title="Link to this definition">¶</a></dt>
+<dd><p>Configure clipping extent (region of interest). No extra clipping is
+done if the rectangle is null</p>
+<p>setClipExtent(self, extent: <a class="reference internal" href="../core/QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRectangle</span></code></a>)
+Configure clipping extent (region of interest). No extra clipping is
+done if the rectangle is null</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>xmin</strong> (<em>float</em>)</p></li>
+<li><p><strong>ymin</strong> (<em>float</em>)</p></li>
+<li><p><strong>xmax</strong> (<em>float</em>)</p></li>
+<li><p><strong>ymax</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.setDestinationCrs">
+<span class="sig-name descname"><span class="pre">setDestinationCrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">crsWkt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/raster/qgsalignraster.h#L155"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.setDestinationCrs" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the output CRS in WKT format</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>crsWkt</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.setGridOffset">
+<span class="sig-name descname"><span class="pre">setGridOffset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPointF</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">QPoint</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/raster/qgsalignraster.h#L140"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.setGridOffset" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>offset</strong> (<em>Union</em><em>[</em><em>QPointF</em><em>, </em><em>QPoint</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.setParametersFromRaster">
+<span class="sig-name descname"><span class="pre">setParametersFromRaster</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rasterInfo</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.RasterInfo" title="qgis.analysis.QgsAlignRaster.RasterInfo"><span class="pre">QgsAlignRaster.RasterInfo</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">customCRSWkt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">customCellSize</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QSizeF</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QSizeF()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">customGridOffset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPointF</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">QPoint</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QPointF(-1,</span> <span class="pre">-1)</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/raster/qgsalignraster.h#L194"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.setParametersFromRaster" title="Link to this definition">¶</a></dt>
+<dd><p>Set destination CRS, cell size and grid offset from a raster file. The
+user may provide custom values for some of the parameters - in such case
+only the remaining parameters are calculated.</p>
+<p>If default CRS is used, the parameters are set according to the raster
+file’s geo-transform. If a custom CRS is provided, suggested
+reprojection is calculated first (using GDAL) in order to determine
+suitable defaults for cell size and grid offset.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> on success (may fail if it is not possible to
+reproject raster to given CRS)</p>
+</dd>
+</dl>
+<p>setParametersFromRaster(self, filename: Optional[str], customCRSWkt: Optional[str] = ‘’, customCellSize: QSizeF = QSizeF(), customGridOffset: Union[QPointF, QPoint] = QPointF(-1, -1)) -&gt; bool
+Overridden variant for convenience, taking filename instead RasterInfo
+object. See the other variant for details.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rasterInfo</strong> (<a class="reference internal" href="#qgis.analysis.QgsAlignRaster.RasterInfo" title="qgis.analysis.QgsAlignRaster.RasterInfo"><em>QgsAlignRaster.RasterInfo</em></a>)</p></li>
+<li><p><strong>customCRSWkt</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+<li><p><strong>customCellSize</strong> (<em>QSizeF = QSizeF</em><em>(</em><em>)</em>)</p></li>
+<li><p><strong>customGridOffset</strong> (<em>Union</em><em>[</em><em>QPointF</em><em>, </em><em>QPoint</em><em>] </em><em>= QPointF</em><em>(</em><em>-1</em><em>, </em><em>-1</em><em>)</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.setProgressHandler">
+<span class="sig-name descname"><span class="pre">setProgressHandler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">progressHandler</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.ProgressHandler" title="qgis.analysis.QgsAlignRaster.ProgressHandler"><span class="pre">QgsAlignRaster.ProgressHandler</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/raster/qgsalignraster.h#L127"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.setProgressHandler" title="Link to this definition">¶</a></dt>
+<dd><p>Assign a progress handler instance. Does not take ownership. <code class="docutils literal notranslate"><span class="pre">None</span></code>
+can be passed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>progressHandler</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.ProgressHandler" title="qgis.analysis.QgsAlignRaster.ProgressHandler"><em>QgsAlignRaster.ProgressHandler</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.setRasters">
+<span class="sig-name descname"><span class="pre">setRasters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">list</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsAlignRasterData.html#qgis.analysis.QgsAlignRasterData.RasterItem" title="qgis.analysis.QgsAlignRasterData.RasterItem"><span class="pre">QgsAlignRasterData.RasterItem</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/raster/qgsalignraster.h#L132"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.setRasters" title="Link to this definition">¶</a></dt>
+<dd><p>Sets list of rasters that will be aligned</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>list</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="QgsAlignRasterData.html#qgis.analysis.QgsAlignRasterData.RasterItem" title="qgis.analysis.QgsAlignRasterData.RasterItem"><em>QgsAlignRasterData.RasterItem</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.suggestedReferenceLayer">
+<span class="sig-name descname"><span class="pre">suggestedReferenceLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/raster/qgsalignraster.h#L230"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.suggestedReferenceLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the index of the layer which has smallest cell size (returns -1
+on error)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.analysis.QgsAlignRaster.suggestedWarpOutput">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">suggestedWarpOutput</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.analysis.QgsAlignRaster.RasterInfo" title="qgis.analysis.QgsAlignRaster.RasterInfo"><span class="pre">QgsAlignRaster.RasterInfo</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">destWkt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cellSize</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QSizeF</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gridOffset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPointF</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">QPoint</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rect</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><span class="pre">QgsRectangle</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/analysis/raster/qgsalignraster.h#L237"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.analysis.QgsAlignRaster.suggestedWarpOutput" title="Link to this definition">¶</a></dt>
+<dd><p>Determine suggested output of raster warp to a different CRS. Returns
+<code class="docutils literal notranslate"><span class="pre">True</span></code> on success</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>info</strong> (<a class="reference internal" href="#qgis.analysis.QgsAlignRaster.RasterInfo" title="qgis.analysis.QgsAlignRaster.RasterInfo"><em>QgsAlignRaster.RasterInfo</em></a>)</p></li>
+<li><p><strong>destWkt</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>cellSize</strong> (<em>Optional</em><em>[</em><em>QSizeF</em><em>] </em><em>= None</em>)</p></li>
+<li><p><strong>gridOffset</strong> (<em>Optional</em><em>[</em><em>Union</em><em>[</em><em>QPointF</em><em>, </em><em>QPoint</em><em>]</em><em>] </em><em>= None</em>)</p></li>
+<li><p><strong>rect</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><em>QgsRectangle</em></a><em>] </em><em>= None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

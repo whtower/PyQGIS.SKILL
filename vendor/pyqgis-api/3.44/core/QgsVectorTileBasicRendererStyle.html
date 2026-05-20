@@ -1,0 +1,554 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsVectorTileBasicRendererStyle</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsVectorTileBasicRendererStyle.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsVectorTileLabeling" href="QgsVectorTileLabeling.html" />
+    <link rel="prev" title="Class: QgsVectorTileBasicRenderer" href="QgsVectorTileBasicRenderer.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsVectorTileBasicRendererStyle</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsVectorTileBasicRendererStyle">
+<span id="class-qgsvectortilebasicrendererstyle"></span><h1>Class: QgsVectorTileBasicRendererStyle<a class="headerlink" href="#module-QgsVectorTileBasicRendererStyle" title="Link to this heading">¶</a></h1>
+<p>Definition of map rendering of a subset of vector tile data.</p>
+<p>The subset of data is defined by:</p>
+<ul class="simple">
+<li><p>sub-layer name</p></li>
+<li><p>geometry type (a single sub-layer may have multiple geometry types)</p></li>
+<li><p>filter expression</p></li>
+</ul>
+<p>Rendering is determined by the associated symbol
+(<a class="reference internal" href="QgsSymbol.html#module-QgsSymbol" title="QgsSymbol"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsSymbol</span></code></a>). Symbol has to be of the same type as the chosen
+<a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.geometryType" title="qgis.core.QgsVectorTileBasicRendererStyle.geometryType"><code class="xref py py-func docutils literal notranslate"><span class="pre">geometryType()</span></code></a> - i.e. <a class="reference internal" href="QgsMarkerSymbol.html#module-QgsMarkerSymbol" title="QgsMarkerSymbol"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMarkerSymbol</span></code></a> for points,
+<a class="reference internal" href="QgsLineSymbol.html#module-QgsLineSymbol" title="QgsLineSymbol"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsLineSymbol</span></code></a> for linestrings and <a class="reference internal" href="QgsFillSymbol.html#module-QgsFillSymbol" title="QgsFillSymbol"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFillSymbol</span></code></a>
+for polygons.</p>
+<p>It is possible to further constrain when this style is applied by
+setting a range of allowed zoom levels, or by disabling it.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<p><a class="reference external" href="QgsVectorTileBasicRendererStyle-all-members.html">List of all members, including inherited members</a></p>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.__init__" title="qgis.core.QgsVectorTileBasicRendererStyle.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.filterExpression" title="qgis.core.QgsVectorTileBasicRendererStyle.filterExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">filterExpression</span></code></a></p></td>
+<td><p>Returns filter expression (empty filter means that all features match)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.geometryType" title="qgis.core.QgsVectorTileBasicRendererStyle.geometryType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">geometryType</span></code></a></p></td>
+<td><p>Returns type of the geometry that will be used (point / line / polygon)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.isActive" title="qgis.core.QgsVectorTileBasicRendererStyle.isActive"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isActive</span></code></a></p></td>
+<td><p>Returns whether the style is active at given zoom level (also checks &quot;enabled&quot; flag)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.isEnabled" title="qgis.core.QgsVectorTileBasicRendererStyle.isEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isEnabled</span></code></a></p></td>
+<td><p>Returns whether this style is enabled (used for rendering)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.layerName" title="qgis.core.QgsVectorTileBasicRendererStyle.layerName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">layerName</span></code></a></p></td>
+<td><p>Returns name of the sub-layer to render (empty layer means that all layers match)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.maxZoomLevel" title="qgis.core.QgsVectorTileBasicRendererStyle.maxZoomLevel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">maxZoomLevel</span></code></a></p></td>
+<td><p>Returns the maximum zoom level index (negative number means no limit).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.minZoomLevel" title="qgis.core.QgsVectorTileBasicRendererStyle.minZoomLevel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">minZoomLevel</span></code></a></p></td>
+<td><p>Returns the minimum zoom level index (negative number means no limit).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.readXml" title="qgis.core.QgsVectorTileBasicRendererStyle.readXml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">readXml</span></code></a></p></td>
+<td><p>Reads object content from given DOM element</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.setEnabled" title="qgis.core.QgsVectorTileBasicRendererStyle.setEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setEnabled</span></code></a></p></td>
+<td><p>Sets whether this style is enabled (used for rendering)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.setFilterExpression" title="qgis.core.QgsVectorTileBasicRendererStyle.setFilterExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setFilterExpression</span></code></a></p></td>
+<td><p>Sets filter expression (empty filter means that all features match)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.setGeometryType" title="qgis.core.QgsVectorTileBasicRendererStyle.setGeometryType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setGeometryType</span></code></a></p></td>
+<td><p>Sets type of the geometry that will be used (point / line / polygon)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.setLayerName" title="qgis.core.QgsVectorTileBasicRendererStyle.setLayerName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setLayerName</span></code></a></p></td>
+<td><p>Sets name of the sub-layer to render (empty layer means that all layers match)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.setMaxZoomLevel" title="qgis.core.QgsVectorTileBasicRendererStyle.setMaxZoomLevel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setMaxZoomLevel</span></code></a></p></td>
+<td><p>Sets maximum zoom level index (negative number means no limit).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.setMinZoomLevel" title="qgis.core.QgsVectorTileBasicRendererStyle.setMinZoomLevel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setMinZoomLevel</span></code></a></p></td>
+<td><p>Sets minimum zoom level index (negative number means no limit).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.setStyleName" title="qgis.core.QgsVectorTileBasicRendererStyle.setStyleName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setStyleName</span></code></a></p></td>
+<td><p>Sets human readable name of this style</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.setSymbol" title="qgis.core.QgsVectorTileBasicRendererStyle.setSymbol"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setSymbol</span></code></a></p></td>
+<td><p>Sets symbol for rendering.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.styleName" title="qgis.core.QgsVectorTileBasicRendererStyle.styleName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">styleName</span></code></a></p></td>
+<td><p>Returns human readable name of this style</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.symbol" title="qgis.core.QgsVectorTileBasicRendererStyle.symbol"><code class="xref py py-obj docutils literal notranslate"><span class="pre">symbol</span></code></a></p></td>
+<td><p>Returns symbol for rendering</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.writeXml" title="qgis.core.QgsVectorTileBasicRendererStyle.writeXml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">writeXml</span></code></a></p></td>
+<td><p>Writes object content to given DOM element</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileBasicRendererStyle">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsVectorTileBasicRendererStyle</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilebasicrenderer.h#L49"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileBasicRendererStyle" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileBasicRendererStyle.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">laName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geomType</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.GeometryType" title="qgis.core.Qgis.GeometryType"><span class="pre">Qgis.GeometryType</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Qgis.GeometryType.Unknown</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsVectorTileBasicRendererStyle.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructs a style object</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stName</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+<li><p><strong>laName</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+<li><p><strong>geomType</strong> (<em>Qgis.GeometryType = Qgis.GeometryType.Unknown</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle" title="qgis.core.QgsVectorTileBasicRendererStyle"><span class="pre">QgsVectorTileBasicRendererStyle</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>other</strong> (<a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle" title="qgis.core.QgsVectorTileBasicRendererStyle"><em>QgsVectorTileBasicRendererStyle</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileBasicRendererStyle.filterExpression">
+<span class="sig-name descname"><span class="pre">filterExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilebasicrenderer.h#L77"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileBasicRendererStyle.filterExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Returns filter expression (empty filter means that all features match)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileBasicRendererStyle.geometryType">
+<span class="sig-name descname"><span class="pre">geometryType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.GeometryType" title="qgis.core.Qgis.GeometryType"><span class="pre">Qgis.GeometryType</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilebasicrenderer.h#L72"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileBasicRendererStyle.geometryType" title="Link to this definition">¶</a></dt>
+<dd><p>Returns type of the geometry that will be used (point / line / polygon)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.GeometryType" title="qgis.core.Qgis.GeometryType">Qgis.GeometryType</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileBasicRendererStyle.isActive">
+<span class="sig-name descname"><span class="pre">isActive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zoomLevel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilebasicrenderer.h#L145"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileBasicRendererStyle.isActive" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether the style is active at given zoom level (also checks
+“enabled” flag)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>zoomLevel</strong> (<em>int</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileBasicRendererStyle.isEnabled">
+<span class="sig-name descname"><span class="pre">isEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilebasicrenderer.h#L87"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileBasicRendererStyle.isEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether this style is enabled (used for rendering)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileBasicRendererStyle.layerName">
+<span class="sig-name descname"><span class="pre">layerName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilebasicrenderer.h#L67"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileBasicRendererStyle.layerName" title="Link to this definition">¶</a></dt>
+<dd><p>Returns name of the sub-layer to render (empty layer means that all
+layers match)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileBasicRendererStyle.maxZoomLevel">
+<span class="sig-name descname"><span class="pre">maxZoomLevel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilebasicrenderer.h#L139"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileBasicRendererStyle.maxZoomLevel" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the maximum zoom level index (negative number means no limit).</p>
+<p>The style will be rendered if the zoom level is less than or equal to
+the maximum zoom.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This differs from the handling of the max zoom as defined
+in the MapBox Style Specifications, where the style is rendered
+only if the zoom level is less than the maximum zoom.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.setMaxZoomLevel" title="qgis.core.QgsVectorTileBasicRendererStyle.setMaxZoomLevel"><code class="xref py py-func docutils literal notranslate"><span class="pre">setMaxZoomLevel()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.minZoomLevel" title="qgis.core.QgsVectorTileBasicRendererStyle.minZoomLevel"><code class="xref py py-func docutils literal notranslate"><span class="pre">minZoomLevel()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileBasicRendererStyle.minZoomLevel">
+<span class="sig-name descname"><span class="pre">minZoomLevel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilebasicrenderer.h#L109"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileBasicRendererStyle.minZoomLevel" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the minimum zoom level index (negative number means no limit).</p>
+<p>The style will be rendered if the zoom level is greater than or equal to
+the this level.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.setMinZoomLevel" title="qgis.core.QgsVectorTileBasicRendererStyle.setMinZoomLevel"><code class="xref py py-func docutils literal notranslate"><span class="pre">setMinZoomLevel()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.maxZoomLevel" title="qgis.core.QgsVectorTileBasicRendererStyle.maxZoomLevel"><code class="xref py py-func docutils literal notranslate"><span class="pre">maxZoomLevel()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileBasicRendererStyle.readXml">
+<span class="sig-name descname"><span class="pre">readXml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">elem</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomElement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilebasicrenderer.h#L150"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileBasicRendererStyle.readXml" title="Link to this definition">¶</a></dt>
+<dd><p>Reads object content from given DOM element</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>elem</strong> (<em>QDomElement</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileBasicRendererStyle.setEnabled">
+<span class="sig-name descname"><span class="pre">setEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilebasicrenderer.h#L85"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileBasicRendererStyle.setEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether this style is enabled (used for rendering)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileBasicRendererStyle.setFilterExpression">
+<span class="sig-name descname"><span class="pre">setFilterExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilebasicrenderer.h#L75"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileBasicRendererStyle.setFilterExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Sets filter expression (empty filter means that all features match)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>expr</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileBasicRendererStyle.setGeometryType">
+<span class="sig-name descname"><span class="pre">setGeometryType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geomType</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.GeometryType" title="qgis.core.Qgis.GeometryType"><span class="pre">Qgis.GeometryType</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilebasicrenderer.h#L70"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileBasicRendererStyle.setGeometryType" title="Link to this definition">¶</a></dt>
+<dd><p>Sets type of the geometry that will be used (point / line / polygon)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>geomType</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.GeometryType" title="qgis.core.Qgis.GeometryType"><em>Qgis.GeometryType</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileBasicRendererStyle.setLayerName">
+<span class="sig-name descname"><span class="pre">setLayerName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilebasicrenderer.h#L65"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileBasicRendererStyle.setLayerName" title="Link to this definition">¶</a></dt>
+<dd><p>Sets name of the sub-layer to render (empty layer means that all layers
+match)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileBasicRendererStyle.setMaxZoomLevel">
+<span class="sig-name descname"><span class="pre">setMaxZoomLevel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxZoom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilebasicrenderer.h#L124"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileBasicRendererStyle.setMaxZoomLevel" title="Link to this definition">¶</a></dt>
+<dd><p>Sets maximum zoom level index (negative number means no limit).</p>
+<p>The style will be rendered if the zoom level is less than or equal to
+<code class="docutils literal notranslate"><span class="pre">maxZoom</span></code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This differs from the handling of the max zoom as defined
+in the MapBox Style Specifications, where the style is rendered
+only if the zoom level is less than the maximum zoom.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.maxZoomLevel" title="qgis.core.QgsVectorTileBasicRendererStyle.maxZoomLevel"><code class="xref py py-func docutils literal notranslate"><span class="pre">maxZoomLevel()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.setMinZoomLevel" title="qgis.core.QgsVectorTileBasicRendererStyle.setMinZoomLevel"><code class="xref py py-func docutils literal notranslate"><span class="pre">setMinZoomLevel()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>maxZoom</strong> (<em>int</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileBasicRendererStyle.setMinZoomLevel">
+<span class="sig-name descname"><span class="pre">setMinZoomLevel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minZoom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilebasicrenderer.h#L98"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileBasicRendererStyle.setMinZoomLevel" title="Link to this definition">¶</a></dt>
+<dd><p>Sets minimum zoom level index (negative number means no limit).</p>
+<p>The style will be rendered if the zoom level is greater than or equal to
+<code class="docutils literal notranslate"><span class="pre">minZoom</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.minZoomLevel" title="qgis.core.QgsVectorTileBasicRendererStyle.minZoomLevel"><code class="xref py py-func docutils literal notranslate"><span class="pre">minZoomLevel()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsVectorTileBasicRendererStyle.setMaxZoomLevel" title="qgis.core.QgsVectorTileBasicRendererStyle.setMaxZoomLevel"><code class="xref py py-func docutils literal notranslate"><span class="pre">setMaxZoomLevel()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>minZoom</strong> (<em>int</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileBasicRendererStyle.setStyleName">
+<span class="sig-name descname"><span class="pre">setStyleName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilebasicrenderer.h#L60"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileBasicRendererStyle.setStyleName" title="Link to this definition">¶</a></dt>
+<dd><p>Sets human readable name of this style</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileBasicRendererStyle.setSymbol">
+<span class="sig-name descname"><span class="pre">setSymbol</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sym</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsSymbol.html#qgis.core.QgsSymbol" title="qgis.core.QgsSymbol"><span class="pre">QgsSymbol</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilebasicrenderer.h#L80"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileBasicRendererStyle.setSymbol" title="Link to this definition">¶</a></dt>
+<dd><p>Sets symbol for rendering. Takes ownership of the symbol.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>sym</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsSymbol.html#qgis.core.QgsSymbol" title="qgis.core.QgsSymbol"><em>QgsSymbol</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileBasicRendererStyle.styleName">
+<span class="sig-name descname"><span class="pre">styleName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilebasicrenderer.h#L62"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileBasicRendererStyle.styleName" title="Link to this definition">¶</a></dt>
+<dd><p>Returns human readable name of this style</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileBasicRendererStyle.symbol">
+<span class="sig-name descname"><span class="pre">symbol</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsSymbol.html#qgis.core.QgsSymbol" title="qgis.core.QgsSymbol"><span class="pre">QgsSymbol</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilebasicrenderer.h#L82"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileBasicRendererStyle.symbol" title="Link to this definition">¶</a></dt>
+<dd><p>Returns symbol for rendering</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsSymbol.html#qgis.core.QgsSymbol" title="qgis.core.QgsSymbol">QgsSymbol</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsVectorTileBasicRendererStyle.writeXml">
+<span class="sig-name descname"><span class="pre">writeXml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">elem</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomElement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/vectortile/qgsvectortilebasicrenderer.h#L148"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsVectorTileBasicRendererStyle.writeXml" title="Link to this definition">¶</a></dt>
+<dd><p>Writes object content to given DOM element</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>elem</strong> (<em>QDomElement</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

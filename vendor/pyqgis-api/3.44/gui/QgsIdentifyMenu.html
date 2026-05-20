@@ -1,0 +1,632 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsIdentifyMenu</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestgui/QgsIdentifyMenu.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsImageSourceLineEdit" href="QgsImageSourceLineEdit.html" />
+    <link rel="prev" title="Class: QgsIFeatureSelectionManager" href="QgsIFeatureSelectionManager.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../core/index.html">core</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">gui</a></li>
+      <li class="breadcrumb-item active">Class: QgsIdentifyMenu</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsIdentifyMenu">
+<span id="class-qgsidentifymenu"></span><h1>Class: QgsIdentifyMenu<a class="headerlink" href="#module-QgsIdentifyMenu" title="Link to this heading">¶</a></h1>
+<p>Builds a menu to be used with identify results.</p>
+<p>It is customizable and can display attribute actions
+(<a class="reference internal" href="../core/QgsAction.html#module-QgsAction" title="QgsAction"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAction</span></code></a>) as well as map layer actions
+(<a class="reference internal" href="QgsMapLayerAction.html#module-QgsMapLayerAction" title="QgsMapLayerAction"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapLayerAction</span></code></a>). It can also embed custom map layer
+actions, defined for this menu exclusively. If used in a
+<a class="reference internal" href="QgsMapToolIdentify.html#module-QgsMapToolIdentify" title="QgsMapToolIdentify"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapToolIdentify</span></code></a>, it is accessible via
+<code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMapToolIdentify.identifyMenu()</span></code> and can be customized in
+the map tool sub-class.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="QgsMapToolIdentify.html#module-QgsMapToolIdentify" title="QgsMapToolIdentify"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapToolIdentify</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsIdentifyMenu-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-c91f798d42ef0e886d11f8d7e2781345b9613d07.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.gui.QgsIdentifyMenu</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qmenu.html">QMenu</a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qwidget.html">QWidget</a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qpaintdevice.html">QPaintDevice</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.__init__" title="qgis.gui.QgsIdentifyMenu.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.ActionData" title="qgis.gui.QgsIdentifyMenu.ActionData"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ActionData</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.MenuLevel" title="qgis.gui.QgsIdentifyMenu.MenuLevel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MenuLevel</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.addCustomAction" title="qgis.gui.QgsIdentifyMenu.addCustomAction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addCustomAction</span></code></a></p></td>
+<td><p>adds a new custom action to the menu</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.allowMultipleReturn" title="qgis.gui.QgsIdentifyMenu.allowMultipleReturn"><code class="xref py py-obj docutils literal notranslate"><span class="pre">allowMultipleReturn</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.exec" title="qgis.gui.QgsIdentifyMenu.exec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">exec</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.execWithSingleResult" title="qgis.gui.QgsIdentifyMenu.execWithSingleResult"><code class="xref py py-obj docutils literal notranslate"><span class="pre">execWithSingleResult</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.expressionContextScope" title="qgis.gui.QgsIdentifyMenu.expressionContextScope"><code class="xref py py-obj docutils literal notranslate"><span class="pre">expressionContextScope</span></code></a></p></td>
+<td><p>Returns an expression context scope used to resolve underlying actions.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.maxFeatureDisplay" title="qgis.gui.QgsIdentifyMenu.maxFeatureDisplay"><code class="xref py py-obj docutils literal notranslate"><span class="pre">maxFeatureDisplay</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.maxLayerDisplay" title="qgis.gui.QgsIdentifyMenu.maxLayerDisplay"><code class="xref py py-obj docutils literal notranslate"><span class="pre">maxLayerDisplay</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.removeCustomActions" title="qgis.gui.QgsIdentifyMenu.removeCustomActions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeCustomActions</span></code></a></p></td>
+<td><p>remove all custom actions from the menu to be built</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.resultsIfExternalAction" title="qgis.gui.QgsIdentifyMenu.resultsIfExternalAction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resultsIfExternalAction</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.setAllowMultipleReturn" title="qgis.gui.QgsIdentifyMenu.setAllowMultipleReturn"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setAllowMultipleReturn</span></code></a></p></td>
+<td><p>define if the menu executed can return multiple results (e.g. all results or all identified features of a vector layer).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.setExecWithSingleResult" title="qgis.gui.QgsIdentifyMenu.setExecWithSingleResult"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setExecWithSingleResult</span></code></a></p></td>
+<td><p>define if the menu will be shown with a single identify result</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.setExpressionContextScope" title="qgis.gui.QgsIdentifyMenu.setExpressionContextScope"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setExpressionContextScope</span></code></a></p></td>
+<td><p>Sets an expression context scope used to resolve underlying actions.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.setMaxFeatureDisplay" title="qgis.gui.QgsIdentifyMenu.setMaxFeatureDisplay"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setMaxFeatureDisplay</span></code></a></p></td>
+<td><p>Defines the maximum number of features displayed in the menu for vector layers (default is 10).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.setMaxLayerDisplay" title="qgis.gui.QgsIdentifyMenu.setMaxLayerDisplay"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setMaxLayerDisplay</span></code></a></p></td>
+<td><p>Defines the maximum number of layers displayed in the menu (default is 10).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.setResultsIfExternalAction" title="qgis.gui.QgsIdentifyMenu.setResultsIfExternalAction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setResultsIfExternalAction</span></code></a></p></td>
+<td><p>setResultsIfExternalAction if set to <code class="docutils literal notranslate"><span class="pre">False</span></code> (default) the menu will not return any results if an external action has been triggered</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.setShowFeatureActions" title="qgis.gui.QgsIdentifyMenu.setShowFeatureActions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setShowFeatureActions</span></code></a></p></td>
+<td><p>define if attribute actions(1) and map layer actions(2) can be listed and run from the menu</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.showFeatureActions" title="qgis.gui.QgsIdentifyMenu.showFeatureActions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">showFeatureActions</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.findFeaturesOnCanvas" title="qgis.gui.QgsIdentifyMenu.findFeaturesOnCanvas"><code class="xref py py-obj docutils literal notranslate"><span class="pre">findFeaturesOnCanvas</span></code></a></p></td>
+<td><p>Searches for features on the map <cite>canvas</cite>, which are located at the specified <cite>event</cite> point.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.styleHighlight" title="qgis.gui.QgsIdentifyMenu.styleHighlight"><code class="xref py py-obj docutils literal notranslate"><span class="pre">styleHighlight</span></code></a></p></td>
+<td><p>Applies style from the settings to the highlight</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.FeatureLevel" title="qgis.gui.QgsIdentifyMenu.FeatureLevel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FeatureLevel</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.LayerLevel" title="qgis.gui.QgsIdentifyMenu.LayerLevel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LayerLevel</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.gui.</span></span><span class="sig-name descname"><span class="pre">QgsIdentifyMenu</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsidentifymenu.h#L52"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QMenu</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">canvas</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><span class="pre">QgsMapCanvas</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>QgsIdentifyMenu is a menu to be used to choose within a list of
+QgsMapTool.IdentifyReults</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>canvas</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><em>QgsMapCanvas</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.ActionData">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ActionData</span></span><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.ActionData" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ActionData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapLayerAction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapLayerAction.html#qgis.gui.QgsMapLayerAction" title="qgis.gui.QgsMapLayerAction"><span class="pre">QgsMapLayerAction</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ActionData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapLayerAction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapLayerAction.html#qgis.gui.QgsMapLayerAction" title="qgis.gui.QgsMapLayerAction"><span class="pre">QgsMapLayerAction</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ActionData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.ActionData" title="qgis.gui.QgsIdentifyMenu.ActionData"><span class="pre">QgsIdentifyMenu.ActionData</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.ActionData.mAllResults">
+<span class="sig-name descname"><span class="pre">mAllResults</span></span><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.ActionData.mAllResults" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.ActionData.mFeatureId">
+<span class="sig-name descname"><span class="pre">mFeatureId</span></span><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.ActionData.mFeatureId" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.ActionData.mIsExternalAction">
+<span class="sig-name descname"><span class="pre">mIsExternalAction</span></span><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.ActionData.mIsExternalAction" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.ActionData.mIsValid">
+<span class="sig-name descname"><span class="pre">mIsValid</span></span><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.ActionData.mIsValid" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.ActionData.mLayer">
+<span class="sig-name descname"><span class="pre">mLayer</span></span><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.ActionData.mLayer" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.ActionData.mLevel">
+<span class="sig-name descname"><span class="pre">mLevel</span></span><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.ActionData.mLevel" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.ActionData.mMapLayerAction">
+<span class="sig-name descname"><span class="pre">mMapLayerAction</span></span><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.ActionData.mMapLayerAction" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.FeatureLevel">
+<span class="sig-name descname"><span class="pre">FeatureLevel</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.FeatureLevel" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.LayerLevel">
+<span class="sig-name descname"><span class="pre">LayerLevel</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.LayerLevel" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.MenuLevel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MenuLevel</span></span><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.MenuLevel" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.addCustomAction">
+<span class="sig-name descname"><span class="pre">addCustomAction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapLayerAction.html#qgis.gui.QgsMapLayerAction" title="qgis.gui.QgsMapLayerAction"><span class="pre">QgsMapLayerAction</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsidentifymenu.h#L164"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.addCustomAction" title="Link to this definition">¶</a></dt>
+<dd><p>adds a new custom action to the menu</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>action</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapLayerAction.html#qgis.gui.QgsMapLayerAction" title="qgis.gui.QgsMapLayerAction"><em>QgsMapLayerAction</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.allowMultipleReturn">
+<span class="sig-name descname"><span class="pre">allowMultipleReturn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsidentifymenu.h#L115"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.allowMultipleReturn" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.exec">
+<span class="sig-name descname"><span class="pre">exec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">idResults</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsMapToolIdentify.html#qgis.gui.QgsMapToolIdentify.IdentifyResult" title="qgis.gui.QgsMapToolIdentify.IdentifyResult"><span class="pre">QgsMapToolIdentify.IdentifyResult</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPoint</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsMapToolIdentify.html#qgis.gui.QgsMapToolIdentify.IdentifyResult" title="qgis.gui.QgsMapToolIdentify.IdentifyResult"><span class="pre">QgsMapToolIdentify.IdentifyResult</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.exec" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">exec</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>idResults</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="QgsMapToolIdentify.html#qgis.gui.QgsMapToolIdentify.IdentifyResult" title="qgis.gui.QgsMapToolIdentify.IdentifyResult"><em>QgsMapToolIdentify.IdentifyResult</em></a><em>]</em>) – the list of identify results to choose within</p></li>
+<li><p><strong>pos</strong> (<em>QPoint</em>) – the position where the menu will be executed</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsMapToolIdentify.html#qgis.gui.QgsMapToolIdentify.IdentifyResult" title="qgis.gui.QgsMapToolIdentify.IdentifyResult">QgsMapToolIdentify.IdentifyResult</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.execWithSingleResult">
+<span class="sig-name descname"><span class="pre">execWithSingleResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsidentifymenu.h#L119"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.execWithSingleResult" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.expressionContextScope">
+<span class="sig-name descname"><span class="pre">expressionContextScope</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/QgsExpressionContextScope.html#qgis.core.QgsExpressionContextScope" title="qgis.core.QgsExpressionContextScope"><span class="pre">QgsExpressionContextScope</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsidentifymenu.h#L131"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.expressionContextScope" title="Link to this definition">¶</a></dt>
+<dd><p>Returns an expression context scope used to resolve underlying actions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../core/QgsExpressionContextScope.html#qgis.core.QgsExpressionContextScope" title="qgis.core.QgsExpressionContextScope">QgsExpressionContextScope</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.findFeaturesOnCanvas">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">findFeaturesOnCanvas</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapMouseEvent.html#qgis.gui.QgsMapMouseEvent" title="qgis.gui.QgsMapMouseEvent"><span class="pre">QgsMapMouseEvent</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">canvas</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><span class="pre">QgsMapCanvas</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geometryTypes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.GeometryType" title="qgis.core.Qgis.GeometryType"><span class="pre">Qgis.GeometryType</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsMapToolIdentify.html#qgis.gui.QgsMapToolIdentify.IdentifyResult" title="qgis.gui.QgsMapToolIdentify.IdentifyResult"><span class="pre">QgsMapToolIdentify.IdentifyResult</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.findFeaturesOnCanvas" title="Link to this definition">¶</a></dt>
+<dd><p>Searches for features on the map <code class="docutils literal notranslate"><span class="pre">canvas</span></code>, which are located at the
+specified <code class="docutils literal notranslate"><span class="pre">event</span></code> point.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">geometryTypes</span></code> argument lists acceptable geometry types.</p>
+<p>This method searches through all layers on the canvas, attempting to
+find matching features at the event point.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>event</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapMouseEvent.html#qgis.gui.QgsMapMouseEvent" title="qgis.gui.QgsMapMouseEvent"><em>QgsMapMouseEvent</em></a><em>]</em>)</p></li>
+<li><p><strong>canvas</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><em>QgsMapCanvas</em></a><em>]</em>)</p></li>
+<li><p><strong>geometryTypes</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.GeometryType" title="qgis.core.Qgis.GeometryType"><em>Qgis.GeometryType</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsMapToolIdentify.html#qgis.gui.QgsMapToolIdentify.IdentifyResult" title="qgis.gui.QgsMapToolIdentify.IdentifyResult">QgsMapToolIdentify.IdentifyResult</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.maxFeatureDisplay">
+<span class="sig-name descname"><span class="pre">maxFeatureDisplay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsidentifymenu.h#L161"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.maxFeatureDisplay" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.maxLayerDisplay">
+<span class="sig-name descname"><span class="pre">maxLayerDisplay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsidentifymenu.h#L154"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.maxLayerDisplay" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.removeCustomActions">
+<span class="sig-name descname"><span class="pre">removeCustomActions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsidentifymenu.h#L167"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.removeCustomActions" title="Link to this definition">¶</a></dt>
+<dd><p>remove all custom actions from the menu to be built</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.resultsIfExternalAction">
+<span class="sig-name descname"><span class="pre">resultsIfExternalAction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsidentifymenu.h#L147"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.resultsIfExternalAction" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.setAllowMultipleReturn">
+<span class="sig-name descname"><span class="pre">setAllowMultipleReturn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multipleReturn</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsidentifymenu.h#L114"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.setAllowMultipleReturn" title="Link to this definition">¶</a></dt>
+<dd><p>define if the menu executed can return multiple results (e.g. all
+results or all identified features of a vector layer)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>multipleReturn</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.setExecWithSingleResult">
+<span class="sig-name descname"><span class="pre">setExecWithSingleResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">execWithSingleResult</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsidentifymenu.h#L118"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.setExecWithSingleResult" title="Link to this definition">¶</a></dt>
+<dd><p>define if the menu will be shown with a single identify result</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>execWithSingleResult</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.setExpressionContextScope">
+<span class="sig-name descname"><span class="pre">setExpressionContextScope</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scope</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsExpressionContextScope.html#qgis.core.QgsExpressionContextScope" title="qgis.core.QgsExpressionContextScope"><span class="pre">QgsExpressionContextScope</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsidentifymenu.h#L125"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.setExpressionContextScope" title="Link to this definition">¶</a></dt>
+<dd><p>Sets an expression context scope used to resolve underlying actions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>scope</strong> (<a class="reference internal" href="../core/QgsExpressionContextScope.html#qgis.core.QgsExpressionContextScope" title="qgis.core.QgsExpressionContextScope"><em>QgsExpressionContextScope</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.setMaxFeatureDisplay">
+<span class="sig-name descname"><span class="pre">setMaxFeatureDisplay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxFeatureDisplay</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsidentifymenu.h#L160"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.setMaxFeatureDisplay" title="Link to this definition">¶</a></dt>
+<dd><p>Defines the maximum number of features displayed in the menu for vector
+layers (default is 10).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>0 is unlimited.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>maxFeatureDisplay</strong> (<em>int</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.setMaxLayerDisplay">
+<span class="sig-name descname"><span class="pre">setMaxLayerDisplay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxLayerDisplay</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsidentifymenu.h#L153"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.setMaxLayerDisplay" title="Link to this definition">¶</a></dt>
+<dd><p>Defines the maximum number of layers displayed in the menu (default is
+10).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>0 is unlimited.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>maxLayerDisplay</strong> (<em>int</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.setResultsIfExternalAction">
+<span class="sig-name descname"><span class="pre">setResultsIfExternalAction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resultsIfExternalAction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsidentifymenu.h#L146"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.setResultsIfExternalAction" title="Link to this definition">¶</a></dt>
+<dd><p>setResultsIfExternalAction if set to <code class="docutils literal notranslate"><span class="pre">False</span></code> (default) the menu will
+not return any results if an external action has been triggered</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>external action can be either custom actions or feature / map layer actions (<a class="reference internal" href="#qgis.gui.QgsIdentifyMenu.setShowFeatureActions" title="qgis.gui.QgsIdentifyMenu.setShowFeatureActions"><code class="xref py py-func docutils literal notranslate"><span class="pre">setShowFeatureActions()</span></code></a>)</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>resultsIfExternalAction</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.setShowFeatureActions">
+<span class="sig-name descname"><span class="pre">setShowFeatureActions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">showFeatureActions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsidentifymenu.h#L139"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.setShowFeatureActions" title="Link to this definition">¶</a></dt>
+<dd><p>define if attribute actions(1) and map layer actions(2) can be listed
+and run from the menu</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>custom actions will be shown in any case if they exist.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ol class="arabic simple">
+<li><p>attribute actions are defined by the user in the layer properties <a class="reference internal" href="../core/QgsAction.html#module-QgsAction" title="QgsAction"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAction</span></code></a></p></li>
+</ol>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ol class="arabic simple" start="2">
+<li><p>map layer actions are built-in c++ actions or actions which are defined by a Python plugin <a class="reference internal" href="QgsMapLayerActionRegistry.html#module-QgsMapLayerActionRegistry" title="QgsMapLayerActionRegistry"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapLayerActionRegistry</span></code></a></p></li>
+</ol>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>showFeatureActions</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.showFeatureActions">
+<span class="sig-name descname"><span class="pre">showFeatureActions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsidentifymenu.h#L140"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.showFeatureActions" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsIdentifyMenu.styleHighlight">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">styleHighlight</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">highlight</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsHighlight.html#qgis.gui.QgsHighlight" title="qgis.gui.QgsHighlight"><span class="pre">QgsHighlight</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgsidentifymenu.h#L181"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsIdentifyMenu.styleHighlight" title="Link to this definition">¶</a></dt>
+<dd><p>Applies style from the settings to the highlight</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.40: </span>Use <a class="reference internal" href="QgsHighlight.html#qgis.gui.QgsHighlight.applyDefaultStyle" title="qgis.gui.QgsHighlight.applyDefaultStyle"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsHighlight.applyDefaultStyle()</span></code></a> instead.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>highlight</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsHighlight.html#qgis.gui.QgsHighlight" title="qgis.gui.QgsHighlight"><em>QgsHighlight</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,555 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsProcessingFeatureBasedAlgorithm</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsProcessingFeatureBasedAlgorithm.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsProcessingFeatureSource" href="QgsProcessingFeatureSource.html" />
+    <link rel="prev" title="Class: QgsProcessingException" href="QgsProcessingException.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsProcessingFeatureBasedAlgorithm</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsProcessingFeatureBasedAlgorithm">
+<span id="class-qgsprocessingfeaturebasedalgorithm"></span><h1>Class: QgsProcessingFeatureBasedAlgorithm<a class="headerlink" href="#module-QgsProcessingFeatureBasedAlgorithm" title="Link to this heading">¶</a></h1>
+<p>An abstract <a class="reference internal" href="QgsProcessingAlgorithm.html#module-QgsProcessingAlgorithm" title="QgsProcessingAlgorithm"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProcessingAlgorithm</span></code></a> base class for processing
+algorithms which operate “feature-by-feature”.</p>
+<p>Feature based algorithms are algorithms which operate on individual
+features in isolation. These are algorithms where one feature is output
+for each input feature, and the output feature result for each input
+feature is not dependent on any other features present in the source.</p>
+<p>For instance, algorithms like “centroids” and “buffers” are feature
+based algorithms since the centroid or buffer of a feature is calculated
+for each feature in isolation. An algorithm like “dissolve” is NOT
+suitable for a feature based algorithm as the dissolved output depends
+on multiple input features and these features cannot be processed in
+isolation.</p>
+<p>Using <a class="reference internal" href="#module-QgsProcessingFeatureBasedAlgorithm" title="QgsProcessingFeatureBasedAlgorithm"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProcessingFeatureBasedAlgorithm</span></code></a> as the base class
+for feature based algorithms allows shortcutting much of the common
+algorithm code for handling iterating over sources and pushing features
+to output sinks. It also allows the algorithm execution to be optimised
+in future (for instance allowing automatic multi-thread processing of
+the algorithm, or use of the algorithm in “chains”, avoiding the need
+for temporary outputs in multi-step models).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="QgsProcessingAlgorithm.html#qgis.core.QgsProcessingAlgorithm.createInstance" title="qgis.core.QgsProcessingAlgorithm.createInstance"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsProcessingAlgorithm.createInstance()</span></code></a>, <a class="reference internal" href="QgsProcessingAlgorithm.html#qgis.core.QgsProcessingAlgorithm.displayName" title="qgis.core.QgsProcessingAlgorithm.displayName"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsProcessingAlgorithm.displayName()</span></code></a>, <a class="reference internal" href="QgsProcessingAlgorithm.html#qgis.core.QgsProcessingAlgorithm.name" title="qgis.core.QgsProcessingAlgorithm.name"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsProcessingAlgorithm.name()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.outputName" title="qgis.core.QgsProcessingFeatureBasedAlgorithm.outputName"><code class="xref py py-func docutils literal notranslate"><span class="pre">outputName()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.processFeature" title="qgis.core.QgsProcessingFeatureBasedAlgorithm.processFeature"><code class="xref py py-func docutils literal notranslate"><span class="pre">processFeature()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsProcessingFeatureBasedAlgorithm-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-d4d2945e1693dcc31c81d54080df24588d540def.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsProcessingFeatureBasedAlgorithm</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsProcessingAlgorithm.html#qgis.core.QgsProcessingAlgorithm" title="qgis.core.QgsProcessingAlgorithm"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProcessingAlgorithm</span></code></a></p></td>
+<td><p>Abstract base class for processing algorithms.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="../analysis/QgsBatchGeocodeAlgorithm.html#qgis.analysis.QgsBatchGeocodeAlgorithm" title="qgis.analysis.QgsBatchGeocodeAlgorithm"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsBatchGeocodeAlgorithm</span></code></a></p></td>
+<td><p>A base class for batch geocoder algorithms, which takes a <a class="reference internal" href="QgsGeocoderInterface.html#module-QgsGeocoderInterface" title="QgsGeocoderInterface"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsGeocoderInterface</span></code></a> object and exposes it as a Processing algorithm for batch geocoding operations.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.outputName" title="qgis.core.QgsProcessingFeatureBasedAlgorithm.outputName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">outputName</span></code></a></p></td>
+<td><p>Returns the translated, user visible name for any layers created by this algorithm.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.processFeature" title="qgis.core.QgsProcessingFeatureBasedAlgorithm.processFeature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">processFeature</span></code></a></p></td>
+<td><p>Processes an individual input <cite>feature</cite> from the source.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.prepareSource" title="qgis.core.QgsProcessingFeatureBasedAlgorithm.prepareSource"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prepareSource</span></code></a></p></td>
+<td><p>Read the source from <cite>parameters</cite> and <cite>context</cite> and set it</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.sourceCrs" title="qgis.core.QgsProcessingFeatureBasedAlgorithm.sourceCrs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sourceCrs</span></code></a></p></td>
+<td><p>Returns the source's coordinate reference system.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsProcessingFeatureBasedAlgorithm. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.initParameters" title="qgis.core.QgsProcessingFeatureBasedAlgorithm.initParameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">initParameters</span></code></a></p></td>
+<td><p>Initializes any extra parameters added by the algorithm subclass.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.inputLayerTypes" title="qgis.core.QgsProcessingFeatureBasedAlgorithm.inputLayerTypes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">inputLayerTypes</span></code></a></p></td>
+<td><p>Returns the valid input layer types for the source layer for this algorithm.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.inputParameterDescription" title="qgis.core.QgsProcessingFeatureBasedAlgorithm.inputParameterDescription"><code class="xref py py-obj docutils literal notranslate"><span class="pre">inputParameterDescription</span></code></a></p></td>
+<td><p>Returns the translated description of the parameter corresponding to the input layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.inputParameterName" title="qgis.core.QgsProcessingFeatureBasedAlgorithm.inputParameterName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">inputParameterName</span></code></a></p></td>
+<td><p>Returns the name of the parameter corresponding to the input layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.outputCrs" title="qgis.core.QgsProcessingFeatureBasedAlgorithm.outputCrs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">outputCrs</span></code></a></p></td>
+<td><p>Maps the input source coordinate reference system (<cite>inputCrs</cite>) to a corresponding output CRS generated by the algorithm.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.outputFields" title="qgis.core.QgsProcessingFeatureBasedAlgorithm.outputFields"><code class="xref py py-obj docutils literal notranslate"><span class="pre">outputFields</span></code></a></p></td>
+<td><p>Maps the input source fields (<cite>inputFields</cite>) to corresponding output fields generated by the algorithm.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.outputLayerType" title="qgis.core.QgsProcessingFeatureBasedAlgorithm.outputLayerType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">outputLayerType</span></code></a></p></td>
+<td><p>Returns the layer type for layers generated by this algorithm, if this is possible to determine in advance.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.outputWkbType" title="qgis.core.QgsProcessingFeatureBasedAlgorithm.outputWkbType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">outputWkbType</span></code></a></p></td>
+<td><p>Maps the input WKB geometry type (<cite>inputWkbType</cite>) to the corresponding output WKB type generated by the algorithm.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.request" title="qgis.core.QgsProcessingFeatureBasedAlgorithm.request"><code class="xref py py-obj docutils literal notranslate"><span class="pre">request</span></code></a></p></td>
+<td><p>Returns the feature request used for fetching features to process from the source layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.sinkFlags" title="qgis.core.QgsProcessingFeatureBasedAlgorithm.sinkFlags"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sinkFlags</span></code></a></p></td>
+<td><p>Returns the feature sink flags to be used for the output.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.sourceFlags" title="qgis.core.QgsProcessingFeatureBasedAlgorithm.sourceFlags"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sourceFlags</span></code></a></p></td>
+<td><p>Returns the processing feature source flags to be used in the algorithm.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.supportInPlaceEdit" title="qgis.core.QgsProcessingFeatureBasedAlgorithm.supportInPlaceEdit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">supportInPlaceEdit</span></code></a></p></td>
+<td><p>Checks whether this algorithm supports in-place editing on the given <cite>layer</cite> Default implementation for feature based algorithms run some basic compatibility checks based on the geometry type of the layer.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingFeatureBasedAlgorithm">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsProcessingFeatureBasedAlgorithm</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingalgorithm.h#L1183"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="QgsProcessingAlgorithm.html#qgis.core.QgsProcessingAlgorithm" title="qgis._core.QgsProcessingAlgorithm"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProcessingAlgorithm</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingFeatureBasedAlgorithm.initParameters">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">initParameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">configuration</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">{}</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingalgorithm.h#L1316"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.initParameters" title="Link to this definition">¶</a></dt>
+<dd><p>Initializes any extra parameters added by the algorithm subclass. There
+is no need to declare the input source or output sink, as these are
+automatically created by QgsProcessingFeatureBasedAlgorithm.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>configuration</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>] </em><em>= {}</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingFeatureBasedAlgorithm.inputLayerTypes">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">inputLayerTypes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.inputLayerTypes" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the valid input layer types for the source layer for this
+algorithm. By default vector layers with any geometry types (excluding
+non-spatial, geometryless layers) are accepted.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingFeatureBasedAlgorithm.inputParameterDescription">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">inputParameterDescription</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingalgorithm.h#L1242"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.inputParameterDescription" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the translated description of the parameter corresponding to the
+input layer.</p>
+<p>By default this is a translated “Input layer” string.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingFeatureBasedAlgorithm.inputParameterName">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">inputParameterName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingalgorithm.h#L1233"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.inputParameterName" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the name of the parameter corresponding to the input layer.</p>
+<p>By default this is the standard “INPUT” parameter name.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingFeatureBasedAlgorithm.outputCrs">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">outputCrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputCrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingalgorithm.h#L1309"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.outputCrs" title="Link to this definition">¶</a></dt>
+<dd><p>Maps the input source coordinate reference system (<code class="docutils literal notranslate"><span class="pre">inputCrs</span></code>) to a
+corresponding output CRS generated by the algorithm. The default
+behavior is that the algorithm maintains the same CRS as the input
+source.</p>
+<p>This is called once by the base class when creating the output sink for
+the algorithm (i.e. it is not called once per feature processed).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>inputCrs</strong> (<a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><em>QgsCoordinateReferenceSystem</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem">QgsCoordinateReferenceSystem</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingFeatureBasedAlgorithm.outputFields">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">outputFields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputFields</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><span class="pre">QgsFields</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><span class="pre">QgsFields</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingalgorithm.h#L1299"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.outputFields" title="Link to this definition">¶</a></dt>
+<dd><p>Maps the input source fields (<code class="docutils literal notranslate"><span class="pre">inputFields</span></code>) to corresponding output
+fields generated by the algorithm. The default behavior is that the
+algorithm maintains the same fields as are input. Algorithms which add,
+remove or modify existing fields should override this method and
+implement logic here to indicate which fields are output by the
+algorithm.</p>
+<p>This is called once by the base class when creating the output sink for
+the algorithm (i.e. it is not called once per feature processed).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>inputFields</strong> (<a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields"><em>QgsFields</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsFields.html#qgis.core.QgsFields" title="qgis.core.QgsFields">QgsFields</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingFeatureBasedAlgorithm.outputLayerType">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">outputLayerType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.ProcessingSourceType" title="qgis.core.Qgis.ProcessingSourceType"><span class="pre">Qgis.ProcessingSourceType</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingalgorithm.h#L1266"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.outputLayerType" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the layer type for layers generated by this algorithm, if this
+is possible to determine in advance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.ProcessingSourceType" title="qgis.core.Qgis.ProcessingSourceType">Qgis.ProcessingSourceType</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingFeatureBasedAlgorithm.outputName">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">outputName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingalgorithm.h#L1253"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.outputName" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the translated, user visible name for any layers created by this
+algorithm. This name will be used as the default name when loading the
+resultant layer into a QGIS project.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingFeatureBasedAlgorithm.outputWkbType">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">outputWkbType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputWkbType</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.WkbType" title="qgis.core.Qgis.WkbType"><span class="pre">Qgis.WkbType</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.WkbType" title="qgis.core.Qgis.WkbType"><span class="pre">Qgis.WkbType</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingalgorithm.h#L1287"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.outputWkbType" title="Link to this definition">¶</a></dt>
+<dd><p>Maps the input WKB geometry type (<code class="docutils literal notranslate"><span class="pre">inputWkbType</span></code>) to the corresponding
+output WKB type generated by the algorithm. The default behavior is that
+the algorithm maintains the same WKB type. This is called once by the
+base class when creating the output sink for the algorithm (i.e. it is
+not called once per feature processed).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>inputWkbType</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.WkbType" title="qgis.core.Qgis.WkbType"><em>Qgis.WkbType</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.WkbType" title="qgis.core.Qgis.WkbType">Qgis.WkbType</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingFeatureBasedAlgorithm.prepareSource">
+<span class="sig-name descname"><span class="pre">prepareSource</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><span class="pre">QgsProcessingContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingalgorithm.h#L1338"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.prepareSource" title="Link to this definition">¶</a></dt>
+<dd><p>Read the source from <code class="docutils literal notranslate"><span class="pre">parameters</span></code> and <code class="docutils literal notranslate"><span class="pre">context</span></code> and set it</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parameters</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><em>QgsProcessingContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingFeatureBasedAlgorithm.processFeature">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">processFeature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><span class="pre">QgsFeature</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><span class="pre">QgsProcessingContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">feedback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProcessingFeedback.html#qgis.core.QgsProcessingFeedback" title="qgis.core.QgsProcessingFeedback"><span class="pre">QgsProcessingFeedback</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><span class="pre">QgsFeature</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingalgorithm.h#L1214"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.processFeature" title="Link to this definition">¶</a></dt>
+<dd><p>Processes an individual input <code class="docutils literal notranslate"><span class="pre">feature</span></code> from the source. Algorithms
+should implement their logic in this method for performing the
+algorithm’s operation (e.g. replacing the feature’s geometry with the
+centroid of the original feature geometry for a ‘centroid’ type
+algorithm).</p>
+<p>Implementations should return a list containing the modified feature.
+Returning an empty an list will indicate that this feature should be
+‘skipped’, and will not be added to the algorithm’s output. Subclasses
+can use this approach to filter the incoming features as desired.</p>
+<p>Additionally, multiple features can be returned for a single input
+feature. Each returned feature will be added to the algorithm’s output.
+This allows for “explode” type algorithms where a single input feature
+results in multiple output features.</p>
+<p>The provided <code class="docutils literal notranslate"><span class="pre">feedback</span></code> object can be used to push messages to the log
+and for giving feedback to users. Note that handling of progress reports
+and algorithm cancellation is handled by the base class and subclasses
+do not need to reimplement this logic.</p>
+<p>Algorithms can throw a <a class="reference internal" href="QgsProcessingException.html#module-QgsProcessingException" title="QgsProcessingException"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProcessingException</span></code></a> if a fatal
+error occurred which should prevent the algorithm execution from
+continuing. This can be annoying for users though as it can break valid
+model execution - so use with extreme caution, and consider using
+<code class="docutils literal notranslate"><span class="pre">feedback</span></code> to instead report non-fatal processing failures for
+features instead.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>feature</strong> (<a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><em>QgsFeature</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><em>QgsProcessingContext</em></a>)</p></li>
+<li><p><strong>feedback</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsProcessingFeedback.html#qgis.core.QgsProcessingFeedback" title="qgis.core.QgsProcessingFeedback"><em>QgsProcessingFeedback</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature">QgsFeature</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingFeatureBasedAlgorithm.request">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">request</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsFeatureRequest.html#qgis.core.QgsFeatureRequest" title="qgis.core.QgsFeatureRequest"><span class="pre">QgsFeatureRequest</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingalgorithm.h#L1331"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.request" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the feature request used for fetching features to process from
+the source layer. The default implementation requests all attributes and
+geometry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsFeatureRequest.html#qgis.core.QgsFeatureRequest" title="qgis.core.QgsFeatureRequest">QgsFeatureRequest</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingFeatureBasedAlgorithm.sinkFlags">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sinkFlags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsFeatureSink.html#qgis.core.QgsFeatureSink.SinkFlags" title="qgis.core.QgsFeatureSink.SinkFlags"><span class="pre">QgsFeatureSink.SinkFlags</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingalgorithm.h#L1278"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.sinkFlags" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the feature sink flags to be used for the output.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.1.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsFeatureSink.html#qgis.core.QgsFeatureSink.SinkFlags" title="qgis.core.QgsFeatureSink.SinkFlags">QgsFeatureSink.SinkFlags</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingFeatureBasedAlgorithm.sourceCrs">
+<span class="sig-name descname"><span class="pre">sourceCrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingalgorithm.h#L1322"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.sourceCrs" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the source’s coordinate reference system. This will only return
+a valid CRS when called from a subclasses’
+<a class="reference internal" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.processFeature" title="qgis.core.QgsProcessingFeatureBasedAlgorithm.processFeature"><code class="xref py py-func docutils literal notranslate"><span class="pre">processFeature()</span></code></a>
+implementation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem">QgsCoordinateReferenceSystem</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingFeatureBasedAlgorithm.sourceFlags">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sourceFlags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.ProcessingFeatureSourceFlags" title="qgis.core.Qgis.ProcessingFeatureSourceFlags"><span class="pre">Qgis.ProcessingFeatureSourceFlags</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingalgorithm.h#L1271"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.sourceFlags" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the processing feature source flags to be used in the algorithm.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.ProcessingFeatureSourceFlags" title="qgis.core.Qgis.ProcessingFeatureSourceFlags">Qgis.ProcessingFeatureSourceFlags</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProcessingFeatureBasedAlgorithm.supportInPlaceEdit">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">supportInPlaceEdit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/processing/qgsprocessingalgorithm.h#L1224"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProcessingFeatureBasedAlgorithm.supportInPlaceEdit" title="Link to this definition">¶</a></dt>
+<dd><p>Checks whether this algorithm supports in-place editing on the given
+<code class="docutils literal notranslate"><span class="pre">layer</span></code> Default implementation for feature based algorithms run some
+basic compatibility checks based on the geometry type of the layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the algorithm supports in-place editing</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><em>QgsMapLayer</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,1289 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsCallout</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsCallout.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsCalloutAbstractMetadata" href="QgsCalloutAbstractMetadata.html" />
+    <link rel="prev" title="Class: QgsCadUtils" href="QgsCadUtils.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsCallout</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsCallout">
+<span id="class-qgscallout"></span><h1>Class: QgsCallout<a class="headerlink" href="#module-QgsCallout" title="Link to this heading">¶</a></h1>
+<p>Abstract base class for callout renderers.</p>
+<p>Implementations of <a class="reference internal" href="#module-QgsCallout" title="QgsCallout"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCallout</span></code></a> are responsible for performing
+the actual render of callouts, including determining the desired shape
+of the callout and using any relevant symbology elements to render them.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="#qgis.core.QgsCallout.clone" title="qgis.core.QgsCallout.clone"><code class="xref py py-func docutils literal notranslate"><span class="pre">clone()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsCallout.draw" title="qgis.core.QgsCallout.draw"><code class="xref py py-func docutils literal notranslate"><span class="pre">draw()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsCallout.type" title="qgis.core.QgsCallout.type"><code class="xref py py-func docutils literal notranslate"><span class="pre">type()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsCallout-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-84083d504c4d754ef603860596caad1f20c8bbeb.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsCallout</p></object></div>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsBalloonCallout.html#qgis.core.QgsBalloonCallout" title="qgis.core.QgsBalloonCallout"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsBalloonCallout</span></code></a></p></td>
+<td><p>A cartoon talking bubble callout style.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsSimpleLineCallout.html#qgis.core.QgsSimpleLineCallout" title="qgis.core.QgsSimpleLineCallout"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsSimpleLineCallout</span></code></a></p></td>
+<td><p>A simple direct line callout style.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.__init__" title="qgis.core.QgsCallout.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.AnchorPoint" title="qgis.core.QgsCallout.AnchorPoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AnchorPoint</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.DrawOrder" title="qgis.core.QgsCallout.DrawOrder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DrawOrder</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.LabelAnchorPoint" title="qgis.core.QgsCallout.LabelAnchorPoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LabelAnchorPoint</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.QgsCalloutContext" title="qgis.core.QgsCallout.QgsCalloutContext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QgsCalloutContext</span></code></a></p></td>
+<td><p>Contains additional contextual information about the context in which a callout is being rendered.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Enums</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.Property" title="qgis.core.QgsCallout.Property"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Property</span></code></a></p></td>
+<td><p>Data definable properties.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.clone" title="qgis.core.QgsCallout.clone"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clone</span></code></a></p></td>
+<td><p>Duplicates a callout by creating a deep copy of the callout.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.draw" title="qgis.core.QgsCallout.draw"><code class="xref py py-obj docutils literal notranslate"><span class="pre">draw</span></code></a></p></td>
+<td><p>Performs the actual rendering of the callout implementation onto the specified render <cite>context</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.type" title="qgis.core.QgsCallout.type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">type</span></code></a></p></td>
+<td><p>Returns a unique string representing the callout type.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.anchorPoint" title="qgis.core.QgsCallout.anchorPoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">anchorPoint</span></code></a></p></td>
+<td><p>Returns the feature's anchor point position.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.blendMode" title="qgis.core.QgsCallout.blendMode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">blendMode</span></code></a></p></td>
+<td><p>Returns the blending mode used for drawing callouts.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.calloutLabelPoint" title="qgis.core.QgsCallout.calloutLabelPoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">calloutLabelPoint</span></code></a></p></td>
+<td><p>Returns the anchor point geometry for a label with the given bounding box and <cite>anchor</cite> point mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.calloutLineToPart" title="qgis.core.QgsCallout.calloutLineToPart"><code class="xref py py-obj docutils literal notranslate"><span class="pre">calloutLineToPart</span></code></a></p></td>
+<td><p>Calculates the direct line from a label geometry to an anchor geometry part, respecting the various callout settings which influence how the callout end should be placed in the anchor geometry.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.containsAdvancedEffects" title="qgis.core.QgsCallout.containsAdvancedEffects"><code class="xref py py-obj docutils literal notranslate"><span class="pre">containsAdvancedEffects</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the callout requires advanced effects such as blend modes, which require output in raster formats to be fully respected.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.dataDefinedProperties" title="qgis.core.QgsCallout.dataDefinedProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dataDefinedProperties</span></code></a></p></td>
+<td><p>Returns a reference to the callout's property collection, used for data defined overrides.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.enabled" title="qgis.core.QgsCallout.enabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">enabled</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the the callout is enabled.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.labelAnchorGeometry" title="qgis.core.QgsCallout.labelAnchorGeometry"><code class="xref py py-obj docutils literal notranslate"><span class="pre">labelAnchorGeometry</span></code></a></p></td>
+<td><p>Returns the anchor point geometry for a label with the given bounding box and <cite>anchor</cite> point mode.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.labelAnchorPoint" title="qgis.core.QgsCallout.labelAnchorPoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">labelAnchorPoint</span></code></a></p></td>
+<td><p>Returns the label's anchor point position.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.render" title="qgis.core.QgsCallout.render"><code class="xref py py-obj docutils literal notranslate"><span class="pre">render</span></code></a></p></td>
+<td><p>Renders the callout onto the specified render <cite>context</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.setAnchorPoint" title="qgis.core.QgsCallout.setAnchorPoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setAnchorPoint</span></code></a></p></td>
+<td><p>Sets the feature's <cite>anchor</cite> point position.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.setBlendMode" title="qgis.core.QgsCallout.setBlendMode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setBlendMode</span></code></a></p></td>
+<td><p>Sets the blending <cite>mode</cite> used for drawing callouts.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.setDataDefinedProperties" title="qgis.core.QgsCallout.setDataDefinedProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setDataDefinedProperties</span></code></a></p></td>
+<td><p>Sets the callout's property <cite>collection</cite>, used for data defined overrides.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.setEnabled" title="qgis.core.QgsCallout.setEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setEnabled</span></code></a></p></td>
+<td><p>Sets whether the callout is <cite>enabled</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.setLabelAnchorPoint" title="qgis.core.QgsCallout.setLabelAnchorPoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setLabelAnchorPoint</span></code></a></p></td>
+<td><p>Sets the label's <cite>anchor</cite> point position.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsCallout. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.drawOrder" title="qgis.core.QgsCallout.drawOrder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">drawOrder</span></code></a></p></td>
+<td><p>Returns the desired drawing order (stacking) to use while rendering this callout.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.properties" title="qgis.core.QgsCallout.properties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">properties</span></code></a></p></td>
+<td><p>Returns the properties describing the callout encoded in a string format.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.readProperties" title="qgis.core.QgsCallout.readProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">readProperties</span></code></a></p></td>
+<td><p>Reads a string map of an callout's properties and restores the callout to the state described by the properties map.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.referencedFields" title="qgis.core.QgsCallout.referencedFields"><code class="xref py py-obj docutils literal notranslate"><span class="pre">referencedFields</span></code></a></p></td>
+<td><p>Returns the set of attributes referenced by the callout.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.restoreProperties" title="qgis.core.QgsCallout.restoreProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">restoreProperties</span></code></a></p></td>
+<td><p>Restores the callout's properties from a DOM element.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.saveProperties" title="qgis.core.QgsCallout.saveProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">saveProperties</span></code></a></p></td>
+<td><p>Saves the current state of the callout to a DOM <cite>element</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.startRender" title="qgis.core.QgsCallout.startRender"><code class="xref py py-obj docutils literal notranslate"><span class="pre">startRender</span></code></a></p></td>
+<td><p>Prepares the callout for rendering on the specified render <cite>context</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.stopRender" title="qgis.core.QgsCallout.stopRender"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stopRender</span></code></a></p></td>
+<td><p>Finalises the callout after a set of rendering operations on the specified render <cite>context</cite>.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.decodeAnchorPoint" title="qgis.core.QgsCallout.decodeAnchorPoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">decodeAnchorPoint</span></code></a></p></td>
+<td><p>Attempts to decode a string representation of an anchor point name to the corresponding anchor point.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.decodeLabelAnchorPoint" title="qgis.core.QgsCallout.decodeLabelAnchorPoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">decodeLabelAnchorPoint</span></code></a></p></td>
+<td><p>Attempts to decode a string representation of a label anchor point name to the corresponding anchor point.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.encodeAnchorPoint" title="qgis.core.QgsCallout.encodeAnchorPoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">encodeAnchorPoint</span></code></a></p></td>
+<td><p>Encodes an <cite>anchor</cite> point to its string representation.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.encodeLabelAnchorPoint" title="qgis.core.QgsCallout.encodeLabelAnchorPoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">encodeLabelAnchorPoint</span></code></a></p></td>
+<td><p>Encodes a label <cite>anchor</cite> point to its string representation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.propertyDefinitions" title="qgis.core.QgsCallout.propertyDefinitions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">propertyDefinitions</span></code></a></p></td>
+<td><p>Returns the definitions for data defined properties available for use in callouts.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.Centroid" title="qgis.core.QgsCallout.Centroid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Centroid</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.LabelBottomLeft" title="qgis.core.QgsCallout.LabelBottomLeft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LabelBottomLeft</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.LabelBottomMiddle" title="qgis.core.QgsCallout.LabelBottomMiddle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LabelBottomMiddle</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.LabelBottomRight" title="qgis.core.QgsCallout.LabelBottomRight"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LabelBottomRight</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.LabelCentroid" title="qgis.core.QgsCallout.LabelCentroid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LabelCentroid</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.LabelMiddleLeft" title="qgis.core.QgsCallout.LabelMiddleLeft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LabelMiddleLeft</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.LabelMiddleRight" title="qgis.core.QgsCallout.LabelMiddleRight"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LabelMiddleRight</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.LabelPointOnExterior" title="qgis.core.QgsCallout.LabelPointOnExterior"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LabelPointOnExterior</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.LabelTopLeft" title="qgis.core.QgsCallout.LabelTopLeft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LabelTopLeft</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.LabelTopMiddle" title="qgis.core.QgsCallout.LabelTopMiddle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LabelTopMiddle</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.LabelTopRight" title="qgis.core.QgsCallout.LabelTopRight"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LabelTopRight</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.OrderBelowAllLabels" title="qgis.core.QgsCallout.OrderBelowAllLabels"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OrderBelowAllLabels</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.OrderBelowIndividualLabels" title="qgis.core.QgsCallout.OrderBelowIndividualLabels"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OrderBelowIndividualLabels</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.PointOnExterior" title="qgis.core.QgsCallout.PointOnExterior"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PointOnExterior</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.PointOnSurface" title="qgis.core.QgsCallout.PointOnSurface"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PointOnSurface</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsCallout.PoleOfInaccessibility" title="qgis.core.QgsCallout.PoleOfInaccessibility"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PoleOfInaccessibility</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsCallout</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L53"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsCallout.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for QgsCallout.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsCallout" title="qgis.core.QgsCallout"><span class="pre">QgsCallout</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>a0</strong> (<a class="reference internal" href="#qgis.core.QgsCallout" title="qgis.core.QgsCallout"><em>QgsCallout</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.AnchorPoint">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AnchorPoint</span></span><a class="headerlink" href="#qgis.core.QgsCallout.AnchorPoint" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.Centroid">
+<span class="sig-name descname"><span class="pre">Centroid</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#qgis.core.QgsCallout.Centroid" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.DrawOrder">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DrawOrder</span></span><a class="headerlink" href="#qgis.core.QgsCallout.DrawOrder" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.LabelAnchorPoint">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">LabelAnchorPoint</span></span><a class="headerlink" href="#qgis.core.QgsCallout.LabelAnchorPoint" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.LabelBottomLeft">
+<span class="sig-name descname"><span class="pre">LabelBottomLeft</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">7</span></span><a class="headerlink" href="#qgis.core.QgsCallout.LabelBottomLeft" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.LabelBottomMiddle">
+<span class="sig-name descname"><span class="pre">LabelBottomMiddle</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#qgis.core.QgsCallout.LabelBottomMiddle" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.LabelBottomRight">
+<span class="sig-name descname"><span class="pre">LabelBottomRight</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">9</span></span><a class="headerlink" href="#qgis.core.QgsCallout.LabelBottomRight" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.LabelCentroid">
+<span class="sig-name descname"><span class="pre">LabelCentroid</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.core.QgsCallout.LabelCentroid" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.LabelMiddleLeft">
+<span class="sig-name descname"><span class="pre">LabelMiddleLeft</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#qgis.core.QgsCallout.LabelMiddleLeft" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.LabelMiddleRight">
+<span class="sig-name descname"><span class="pre">LabelMiddleRight</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></span><a class="headerlink" href="#qgis.core.QgsCallout.LabelMiddleRight" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.LabelPointOnExterior">
+<span class="sig-name descname"><span class="pre">LabelPointOnExterior</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.core.QgsCallout.LabelPointOnExterior" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.LabelTopLeft">
+<span class="sig-name descname"><span class="pre">LabelTopLeft</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.core.QgsCallout.LabelTopLeft" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.LabelTopMiddle">
+<span class="sig-name descname"><span class="pre">LabelTopMiddle</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#qgis.core.QgsCallout.LabelTopMiddle" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.LabelTopRight">
+<span class="sig-name descname"><span class="pre">LabelTopRight</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#qgis.core.QgsCallout.LabelTopRight" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.OrderBelowAllLabels">
+<span class="sig-name descname"><span class="pre">OrderBelowAllLabels</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.core.QgsCallout.OrderBelowAllLabels" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.OrderBelowIndividualLabels">
+<span class="sig-name descname"><span class="pre">OrderBelowIndividualLabels</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.core.QgsCallout.OrderBelowIndividualLabels" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.PointOnExterior">
+<span class="sig-name descname"><span class="pre">PointOnExterior</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.core.QgsCallout.PointOnExterior" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.PointOnSurface">
+<span class="sig-name descname"><span class="pre">PointOnSurface</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.core.QgsCallout.PointOnSurface" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.PoleOfInaccessibility">
+<span class="sig-name descname"><span class="pre">PoleOfInaccessibility</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.core.QgsCallout.PoleOfInaccessibility" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.Property">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Property</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsCallout.Property" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>Data definable properties.</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">MinimumCalloutLength</span></code>: Minimum length of callouts</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">OffsetFromAnchor</span></code>: Distance to offset lines from anchor points</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">OffsetFromLabel</span></code>: Distance to offset lines from label area</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DrawCalloutToAllParts</span></code>: Whether callout lines should be drawn to all feature parts</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AnchorPointPosition</span></code>: Feature’s anchor point position</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LabelAnchorPointPosition</span></code>: Label’s anchor point position</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">OriginX</span></code>: X-coordinate of callout origin (label anchor)</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">OriginY</span></code>: Y-coordinate of callout origin (label anchor)</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DestinationX</span></code>: X-coordinate of callout destination (feature anchor)</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DestinationY</span></code>: Y-coordinate of callout destination (feature anchor)</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Curvature</span></code>: Curvature of curved line callouts</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Orientation</span></code>: Orientation of curved line callouts</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Margins</span></code>: Margin from text</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WedgeWidth</span></code>: Balloon callout wedge width</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CornerRadius</span></code>: Balloon callout corner radius</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BlendMode</span></code>: Callout blend mode</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+</li>
+</ul>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.QgsCalloutContext">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">QgsCalloutContext</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L248"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.QgsCalloutContext" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Contains additional contextual information about the context in which a
+callout is being rendered.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.QgsCalloutContext.addCalloutPosition">
+<span class="sig-name descname"><span class="pre">addCalloutPosition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCalloutPosition.html#qgis.core.QgsCalloutPosition" title="qgis.core.QgsCalloutPosition"><span class="pre">QgsCalloutPosition</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L279"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.QgsCalloutContext.addCalloutPosition" title="Link to this definition">¶</a></dt>
+<dd><p>Adds a rendered callout position.</p>
+<p>The position details such as the callout line origin and destination
+should be populated by the callout subclass during rendering operations.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>the feature ID, layer ID and provider ID of the <a class="reference internal" href="QgsCalloutPosition.html#module-QgsCalloutPosition" title="QgsCalloutPosition"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCalloutPosition</span></code></a> will be automatically populated.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>position</strong> (<a class="reference internal" href="QgsCalloutPosition.html#qgis.core.QgsCalloutPosition" title="qgis.core.QgsCalloutPosition"><em>QgsCalloutPosition</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.QgsCalloutContext.allFeaturePartsLabeled">
+<span class="sig-name descname"><span class="pre">allFeaturePartsLabeled</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#qgis.core.QgsCallout.QgsCalloutContext.allFeaturePartsLabeled" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.QgsCalloutContext.originalFeatureCrs">
+<span class="sig-name descname"><span class="pre">originalFeatureCrs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis._core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span><a class="headerlink" href="#qgis.core.QgsCallout.QgsCalloutContext.originalFeatureCrs" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.QgsCalloutContext.originalFeatureToMapTransform">
+<span class="sig-name descname"><span class="pre">originalFeatureToMapTransform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">renderContext</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><span class="pre">QgsRenderContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsCoordinateTransform.html#qgis.core.QgsCoordinateTransform" title="qgis.core.QgsCoordinateTransform"><span class="pre">QgsCoordinateTransform</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L267"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.QgsCalloutContext.originalFeatureToMapTransform" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the coordinate transform to convert from the original layer
+associated with the callout to the destination map CRS.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>renderContext</strong> (<a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><em>QgsRenderContext</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsCoordinateTransform.html#qgis.core.QgsCoordinateTransform" title="qgis.core.QgsCoordinateTransform">QgsCoordinateTransform</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.QgsCalloutContext.positions">
+<span class="sig-name descname"><span class="pre">positions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsCalloutPosition.html#qgis.core.QgsCalloutPosition" title="qgis.core.QgsCalloutPosition"><span class="pre">QgsCalloutPosition</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsCallout.QgsCalloutContext.positions" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of rendered callout positions.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="QgsCalloutPosition.html#qgis.core.QgsCalloutPosition" title="qgis.core.QgsCalloutPosition">QgsCalloutPosition</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.anchorPoint">
+<span class="sig-name descname"><span class="pre">anchorPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsCallout.AnchorPoint" title="qgis.core.QgsCallout.AnchorPoint"><span class="pre">QgsCallout.AnchorPoint</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L364"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.anchorPoint" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the feature’s anchor point position.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCallout.setAnchorPoint" title="qgis.core.QgsCallout.setAnchorPoint"><code class="xref py py-func docutils literal notranslate"><span class="pre">setAnchorPoint()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#qgis.core.QgsCallout.AnchorPoint" title="qgis.core.QgsCallout.AnchorPoint">QgsCallout.AnchorPoint</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.blendMode">
+<span class="sig-name descname"><span class="pre">blendMode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QPainter.CompositionMode</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L431"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.blendMode" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the blending mode used for drawing callouts.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCallout.setBlendMode" title="qgis.core.QgsCallout.setBlendMode"><code class="xref py py-func docutils literal notranslate"><span class="pre">setBlendMode()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QPainter.CompositionMode</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.calloutLabelPoint">
+<span class="sig-name descname"><span class="pre">calloutLabelPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bodyBoundingBox</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QRectF</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsCallout.LabelAnchorPoint" title="qgis.core.QgsCallout.LabelAnchorPoint"><span class="pre">QgsCallout.LabelAnchorPoint</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><span class="pre">QgsRenderContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">calloutContext</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsCallout.QgsCalloutContext" title="qgis.core.QgsCallout.QgsCalloutContext"><span class="pre">QgsCallout.QgsCalloutContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L475"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.calloutLabelPoint" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the anchor point geometry for a label with the given bounding
+box and <code class="docutils literal notranslate"><span class="pre">anchor</span></code> point mode.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">pinned</span></code> argument will be set to <code class="docutils literal notranslate"><span class="pre">True</span></code> if the callout label
+point is pinned (manually placed).</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bodyBoundingBox</strong> (<em>QRectF</em>)</p></li>
+<li><p><strong>angle</strong> (<em>float</em>)</p></li>
+<li><p><strong>anchor</strong> (<a class="reference internal" href="#qgis.core.QgsCallout.LabelAnchorPoint" title="qgis.core.QgsCallout.LabelAnchorPoint"><em>QgsCallout.LabelAnchorPoint</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><em>QgsRenderContext</em></a>)</p></li>
+<li><p><strong>calloutContext</strong> (<a class="reference internal" href="#qgis.core.QgsCallout.QgsCalloutContext" title="qgis.core.QgsCallout.QgsCalloutContext"><em>QgsCallout.QgsCalloutContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(<a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsGeometry</span></code></a>, bool)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.calloutLineToPart">
+<span class="sig-name descname"><span class="pre">calloutLineToPart</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labelGeometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><span class="pre">QgsGeometry</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">partGeometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsAbstractGeometry.html#qgis.core.QgsAbstractGeometry" title="qgis.core.QgsAbstractGeometry"><span class="pre">QgsAbstractGeometry</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><span class="pre">QgsRenderContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">calloutContext</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsCallout.QgsCalloutContext" title="qgis.core.QgsCallout.QgsCalloutContext"><span class="pre">QgsCallout.QgsCalloutContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L487"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.calloutLineToPart" title="Link to this definition">¶</a></dt>
+<dd><p>Calculates the direct line from a label geometry to an anchor geometry
+part, respecting the various callout settings which influence how the
+callout end should be placed in the anchor geometry.</p>
+<p>Returns a null geometry if the callout line cannot be calculated.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">pinned</span></code> argument will be set to <code class="docutils literal notranslate"><span class="pre">True</span></code> if the callout anchor
+point is pinned (manually placed).</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>labelGeometry</strong> (<a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><em>QgsGeometry</em></a>)</p></li>
+<li><p><strong>partGeometry</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsAbstractGeometry.html#qgis.core.QgsAbstractGeometry" title="qgis.core.QgsAbstractGeometry"><em>QgsAbstractGeometry</em></a><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><em>QgsRenderContext</em></a>)</p></li>
+<li><p><strong>calloutContext</strong> (<a class="reference internal" href="#qgis.core.QgsCallout.QgsCalloutContext" title="qgis.core.QgsCallout.QgsCalloutContext"><em>QgsCallout.QgsCalloutContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(<a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsGeometry</span></code></a>, bool)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.clone">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">clone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsCallout" title="qgis.core.QgsCallout"><span class="pre">QgsCallout</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L156"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.clone" title="Link to this definition">¶</a></dt>
+<dd><p>Duplicates a callout by creating a deep copy of the callout.</p>
+<p>Caller takes ownership of the returned object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="#qgis.core.QgsCallout" title="qgis.core.QgsCallout">QgsCallout</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.containsAdvancedEffects">
+<span class="sig-name descname"><span class="pre">containsAdvancedEffects</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L204"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.containsAdvancedEffects" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the callout requires advanced effects such as blend
+modes, which require output in raster formats to be fully respected.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.dataDefinedProperties">
+<span class="sig-name descname"><span class="pre">dataDefinedProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsPropertyCollection.html#qgis.core.QgsPropertyCollection" title="qgis.core.QgsPropertyCollection"><span class="pre">QgsPropertyCollection</span></a></span></span><a class="headerlink" href="#qgis.core.QgsCallout.dataDefinedProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a reference to the callout’s property collection, used for data
+defined overrides.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCallout.setDataDefinedProperties" title="qgis.core.QgsCallout.setDataDefinedProperties"><code class="xref py py-func docutils literal notranslate"><span class="pre">setDataDefinedProperties()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsPropertyCollection.html#qgis.core.QgsPropertyCollection" title="qgis.core.QgsPropertyCollection">QgsPropertyCollection</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.decodeAnchorPoint">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">decodeAnchorPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L388"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.decodeAnchorPoint" title="Link to this definition">¶</a></dt>
+<dd><p>Attempts to decode a string representation of an anchor point name to
+the corresponding anchor point.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – encoded anchor point name</p></li>
+<li><p><strong>ok</strong> – if specified, will be set to <code class="docutils literal notranslate"><span class="pre">True</span></code> if the anchor point was
+successfully decoded</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(<a class="reference internal" href="#qgis.core.QgsCallout.AnchorPoint" title="qgis.core.QgsCallout.AnchorPoint">QgsCallout.AnchorPoint</a>, Optional[bool])</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>decoded name</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCallout.encodeAnchorPoint" title="qgis.core.QgsCallout.encodeAnchorPoint"><code class="xref py py-func docutils literal notranslate"><span class="pre">encodeAnchorPoint()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.decodeLabelAnchorPoint">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">decodeLabelAnchorPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L424"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.decodeLabelAnchorPoint" title="Link to this definition">¶</a></dt>
+<dd><p>Attempts to decode a string representation of a label anchor point name
+to the corresponding anchor point.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – encoded label anchor point name</p></li>
+<li><p><strong>ok</strong> – if specified, will be set to <code class="docutils literal notranslate"><span class="pre">True</span></code> if the anchor point was
+successfully decoded</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(<a class="reference internal" href="#qgis.core.QgsCallout.LabelAnchorPoint" title="qgis.core.QgsCallout.LabelAnchorPoint">QgsCallout.LabelAnchorPoint</a>, Optional[bool])</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>decoded name</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCallout.encodeLabelAnchorPoint" title="qgis.core.QgsCallout.encodeLabelAnchorPoint"><code class="xref py py-func docutils literal notranslate"><span class="pre">encodeLabelAnchorPoint()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.draw">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><span class="pre">QgsRenderContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">bodyBoundingBox</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QRectF</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><span class="pre">QgsGeometry</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">calloutContext</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsCallout.QgsCalloutContext" title="qgis.core.QgsCallout.QgsCalloutContext"><span class="pre">QgsCallout.QgsCalloutContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L460"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.draw" title="Link to this definition">¶</a></dt>
+<dd><p>Performs the actual rendering of the callout implementation onto the
+specified render <code class="docutils literal notranslate"><span class="pre">context</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">bodyBoundingBox</span></code> argument gives the desired size and position of
+the body of the callout (e.g. the actual label geometry). The <code class="docutils literal notranslate"><span class="pre">angle</span></code>
+argument specifies the rotation of the callout body (in degrees
+clockwise from horizontal). It is assumed that angle rotation specified
+via <code class="docutils literal notranslate"><span class="pre">angle</span></code> is applied around the center of <code class="docutils literal notranslate"><span class="pre">rect</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">anchor</span></code> argument dictates the geometry which the callout should
+connect to. Depending on the callout subclass and anchor geometry type,
+the actual shape of the rendered callout may vary. E.g. a subclass may
+prefer to attach to the centroid of the <code class="docutils literal notranslate"><span class="pre">anchor</span></code>, while another
+subclass may prefer to attach to the closest point on <code class="docutils literal notranslate"><span class="pre">anchor</span></code>
+instead.</p>
+<p>Both <code class="docutils literal notranslate"><span class="pre">rect</span></code> and <code class="docutils literal notranslate"><span class="pre">anchor</span></code> are specified in painter coordinates (i.e.
+pixels).</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">calloutContext</span></code> argument is used to specify additional contextual
+information about how a callout is being rendered.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><em>QgsRenderContext</em></a>)</p></li>
+<li><p><strong>bodyBoundingBox</strong> (<em>QRectF</em>)</p></li>
+<li><p><strong>angle</strong> (<em>float</em>)</p></li>
+<li><p><strong>anchor</strong> (<a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><em>QgsGeometry</em></a>)</p></li>
+<li><p><strong>calloutContext</strong> (<a class="reference internal" href="#qgis.core.QgsCallout.QgsCalloutContext" title="qgis.core.QgsCallout.QgsCalloutContext"><em>QgsCallout.QgsCalloutContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.drawOrder">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">drawOrder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsCallout.DrawOrder" title="qgis.core.QgsCallout.DrawOrder"><span class="pre">QgsCallout.DrawOrder</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L240"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.drawOrder" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the desired drawing order (stacking) to use while rendering this
+callout.</p>
+<p>The default order is QgsCallout.OrderBelowIndividualLabels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#qgis.core.QgsCallout.DrawOrder" title="qgis.core.QgsCallout.DrawOrder">QgsCallout.DrawOrder</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.enabled">
+<span class="sig-name descname"><span class="pre">enabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L322"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.enabled" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the the callout is enabled.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCallout.setEnabled" title="qgis.core.QgsCallout.setEnabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">setEnabled()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.encodeAnchorPoint">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">encodeAnchorPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">anchor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsCallout.AnchorPoint" title="qgis.core.QgsCallout.AnchorPoint"><span class="pre">QgsCallout.AnchorPoint</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L378"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.encodeAnchorPoint" title="Link to this definition">¶</a></dt>
+<dd><p>Encodes an <code class="docutils literal notranslate"><span class="pre">anchor</span></code> point to its string representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>encoded string</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCallout.decodeAnchorPoint" title="qgis.core.QgsCallout.decodeAnchorPoint"><code class="xref py py-func docutils literal notranslate"><span class="pre">decodeAnchorPoint()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>anchor</strong> (<a class="reference internal" href="#qgis.core.QgsCallout.AnchorPoint" title="qgis.core.QgsCallout.AnchorPoint"><em>QgsCallout.AnchorPoint</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.encodeLabelAnchorPoint">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">encodeLabelAnchorPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">anchor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsCallout.LabelAnchorPoint" title="qgis.core.QgsCallout.LabelAnchorPoint"><span class="pre">QgsCallout.LabelAnchorPoint</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L413"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.encodeLabelAnchorPoint" title="Link to this definition">¶</a></dt>
+<dd><p>Encodes a label <code class="docutils literal notranslate"><span class="pre">anchor</span></code> point to its string representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>encoded string</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCallout.decodeLabelAnchorPoint" title="qgis.core.QgsCallout.decodeLabelAnchorPoint"><code class="xref py py-func docutils literal notranslate"><span class="pre">decodeLabelAnchorPoint()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>anchor</strong> (<a class="reference internal" href="#qgis.core.QgsCallout.LabelAnchorPoint" title="qgis.core.QgsCallout.LabelAnchorPoint"><em>QgsCallout.LabelAnchorPoint</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.labelAnchorGeometry">
+<span class="sig-name descname"><span class="pre">labelAnchorGeometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bodyBoundingBox</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QRectF</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsCallout.LabelAnchorPoint" title="qgis.core.QgsCallout.LabelAnchorPoint"><span class="pre">QgsCallout.LabelAnchorPoint</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><span class="pre">QgsGeometry</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L466"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.labelAnchorGeometry" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the anchor point geometry for a label with the given bounding
+box and <code class="docutils literal notranslate"><span class="pre">anchor</span></code> point mode.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.20: </span>Use <a class="reference internal" href="#qgis.core.QgsCallout.calloutLabelPoint" title="qgis.core.QgsCallout.calloutLabelPoint"><code class="xref py py-func docutils literal notranslate"><span class="pre">calloutLabelPoint()</span></code></a> instead.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bodyBoundingBox</strong> (<em>QRectF</em>)</p></li>
+<li><p><strong>angle</strong> (<em>float</em>)</p></li>
+<li><p><strong>anchor</strong> (<a class="reference internal" href="#qgis.core.QgsCallout.LabelAnchorPoint" title="qgis.core.QgsCallout.LabelAnchorPoint"><em>QgsCallout.LabelAnchorPoint</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry">QgsGeometry</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.labelAnchorPoint">
+<span class="sig-name descname"><span class="pre">labelAnchorPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsCallout.LabelAnchorPoint" title="qgis.core.QgsCallout.LabelAnchorPoint"><span class="pre">QgsCallout.LabelAnchorPoint</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L397"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.labelAnchorPoint" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the label’s anchor point position.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCallout.setLabelAnchorPoint" title="qgis.core.QgsCallout.setLabelAnchorPoint"><code class="xref py py-func docutils literal notranslate"><span class="pre">setLabelAnchorPoint()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#qgis.core.QgsCallout.LabelAnchorPoint" title="qgis.core.QgsCallout.LabelAnchorPoint">QgsCallout.LabelAnchorPoint</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.properties">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">properties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L168"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.properties" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the properties describing the callout encoded in a string
+format.</p>
+<p>Subclasses must ensure that they include the base class’
+<a class="reference internal" href="#qgis.core.QgsCallout.properties" title="qgis.core.QgsCallout.properties"><code class="xref py py-func docutils literal notranslate"><span class="pre">properties()</span></code></a> in their returned value.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCallout.readProperties" title="qgis.core.QgsCallout.readProperties"><code class="xref py py-func docutils literal notranslate"><span class="pre">readProperties()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCallout.saveProperties" title="qgis.core.QgsCallout.saveProperties"><code class="xref py py-func docutils literal notranslate"><span class="pre">saveProperties()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict[str, <a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.propertyDefinitions">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">propertyDefinitions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="QgsPropertyDefinition.html#qgis.core.QgsPropertyDefinition" title="qgis.core.QgsPropertyDefinition"><span class="pre">QgsPropertyDefinition</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L357"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.propertyDefinitions" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the definitions for data defined properties available for use in
+callouts.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[int, <a class="reference internal" href="QgsPropertyDefinition.html#qgis.core.QgsPropertyDefinition" title="qgis.core.QgsPropertyDefinition">QgsPropertyDefinition</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.readProperties">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">readProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">props</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L179"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.readProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Reads a string map of an callout’s properties and restores the callout
+to the state described by the properties map.</p>
+<p>Subclasses must ensure that they call the base class’
+<a class="reference internal" href="#qgis.core.QgsCallout.readProperties" title="qgis.core.QgsCallout.readProperties"><code class="xref py py-func docutils literal notranslate"><span class="pre">readProperties()</span></code></a> method.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCallout.properties" title="qgis.core.QgsCallout.properties"><code class="xref py py-func docutils literal notranslate"><span class="pre">properties()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>props</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.referencedFields">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">referencedFields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><span class="pre">QgsRenderContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsCallout.referencedFields" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the set of attributes referenced by the callout. This includes
+attributes required by any data defined properties associated with the
+callout.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This must only be called after a corresponding call to <a class="reference internal" href="#qgis.core.QgsCallout.startRender" title="qgis.core.QgsCallout.startRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">startRender()</span></code></a> with
+the same render <code class="docutils literal notranslate"><span class="pre">context</span></code>.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><em>QgsRenderContext</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>set[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.render">
+<span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><span class="pre">QgsRenderContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">rect</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QRectF</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><span class="pre">QgsGeometry</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">calloutContext</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsCallout.QgsCalloutContext" title="qgis.core.QgsCallout.QgsCalloutContext"><span class="pre">QgsCallout.QgsCalloutContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L316"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.render" title="Link to this definition">¶</a></dt>
+<dd><p>Renders the callout onto the specified render <code class="docutils literal notranslate"><span class="pre">context</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">rect</span></code> argument gives the desired size and position of the body of
+the callout (e.g. the actual label geometry). The <code class="docutils literal notranslate"><span class="pre">angle</span></code> argument
+specifies the rotation of the callout body (in degrees clockwise from
+horizontal). It is assumed that angle rotation specified via <code class="docutils literal notranslate"><span class="pre">angle</span></code>
+is applied around the center of <code class="docutils literal notranslate"><span class="pre">rect</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">anchor</span></code> argument dictates the geometry which the callout should
+connect to. Depending on the callout subclass and anchor geometry type,
+the actual shape of the rendered callout may vary. E.g. a subclass may
+prefer to attach to the centroid of the <code class="docutils literal notranslate"><span class="pre">anchor</span></code>, while another
+subclass may prefer to attach to the closest point on <code class="docutils literal notranslate"><span class="pre">anchor</span></code>
+instead.</p>
+<p>Both <code class="docutils literal notranslate"><span class="pre">rect</span></code> and <code class="docutils literal notranslate"><span class="pre">anchor</span></code> must be specified in painter coordinates
+(i.e. pixels).</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">calloutContext</span></code> argument is used to specify additional contextual
+information about how a callout is being rendered.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>A prior call to <a class="reference internal" href="#qgis.core.QgsCallout.startRender" title="qgis.core.QgsCallout.startRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">startRender()</span></code></a> must have been made before calling this method, and
+after all <a class="reference internal" href="#qgis.core.QgsCallout.render" title="qgis.core.QgsCallout.render"><code class="xref py py-func docutils literal notranslate"><span class="pre">render()</span></code></a> operations are complete a call to <a class="reference internal" href="#qgis.core.QgsCallout.stopRender" title="qgis.core.QgsCallout.stopRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">stopRender()</span></code></a> must be made.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><em>QgsRenderContext</em></a>)</p></li>
+<li><p><strong>rect</strong> (<em>QRectF</em>)</p></li>
+<li><p><strong>angle</strong> (<em>float</em>)</p></li>
+<li><p><strong>anchor</strong> (<a class="reference internal" href="QgsGeometry.html#qgis.core.QgsGeometry" title="qgis.core.QgsGeometry"><em>QgsGeometry</em></a>)</p></li>
+<li><p><strong>calloutContext</strong> (<a class="reference internal" href="#qgis.core.QgsCallout.QgsCalloutContext" title="qgis.core.QgsCallout.QgsCalloutContext"><em>QgsCallout.QgsCalloutContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.restoreProperties">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">restoreProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomElement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L197"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.restoreProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Restores the callout’s properties from a DOM element.</p>
+<p>The default behavior is the read the DOM contents and call
+<a class="reference internal" href="#qgis.core.QgsCallout.readProperties" title="qgis.core.QgsCallout.readProperties"><code class="xref py py-func docutils literal notranslate"><span class="pre">readProperties()</span></code></a> on the subclass.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCallout.readProperties" title="qgis.core.QgsCallout.readProperties"><code class="xref py py-func docutils literal notranslate"><span class="pre">readProperties()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>element</strong> (<em>QDomElement</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.saveProperties">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">saveProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomDocument</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomElement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L188"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.saveProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Saves the current state of the callout to a DOM <code class="docutils literal notranslate"><span class="pre">element</span></code>. The default
+behavior is to save the properties string map returned by
+<a class="reference internal" href="#qgis.core.QgsCallout.properties" title="qgis.core.QgsCallout.properties"><code class="xref py py-func docutils literal notranslate"><span class="pre">properties()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if save was successful</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCallout.readProperties" title="qgis.core.QgsCallout.readProperties"><code class="xref py py-func docutils literal notranslate"><span class="pre">readProperties()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>doc</strong> (<em>QDomDocument</em>)</p></li>
+<li><p><strong>element</strong> (<em>QDomElement</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.setAnchorPoint">
+<span class="sig-name descname"><span class="pre">setAnchorPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsCallout.AnchorPoint" title="qgis.core.QgsCallout.AnchorPoint"><span class="pre">QgsCallout.AnchorPoint</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L371"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.setAnchorPoint" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the feature’s <code class="docutils literal notranslate"><span class="pre">anchor</span></code> point position.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCallout.anchorPoint" title="qgis.core.QgsCallout.anchorPoint"><code class="xref py py-func docutils literal notranslate"><span class="pre">anchorPoint()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>anchor</strong> (<a class="reference internal" href="#qgis.core.QgsCallout.AnchorPoint" title="qgis.core.QgsCallout.AnchorPoint"><em>QgsCallout.AnchorPoint</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.setBlendMode">
+<span class="sig-name descname"><span class="pre">setBlendMode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPainter.CompositionMode</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L438"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.setBlendMode" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the blending <code class="docutils literal notranslate"><span class="pre">mode</span></code> used for drawing callouts.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCallout.blendMode" title="qgis.core.QgsCallout.blendMode"><code class="xref py py-func docutils literal notranslate"><span class="pre">blendMode()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.20.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>mode</strong> (<em>QPainter.CompositionMode</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.setDataDefinedProperties">
+<span class="sig-name descname"><span class="pre">setDataDefinedProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">collection</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPropertyCollection.html#qgis.core.QgsPropertyCollection" title="qgis.core.QgsPropertyCollection"><span class="pre">QgsPropertyCollection</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L352"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.setDataDefinedProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the callout’s property <code class="docutils literal notranslate"><span class="pre">collection</span></code>, used for data defined
+overrides.</p>
+<p>Any existing properties will be discarded.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCallout.dataDefinedProperties" title="qgis.core.QgsCallout.dataDefinedProperties"><code class="xref py py-func docutils literal notranslate"><span class="pre">dataDefinedProperties()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Property</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>collection</strong> (<a class="reference internal" href="QgsPropertyCollection.html#qgis.core.QgsPropertyCollection" title="qgis.core.QgsPropertyCollection"><em>QgsPropertyCollection</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.setEnabled">
+<span class="sig-name descname"><span class="pre">setEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L328"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.setEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether the callout is <code class="docutils literal notranslate"><span class="pre">enabled</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCallout.enabled" title="qgis.core.QgsCallout.enabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">enabled()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.setLabelAnchorPoint">
+<span class="sig-name descname"><span class="pre">setLabelAnchorPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsCallout.LabelAnchorPoint" title="qgis.core.QgsCallout.LabelAnchorPoint"><span class="pre">QgsCallout.LabelAnchorPoint</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L405"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.setLabelAnchorPoint" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the label’s <code class="docutils literal notranslate"><span class="pre">anchor</span></code> point position.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCallout.labelAnchorPoint" title="qgis.core.QgsCallout.labelAnchorPoint"><code class="xref py py-func docutils literal notranslate"><span class="pre">labelAnchorPoint()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>anchor</strong> (<a class="reference internal" href="#qgis.core.QgsCallout.LabelAnchorPoint" title="qgis.core.QgsCallout.LabelAnchorPoint"><em>QgsCallout.LabelAnchorPoint</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.startRender">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">startRender</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><span class="pre">QgsRenderContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L214"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.startRender" title="Link to this definition">¶</a></dt>
+<dd><p>Prepares the callout for rendering on the specified render <code class="docutils literal notranslate"><span class="pre">context</span></code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This MUST be called prior to calling <a class="reference internal" href="#qgis.core.QgsCallout.render" title="qgis.core.QgsCallout.render"><code class="xref py py-func docutils literal notranslate"><span class="pre">render()</span></code></a> on the callout, and must always
+be accompanied by a corresponding call to <a class="reference internal" href="#qgis.core.QgsCallout.stopRender" title="qgis.core.QgsCallout.stopRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">stopRender()</span></code></a>.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCallout.stopRender" title="qgis.core.QgsCallout.stopRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">stopRender()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><em>QgsRenderContext</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.stopRender">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">stopRender</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><span class="pre">QgsRenderContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L224"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.stopRender" title="Link to this definition">¶</a></dt>
+<dd><p>Finalises the callout after a set of rendering operations on the
+specified render <code class="docutils literal notranslate"><span class="pre">context</span></code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This MUST be called after to after <a class="reference internal" href="#qgis.core.QgsCallout.render" title="qgis.core.QgsCallout.render"><code class="xref py py-func docutils literal notranslate"><span class="pre">render()</span></code></a> operations on the callout, and must always
+be accompanied by a corresponding prior call to <a class="reference internal" href="#qgis.core.QgsCallout.startRender" title="qgis.core.QgsCallout.startRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">startRender()</span></code></a>.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsCallout.startRender" title="qgis.core.QgsCallout.startRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">startRender()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><em>QgsRenderContext</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsCallout.type">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/callouts/qgscallout.h#L149"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsCallout.type" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a unique string representing the callout type.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

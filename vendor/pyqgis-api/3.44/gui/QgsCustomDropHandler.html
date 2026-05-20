@@ -1,0 +1,440 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsCustomDropHandler</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestgui/QgsCustomDropHandler.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsCustomLayerOrderWidget" href="QgsCustomLayerOrderWidget.html" />
+    <link rel="prev" title="Class: QgsCurveEditorWidget" href="QgsCurveEditorWidget.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../core/index.html">core</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">gui</a></li>
+      <li class="breadcrumb-item active">Class: QgsCustomDropHandler</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsCustomDropHandler">
+<span id="class-qgscustomdrophandler"></span><h1>Class: QgsCustomDropHandler<a class="headerlink" href="#module-QgsCustomDropHandler" title="Link to this heading">¶</a></h1>
+<p>Abstract base class that may be implemented to handle new types of data
+to be dropped in QGIS.</p>
+<p>Implementations have three approaches they can use to handle drops.</p>
+<ul class="simple">
+<li><p>The simplest approach is to implement <a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.handleFileDrop" title="qgis.gui.QgsCustomDropHandler.handleFileDrop"><code class="xref py py-func docutils literal notranslate"><span class="pre">handleFileDrop()</span></code></a> when
+they need to handle dropped files (i.e. with mime type
+“text/uri-list”).</p></li>
+<li><p>Reimplement <a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.handleCustomUriDrop" title="qgis.gui.QgsCustomDropHandler.handleCustomUriDrop"><code class="xref py py-func docutils literal notranslate"><span class="pre">handleCustomUriDrop()</span></code></a> when they want to handle
+dropped custom <a class="reference internal" href="../core/QgsMimeDataUtils.html#module-QgsMimeDataUtils" title="QgsMimeDataUtils"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMimeDataUtils</span></code></a>.Uri entries, for instance
+handling dropping custom entries from the browser tree (with mime type
+“application/x-vnd.qgis.qgis.uri”). In this case the implementation’s
+<a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.customUriProviderKey" title="qgis.gui.QgsCustomDropHandler.customUriProviderKey"><code class="xref py py-func docutils literal notranslate"><span class="pre">customUriProviderKey()</span></code></a> must match the uri entry’s
+providerKey.</p></li>
+<li><p>Reimplement <a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.handleMimeData" title="qgis.gui.QgsCustomDropHandler.handleMimeData"><code class="xref py py-func docutils literal notranslate"><span class="pre">handleMimeData()</span></code></a> to directly handle dropped
+QMimeData. Subclasses should take care when overriding this method.
+When a drop event occurs, Qt will lock the source application of the
+drag for the duration of the drop event handling via
+<a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.handleMimeData" title="qgis.gui.QgsCustomDropHandler.handleMimeData"><code class="xref py py-func docutils literal notranslate"><span class="pre">handleMimeData()</span></code></a> (e.g. dragging files from explorer to QGIS
+will lock the explorer window until the drop handling has been
+complete). Accordingly <a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.handleMimeData" title="qgis.gui.QgsCustomDropHandler.handleMimeData"><code class="xref py py-func docutils literal notranslate"><span class="pre">handleMimeData()</span></code></a> implementations must
+return quickly and defer any intensive or slow processing.</p></li>
+</ul>
+<p><a class="reference external" href="QgsCustomDropHandler-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-d4f196f4cdf90f641244d854e455e479110da5a5.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.gui.QgsCustomDropHandler</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsCustomDropHandler. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.canHandleCustomUriCanvasDrop" title="qgis.gui.QgsCustomDropHandler.canHandleCustomUriCanvasDrop"><code class="xref py py-obj docutils literal notranslate"><span class="pre">canHandleCustomUriCanvasDrop</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the handler is capable of handling the provided mime <cite>uri</cite> when dropped onto a map <cite>canvas</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.canHandleMimeData" title="qgis.gui.QgsCustomDropHandler.canHandleMimeData"><code class="xref py py-obj docutils literal notranslate"><span class="pre">canHandleMimeData</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the handler is capable of handling the provided mime <cite>data</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.customUriProviderKey" title="qgis.gui.QgsCustomDropHandler.customUriProviderKey"><code class="xref py py-obj docutils literal notranslate"><span class="pre">customUriProviderKey</span></code></a></p></td>
+<td><p>Type of custom URI recognized by the handler.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.handleCustomUriCanvasDrop" title="qgis.gui.QgsCustomDropHandler.handleCustomUriCanvasDrop"><code class="xref py py-obj docutils literal notranslate"><span class="pre">handleCustomUriCanvasDrop</span></code></a></p></td>
+<td><p>Called from QGIS after a drop event with custom <cite>uri</cite> known by the handler occurs onto a map <cite>canvas</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.handleCustomUriDrop" title="qgis.gui.QgsCustomDropHandler.handleCustomUriDrop"><code class="xref py py-obj docutils literal notranslate"><span class="pre">handleCustomUriDrop</span></code></a></p></td>
+<td><p>Called from QGIS after a drop event with custom URI known by the handler.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.handleFileDrop" title="qgis.gui.QgsCustomDropHandler.handleFileDrop"><code class="xref py py-obj docutils literal notranslate"><span class="pre">handleFileDrop</span></code></a></p></td>
+<td><p>Called when the specified <cite>file</cite> has been dropped onto QGIS.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.handleMimeData" title="qgis.gui.QgsCustomDropHandler.handleMimeData"><code class="xref py py-obj docutils literal notranslate"><span class="pre">handleMimeData</span></code></a></p></td>
+<td><p>Called when the specified mime <cite>data</cite> has been dropped onto QGIS.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.handleMimeDataV2" title="qgis.gui.QgsCustomDropHandler.handleMimeDataV2"><code class="xref py py-obj docutils literal notranslate"><span class="pre">handleMimeDataV2</span></code></a></p></td>
+<td><p>Called when the specified mime <cite>data</cite> has been dropped onto QGIS.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.gui.QgsCustomDropHandler">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.gui.</span></span><span class="sig-name descname"><span class="pre">QgsCustomDropHandler</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgscustomdrophandler.h#L46"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsCustomDropHandler" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QObject</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsCustomDropHandler.canHandleCustomUriCanvasDrop">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">canHandleCustomUriCanvasDrop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsMimeDataUtils.html#qgis.core.QgsMimeDataUtils.Uri" title="qgis.core.QgsMimeDataUtils.Uri"><span class="pre">QgsMimeDataUtils.Uri</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">canvas</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><span class="pre">QgsMapCanvas</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgscustomdrophandler.h#L154"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsCustomDropHandler.canHandleCustomUriCanvasDrop" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the handler is capable of handling the provided mime
+<code class="docutils literal notranslate"><span class="pre">uri</span></code> when dropped onto a map <code class="docutils literal notranslate"><span class="pre">canvas</span></code>.</p>
+<p>The base class implementation returns <code class="docutils literal notranslate"><span class="pre">False</span></code> regardless of mime data.</p>
+<p>This method is called when mime data is dragged over a map canvas, in
+order to determine whether any handlers are capable of handling the data
+and to determine whether the drag action should be accepted.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Subclasses should be very careful about implementing this. If they
+incorrectly return <code class="docutils literal notranslate"><span class="pre">True</span></code> to a <code class="docutils literal notranslate"><span class="pre">uri</span></code>, it will prevent the default application
+drop handling from occurring and will break the ability to drag and drop layers
+and files onto QGIS.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>uri</strong> (<a class="reference internal" href="../core/QgsMimeDataUtils.html#qgis.core.QgsMimeDataUtils.Uri" title="qgis.core.QgsMimeDataUtils.Uri"><em>QgsMimeDataUtils.Uri</em></a>)</p></li>
+<li><p><strong>canvas</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><em>QgsMapCanvas</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsCustomDropHandler.canHandleMimeData">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">canHandleMimeData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QMimeData</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgscustomdrophandler.h#L81"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsCustomDropHandler.canHandleMimeData" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the handler is capable of handling the provided mime
+<code class="docutils literal notranslate"><span class="pre">data</span></code>. The base class implementation returns <code class="docutils literal notranslate"><span class="pre">False</span></code> regardless of
+mime data.</p>
+<p>This method is called when mime data is dragged over the QGIS window, in
+order to determine whether any handlers are capable of handling the data
+and to determine whether the drag action should be accepted.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> (<em>Optional</em><em>[</em><em>QMimeData</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsCustomDropHandler.customUriProviderKey">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">customUriProviderKey</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgscustomdrophandler.h#L58"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsCustomDropHandler.customUriProviderKey" title="Link to this definition">¶</a></dt>
+<dd><p>Type of custom URI recognized by the handler. This must match the URI
+entry’s providerKey in order for
+<a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.handleCustomUriDrop" title="qgis.gui.QgsCustomDropHandler.handleCustomUriDrop"><code class="xref py py-func docutils literal notranslate"><span class="pre">handleCustomUriDrop()</span></code></a> to be called.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.handleCustomUriDrop" title="qgis.gui.QgsCustomDropHandler.handleCustomUriDrop"><code class="xref py py-func docutils literal notranslate"><span class="pre">handleCustomUriDrop()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsCustomDropHandler.handleCustomUriCanvasDrop">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">handleCustomUriCanvasDrop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsMimeDataUtils.html#qgis.core.QgsMimeDataUtils.Uri" title="qgis.core.QgsMimeDataUtils.Uri"><span class="pre">QgsMimeDataUtils.Uri</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">canvas</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><span class="pre">QgsMapCanvas</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgscustomdrophandler.h#L174"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsCustomDropHandler.handleCustomUriCanvasDrop" title="Link to this definition">¶</a></dt>
+<dd><p>Called from QGIS after a drop event with custom <code class="docutils literal notranslate"><span class="pre">uri</span></code> known by the
+handler occurs onto a map <code class="docutils literal notranslate"><span class="pre">canvas</span></code>.</p>
+<p>In order for <a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.handleCustomUriCanvasDrop" title="qgis.gui.QgsCustomDropHandler.handleCustomUriCanvasDrop"><code class="xref py py-func docutils literal notranslate"><span class="pre">handleCustomUriCanvasDrop()</span></code></a>
+to be called, subclasses must also implement
+<a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.customUriProviderKey" title="qgis.gui.QgsCustomDropHandler.customUriProviderKey"><code class="xref py py-func docutils literal notranslate"><span class="pre">customUriProviderKey()</span></code></a> to indicate the
+providerKey value which the handler accepts.</p>
+<p>If the function returns <code class="docutils literal notranslate"><span class="pre">True</span></code>, it means the handler has accepted the
+drop and it should not be further processed (e.g. by other
+<code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCustomDropHandlers</span></code>).</p>
+<p>Subclasses which implement this must also implement corresponding
+versions of
+<a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.canHandleCustomUriCanvasDrop" title="qgis.gui.QgsCustomDropHandler.canHandleCustomUriCanvasDrop"><code class="xref py py-func docutils literal notranslate"><span class="pre">canHandleCustomUriCanvasDrop()</span></code></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.customUriProviderKey" title="qgis.gui.QgsCustomDropHandler.customUriProviderKey"><code class="xref py py-func docutils literal notranslate"><span class="pre">customUriProviderKey()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.canHandleCustomUriCanvasDrop" title="qgis.gui.QgsCustomDropHandler.canHandleCustomUriCanvasDrop"><code class="xref py py-func docutils literal notranslate"><span class="pre">canHandleCustomUriCanvasDrop()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>uri</strong> (<a class="reference internal" href="../core/QgsMimeDataUtils.html#qgis.core.QgsMimeDataUtils.Uri" title="qgis.core.QgsMimeDataUtils.Uri"><em>QgsMimeDataUtils.Uri</em></a>)</p></li>
+<li><p><strong>canvas</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapCanvas.html#qgis.gui.QgsMapCanvas" title="qgis.gui.QgsMapCanvas"><em>QgsMapCanvas</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsCustomDropHandler.handleCustomUriDrop">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">handleCustomUriDrop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsMimeDataUtils.html#qgis.core.QgsMimeDataUtils.Uri" title="qgis.core.QgsMimeDataUtils.Uri"><span class="pre">QgsMimeDataUtils.Uri</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgscustomdrophandler.h#L69"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsCustomDropHandler.handleCustomUriDrop" title="Link to this definition">¶</a></dt>
+<dd><p>Called from QGIS after a drop event with custom URI known by the
+handler.</p>
+<p>In order for <a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.handleCustomUriDrop" title="qgis.gui.QgsCustomDropHandler.handleCustomUriDrop"><code class="xref py py-func docutils literal notranslate"><span class="pre">handleCustomUriDrop()</span></code></a> to be
+called, subclasses must also implement
+<a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.customUriProviderKey" title="qgis.gui.QgsCustomDropHandler.customUriProviderKey"><code class="xref py py-func docutils literal notranslate"><span class="pre">customUriProviderKey()</span></code></a> to indicate the
+providerKey value which the handler accepts.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.customUriProviderKey" title="qgis.gui.QgsCustomDropHandler.customUriProviderKey"><code class="xref py py-func docutils literal notranslate"><span class="pre">customUriProviderKey()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>uri</strong> (<a class="reference internal" href="../core/QgsMimeDataUtils.html#qgis.core.QgsMimeDataUtils.Uri" title="qgis.core.QgsMimeDataUtils.Uri"><em>QgsMimeDataUtils.Uri</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsCustomDropHandler.handleFileDrop">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">handleFileDrop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgscustomdrophandler.h#L135"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsCustomDropHandler.handleFileDrop" title="Link to this definition">¶</a></dt>
+<dd><p>Called when the specified <code class="docutils literal notranslate"><span class="pre">file</span></code> has been dropped onto QGIS. If
+<code class="docutils literal notranslate"><span class="pre">True</span></code> is returned, then the handler has accepted this file and it
+should not be further processed (e.g. by other
+<code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCustomDropHandlers</span></code>).</p>
+<p>The base class implementation does nothing.</p>
+<p>This method is not called directly while drop handling is occurring, so
+the limitations described in
+<a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.handleMimeData" title="qgis.gui.QgsCustomDropHandler.handleMimeData"><code class="xref py py-func docutils literal notranslate"><span class="pre">handleMimeData()</span></code></a> about returning quickly
+do not apply.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>file</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsCustomDropHandler.handleMimeData">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">handleMimeData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QMimeData</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgscustomdrophandler.h#L101"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsCustomDropHandler.handleMimeData" title="Link to this definition">¶</a></dt>
+<dd><p>Called when the specified mime <code class="docutils literal notranslate"><span class="pre">data</span></code> has been dropped onto QGIS.</p>
+<p>The base class implementation does nothing.</p>
+<p>Subclasses should take care when overriding this method. When a drop
+event occurs, Qt will lock the source application of the drag for the
+duration of the drop event handling (e.g. dragging files from explorer
+to QGIS will lock the explorer window until the drop handling has been
+complete).</p>
+<p>Accordingly, only implementations must be lightweight and return ASAP.
+(For instance by copying the relevant parts of <code class="docutils literal notranslate"><span class="pre">data</span></code> and then
+handling the data after a short timeout).</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.10: </span>Use <a class="reference internal" href="#qgis.gui.QgsCustomDropHandler.handleMimeDataV2" title="qgis.gui.QgsCustomDropHandler.handleMimeDataV2"><code class="xref py py-func docutils literal notranslate"><span class="pre">handleMimeDataV2()</span></code></a> instead.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> (<em>Optional</em><em>[</em><em>QMimeData</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsCustomDropHandler.handleMimeDataV2">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">handleMimeDataV2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QMimeData</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/qgscustomdrophandler.h#L122"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsCustomDropHandler.handleMimeDataV2" title="Link to this definition">¶</a></dt>
+<dd><p>Called when the specified mime <code class="docutils literal notranslate"><span class="pre">data</span></code> has been dropped onto QGIS.</p>
+<p>The base class implementation does nothing.</p>
+<p>Subclasses should take care when overriding this method. When a drop
+event occurs, Qt will lock the source application of the drag for the
+duration of the drop event handling (e.g. dragging files from explorer
+to QGIS will lock the explorer window until the drop handling has been
+complete).</p>
+<p>Accordingly, only implementations must be lightweight and return ASAP.
+(For instance by copying the relevant parts of <code class="docutils literal notranslate"><span class="pre">data</span></code> and then
+handling the data after a short timeout).</p>
+<p>If the function returns <code class="docutils literal notranslate"><span class="pre">True</span></code>, it means the handler has accepted the
+drop and it should not be further processed (e.g. by other
+<code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCustomDropHandlers</span></code>)</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> (<em>Optional</em><em>[</em><em>QMimeData</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

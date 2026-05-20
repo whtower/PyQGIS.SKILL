@@ -1,0 +1,446 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsProcessingParameterWidgetFactoryInterface</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestgui/QgsProcessingParameterWidgetFactoryInterface.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsProcessingParametersGenerator" href="QgsProcessingParametersGenerator.html" />
+    <link rel="prev" title="Class: QgsProcessingParameterWidgetContext" href="QgsProcessingParameterWidgetContext.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../core/index.html">core</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">gui</a></li>
+      <li class="breadcrumb-item active">Class: QgsProcessingParameterWidgetFactoryInterface</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsProcessingParameterWidgetFactoryInterface">
+<span id="class-qgsprocessingparameterwidgetfactoryinterface"></span><h1>Class: QgsProcessingParameterWidgetFactoryInterface<a class="headerlink" href="#module-QgsProcessingParameterWidgetFactoryInterface" title="Link to this heading">¶</a></h1>
+<p>An interface for Processing widget wrapper factories.</p>
+<p>Widget wrapper factories allow creation of
+<a class="reference internal" href="QgsAbstractProcessingParameterWidgetWrapper.html#module-QgsAbstractProcessingParameterWidgetWrapper" title="QgsAbstractProcessingParameterWidgetWrapper"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAbstractProcessingParameterWidgetWrapper</span></code></a> objects. They
+are centrally managed by <a class="reference internal" href="QgsProcessingGuiRegistry.html#module-QgsProcessingGuiRegistry" title="QgsProcessingGuiRegistry"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProcessingGuiRegistry</span></code></a>. Usually,
+individual factories are not directly utilized, rather the
+<code class="xref py py-func docutils literal notranslate"><span class="pre">QgsGui.processingGuiRegistry()</span></code>-&gt;:py:func:<cite>createParameterWidgetWrapper() &lt;qgis.gui.QgsProcessingParameterWidgetFactoryInterface.createParameterWidgetWrapper&gt;</cite>
+method is used to create widget wrappers.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.createWidgetWrapper" title="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.createWidgetWrapper"><code class="xref py py-func docutils literal notranslate"><span class="pre">createWidgetWrapper()</span></code></a>, <a class="reference internal" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.parameterType" title="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.parameterType"><code class="xref py py-func docutils literal notranslate"><span class="pre">parameterType()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsProcessingParameterWidgetFactoryInterface-all-members.html">List of all members, including inherited members</a></p>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.createWidgetWrapper" title="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.createWidgetWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createWidgetWrapper</span></code></a></p></td>
+<td><p>Creates a new widget wrapper for the specified <cite>parameter</cite> definition.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.parameterType" title="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.parameterType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parameterType</span></code></a></p></td>
+<td><p>Returns the type string for the parameter type the factory is associated with.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsProcessingParameterWidgetFactoryInterface. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleDataTypes" title="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleDataTypes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compatibleDataTypes</span></code></a></p></td>
+<td><p>Returns a list of compatible Processing data types for inputs for this widget for the specified <cite>parameter</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleOutputTypes" title="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleOutputTypes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compatibleOutputTypes</span></code></a></p></td>
+<td><p>Returns a list of compatible Processing output types for inputs for this parameter.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleParameterTypes" title="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleParameterTypes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compatibleParameterTypes</span></code></a></p></td>
+<td><p>Returns a list of compatible Processing parameter types for inputs for this parameter.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.createModelerWidgetWrapper" title="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.createModelerWidgetWrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createModelerWidgetWrapper</span></code></a></p></td>
+<td><p>Creates a new modeler parameter widget for the given <cite>parameter</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.createParameterDefinitionWidget" title="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.createParameterDefinitionWidget"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createParameterDefinitionWidget</span></code></a></p></td>
+<td><p>Creates a new parameter definition widget allowing for configuration of an instance of the parameter type handled by this factory.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.defaultModelSource" title="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.defaultModelSource"><code class="xref py py-obj docutils literal notranslate"><span class="pre">defaultModelSource</span></code></a></p></td>
+<td><p>Returns the default source type to use for the widget for the specified <cite>parameter</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.modelerExpressionFormatString" title="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.modelerExpressionFormatString"><code class="xref py py-obj docutils literal notranslate"><span class="pre">modelerExpressionFormatString</span></code></a></p></td>
+<td><p>Returns the expected expression format string for expression results for the parameter within model child algorithms.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.gui.QgsProcessingParameterWidgetFactoryInterface">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.gui.</span></span><span class="sig-name descname"><span class="pre">QgsProcessingParameterWidgetFactoryInterface</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L513"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleDataTypes">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">compatibleDataTypes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsProcessingParameterDefinition.html#qgis.core.QgsProcessingParameterDefinition" title="qgis.core.QgsProcessingParameterDefinition"><span class="pre">QgsProcessingParameterDefinition</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleDataTypes" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of compatible Processing data types for inputs for this
+widget for the specified <code class="docutils literal notranslate"><span class="pre">parameter</span></code>.</p>
+<p>In order to determine the available sources for the parameter in a model
+the types returned by this method are checked. The returned list
+corresponds to the various available values from
+<a class="reference internal" href="../core/QgsProcessing.html#module-QgsProcessing" title="QgsProcessing"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProcessing</span></code></a>.SourceType.</p>
+<p>Subclasses should return a list of all
+<a class="reference internal" href="../core/QgsProcessing.html#module-QgsProcessing" title="QgsProcessing"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProcessing</span></code></a>.SourceType values which can be used as values
+for the parameter.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleParameterTypes" title="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleParameterTypes"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleParameterTypes()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleOutputTypes" title="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleOutputTypes"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleOutputTypes()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parameter</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsProcessingParameterDefinition.html#qgis.core.QgsProcessingParameterDefinition" title="qgis.core.QgsProcessingParameterDefinition"><em>QgsProcessingParameterDefinition</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleOutputTypes">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">compatibleOutputTypes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L611"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleOutputTypes" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of compatible Processing output types for inputs for this
+parameter.</p>
+<p>In order to determine the available sources for the parameter in a model
+the types returned by this method are checked. The returned list
+corresponds to the various available values for
+<code class="xref py py-func docutils literal notranslate"><span class="pre">QgsProcessingOutputDefinition.type()</span></code>.</p>
+<p>Subclasses should return a list of all
+<code class="xref py py-func docutils literal notranslate"><span class="pre">QgsProcessingOutputDefinition.type()</span></code> values which can be used
+as values for the parameter.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleParameterTypes" title="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleParameterTypes"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleParameterTypes()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleDataTypes" title="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleDataTypes"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleDataTypes()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleParameterTypes">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">compatibleParameterTypes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L595"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleParameterTypes" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of compatible Processing parameter types for inputs for
+this parameter.</p>
+<p>In order to determine the available sources for the parameter in a model
+the types returned by this method are checked. The returned list
+corresponds to the various available values for
+<code class="xref py py-func docutils literal notranslate"><span class="pre">QgsProcessingParameterDefinition.type()</span></code>.</p>
+<p>Subclasses should return a list of all
+<code class="xref py py-func docutils literal notranslate"><span class="pre">QgsProcessingParameterDefinition.type()</span></code> values which can be
+used as input values for the parameter.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleOutputTypes" title="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleOutputTypes"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleOutputTypes()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleDataTypes" title="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.compatibleDataTypes"><code class="xref py py-func docutils literal notranslate"><span class="pre">compatibleDataTypes()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.createModelerWidgetWrapper">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">createModelerWidgetWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsProcessingModelAlgorithm.html#qgis.core.QgsProcessingModelAlgorithm" title="qgis.core.QgsProcessingModelAlgorithm"><span class="pre">QgsProcessingModelAlgorithm</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">childId</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsProcessingParameterDefinition.html#qgis.core.QgsProcessingParameterDefinition" title="qgis.core.QgsProcessingParameterDefinition"><span class="pre">QgsProcessingParameterDefinition</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><span class="pre">QgsProcessingContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsProcessingModelerParameterWidget.html#qgis.gui.QgsProcessingModelerParameterWidget" title="qgis.gui.QgsProcessingModelerParameterWidget"><span class="pre">QgsProcessingModelerParameterWidget</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L547"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.createModelerWidgetWrapper" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a new modeler parameter widget for the given <code class="docutils literal notranslate"><span class="pre">parameter</span></code>. This
+widget allows configuration of the parameter’s value when used inside a
+Processing <code class="docutils literal notranslate"><span class="pre">model</span></code>.</p>
+<p>The ID of the child algorithm within the model must be specified via the
+<code class="docutils literal notranslate"><span class="pre">childId</span></code> argument. This value corresponds to the
+<code class="xref py py-func docutils literal notranslate"><span class="pre">QgsProcessingModelChildAlgorithm.childId()</span></code> string, which
+uniquely identifies which child algorithm the parameter is associated
+with inside the given <code class="docutils literal notranslate"><span class="pre">model</span></code>.</p>
+<p>A Processing <code class="docutils literal notranslate"><span class="pre">context</span></code> must also be specified, which allows the widget
+to resolve parameter values which are context dependent. The context
+must last for the lifetime of the widget.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.createWidgetWrapper" title="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.createWidgetWrapper"><code class="xref py py-func docutils literal notranslate"><span class="pre">createWidgetWrapper()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsProcessingModelAlgorithm.html#qgis.core.QgsProcessingModelAlgorithm" title="qgis.core.QgsProcessingModelAlgorithm"><em>QgsProcessingModelAlgorithm</em></a><em>]</em>)</p></li>
+<li><p><strong>childId</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>parameter</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsProcessingParameterDefinition.html#qgis.core.QgsProcessingParameterDefinition" title="qgis.core.QgsProcessingParameterDefinition"><em>QgsProcessingParameterDefinition</em></a><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="../core/QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><em>QgsProcessingContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="QgsProcessingModelerParameterWidget.html#qgis.gui.QgsProcessingModelerParameterWidget" title="qgis.gui.QgsProcessingModelerParameterWidget">QgsProcessingModelerParameterWidget</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.createParameterDefinitionWidget">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">createParameterDefinitionWidget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><span class="pre">QgsProcessingContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">widgetContext</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProcessingParameterWidgetContext.html#qgis.gui.QgsProcessingParameterWidgetContext" title="qgis.gui.QgsProcessingParameterWidgetContext"><span class="pre">QgsProcessingParameterWidgetContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">definition</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsProcessingParameterDefinition.html#qgis.core.QgsProcessingParameterDefinition" title="qgis.core.QgsProcessingParameterDefinition"><span class="pre">QgsProcessingParameterDefinition</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">algorithm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsProcessingAlgorithm.html#qgis.core.QgsProcessingAlgorithm" title="qgis.core.QgsProcessingAlgorithm"><span class="pre">QgsProcessingAlgorithm</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsProcessingAbstractParameterDefinitionWidget.html#qgis.gui.QgsProcessingAbstractParameterDefinitionWidget" title="qgis.gui.QgsProcessingAbstractParameterDefinitionWidget"><span class="pre">QgsProcessingAbstractParameterDefinitionWidget</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L573"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.createParameterDefinitionWidget" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a new parameter definition widget allowing for configuration of
+an instance of the parameter type handled by this factory.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">context</span></code> argument must specify a Processing context, which will
+be used by the widget to evaluate existing <code class="docutils literal notranslate"><span class="pre">definition</span></code> properties
+such as default values. Similarly, the <code class="docutils literal notranslate"><span class="pre">widgetContext</span></code> argument
+specifies the wider GUI context in which the widget will be used.</p>
+<p>The optional <code class="docutils literal notranslate"><span class="pre">definition</span></code> argument may specify a parameter definition
+which should be reflected in the initial state of the returned widget.
+Subclasses must ensure that they correctly handle both the case when a
+initial <code class="docutils literal notranslate"><span class="pre">definition</span></code> is passed, or when <code class="docutils literal notranslate"><span class="pre">definition</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code> (in
+which case sensible defaults should be shown in the returned widget).</p>
+<p>Additionally, the optional <code class="docutils literal notranslate"><span class="pre">algorithm</span></code> parameter may be used to
+specify the algorithm or model associated with the parameter.</p>
+<p>If a factory subclass returns <code class="docutils literal notranslate"><span class="pre">None</span></code> for this method (i.e. as the base
+class implementation does), it indicates that the parameter type cannot
+be configured via GUI. In this case the parameter type will not be
+configurable when users add it as an input to their graphical models.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>context</strong> (<a class="reference internal" href="../core/QgsProcessingContext.html#qgis.core.QgsProcessingContext" title="qgis.core.QgsProcessingContext"><em>QgsProcessingContext</em></a>)</p></li>
+<li><p><strong>widgetContext</strong> (<a class="reference internal" href="QgsProcessingParameterWidgetContext.html#qgis.gui.QgsProcessingParameterWidgetContext" title="qgis.gui.QgsProcessingParameterWidgetContext"><em>QgsProcessingParameterWidgetContext</em></a>)</p></li>
+<li><p><strong>definition</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsProcessingParameterDefinition.html#qgis.core.QgsProcessingParameterDefinition" title="qgis.core.QgsProcessingParameterDefinition"><em>QgsProcessingParameterDefinition</em></a><em>] </em><em>= None</em>)</p></li>
+<li><p><strong>algorithm</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsProcessingAlgorithm.html#qgis.core.QgsProcessingAlgorithm" title="qgis.core.QgsProcessingAlgorithm"><em>QgsProcessingAlgorithm</em></a><em>] </em><em>= None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="QgsProcessingAbstractParameterDefinitionWidget.html#qgis.gui.QgsProcessingAbstractParameterDefinitionWidget" title="qgis.gui.QgsProcessingAbstractParameterDefinitionWidget">QgsProcessingAbstractParameterDefinitionWidget</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.createWidgetWrapper">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">createWidgetWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsProcessingParameterDefinition.html#qgis.core.QgsProcessingParameterDefinition" title="qgis.core.QgsProcessingParameterDefinition"><span class="pre">QgsProcessingParameterDefinition</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.ProcessingMode" title="qgis.core.Qgis.ProcessingMode"><span class="pre">Qgis.ProcessingMode</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsAbstractProcessingParameterWidgetWrapper.html#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper"><span class="pre">QgsAbstractProcessingParameterWidgetWrapper</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L530"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.createWidgetWrapper" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a new widget wrapper for the specified <code class="docutils literal notranslate"><span class="pre">parameter</span></code> definition.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">type</span></code> argument indicates the dialog type to create a wrapper for.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.createModelerWidgetWrapper" title="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.createModelerWidgetWrapper"><code class="xref py py-func docutils literal notranslate"><span class="pre">createModelerWidgetWrapper()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parameter</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsProcessingParameterDefinition.html#qgis.core.QgsProcessingParameterDefinition" title="qgis.core.QgsProcessingParameterDefinition"><em>QgsProcessingParameterDefinition</em></a><em>]</em>)</p></li>
+<li><p><strong>type</strong> (<a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.ProcessingMode" title="qgis.core.Qgis.ProcessingMode"><em>Qgis.ProcessingMode</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="QgsAbstractProcessingParameterWidgetWrapper.html#qgis.gui.QgsAbstractProcessingParameterWidgetWrapper" title="qgis.gui.QgsAbstractProcessingParameterWidgetWrapper">QgsAbstractProcessingParameterWidgetWrapper</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.defaultModelSource">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">defaultModelSource</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/QgsProcessingParameterDefinition.html#qgis.core.QgsProcessingParameterDefinition" title="qgis.core.QgsProcessingParameterDefinition"><span class="pre">QgsProcessingParameterDefinition</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.ProcessingModelChildParameterSource" title="qgis.core.Qgis.ProcessingModelChildParameterSource"><span class="pre">Qgis.ProcessingModelChildParameterSource</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L645"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.defaultModelSource" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the default source type to use for the widget for the specified
+<code class="docutils literal notranslate"><span class="pre">parameter</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.24.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parameter</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="../core/QgsProcessingParameterDefinition.html#qgis.core.QgsProcessingParameterDefinition" title="qgis.core.QgsProcessingParameterDefinition"><em>QgsProcessingParameterDefinition</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.ProcessingModelChildParameterSource" title="qgis.core.Qgis.ProcessingModelChildParameterSource">Qgis.ProcessingModelChildParameterSource</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.modelerExpressionFormatString">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">modelerExpressionFormatString</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L638"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.modelerExpressionFormatString" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the expected expression format string for expression results for
+the parameter within model child algorithms.</p>
+<p>This is shown in modeler widget wrappers when using the “pre-calculated”
+expression mode, and should give helpful text to users to indicate the
+expected results from the expression.</p>
+<p>This is purely a text format and no expression validation is made
+against it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.gui.QgsProcessingParameterWidgetFactoryInterface.parameterType">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parameterType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/gui/processing/qgsprocessingwidgetwrapper.h#L521"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.gui.QgsProcessingParameterWidgetFactoryInterface.parameterType" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the type string for the parameter type the factory is associated
+with.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

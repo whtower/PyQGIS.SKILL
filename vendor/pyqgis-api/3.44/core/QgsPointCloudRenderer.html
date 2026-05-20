@@ -1,0 +1,1325 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsPointCloudRenderer</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsPointCloudRenderer.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsPointCloudRendererAbstractMetadata" href="QgsPointCloudRendererAbstractMetadata.html" />
+    <link rel="prev" title="Class: QgsPointCloudRenderContext" href="QgsPointCloudRenderContext.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsPointCloudRenderer</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsPointCloudRenderer">
+<span id="class-qgspointcloudrenderer"></span><h1>Class: QgsPointCloudRenderer<a class="headerlink" href="#module-QgsPointCloudRenderer" title="Link to this heading">¶</a></h1>
+<p>Abstract base class for 2d point cloud renderers.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.18.</span></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.clone" title="qgis.core.QgsPointCloudRenderer.clone"><code class="xref py py-func docutils literal notranslate"><span class="pre">clone()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.renderBlock" title="qgis.core.QgsPointCloudRenderer.renderBlock"><code class="xref py py-func docutils literal notranslate"><span class="pre">renderBlock()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.save" title="qgis.core.QgsPointCloudRenderer.save"><code class="xref py py-func docutils literal notranslate"><span class="pre">save()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.type" title="qgis.core.QgsPointCloudRenderer.type"><code class="xref py py-func docutils literal notranslate"><span class="pre">type()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsPointCloudRenderer-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-6b87225f7ee3f930e9d61b230b2893a80f4159f3.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsPointCloudRenderer</p></object></div>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsPointCloudAttributeByRampRenderer.html#qgis.core.QgsPointCloudAttributeByRampRenderer" title="qgis.core.QgsPointCloudAttributeByRampRenderer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointCloudAttributeByRampRenderer</span></code></a></p></td>
+<td><p>An RGB renderer for 2d visualisation of point clouds using embedded red, green and blue attributes.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsPointCloudClassifiedRenderer.html#qgis.core.QgsPointCloudClassifiedRenderer" title="qgis.core.QgsPointCloudClassifiedRenderer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointCloudClassifiedRenderer</span></code></a></p></td>
+<td><p>Renders point clouds by a classification attribute.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsPointCloudExtentRenderer.html#qgis.core.QgsPointCloudExtentRenderer" title="qgis.core.QgsPointCloudExtentRenderer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointCloudExtentRenderer</span></code></a></p></td>
+<td><p>A renderer for 2d visualisation of point clouds which shows the dataset’s extents using a fill symbol.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsPointCloudRgbRenderer.html#qgis.core.QgsPointCloudRgbRenderer" title="qgis.core.QgsPointCloudRgbRenderer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointCloudRgbRenderer</span></code></a></p></td>
+<td><p>An RGB renderer for 2d visualisation of point clouds using embedded red, green and blue attributes.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.clone" title="qgis.core.QgsPointCloudRenderer.clone"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clone</span></code></a></p></td>
+<td><p>Create a deep copy of this renderer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.renderBlock" title="qgis.core.QgsPointCloudRenderer.renderBlock"><code class="xref py py-obj docutils literal notranslate"><span class="pre">renderBlock</span></code></a></p></td>
+<td><p>Renders a <cite>block</cite> of point cloud data using the specified render <cite>context</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.save" title="qgis.core.QgsPointCloudRenderer.save"><code class="xref py py-obj docutils literal notranslate"><span class="pre">save</span></code></a></p></td>
+<td><p>Saves the renderer configuration to an XML element.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.type" title="qgis.core.QgsPointCloudRenderer.type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">type</span></code></a></p></td>
+<td><p>Returns the identifier of the renderer type.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.addPointToTriangulation" title="qgis.core.QgsPointCloudRenderer.addPointToTriangulation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addPointToTriangulation</span></code></a></p></td>
+<td><p>Adds a point to the list of points to be triangulated (only used when <code class="xref py py-func docutils literal notranslate"><span class="pre">renderAsTriangles()</span></code> is enabled)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.copyCommonProperties" title="qgis.core.QgsPointCloudRenderer.copyCommonProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">copyCommonProperties</span></code></a></p></td>
+<td><p>Copies common point cloud properties (such as point size and screen error) to the <cite>destination</cite> renderer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.drawOrder2d" title="qgis.core.QgsPointCloudRenderer.drawOrder2d"><code class="xref py py-obj docutils literal notranslate"><span class="pre">drawOrder2d</span></code></a></p></td>
+<td><p>Returns the drawing order used by the renderer for drawing points.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.drawPoint" title="qgis.core.QgsPointCloudRenderer.drawPoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">drawPoint</span></code></a></p></td>
+<td><p>Draws a point using a <cite>color</cite> at the specified <cite>x</cite> and <cite>y</cite> (in map coordinates).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilter" title="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">horizontalTriangleFilter</span></code></a></p></td>
+<td><p>Returns whether large triangles will get rendered.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterThreshold" title="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterThreshold"><code class="xref py py-obj docutils literal notranslate"><span class="pre">horizontalTriangleFilterThreshold</span></code></a></p></td>
+<td><p>Returns threshold for filtering of triangles.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterUnit" title="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterUnit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">horizontalTriangleFilterUnit</span></code></a></p></td>
+<td><p>Returns units of the threshold for filtering of triangles.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.labelTextFormat" title="qgis.core.QgsPointCloudRenderer.labelTextFormat"><code class="xref py py-obj docutils literal notranslate"><span class="pre">labelTextFormat</span></code></a></p></td>
+<td><p>Returns the text format renderer is using for rendering labels</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.maximumScreenError" title="qgis.core.QgsPointCloudRenderer.maximumScreenError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">maximumScreenError</span></code></a></p></td>
+<td><p>Returns the maximum screen error allowed when rendering the point cloud.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.maximumScreenErrorUnit" title="qgis.core.QgsPointCloudRenderer.maximumScreenErrorUnit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">maximumScreenErrorUnit</span></code></a></p></td>
+<td><p>Returns the unit for the maximum screen error allowed when rendering the point cloud.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.pointSize" title="qgis.core.QgsPointCloudRenderer.pointSize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pointSize</span></code></a></p></td>
+<td><p>Returns the point size.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.pointSizeMapUnitScale" title="qgis.core.QgsPointCloudRenderer.pointSizeMapUnitScale"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pointSizeMapUnitScale</span></code></a></p></td>
+<td><p>Returns the map unit scale used for the point size.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.pointSizeUnit" title="qgis.core.QgsPointCloudRenderer.pointSizeUnit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pointSizeUnit</span></code></a></p></td>
+<td><p>Returns the units used for the point size.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.pointSymbol" title="qgis.core.QgsPointCloudRenderer.pointSymbol"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pointSymbol</span></code></a></p></td>
+<td><p>Returns the symbol used by the renderer for drawing points.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.renderAsTriangles" title="qgis.core.QgsPointCloudRenderer.renderAsTriangles"><code class="xref py py-obj docutils literal notranslate"><span class="pre">renderAsTriangles</span></code></a></p></td>
+<td><p>Returns whether points are triangulated to render solid surface</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.restoreCommonProperties" title="qgis.core.QgsPointCloudRenderer.restoreCommonProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">restoreCommonProperties</span></code></a></p></td>
+<td><p>Restores common renderer properties (such as point size and screen error) from the specified DOM <cite>element</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.saveCommonProperties" title="qgis.core.QgsPointCloudRenderer.saveCommonProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">saveCommonProperties</span></code></a></p></td>
+<td><p>Saves common renderer properties (such as point size and screen error) to the specified DOM <cite>element</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setDrawOrder2d" title="qgis.core.QgsPointCloudRenderer.setDrawOrder2d"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setDrawOrder2d</span></code></a></p></td>
+<td><p>Sets the drawing <cite>order</cite> used by the renderer for drawing points.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setHorizontalTriangleFilter" title="qgis.core.QgsPointCloudRenderer.setHorizontalTriangleFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setHorizontalTriangleFilter</span></code></a></p></td>
+<td><p>Sets whether large triangles will get rendered.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setHorizontalTriangleFilterThreshold" title="qgis.core.QgsPointCloudRenderer.setHorizontalTriangleFilterThreshold"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setHorizontalTriangleFilterThreshold</span></code></a></p></td>
+<td><p>Sets threshold for filtering of triangles.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setHorizontalTriangleFilterUnit" title="qgis.core.QgsPointCloudRenderer.setHorizontalTriangleFilterUnit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setHorizontalTriangleFilterUnit</span></code></a></p></td>
+<td><p>Sets units of the threshold for filtering of triangles.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setLabelTextFormat" title="qgis.core.QgsPointCloudRenderer.setLabelTextFormat"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setLabelTextFormat</span></code></a></p></td>
+<td><p>Sets the text format renderers should use for rendering labels</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setMaximumScreenError" title="qgis.core.QgsPointCloudRenderer.setMaximumScreenError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setMaximumScreenError</span></code></a></p></td>
+<td><p>Sets the maximum screen <cite>error</cite> allowed when rendering the point cloud.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setMaximumScreenErrorUnit" title="qgis.core.QgsPointCloudRenderer.setMaximumScreenErrorUnit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setMaximumScreenErrorUnit</span></code></a></p></td>
+<td><p>Sets the <cite>unit</cite> for the maximum screen error allowed when rendering the point cloud.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setPointSize" title="qgis.core.QgsPointCloudRenderer.setPointSize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setPointSize</span></code></a></p></td>
+<td><p>Sets the point <cite>size</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setPointSizeMapUnitScale" title="qgis.core.QgsPointCloudRenderer.setPointSizeMapUnitScale"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setPointSizeMapUnitScale</span></code></a></p></td>
+<td><p>Sets the map unit <cite>scale</cite> used for the point size.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setPointSizeUnit" title="qgis.core.QgsPointCloudRenderer.setPointSizeUnit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setPointSizeUnit</span></code></a></p></td>
+<td><p>Sets the <cite>units</cite> used for the point size.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setPointSymbol" title="qgis.core.QgsPointCloudRenderer.setPointSymbol"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setPointSymbol</span></code></a></p></td>
+<td><p>Sets the <cite>symbol</cite> used by the renderer for drawing points.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setRenderAsTriangles" title="qgis.core.QgsPointCloudRenderer.setRenderAsTriangles"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setRenderAsTriangles</span></code></a></p></td>
+<td><p>Sets whether points are triangulated to render solid surface</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setShowLabels" title="qgis.core.QgsPointCloudRenderer.setShowLabels"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setShowLabels</span></code></a></p></td>
+<td><p>Set whether the renderer should also render file labels inside extent</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setZoomOutBehavior" title="qgis.core.QgsPointCloudRenderer.setZoomOutBehavior"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setZoomOutBehavior</span></code></a></p></td>
+<td><p>Sets the renderer behavior when zoomed out</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.showLabels" title="qgis.core.QgsPointCloudRenderer.showLabels"><code class="xref py py-obj docutils literal notranslate"><span class="pre">showLabels</span></code></a></p></td>
+<td><p>Returns whether the renderer shows file labels inside the extent rectangle</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.zoomOutBehavior" title="qgis.core.QgsPointCloudRenderer.zoomOutBehavior"><code class="xref py py-obj docutils literal notranslate"><span class="pre">zoomOutBehavior</span></code></a></p></td>
+<td><p>Returns the renderer behavior when zoomed out</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsPointCloudRenderer. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.checkLegendItem" title="qgis.core.QgsPointCloudRenderer.checkLegendItem"><code class="xref py py-obj docutils literal notranslate"><span class="pre">checkLegendItem</span></code></a></p></td>
+<td><p>Called when the check state of the legend item with the specified <cite>key</cite> is changed.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.createLegendNodes" title="qgis.core.QgsPointCloudRenderer.createLegendNodes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createLegendNodes</span></code></a></p></td>
+<td><p>Creates a set of legend nodes representing the renderer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.legendItemChecked" title="qgis.core.QgsPointCloudRenderer.legendItemChecked"><code class="xref py py-obj docutils literal notranslate"><span class="pre">legendItemChecked</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the legend item with the specified <cite>key</cite> is checked.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.legendRuleKeys" title="qgis.core.QgsPointCloudRenderer.legendRuleKeys"><code class="xref py py-obj docutils literal notranslate"><span class="pre">legendRuleKeys</span></code></a></p></td>
+<td><p>Returns a list of all rule keys for legend nodes created by the renderer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.startRender" title="qgis.core.QgsPointCloudRenderer.startRender"><code class="xref py py-obj docutils literal notranslate"><span class="pre">startRender</span></code></a></p></td>
+<td><p>Must be called when a new render cycle is started.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.stopRender" title="qgis.core.QgsPointCloudRenderer.stopRender"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stopRender</span></code></a></p></td>
+<td><p>Must be called when a render cycle has finished, to allow the renderer to clean up.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.usedAttributes" title="qgis.core.QgsPointCloudRenderer.usedAttributes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">usedAttributes</span></code></a></p></td>
+<td><p>Returns a list of attributes required by this renderer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.willRenderPoint" title="qgis.core.QgsPointCloudRenderer.willRenderPoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">willRenderPoint</span></code></a></p></td>
+<td><p>Checks whether the point holding <cite>pointAttributes</cite> attributes will be rendered By default if not overridden in the subclass renderer will return true ( the renderer is responsible for the filtering behavior )</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.load" title="qgis.core.QgsPointCloudRenderer.load"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load</span></code></a></p></td>
+<td><p>Creates a renderer from an XML <cite>element</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.pointXY" title="qgis.core.QgsPointCloudRenderer.pointXY"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pointXY</span></code></a></p></td>
+<td><p>Retrieves the x and y coordinate for the point at index <cite>i</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.pointZ" title="qgis.core.QgsPointCloudRenderer.pointZ"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pointZ</span></code></a></p></td>
+<td><p>Retrieves the z value for the point at index <cite>i</cite>.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsPointCloudRenderer</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L321"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.DrawOrder">
+<span class="sig-name descname"><span class="pre">DrawOrder</span></span><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.DrawOrder" title="Link to this definition">¶</a></dt>
+<dd><p>alias of <a class="reference internal" href="Qgis.html#qgis.core.Qgis.PointCloudDrawOrder" title="qgis._core.Qgis.PointCloudDrawOrder"><code class="xref py py-class docutils literal notranslate"><span class="pre">PointCloudDrawOrder</span></code></a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.PointSymbol">
+<span class="sig-name descname"><span class="pre">PointSymbol</span></span><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.PointSymbol" title="Link to this definition">¶</a></dt>
+<dd><p>alias of <a class="reference internal" href="Qgis.html#qgis.core.Qgis.PointCloudSymbol" title="qgis._core.Qgis.PointCloudSymbol"><code class="xref py py-class docutils literal notranslate"><span class="pre">PointCloudSymbol</span></code></a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.addPointToTriangulation">
+<span class="sig-name descname"><span class="pre">addPointToTriangulation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.GlobalColor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointCloudRenderContext.html#qgis.core.QgsPointCloudRenderContext" title="qgis.core.QgsPointCloudRenderContext"><span class="pre">QgsPointCloudRenderContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L806"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.addPointToTriangulation" title="Link to this definition">¶</a></dt>
+<dd><p>Adds a point to the list of points to be triangulated (only used when
+<a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.renderAsTriangles" title="qgis.core.QgsPointCloudRenderer.renderAsTriangles"><code class="xref py py-func docutils literal notranslate"><span class="pre">renderAsTriangles()</span></code></a> is enabled)</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.36.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>float</em>)</p></li>
+<li><p><strong>y</strong> (<em>float</em>)</p></li>
+<li><p><strong>z</strong> (<em>float</em>)</p></li>
+<li><p><strong>color</strong> (<em>Union</em><em>[</em><em>QColor</em><em>, </em><em>Qt.GlobalColor</em><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsPointCloudRenderContext.html#qgis.core.QgsPointCloudRenderContext" title="qgis.core.QgsPointCloudRenderContext"><em>QgsPointCloudRenderContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.checkLegendItem">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">checkLegendItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L459"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.checkLegendItem" title="Link to this definition">¶</a></dt>
+<dd><p>Called when the check state of the legend item with the specified
+<code class="docutils literal notranslate"><span class="pre">key</span></code> is changed.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.legendItemChecked" title="qgis.core.QgsPointCloudRenderer.legendItemChecked"><code class="xref py py-func docutils literal notranslate"><span class="pre">legendItemChecked()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>key</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>state</strong> (<em>bool = True</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.clone">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">clone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer" title="qgis.core.QgsPointCloudRenderer"><span class="pre">QgsPointCloudRenderer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L357"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.clone" title="Link to this definition">¶</a></dt>
+<dd><p>Create a deep copy of this renderer. Should be implemented by all
+subclasses and generate a proper subclass.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="#qgis.core.QgsPointCloudRenderer" title="qgis.core.QgsPointCloudRenderer">QgsPointCloudRenderer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.copyCommonProperties">
+<span class="sig-name descname"><span class="pre">copyCommonProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">destination</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer" title="qgis.core.QgsPointCloudRenderer"><span class="pre">QgsPointCloudRenderer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L811"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.copyCommonProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Copies common point cloud properties (such as point size and screen
+error) to the <code class="docutils literal notranslate"><span class="pre">destination</span></code> renderer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>destination</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer" title="qgis.core.QgsPointCloudRenderer"><em>QgsPointCloudRenderer</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.createLegendNodes">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">createLegendNodes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nodeLayer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLayerTreeLayer.html#qgis.core.QgsLayerTreeLayer" title="qgis.core.QgsLayerTreeLayer"><span class="pre">QgsLayerTreeLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsLayerTreeModelLegendNode.html#qgis.core.QgsLayerTreeModelLegendNode" title="qgis.core.QgsLayerTreeModelLegendNode"><span class="pre">QgsLayerTreeModelLegendNode</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.createLegendNodes" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a set of legend nodes representing the renderer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>nodeLayer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsLayerTreeLayer.html#qgis.core.QgsLayerTreeLayer" title="qgis.core.QgsLayerTreeLayer"><em>QgsLayerTreeLayer</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsLayerTreeModelLegendNode.html#qgis.core.QgsLayerTreeModelLegendNode" title="qgis.core.QgsLayerTreeModelLegendNode">QgsLayerTreeModelLegendNode</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.drawOrder2d">
+<span class="sig-name descname"><span class="pre">drawOrder2d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.PointCloudDrawOrder" title="qgis.core.Qgis.PointCloudDrawOrder"><span class="pre">Qgis.PointCloudDrawOrder</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L519"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.drawOrder2d" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the drawing order used by the renderer for drawing points.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setDrawOrder2d" title="qgis.core.QgsPointCloudRenderer.setDrawOrder2d"><code class="xref py py-func docutils literal notranslate"><span class="pre">setDrawOrder2d()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.24.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.PointCloudDrawOrder" title="qgis.core.Qgis.PointCloudDrawOrder">Qgis.PointCloudDrawOrder</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.drawPoint">
+<span class="sig-name descname"><span class="pre">drawPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Qt.GlobalColor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointCloudRenderContext.html#qgis.core.QgsPointCloudRenderContext" title="qgis.core.QgsPointCloudRenderContext"><span class="pre">QgsPointCloudRenderContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L776"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.drawPoint" title="Link to this definition">¶</a></dt>
+<dd><p>Draws a point using a <code class="docutils literal notranslate"><span class="pre">color</span></code> at the specified <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> (in map
+coordinates).</p>
+<p>drawPoint(self, x: float, y: float, color: Union[QColor, Qt.GlobalColor], width: int, context: <a class="reference internal" href="QgsPointCloudRenderContext.html#qgis.core.QgsPointCloudRenderContext" title="qgis.core.QgsPointCloudRenderContext"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointCloudRenderContext</span></code></a>)
+Draws a point using a <code class="docutils literal notranslate"><span class="pre">color</span></code> and painter <code class="docutils literal notranslate"><span class="pre">width</span></code> at the specified
+<code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> (in map coordinates).</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.36.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>float</em>)</p></li>
+<li><p><strong>y</strong> (<em>float</em>)</p></li>
+<li><p><strong>color</strong> (<em>Union</em><em>[</em><em>QColor</em><em>, </em><em>Qt.GlobalColor</em><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsPointCloudRenderContext.html#qgis.core.QgsPointCloudRenderContext" title="qgis.core.QgsPointCloudRenderContext"><em>QgsPointCloudRenderContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilter">
+<span class="sig-name descname"><span class="pre">horizontalTriangleFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L607"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilter" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether large triangles will get rendered. This only applies
+when <a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.renderAsTriangles" title="qgis.core.QgsPointCloudRenderer.renderAsTriangles"><code class="xref py py-func docutils literal notranslate"><span class="pre">renderAsTriangles()</span></code></a> is enabled.
+When the triangle filtering is enabled, triangles where at least one
+side is horizontally longer than the threshold in
+<a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterThreshold" title="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterThreshold"><code class="xref py py-func docutils literal notranslate"><span class="pre">horizontalTriangleFilterThreshold()</span></code></a> do
+not get rendered.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterThreshold" title="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterThreshold"><code class="xref py py-func docutils literal notranslate"><span class="pre">horizontalTriangleFilterThreshold()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterUnit" title="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterUnit"><code class="xref py py-func docutils literal notranslate"><span class="pre">horizontalTriangleFilterUnit()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setHorizontalTriangleFilter" title="qgis.core.QgsPointCloudRenderer.setHorizontalTriangleFilter"><code class="xref py py-func docutils literal notranslate"><span class="pre">setHorizontalTriangleFilter()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.36.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterThreshold">
+<span class="sig-name descname"><span class="pre">horizontalTriangleFilterThreshold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L632"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterThreshold" title="Link to this definition">¶</a></dt>
+<dd><p>Returns threshold for filtering of triangles. This only applies when
+<a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.renderAsTriangles" title="qgis.core.QgsPointCloudRenderer.renderAsTriangles"><code class="xref py py-func docutils literal notranslate"><span class="pre">renderAsTriangles()</span></code></a> and
+<a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilter" title="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilter"><code class="xref py py-func docutils literal notranslate"><span class="pre">horizontalTriangleFilter()</span></code></a> are both
+enabled. If any edge of a triangle is horizontally longer than the
+threshold, such triangle will not get rendered. Units of the threshold
+value are given by
+<code class="xref py py-func docutils literal notranslate"><span class="pre">horizontalTriangleFilterUnits()</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilter" title="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilter"><code class="xref py py-func docutils literal notranslate"><span class="pre">horizontalTriangleFilter()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterUnit" title="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterUnit"><code class="xref py py-func docutils literal notranslate"><span class="pre">horizontalTriangleFilterUnit()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setHorizontalTriangleFilterThreshold" title="qgis.core.QgsPointCloudRenderer.setHorizontalTriangleFilterThreshold"><code class="xref py py-func docutils literal notranslate"><span class="pre">setHorizontalTriangleFilterThreshold()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.36.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterUnit">
+<span class="sig-name descname"><span class="pre">horizontalTriangleFilterUnit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RenderUnit" title="qgis.core.Qgis.RenderUnit"><span class="pre">Qgis.RenderUnit</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L656"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterUnit" title="Link to this definition">¶</a></dt>
+<dd><p>Returns units of the threshold for filtering of triangles. This only
+applies when <a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.renderAsTriangles" title="qgis.core.QgsPointCloudRenderer.renderAsTriangles"><code class="xref py py-func docutils literal notranslate"><span class="pre">renderAsTriangles()</span></code></a> and
+<a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilter" title="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilter"><code class="xref py py-func docutils literal notranslate"><span class="pre">horizontalTriangleFilter()</span></code></a> are both
+enabled.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilter" title="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilter"><code class="xref py py-func docutils literal notranslate"><span class="pre">horizontalTriangleFilter()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterThreshold" title="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterThreshold"><code class="xref py py-func docutils literal notranslate"><span class="pre">horizontalTriangleFilterThreshold()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setHorizontalTriangleFilterUnit" title="qgis.core.QgsPointCloudRenderer.setHorizontalTriangleFilterUnit"><code class="xref py py-func docutils literal notranslate"><span class="pre">setHorizontalTriangleFilterUnit()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.36.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RenderUnit" title="qgis.core.Qgis.RenderUnit">Qgis.RenderUnit</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.labelTextFormat">
+<span class="sig-name descname"><span class="pre">labelTextFormat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsTextFormat.html#qgis.core.QgsTextFormat" title="qgis.core.QgsTextFormat"><span class="pre">QgsTextFormat</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L702"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.labelTextFormat" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the text format renderer is using for rendering labels</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.42.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsTextFormat.html#qgis.core.QgsTextFormat" title="qgis.core.QgsTextFormat">QgsTextFormat</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.legendItemChecked">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">legendItemChecked</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L452"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.legendItemChecked" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the legend item with the specified <code class="docutils literal notranslate"><span class="pre">key</span></code> is
+checked.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.checkLegendItem" title="qgis.core.QgsPointCloudRenderer.checkLegendItem"><code class="xref py py-func docutils literal notranslate"><span class="pre">checkLegendItem()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>key</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.legendRuleKeys">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">legendRuleKeys</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L677"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.legendRuleKeys" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of all rule keys for legend nodes created by the
+renderer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.load">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomElement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer" title="qgis.core.QgsPointCloudRenderer"><span class="pre">QgsPointCloudRenderer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L399"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.load" title="Link to this definition">¶</a></dt>
+<dd><p>Creates a renderer from an XML <code class="docutils literal notranslate"><span class="pre">element</span></code>.</p>
+<p>Caller takes ownership of the returned renderer.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.save" title="qgis.core.QgsPointCloudRenderer.save"><code class="xref py py-func docutils literal notranslate"><span class="pre">save()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>element</strong> (<em>QDomElement</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="#qgis.core.QgsPointCloudRenderer" title="qgis.core.QgsPointCloudRenderer">QgsPointCloudRenderer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.maximumScreenError">
+<span class="sig-name descname"><span class="pre">maximumScreenError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L553"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.maximumScreenError" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the maximum screen error allowed when rendering the point cloud.</p>
+<p>Larger values result in a faster render with less points rendered.</p>
+<p>Units are retrieved via
+<a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.maximumScreenErrorUnit" title="qgis.core.QgsPointCloudRenderer.maximumScreenErrorUnit"><code class="xref py py-func docutils literal notranslate"><span class="pre">maximumScreenErrorUnit()</span></code></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setMaximumScreenError" title="qgis.core.QgsPointCloudRenderer.setMaximumScreenError"><code class="xref py py-func docutils literal notranslate"><span class="pre">setMaximumScreenError()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.maximumScreenErrorUnit" title="qgis.core.QgsPointCloudRenderer.maximumScreenErrorUnit"><code class="xref py py-func docutils literal notranslate"><span class="pre">maximumScreenErrorUnit()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.maximumScreenErrorUnit">
+<span class="sig-name descname"><span class="pre">maximumScreenErrorUnit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RenderUnit" title="qgis.core.Qgis.RenderUnit"><span class="pre">Qgis.RenderUnit</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L573"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.maximumScreenErrorUnit" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the unit for the maximum screen error allowed when rendering the
+point cloud.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.maximumScreenError" title="qgis.core.QgsPointCloudRenderer.maximumScreenError"><code class="xref py py-func docutils literal notranslate"><span class="pre">maximumScreenError()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setMaximumScreenErrorUnit" title="qgis.core.QgsPointCloudRenderer.setMaximumScreenErrorUnit"><code class="xref py py-func docutils literal notranslate"><span class="pre">setMaximumScreenErrorUnit()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RenderUnit" title="qgis.core.Qgis.RenderUnit">Qgis.RenderUnit</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.pointSize">
+<span class="sig-name descname"><span class="pre">pointSize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L478"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.pointSize" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the point size.</p>
+<p>The point size units are retrieved by calling
+<a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.pointSizeUnit" title="qgis.core.QgsPointCloudRenderer.pointSizeUnit"><code class="xref py py-func docutils literal notranslate"><span class="pre">pointSizeUnit()</span></code></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setPointSize" title="qgis.core.QgsPointCloudRenderer.setPointSize"><code class="xref py py-func docutils literal notranslate"><span class="pre">setPointSize()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.pointSizeUnit" title="qgis.core.QgsPointCloudRenderer.pointSizeUnit"><code class="xref py py-func docutils literal notranslate"><span class="pre">pointSizeUnit()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.pointSizeMapUnitScale" title="qgis.core.QgsPointCloudRenderer.pointSizeMapUnitScale"><code class="xref py py-func docutils literal notranslate"><span class="pre">pointSizeMapUnitScale()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.pointSizeMapUnitScale">
+<span class="sig-name descname"><span class="pre">pointSizeMapUnitScale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMapUnitScale.html#qgis.core.QgsMapUnitScale" title="qgis.core.QgsMapUnitScale"><span class="pre">QgsMapUnitScale</span></a></span></span><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.pointSizeMapUnitScale" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the map unit scale used for the point size.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setPointSizeMapUnitScale" title="qgis.core.QgsPointCloudRenderer.setPointSizeMapUnitScale"><code class="xref py py-func docutils literal notranslate"><span class="pre">setPointSizeMapUnitScale()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.pointSizeUnit" title="qgis.core.QgsPointCloudRenderer.pointSizeUnit"><code class="xref py py-func docutils literal notranslate"><span class="pre">pointSizeUnit()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.pointSize" title="qgis.core.QgsPointCloudRenderer.pointSize"><code class="xref py py-func docutils literal notranslate"><span class="pre">pointSize()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsMapUnitScale.html#qgis.core.QgsMapUnitScale" title="qgis.core.QgsMapUnitScale">QgsMapUnitScale</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.pointSizeUnit">
+<span class="sig-name descname"><span class="pre">pointSizeUnit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RenderUnit" title="qgis.core.Qgis.RenderUnit"><span class="pre">Qgis.RenderUnit</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L495"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.pointSizeUnit" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the units used for the point size.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setPointSizeUnit" title="qgis.core.QgsPointCloudRenderer.setPointSizeUnit"><code class="xref py py-func docutils literal notranslate"><span class="pre">setPointSizeUnit()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.pointSize" title="qgis.core.QgsPointCloudRenderer.pointSize"><code class="xref py py-func docutils literal notranslate"><span class="pre">pointSize()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.pointSizeMapUnitScale" title="qgis.core.QgsPointCloudRenderer.pointSizeMapUnitScale"><code class="xref py py-func docutils literal notranslate"><span class="pre">pointSizeMapUnitScale()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RenderUnit" title="qgis.core.Qgis.RenderUnit">Qgis.RenderUnit</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.pointSymbol">
+<span class="sig-name descname"><span class="pre">pointSymbol</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.PointCloudSymbol" title="qgis.core.Qgis.PointCloudSymbol"><span class="pre">Qgis.PointCloudSymbol</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L534"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.pointSymbol" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the symbol used by the renderer for drawing points.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setPointSymbol" title="qgis.core.QgsPointCloudRenderer.setPointSymbol"><code class="xref py py-func docutils literal notranslate"><span class="pre">setPointSymbol()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.PointCloudSymbol" title="qgis.core.Qgis.PointCloudSymbol">Qgis.PointCloudSymbol</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.pointXY">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">pointXY</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointCloudRenderContext.html#qgis.core.QgsPointCloudRenderContext" title="qgis.core.QgsPointCloudRenderContext"><span class="pre">QgsPointCloudRenderContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ptr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L729"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.pointXY" title="Link to this definition">¶</a></dt>
+<dd><p>Retrieves the x and y coordinate for the point at index <code class="docutils literal notranslate"><span class="pre">i</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsPointCloudRenderContext.html#qgis.core.QgsPointCloudRenderContext" title="qgis.core.QgsPointCloudRenderContext"><em>QgsPointCloudRenderContext</em></a>)</p></li>
+<li><p><strong>ptr</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>i</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(float, float)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.pointZ">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">pointZ</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointCloudRenderContext.html#qgis.core.QgsPointCloudRenderContext" title="qgis.core.QgsPointCloudRenderContext"><span class="pre">QgsPointCloudRenderContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ptr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">i</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L740"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.pointZ" title="Link to this definition">¶</a></dt>
+<dd><p>Retrieves the z value for the point at index <code class="docutils literal notranslate"><span class="pre">i</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsPointCloudRenderContext.html#qgis.core.QgsPointCloudRenderContext" title="qgis.core.QgsPointCloudRenderContext"><em>QgsPointCloudRenderContext</em></a>)</p></li>
+<li><p><strong>ptr</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>i</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.renderAsTriangles">
+<span class="sig-name descname"><span class="pre">renderAsTriangles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L588"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.renderAsTriangles" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether points are triangulated to render solid surface</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.36.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.renderBlock">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">renderBlock</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointCloudBlock.html#qgis.core.QgsPointCloudBlock" title="qgis.core.QgsPointCloudBlock"><span class="pre">QgsPointCloudBlock</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointCloudRenderContext.html#qgis.core.QgsPointCloudRenderContext" title="qgis.core.QgsPointCloudRenderContext"><span class="pre">QgsPointCloudRenderContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L368"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.renderBlock" title="Link to this definition">¶</a></dt>
+<dd><p>Renders a <code class="docutils literal notranslate"><span class="pre">block</span></code> of point cloud data using the specified render
+<code class="docutils literal notranslate"><span class="pre">context</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>block</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsPointCloudBlock.html#qgis.core.QgsPointCloudBlock" title="qgis.core.QgsPointCloudBlock"><em>QgsPointCloudBlock</em></a><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsPointCloudRenderContext.html#qgis.core.QgsPointCloudRenderContext" title="qgis.core.QgsPointCloudRenderContext"><em>QgsPointCloudRenderContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.restoreCommonProperties">
+<span class="sig-name descname"><span class="pre">restoreCommonProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomElement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L819"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.restoreCommonProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Restores common renderer properties (such as point size and screen
+error) from the specified DOM <code class="docutils literal notranslate"><span class="pre">element</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.saveCommonProperties" title="qgis.core.QgsPointCloudRenderer.saveCommonProperties"><code class="xref py py-func docutils literal notranslate"><span class="pre">saveCommonProperties()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>element</strong> (<em>QDomElement</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.save">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomDocument</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QDomElement</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L405"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.save" title="Link to this definition">¶</a></dt>
+<dd><p>Saves the renderer configuration to an XML element.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.load" title="qgis.core.QgsPointCloudRenderer.load"><code class="xref py py-func docutils literal notranslate"><span class="pre">load()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>doc</strong> (<em>QDomDocument</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QDomElement</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.saveCommonProperties">
+<span class="sig-name descname"><span class="pre">saveCommonProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomElement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L827"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.saveCommonProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Saves common renderer properties (such as point size and screen error)
+to the specified DOM <code class="docutils literal notranslate"><span class="pre">element</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.restoreCommonProperties" title="qgis.core.QgsPointCloudRenderer.restoreCommonProperties"><code class="xref py py-func docutils literal notranslate"><span class="pre">restoreCommonProperties()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>element</strong> (<em>QDomElement</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.setDrawOrder2d">
+<span class="sig-name descname"><span class="pre">setDrawOrder2d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.PointCloudDrawOrder" title="qgis.core.Qgis.PointCloudDrawOrder"><span class="pre">Qgis.PointCloudDrawOrder</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L527"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.setDrawOrder2d" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the drawing <code class="docutils literal notranslate"><span class="pre">order</span></code> used by the renderer for drawing points.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.drawOrder2d" title="qgis.core.QgsPointCloudRenderer.drawOrder2d"><code class="xref py py-func docutils literal notranslate"><span class="pre">drawOrder2d()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.24.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>order</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.PointCloudDrawOrder" title="qgis.core.Qgis.PointCloudDrawOrder"><em>Qgis.PointCloudDrawOrder</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.setHorizontalTriangleFilter">
+<span class="sig-name descname"><span class="pre">setHorizontalTriangleFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L619"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.setHorizontalTriangleFilter" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether large triangles will get rendered. This only applies when
+<a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.renderAsTriangles" title="qgis.core.QgsPointCloudRenderer.renderAsTriangles"><code class="xref py py-func docutils literal notranslate"><span class="pre">renderAsTriangles()</span></code></a> is enabled. When the
+triangle filtering is enabled, triangles where at least one side is
+horizontally longer than the threshold in
+<a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterThreshold" title="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterThreshold"><code class="xref py py-func docutils literal notranslate"><span class="pre">horizontalTriangleFilterThreshold()</span></code></a> do
+not get rendered.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setHorizontalTriangleFilterThreshold" title="qgis.core.QgsPointCloudRenderer.setHorizontalTriangleFilterThreshold"><code class="xref py py-func docutils literal notranslate"><span class="pre">setHorizontalTriangleFilterThreshold()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setHorizontalTriangleFilterUnit" title="qgis.core.QgsPointCloudRenderer.setHorizontalTriangleFilterUnit"><code class="xref py py-func docutils literal notranslate"><span class="pre">setHorizontalTriangleFilterUnit()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilter" title="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilter"><code class="xref py py-func docutils literal notranslate"><span class="pre">horizontalTriangleFilter()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.36.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.setHorizontalTriangleFilterThreshold">
+<span class="sig-name descname"><span class="pre">setHorizontalTriangleFilterThreshold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L645"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.setHorizontalTriangleFilterThreshold" title="Link to this definition">¶</a></dt>
+<dd><p>Sets threshold for filtering of triangles. This only applies when
+<a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.renderAsTriangles" title="qgis.core.QgsPointCloudRenderer.renderAsTriangles"><code class="xref py py-func docutils literal notranslate"><span class="pre">renderAsTriangles()</span></code></a> and
+<a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilter" title="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilter"><code class="xref py py-func docutils literal notranslate"><span class="pre">horizontalTriangleFilter()</span></code></a> are both
+enabled. If any edge of a triangle is horizontally longer than the
+threshold, such triangle will not get rendered. Units of the threshold
+value are given by
+<code class="xref py py-func docutils literal notranslate"><span class="pre">horizontalTriangleFilterUnits()</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilter" title="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilter"><code class="xref py py-func docutils literal notranslate"><span class="pre">horizontalTriangleFilter()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterUnit" title="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterUnit"><code class="xref py py-func docutils literal notranslate"><span class="pre">horizontalTriangleFilterUnit()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterThreshold" title="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterThreshold"><code class="xref py py-func docutils literal notranslate"><span class="pre">horizontalTriangleFilterThreshold()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.36.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>threshold</strong> (<em>float</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.setHorizontalTriangleFilterUnit">
+<span class="sig-name descname"><span class="pre">setHorizontalTriangleFilterUnit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RenderUnit" title="qgis.core.Qgis.RenderUnit"><span class="pre">Qgis.RenderUnit</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L667"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.setHorizontalTriangleFilterUnit" title="Link to this definition">¶</a></dt>
+<dd><p>Sets units of the threshold for filtering of triangles. This only
+applies when <a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.renderAsTriangles" title="qgis.core.QgsPointCloudRenderer.renderAsTriangles"><code class="xref py py-func docutils literal notranslate"><span class="pre">renderAsTriangles()</span></code></a> and
+<a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilter" title="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilter"><code class="xref py py-func docutils literal notranslate"><span class="pre">horizontalTriangleFilter()</span></code></a> are both
+enabled.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilter" title="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilter"><code class="xref py py-func docutils literal notranslate"><span class="pre">horizontalTriangleFilter()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterThreshold" title="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterThreshold"><code class="xref py py-func docutils literal notranslate"><span class="pre">horizontalTriangleFilterThreshold()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterUnit" title="qgis.core.QgsPointCloudRenderer.horizontalTriangleFilterUnit"><code class="xref py py-func docutils literal notranslate"><span class="pre">horizontalTriangleFilterUnit()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.36.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>unit</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.RenderUnit" title="qgis.core.Qgis.RenderUnit"><em>Qgis.RenderUnit</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.setLabelTextFormat">
+<span class="sig-name descname"><span class="pre">setLabelTextFormat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">textFormat</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsTextFormat.html#qgis.core.QgsTextFormat" title="qgis.core.QgsTextFormat"><span class="pre">QgsTextFormat</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L696"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.setLabelTextFormat" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the text format renderers should use for rendering labels</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.42.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>textFormat</strong> (<a class="reference internal" href="QgsTextFormat.html#qgis.core.QgsTextFormat" title="qgis.core.QgsTextFormat"><em>QgsTextFormat</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.setMaximumScreenError">
+<span class="sig-name descname"><span class="pre">setMaximumScreenError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L565"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.setMaximumScreenError" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the maximum screen <code class="docutils literal notranslate"><span class="pre">error</span></code> allowed when rendering the point
+cloud.</p>
+<p>Larger values result in a faster render with less points rendered.</p>
+<p>Units are set via
+<a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setMaximumScreenErrorUnit" title="qgis.core.QgsPointCloudRenderer.setMaximumScreenErrorUnit"><code class="xref py py-func docutils literal notranslate"><span class="pre">setMaximumScreenErrorUnit()</span></code></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.maximumScreenError" title="qgis.core.QgsPointCloudRenderer.maximumScreenError"><code class="xref py py-func docutils literal notranslate"><span class="pre">maximumScreenError()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setMaximumScreenErrorUnit" title="qgis.core.QgsPointCloudRenderer.setMaximumScreenErrorUnit"><code class="xref py py-func docutils literal notranslate"><span class="pre">setMaximumScreenErrorUnit()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>error</strong> (<em>float</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.setMaximumScreenErrorUnit">
+<span class="sig-name descname"><span class="pre">setMaximumScreenErrorUnit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RenderUnit" title="qgis.core.Qgis.RenderUnit"><span class="pre">Qgis.RenderUnit</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L581"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.setMaximumScreenErrorUnit" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the <code class="docutils literal notranslate"><span class="pre">unit</span></code> for the maximum screen error allowed when rendering
+the point cloud.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setMaximumScreenError" title="qgis.core.QgsPointCloudRenderer.setMaximumScreenError"><code class="xref py py-func docutils literal notranslate"><span class="pre">setMaximumScreenError()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.maximumScreenErrorUnit" title="qgis.core.QgsPointCloudRenderer.maximumScreenErrorUnit"><code class="xref py py-func docutils literal notranslate"><span class="pre">maximumScreenErrorUnit()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>unit</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.RenderUnit" title="qgis.core.Qgis.RenderUnit"><em>Qgis.RenderUnit</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.setPointSize">
+<span class="sig-name descname"><span class="pre">setPointSize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L467"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.setPointSize" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the point <code class="docutils literal notranslate"><span class="pre">size</span></code>. Point size units are specified via
+<a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setPointSizeUnit" title="qgis.core.QgsPointCloudRenderer.setPointSizeUnit"><code class="xref py py-func docutils literal notranslate"><span class="pre">setPointSizeUnit()</span></code></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.pointSize" title="qgis.core.QgsPointCloudRenderer.pointSize"><code class="xref py py-func docutils literal notranslate"><span class="pre">pointSize()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setPointSizeUnit" title="qgis.core.QgsPointCloudRenderer.setPointSizeUnit"><code class="xref py py-func docutils literal notranslate"><span class="pre">setPointSizeUnit()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setPointSizeMapUnitScale" title="qgis.core.QgsPointCloudRenderer.setPointSizeMapUnitScale"><code class="xref py py-func docutils literal notranslate"><span class="pre">setPointSizeMapUnitScale()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>size</strong> (<em>float</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.setPointSizeMapUnitScale">
+<span class="sig-name descname"><span class="pre">setPointSizeMapUnitScale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapUnitScale.html#qgis.core.QgsMapUnitScale" title="qgis.core.QgsMapUnitScale"><span class="pre">QgsMapUnitScale</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L503"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.setPointSizeMapUnitScale" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the map unit <code class="docutils literal notranslate"><span class="pre">scale</span></code> used for the point size.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.pointSizeMapUnitScale" title="qgis.core.QgsPointCloudRenderer.pointSizeMapUnitScale"><code class="xref py py-func docutils literal notranslate"><span class="pre">pointSizeMapUnitScale()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setPointSize" title="qgis.core.QgsPointCloudRenderer.setPointSize"><code class="xref py py-func docutils literal notranslate"><span class="pre">setPointSize()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setPointSizeUnit" title="qgis.core.QgsPointCloudRenderer.setPointSizeUnit"><code class="xref py py-func docutils literal notranslate"><span class="pre">setPointSizeUnit()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>scale</strong> (<a class="reference internal" href="QgsMapUnitScale.html#qgis.core.QgsMapUnitScale" title="qgis.core.QgsMapUnitScale"><em>QgsMapUnitScale</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.setPointSizeUnit">
+<span class="sig-name descname"><span class="pre">setPointSizeUnit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RenderUnit" title="qgis.core.Qgis.RenderUnit"><span class="pre">Qgis.RenderUnit</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L487"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.setPointSizeUnit" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the <code class="docutils literal notranslate"><span class="pre">units</span></code> used for the point size.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setPointSize" title="qgis.core.QgsPointCloudRenderer.setPointSize"><code class="xref py py-func docutils literal notranslate"><span class="pre">setPointSize()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.pointSizeUnit" title="qgis.core.QgsPointCloudRenderer.pointSizeUnit"><code class="xref py py-func docutils literal notranslate"><span class="pre">pointSizeUnit()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.setPointSizeMapUnitScale" title="qgis.core.QgsPointCloudRenderer.setPointSizeMapUnitScale"><code class="xref py py-func docutils literal notranslate"><span class="pre">setPointSizeMapUnitScale()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>units</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.RenderUnit" title="qgis.core.Qgis.RenderUnit"><em>Qgis.RenderUnit</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.setPointSymbol">
+<span class="sig-name descname"><span class="pre">setPointSymbol</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">symbol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.PointCloudSymbol" title="qgis.core.Qgis.PointCloudSymbol"><span class="pre">Qgis.PointCloudSymbol</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L541"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.setPointSymbol" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the <code class="docutils literal notranslate"><span class="pre">symbol</span></code> used by the renderer for drawing points.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.pointSymbol" title="qgis.core.QgsPointCloudRenderer.pointSymbol"><code class="xref py py-func docutils literal notranslate"><span class="pre">pointSymbol()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>symbol</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.PointCloudSymbol" title="qgis.core.Qgis.PointCloudSymbol"><em>Qgis.PointCloudSymbol</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.setRenderAsTriangles">
+<span class="sig-name descname"><span class="pre">setRenderAsTriangles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">asTriangles</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L595"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.setRenderAsTriangles" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether points are triangulated to render solid surface</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.36.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>asTriangles</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.setShowLabels">
+<span class="sig-name descname"><span class="pre">setShowLabels</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L683"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.setShowLabels" title="Link to this definition">¶</a></dt>
+<dd><p>Set whether the renderer should also render file labels inside extent</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.42.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>show</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.setZoomOutBehavior">
+<span class="sig-name descname"><span class="pre">setZoomOutBehavior</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">behavior</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.PointCloudZoomOutRenderBehavior" title="qgis.core.Qgis.PointCloudZoomOutRenderBehavior"><span class="pre">Qgis.PointCloudZoomOutRenderBehavior</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L708"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.setZoomOutBehavior" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the renderer behavior when zoomed out</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.42.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>behavior</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.PointCloudZoomOutRenderBehavior" title="qgis.core.Qgis.PointCloudZoomOutRenderBehavior"><em>Qgis.PointCloudZoomOutRenderBehavior</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.showLabels">
+<span class="sig-name descname"><span class="pre">showLabels</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L690"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.showLabels" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether the renderer shows file labels inside the extent
+rectangle</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.42.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.startRender">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">startRender</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointCloudRenderContext.html#qgis.core.QgsPointCloudRenderContext" title="qgis.core.QgsPointCloudRenderContext"><span class="pre">QgsPointCloudRenderContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L433"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.startRender" title="Link to this definition">¶</a></dt>
+<dd><p>Must be called when a new render cycle is started. A call to
+<a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.startRender" title="qgis.core.QgsPointCloudRenderer.startRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">startRender()</span></code></a> must always be followed by
+a corresponding call to <a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.stopRender" title="qgis.core.QgsPointCloudRenderer.stopRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">stopRender()</span></code></a>
+after all features have been rendered.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.stopRender" title="qgis.core.QgsPointCloudRenderer.stopRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">stopRender()</span></code></a></p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This method is not thread safe. Before calling <a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.startRender" title="qgis.core.QgsPointCloudRenderer.startRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">startRender()</span></code></a> in a non-main thread,
+the renderer should instead be cloned and <a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.startRender" title="qgis.core.QgsPointCloudRenderer.startRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">startRender()</span></code></a>/<a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.stopRender" title="qgis.core.QgsPointCloudRenderer.stopRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">stopRender()</span></code></a> called on the clone.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsPointCloudRenderContext.html#qgis.core.QgsPointCloudRenderContext" title="qgis.core.QgsPointCloudRenderContext"><em>QgsPointCloudRenderContext</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.stopRender">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">stopRender</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointCloudRenderContext.html#qgis.core.QgsPointCloudRenderContext" title="qgis.core.QgsPointCloudRenderContext"><span class="pre">QgsPointCloudRenderContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L445"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.stopRender" title="Link to this definition">¶</a></dt>
+<dd><p>Must be called when a render cycle has finished, to allow the renderer
+to clean up.</p>
+<p>Calls to <a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.stopRender" title="qgis.core.QgsPointCloudRenderer.stopRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">stopRender()</span></code></a> must always be
+preceded by a call to <a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.startRender" title="qgis.core.QgsPointCloudRenderer.startRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">startRender()</span></code></a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This method is not thread safe. Before calling <a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.startRender" title="qgis.core.QgsPointCloudRenderer.startRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">startRender()</span></code></a> in a non-main thread,
+the renderer should instead be cloned and <a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.startRender" title="qgis.core.QgsPointCloudRenderer.startRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">startRender()</span></code></a>/<a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.stopRender" title="qgis.core.QgsPointCloudRenderer.stopRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">stopRender()</span></code></a> called on the clone.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsPointCloudRenderer.startRender" title="qgis.core.QgsPointCloudRenderer.startRender"><code class="xref py py-func docutils literal notranslate"><span class="pre">startRender()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsPointCloudRenderContext.html#qgis.core.QgsPointCloudRenderContext" title="qgis.core.QgsPointCloudRenderContext"><em>QgsPointCloudRenderContext</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.type">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L351"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.type" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the identifier of the renderer type.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.usedAttributes">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">usedAttributes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointCloudRenderContext.html#qgis.core.QgsPointCloudRenderContext" title="qgis.core.QgsPointCloudRenderContext"><span class="pre">QgsPointCloudRenderContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.usedAttributes" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of attributes required by this renderer. Attributes not
+listed in here may not be requested from the provider at rendering time.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>the “X” and “Y” attributes will always be fetched and do not need to be explicitly
+returned here.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsPointCloudRenderContext.html#qgis.core.QgsPointCloudRenderContext" title="qgis.core.QgsPointCloudRenderContext"><em>QgsPointCloudRenderContext</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>set[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.willRenderPoint">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">willRenderPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pointAttributes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L390"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.willRenderPoint" title="Link to this definition">¶</a></dt>
+<dd><p>Checks whether the point holding <code class="docutils literal notranslate"><span class="pre">pointAttributes</span></code> attributes will be
+rendered By default if not overridden in the subclass renderer will
+return true ( the renderer is responsible for the filtering behavior )</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pointAttributes</strong> (<em>dict</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>, </em><a class="reference internal" href="Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsPointCloudRenderer.zoomOutBehavior">
+<span class="sig-name descname"><span class="pre">zoomOutBehavior</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.PointCloudZoomOutRenderBehavior" title="qgis.core.Qgis.PointCloudZoomOutRenderBehavior"><span class="pre">Qgis.PointCloudZoomOutRenderBehavior</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/pointcloud/qgspointcloudrenderer.h#L714"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsPointCloudRenderer.zoomOutBehavior" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the renderer behavior when zoomed out</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.42.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.PointCloudZoomOutRenderBehavior" title="qgis.core.Qgis.PointCloudZoomOutRenderBehavior">Qgis.PointCloudZoomOutRenderBehavior</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

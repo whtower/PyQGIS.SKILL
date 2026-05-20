@@ -1,0 +1,648 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsProfilePlotRenderer</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsProfilePlotRenderer.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsProfilePoint" href="QgsProfilePoint.html" />
+    <link rel="prev" title="Class: QgsProfileIdentifyResults" href="QgsProfileIdentifyResults.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsProfilePlotRenderer</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsProfilePlotRenderer">
+<span id="class-qgsprofileplotrenderer"></span><h1>Class: QgsProfilePlotRenderer<a class="headerlink" href="#module-QgsProfilePlotRenderer" title="Link to this heading">¶</a></h1>
+<p>Generates and renders elevation profile plots.</p>
+<p>This class has two roles:</p>
+<ol class="arabic simple">
+<li><p>Extraction and generation of the raw elevation profiles from a list of <a class="reference internal" href="QgsAbstractProfileSource.html#module-QgsAbstractProfileSource" title="QgsAbstractProfileSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAbstractProfileSource</span></code></a> objects.</p></li>
+<li><p>Rendering the results</p></li>
+</ol>
+<p>Step 1, involving the generation of the elevation profiles only needs to
+occur once. This is done via a call to <a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.startGeneration" title="qgis.core.QgsProfilePlotRenderer.startGeneration"><code class="xref py py-func docutils literal notranslate"><span class="pre">startGeneration()</span></code></a>,
+which commences generation of the profiles from each source in a
+separate background thread. When the generation is completed for all
+sources the <a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.generationFinished" title="qgis.core.QgsProfilePlotRenderer.generationFinished"><code class="xref py py-func docutils literal notranslate"><span class="pre">generationFinished()</span></code></a> signal is emitted.</p>
+<p>After the profile is generated, it can be rendered. The rendering step
+may be undertaken multiple times (e.g. to render to different image
+sizes or data ranges) without having to re-generate the raw profile
+data.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.26.</span></p>
+</div>
+<p><a class="reference external" href="QgsProfilePlotRenderer-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-bb4eada14daefdcdc8858fb1a80cd2147f1c72cc.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsProfilePlotRenderer</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.__init__" title="qgis.core.QgsProfilePlotRenderer.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.asFeatures" title="qgis.core.QgsProfilePlotRenderer.asFeatures"><code class="xref py py-obj docutils literal notranslate"><span class="pre">asFeatures</span></code></a></p></td>
+<td><p>Exports the profile results as a set of features.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.cancelGeneration" title="qgis.core.QgsProfilePlotRenderer.cancelGeneration"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cancelGeneration</span></code></a></p></td>
+<td><p>Stop the generation job - does not return until the job has terminated.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.cancelGenerationWithoutBlocking" title="qgis.core.QgsProfilePlotRenderer.cancelGenerationWithoutBlocking"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cancelGenerationWithoutBlocking</span></code></a></p></td>
+<td><p>Triggers cancellation of the generation job without blocking.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.generateSynchronously" title="qgis.core.QgsProfilePlotRenderer.generateSynchronously"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generateSynchronously</span></code></a></p></td>
+<td><p>Generate the profile results synchronously in this thread.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.identify" title="qgis.core.QgsProfilePlotRenderer.identify"><code class="xref py py-obj docutils literal notranslate"><span class="pre">identify</span></code></a></p></td>
+<td><p>Identify results visible at the specified profile <cite>point</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.invalidateAllRefinableSources" title="qgis.core.QgsProfilePlotRenderer.invalidateAllRefinableSources"><code class="xref py py-obj docutils literal notranslate"><span class="pre">invalidateAllRefinableSources</span></code></a></p></td>
+<td><p>Invalidates previous results from all refinable sources.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.invalidateResults" title="qgis.core.QgsProfilePlotRenderer.invalidateResults"><code class="xref py py-obj docutils literal notranslate"><span class="pre">invalidateResults</span></code></a></p></td>
+<td><p>Invalidates the profile results from the source with matching ID.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.isActive" title="qgis.core.QgsProfilePlotRenderer.isActive"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isActive</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the generation job is currently running in background.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.regenerateInvalidatedResults" title="qgis.core.QgsProfilePlotRenderer.regenerateInvalidatedResults"><code class="xref py py-obj docutils literal notranslate"><span class="pre">regenerateInvalidatedResults</span></code></a></p></td>
+<td><p>Starts a background regeneration of any invalidated results and immediately returns.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.render" title="qgis.core.QgsProfilePlotRenderer.render"><code class="xref py py-obj docutils literal notranslate"><span class="pre">render</span></code></a></p></td>
+<td><p>Renders a portion of the profile using the specified render <cite>context</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.renderSubsectionsIndicator" title="qgis.core.QgsProfilePlotRenderer.renderSubsectionsIndicator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">renderSubsectionsIndicator</span></code></a></p></td>
+<td><p>Renders the vertices of the profile curve as vertical lines using the specified render <cite>context</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.renderToImage" title="qgis.core.QgsProfilePlotRenderer.renderToImage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">renderToImage</span></code></a></p></td>
+<td><p>Renders a portion of the profile to an image with the given <cite>width</cite> and <cite>height</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.replaceSource" title="qgis.core.QgsProfilePlotRenderer.replaceSource"><code class="xref py py-obj docutils literal notranslate"><span class="pre">replaceSource</span></code></a></p></td>
+<td><p>Replaces the existing source with matching ID.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.setContext" title="qgis.core.QgsProfilePlotRenderer.setContext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setContext</span></code></a></p></td>
+<td><p>Sets the <cite>context</cite> in which the profile generation will occur.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.setSubsectionsSymbol" title="qgis.core.QgsProfilePlotRenderer.setSubsectionsSymbol"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setSubsectionsSymbol</span></code></a></p></td>
+<td><p>Sets the <cite>symbol</cite> used to draw the subsections.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.snapPoint" title="qgis.core.QgsProfilePlotRenderer.snapPoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">snapPoint</span></code></a></p></td>
+<td><p>Snap a <cite>point</cite> to the results.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.sourceIds" title="qgis.core.QgsProfilePlotRenderer.sourceIds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sourceIds</span></code></a></p></td>
+<td><p>Returns the ordered list of source IDs for the sources used by the renderer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.startGeneration" title="qgis.core.QgsProfilePlotRenderer.startGeneration"><code class="xref py py-obj docutils literal notranslate"><span class="pre">startGeneration</span></code></a></p></td>
+<td><p>Start the generation job and immediately return.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.subsectionsSymbol" title="qgis.core.QgsProfilePlotRenderer.subsectionsSymbol"><code class="xref py py-obj docutils literal notranslate"><span class="pre">subsectionsSymbol</span></code></a></p></td>
+<td><p>Returns the line symbol used to draw the subsections.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.waitForFinished" title="qgis.core.QgsProfilePlotRenderer.waitForFinished"><code class="xref py py-obj docutils literal notranslate"><span class="pre">waitForFinished</span></code></a></p></td>
+<td><p>Block until the current job has finished.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.zRange" title="qgis.core.QgsProfilePlotRenderer.zRange"><code class="xref py py-obj docutils literal notranslate"><span class="pre">zRange</span></code></a></p></td>
+<td><p>Returns the limits of the retrieved elevation values.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.defaultSubSectionsSymbol" title="qgis.core.QgsProfilePlotRenderer.defaultSubSectionsSymbol"><code class="xref py py-obj docutils literal notranslate"><span class="pre">defaultSubSectionsSymbol</span></code></a></p></td>
+<td><p>Returns the default line symbol to use for subsections lines.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.generationFinished" title="qgis.core.QgsProfilePlotRenderer.generationFinished"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generationFinished</span></code></a></p></td>
+<td><p>Emitted when the profile generation is finished (or canceled).</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsProfilePlotRenderer</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/elevation/qgsprofilerenderer.h#L59"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QObject</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sources</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsAbstractProfileSource.html#qgis.core.QgsAbstractProfileSource" title="qgis.core.QgsAbstractProfileSource"><span class="pre">QgsAbstractProfileSource</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProfileRequest.html#qgis.core.QgsProfileRequest" title="qgis.core.QgsProfileRequest"><span class="pre">QgsProfileRequest</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for QgsProfilePlotRenderer, using the provided list of
+profile <code class="docutils literal notranslate"><span class="pre">sources</span></code> to generate the results.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sources</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="QgsAbstractProfileSource.html#qgis.core.QgsAbstractProfileSource" title="qgis.core.QgsAbstractProfileSource"><em>QgsAbstractProfileSource</em></a><em>]</em>)</p></li>
+<li><p><strong>request</strong> (<a class="reference internal" href="QgsProfileRequest.html#qgis.core.QgsProfileRequest" title="qgis.core.QgsProfileRequest"><em>QgsProfileRequest</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.asFeatures">
+<span class="sig-name descname"><span class="pre">asFeatures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.ProfileExportType" title="qgis.core.Qgis.ProfileExportType"><span class="pre">Qgis.ProfileExportType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">feedback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><span class="pre">QgsFeedback</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsAbstractProfileResults.html#qgis.core.QgsAbstractProfileResults.Feature" title="qgis.core.QgsAbstractProfileResults.Feature"><span class="pre">QgsAbstractProfileResults.Feature</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.asFeatures" title="Link to this definition">¶</a></dt>
+<dd><p>Exports the profile results as a set of features.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.32.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>type</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.ProfileExportType" title="qgis.core.Qgis.ProfileExportType"><em>Qgis.ProfileExportType</em></a>)</p></li>
+<li><p><strong>feedback</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsFeedback.html#qgis.core.QgsFeedback" title="qgis.core.QgsFeedback"><em>QgsFeedback</em></a><em>] </em><em>= None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsAbstractProfileResults.html#qgis.core.QgsAbstractProfileResults.Feature" title="qgis.core.QgsAbstractProfileResults.Feature">QgsAbstractProfileResults.Feature</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.cancelGeneration">
+<span class="sig-name descname"><span class="pre">cancelGeneration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/elevation/qgsprofilerenderer.h#L114"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.cancelGeneration" title="Link to this definition">¶</a></dt>
+<dd><p>Stop the generation job - does not return until the job has terminated.
+Does nothing if the generation is not active.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.cancelGenerationWithoutBlocking">
+<span class="sig-name descname"><span class="pre">cancelGenerationWithoutBlocking</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/elevation/qgsprofilerenderer.h#L121"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.cancelGenerationWithoutBlocking" title="Link to this definition">¶</a></dt>
+<dd><p>Triggers cancellation of the generation job without blocking. The
+generation job will continue to operate until it is able to cancel, at
+which stage the <a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.generationFinished" title="qgis.core.QgsProfilePlotRenderer.generationFinished"><code class="xref py py-func docutils literal notranslate"><span class="pre">generationFinished()</span></code></a>
+signal will be emitted. Does nothing if the generation is not active.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.defaultSubSectionsSymbol">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">defaultSubSectionsSymbol</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsLineSymbol.html#qgis.core.QgsLineSymbol" title="qgis.core.QgsLineSymbol"><span class="pre">QgsLineSymbol</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.defaultSubSectionsSymbol" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the default line symbol to use for subsections lines.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.setSubsectionsSymbol" title="qgis.core.QgsProfilePlotRenderer.setSubsectionsSymbol"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSubsectionsSymbol()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.44.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsLineSymbol.html#qgis.core.QgsLineSymbol" title="qgis.core.QgsLineSymbol">QgsLineSymbol</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.generateSynchronously">
+<span class="sig-name descname"><span class="pre">generateSynchronously</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/elevation/qgsprofilerenderer.h#L108"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.generateSynchronously" title="Link to this definition">¶</a></dt>
+<dd><p>Generate the profile results synchronously in this thread. The function
+does not return until the generation is complete.</p>
+<p>This is an alternative to ordinary API (using
+<a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.startGeneration" title="qgis.core.QgsProfilePlotRenderer.startGeneration"><code class="xref py py-func docutils literal notranslate"><span class="pre">startGeneration()</span></code></a> + waiting for
+<a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.generationFinished" title="qgis.core.QgsProfilePlotRenderer.generationFinished"><code class="xref py py-func docutils literal notranslate"><span class="pre">generationFinished()</span></code></a> signal). Users are
+discouraged to use this method unless they have a strong reason for
+doing it. The synchronous generation blocks the main thread, making the
+application unresponsive. Also, it is not possible to cancel generation
+while it is in progress.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.30.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.generationFinished">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">generationFinished</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/elevation/qgsprofilerenderer.h#L246"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.generationFinished" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the profile generation is finished (or canceled).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.identify">
+<span class="sig-name descname"><span class="pre">identify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProfilePoint.html#qgis.core.QgsProfilePoint" title="qgis.core.QgsProfilePoint"><span class="pre">QgsProfilePoint</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProfileIdentifyContext.html#qgis.core.QgsProfileIdentifyContext" title="qgis.core.QgsProfileIdentifyContext"><span class="pre">QgsProfileIdentifyContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsProfileIdentifyResults.html#qgis.core.QgsProfileIdentifyResults" title="qgis.core.QgsProfileIdentifyResults"><span class="pre">QgsProfileIdentifyResults</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.identify" title="Link to this definition">¶</a></dt>
+<dd><p>Identify results visible at the specified profile <code class="docutils literal notranslate"><span class="pre">point</span></code>.</p>
+<p>identify(self, distanceRange: <a class="reference internal" href="QgsDoubleRange.html#qgis.core.QgsDoubleRange" title="qgis.core.QgsDoubleRange"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDoubleRange</span></code></a>, elevationRange: <a class="reference internal" href="QgsDoubleRange.html#qgis.core.QgsDoubleRange" title="qgis.core.QgsDoubleRange"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsDoubleRange</span></code></a>, context: <a class="reference internal" href="QgsProfileIdentifyContext.html#qgis.core.QgsProfileIdentifyContext" title="qgis.core.QgsProfileIdentifyContext"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProfileIdentifyContext</span></code></a>) -&gt; list[QgsProfileIdentifyResults]
+Identify results visible within the specified ranges.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>point</strong> (<a class="reference internal" href="QgsProfilePoint.html#qgis.core.QgsProfilePoint" title="qgis.core.QgsProfilePoint"><em>QgsProfilePoint</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsProfileIdentifyContext.html#qgis.core.QgsProfileIdentifyContext" title="qgis.core.QgsProfileIdentifyContext"><em>QgsProfileIdentifyContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsProfileIdentifyResults.html#qgis.core.QgsProfileIdentifyResults" title="qgis.core.QgsProfileIdentifyResults">QgsProfileIdentifyResults</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.invalidateAllRefinableSources">
+<span class="sig-name descname"><span class="pre">invalidateAllRefinableSources</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/elevation/qgsprofilerenderer.h#L139"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.invalidateAllRefinableSources" title="Link to this definition">¶</a></dt>
+<dd><p>Invalidates previous results from all refinable sources.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.invalidateResults">
+<span class="sig-name descname"><span class="pre">invalidateResults</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsAbstractProfileSource.html#qgis.core.QgsAbstractProfileSource" title="qgis.core.QgsAbstractProfileSource"><span class="pre">QgsAbstractProfileSource</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/elevation/qgsprofilerenderer.h#L157"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.invalidateResults" title="Link to this definition">¶</a></dt>
+<dd><p>Invalidates the profile results from the source with matching ID.</p>
+<p>The matching stored source will be deleted and replaced with <code class="docutils literal notranslate"><span class="pre">source</span></code>.</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if results were previously stored for the matching
+source and have been invalidated.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.regenerateInvalidatedResults" title="qgis.core.QgsProfilePlotRenderer.regenerateInvalidatedResults"><code class="xref py py-func docutils literal notranslate"><span class="pre">regenerateInvalidatedResults()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>source</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsAbstractProfileSource.html#qgis.core.QgsAbstractProfileSource" title="qgis.core.QgsAbstractProfileSource"><em>QgsAbstractProfileSource</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.isActive">
+<span class="sig-name descname"><span class="pre">isActive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/elevation/qgsprofilerenderer.h#L127"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.isActive" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the generation job is currently running in
+background.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.regenerateInvalidatedResults">
+<span class="sig-name descname"><span class="pre">regenerateInvalidatedResults</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/elevation/qgsprofilerenderer.h#L166"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.regenerateInvalidatedResults" title="Link to this definition">¶</a></dt>
+<dd><p>Starts a background regeneration of any invalidated results and
+immediately returns.</p>
+<p>Does nothing if the generation is already in progress.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.invalidateResults" title="qgis.core.QgsProfilePlotRenderer.invalidateResults"><code class="xref py py-func docutils literal notranslate"><span class="pre">invalidateResults()</span></code></a></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.render">
+<span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><span class="pre">QgsRenderContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distanceMin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distanceMax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zMin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zMax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sourceId</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/elevation/qgsprofilerenderer.h#L185"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.render" title="Link to this definition">¶</a></dt>
+<dd><p>Renders a portion of the profile using the specified render <code class="docutils literal notranslate"><span class="pre">context</span></code>.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">sourceId</span></code> is empty then all sources will be rendered, otherwise
+only the matching source will be rendered.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><em>QgsRenderContext</em></a>)</p></li>
+<li><p><strong>width</strong> (<em>float</em>)</p></li>
+<li><p><strong>height</strong> (<em>float</em>)</p></li>
+<li><p><strong>distanceMin</strong> (<em>float</em>)</p></li>
+<li><p><strong>distanceMax</strong> (<em>float</em>)</p></li>
+<li><p><strong>zMin</strong> (<em>float</em>)</p></li>
+<li><p><strong>zMax</strong> (<em>float</em>)</p></li>
+<li><p><strong>sourceId</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.renderSubsectionsIndicator">
+<span class="sig-name descname"><span class="pre">renderSubsectionsIndicator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><span class="pre">QgsRenderContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">plotArea</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QRectF</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distanceMin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distanceMax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zMin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zMax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/elevation/qgsprofilerenderer.h#L219"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.renderSubsectionsIndicator" title="Link to this definition">¶</a></dt>
+<dd><p>Renders the vertices of the profile curve as vertical lines using the
+specified render <code class="docutils literal notranslate"><span class="pre">context</span></code>. The style of the lines the style
+corresponds to the symbol defined by
+<a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.setSubsectionsSymbol" title="qgis.core.QgsProfilePlotRenderer.setSubsectionsSymbol"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSubsectionsSymbol()</span></code></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.setSubsectionsSymbol" title="qgis.core.QgsProfilePlotRenderer.setSubsectionsSymbol"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSubsectionsSymbol()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.44.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><em>QgsRenderContext</em></a>)</p></li>
+<li><p><strong>plotArea</strong> (<em>QRectF</em>)</p></li>
+<li><p><strong>distanceMin</strong> (<em>float</em>)</p></li>
+<li><p><strong>distanceMax</strong> (<em>float</em>)</p></li>
+<li><p><strong>zMin</strong> (<em>float</em>)</p></li>
+<li><p><strong>zMax</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.renderToImage">
+<span class="sig-name descname"><span class="pre">renderToImage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distanceMin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distanceMax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zMin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zMax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sourceId</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">devicePixelRatio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QImage</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/elevation/qgsprofilerenderer.h#L178"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.renderToImage" title="Link to this definition">¶</a></dt>
+<dd><p>Renders a portion of the profile to an image with the given <code class="docutils literal notranslate"><span class="pre">width</span></code>
+and <code class="docutils literal notranslate"><span class="pre">height</span></code>.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">sourceId</span></code> is empty then all sources will be rendered, otherwise
+only the matching source will be rendered.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>width</strong> (<em>int</em>)</p></li>
+<li><p><strong>height</strong> (<em>int</em>)</p></li>
+<li><p><strong>distanceMin</strong> (<em>float</em>)</p></li>
+<li><p><strong>distanceMax</strong> (<em>float</em>)</p></li>
+<li><p><strong>zMin</strong> (<em>float</em>)</p></li>
+<li><p><strong>zMax</strong> (<em>float</em>)</p></li>
+<li><p><strong>sourceId</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+<li><p><strong>devicePixelRatio</strong> (<em>float = 1</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QImage</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.replaceSource">
+<span class="sig-name descname"><span class="pre">replaceSource</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsAbstractProfileSource.html#qgis.core.QgsAbstractProfileSource" title="qgis.core.QgsAbstractProfileSource"><span class="pre">QgsAbstractProfileSource</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/elevation/qgsprofilerenderer.h#L146"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.replaceSource" title="Link to this definition">¶</a></dt>
+<dd><p>Replaces the existing source with matching ID.</p>
+<p>The matching stored source will be deleted and replaced with <code class="docutils literal notranslate"><span class="pre">source</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>source</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsAbstractProfileSource.html#qgis.core.QgsAbstractProfileSource" title="qgis.core.QgsAbstractProfileSource"><em>QgsAbstractProfileSource</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.setContext">
+<span class="sig-name descname"><span class="pre">setContext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProfileGenerationContext.html#qgis.core.QgsProfileGenerationContext" title="qgis.core.QgsProfileGenerationContext"><span class="pre">QgsProfileGenerationContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/elevation/qgsprofilerenderer.h#L134"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.setContext" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the <code class="docutils literal notranslate"><span class="pre">context</span></code> in which the profile generation will occur.</p>
+<p>Depending on the sources present, this may trigger automatically a
+regeneration of results.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsProfileGenerationContext.html#qgis.core.QgsProfileGenerationContext" title="qgis.core.QgsProfileGenerationContext"><em>QgsProfileGenerationContext</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.setSubsectionsSymbol">
+<span class="sig-name descname"><span class="pre">setSubsectionsSymbol</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">symbol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsLineSymbol.html#qgis.core.QgsLineSymbol" title="qgis.core.QgsLineSymbol"><span class="pre">QgsLineSymbol</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/elevation/qgsprofilerenderer.h#L210"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.setSubsectionsSymbol" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the <code class="docutils literal notranslate"><span class="pre">symbol</span></code> used to draw the subsections. If <code class="docutils literal notranslate"><span class="pre">symbol</span></code> is
+<code class="docutils literal notranslate"><span class="pre">None</span></code>, the subsections are not drawn. Ownership of <code class="docutils literal notranslate"><span class="pre">symbol</span></code> is
+transferred.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.subsectionsSymbol" title="qgis.core.QgsProfilePlotRenderer.subsectionsSymbol"><code class="xref py py-func docutils literal notranslate"><span class="pre">subsectionsSymbol()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.44.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>symbol</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsLineSymbol.html#qgis.core.QgsLineSymbol" title="qgis.core.QgsLineSymbol"><em>QgsLineSymbol</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.snapPoint">
+<span class="sig-name descname"><span class="pre">snapPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProfilePoint.html#qgis.core.QgsProfilePoint" title="qgis.core.QgsProfilePoint"><span class="pre">QgsProfilePoint</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProfileSnapContext.html#qgis.core.QgsProfileSnapContext" title="qgis.core.QgsProfileSnapContext"><span class="pre">QgsProfileSnapContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsProfileSnapResult.html#qgis.core.QgsProfileSnapResult" title="qgis.core.QgsProfileSnapResult"><span class="pre">QgsProfileSnapResult</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/elevation/qgsprofilerenderer.h#L224"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.snapPoint" title="Link to this definition">¶</a></dt>
+<dd><p>Snap a <code class="docutils literal notranslate"><span class="pre">point</span></code> to the results.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>point</strong> (<a class="reference internal" href="QgsProfilePoint.html#qgis.core.QgsProfilePoint" title="qgis.core.QgsProfilePoint"><em>QgsProfilePoint</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsProfileSnapContext.html#qgis.core.QgsProfileSnapContext" title="qgis.core.QgsProfileSnapContext"><em>QgsProfileSnapContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsProfileSnapResult.html#qgis.core.QgsProfileSnapResult" title="qgis.core.QgsProfileSnapResult">QgsProfileSnapResult</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.sourceIds">
+<span class="sig-name descname"><span class="pre">sourceIds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/elevation/qgsprofilerenderer.h#L89"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.sourceIds" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the ordered list of source IDs for the sources used by the
+renderer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.startGeneration">
+<span class="sig-name descname"><span class="pre">startGeneration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/elevation/qgsprofilerenderer.h#L95"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.startGeneration" title="Link to this definition">¶</a></dt>
+<dd><p>Start the generation job and immediately return. Does nothing if the
+generation is already in progress.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.subsectionsSymbol">
+<span class="sig-name descname"><span class="pre">subsectionsSymbol</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsLineSymbol.html#qgis.core.QgsLineSymbol" title="qgis.core.QgsLineSymbol"><span class="pre">QgsLineSymbol</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/elevation/qgsprofilerenderer.h#L201"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.subsectionsSymbol" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the line symbol used to draw the subsections.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProfilePlotRenderer.setSubsectionsSymbol" title="qgis.core.QgsProfilePlotRenderer.setSubsectionsSymbol"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSubsectionsSymbol()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.44.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsLineSymbol.html#qgis.core.QgsLineSymbol" title="qgis.core.QgsLineSymbol">QgsLineSymbol</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.waitForFinished">
+<span class="sig-name descname"><span class="pre">waitForFinished</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/elevation/qgsprofilerenderer.h#L124"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.waitForFinished" title="Link to this definition">¶</a></dt>
+<dd><p>Block until the current job has finished.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProfilePlotRenderer.zRange">
+<span class="sig-name descname"><span class="pre">zRange</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsDoubleRange.html#qgis.core.QgsDoubleRange" title="qgis.core.QgsDoubleRange"><span class="pre">QgsDoubleRange</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/elevation/qgsprofilerenderer.h#L171"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProfilePlotRenderer.zRange" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the limits of the retrieved elevation values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsDoubleRange.html#qgis.core.QgsDoubleRange" title="qgis.core.QgsDoubleRange">QgsDoubleRange</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

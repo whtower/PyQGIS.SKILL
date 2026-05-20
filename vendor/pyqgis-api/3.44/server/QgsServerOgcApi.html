@@ -1,0 +1,579 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsServerOgcApi</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestserver/QgsServerOgcApi.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsServerOgcApiHandler" href="QgsServerOgcApiHandler.html" />
+    <link rel="prev" title="Class: QgsServerLogger" href="QgsServerLogger.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../core/index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">server</a></li>
+      <li class="breadcrumb-item active">Class: QgsServerOgcApi</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsServerOgcApi">
+<span id="class-qgsserverogcapi"></span><h1>Class: QgsServerOgcApi<a class="headerlink" href="#module-QgsServerOgcApi" title="Link to this heading">¶</a></h1>
+<p>QGIS Server OGC API endpoint. <a class="reference internal" href="#module-QgsServerOgcApi" title="QgsServerOgcApi"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsServerOgcApi</span></code></a> provides the
+foundation for the new generation of REST-API based OGC services (e.g.
+WFS3).</p>
+<p>This class can be used directly and configured by registering handlers
+as instances of <a class="reference internal" href="QgsServerOgcApiHandler.html#module-QgsServerOgcApiHandler" title="QgsServerOgcApiHandler"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsServerOgcApiHandler</span></code></a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">Handler1</span><span class="p">(</span><span class="n">QgsServerOgcApiHandler</span><span class="p">):</span>
+<span class="w">  </span><span class="sd">&quot;&quot;&quot;A handler, see QgsServerOgcApiHandler for an example&quot;&quot;&quot;</span>
+  <span class="o">...</span>
+
+<span class="n">h</span> <span class="o">=</span> <span class="n">Handler1</span><span class="p">()</span>
+<span class="n">api</span> <span class="o">=</span> <span class="n">QgsServerOgcApi</span><span class="p">(</span><span class="n">serverInterface</span><span class="p">(),</span> <span class="s2">&quot;/api1&quot;</span><span class="p">,</span> <span class="s2">&quot;apione&quot;</span><span class="p">,</span> <span class="s2">&quot;A firs API&quot;</span><span class="p">,</span> <span class="s2">&quot;1.0&quot;</span><span class="p">)</span>
+<span class="n">api</span><span class="o">.</span><span class="n">registerHandler</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
+<span class="n">server</span><span class="o">.</span><span class="n">serverInterface</span><span class="p">()</span><span class="o">.</span><span class="n">serviceRegistry</span><span class="p">()</span><span class="o">.</span><span class="n">registerApi</span><span class="p">(</span><span class="n">api</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<p><a class="reference external" href="QgsServerOgcApi-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-70407372d1e75550e213e1ae13cf5035f4a1a6e7.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.server.QgsServerOgcApi</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsServerApi.html#qgis.server.QgsServerApi" title="qgis.server.QgsServerApi"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsServerApi</span></code></a></p></td>
+<td><p>Server generic API endpoint abstract base class.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.__init__" title="qgis.server.QgsServerOgcApi.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.ContentType" title="qgis.server.QgsServerOgcApi.ContentType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ContentType</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.Rel" title="qgis.server.QgsServerOgcApi.Rel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Rel</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.registerHandler" title="qgis.server.QgsServerOgcApi.registerHandler"><code class="xref py py-obj docutils literal notranslate"><span class="pre">registerHandler</span></code></a></p></td>
+<td><p>Registers an OGC API <cite>handler</cite>, ownership of the handler is transferred to the API</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.contenTypeFromExtension" title="qgis.server.QgsServerOgcApi.contenTypeFromExtension"><code class="xref py py-obj docutils literal notranslate"><span class="pre">contenTypeFromExtension</span></code></a></p></td>
+<td><p>Returns the Content-Type value corresponding to <cite>extension</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.contentTypeFromExtension" title="qgis.server.QgsServerOgcApi.contentTypeFromExtension"><code class="xref py py-obj docutils literal notranslate"><span class="pre">contentTypeFromExtension</span></code></a></p></td>
+<td><p>Returns the Content-Type value corresponding to <cite>extension</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.contentTypeToExtension" title="qgis.server.QgsServerOgcApi.contentTypeToExtension"><code class="xref py py-obj docutils literal notranslate"><span class="pre">contentTypeToExtension</span></code></a></p></td>
+<td><p>Returns the file extension for a <cite>ct</cite> (Content-Type).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.contentTypeToStdString" title="qgis.server.QgsServerOgcApi.contentTypeToStdString"><code class="xref py py-obj docutils literal notranslate"><span class="pre">contentTypeToStdString</span></code></a></p></td>
+<td><p>Returns the string representation of a <cite>ct</cite> (Content-Type) attribute.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.contentTypeToString" title="qgis.server.QgsServerOgcApi.contentTypeToString"><code class="xref py py-obj docutils literal notranslate"><span class="pre">contentTypeToString</span></code></a></p></td>
+<td><p>Returns the string representation of a <cite>ct</cite> (Content-Type) attribute.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.mimeType" title="qgis.server.QgsServerOgcApi.mimeType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mimeType</span></code></a></p></td>
+<td><p>Returns the mime-type for the <cite>contentType</cite> or an empty string if not found</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.relToString" title="qgis.server.QgsServerOgcApi.relToString"><code class="xref py py-obj docutils literal notranslate"><span class="pre">relToString</span></code></a></p></td>
+<td><p>Returns the string representation of <cite>rel</cite> attribute.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.sanitizeUrl" title="qgis.server.QgsServerOgcApi.sanitizeUrl"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sanitizeUrl</span></code></a></p></td>
+<td><p>Returns a sanitized <cite>url</cite> with extra slashes removed and the path URL component that always starts with a slash.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.GEOJSON" title="qgis.server.QgsServerOgcApi.GEOJSON"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GEOJSON</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.HTML" title="qgis.server.QgsServerOgcApi.HTML"><code class="xref py py-obj docutils literal notranslate"><span class="pre">HTML</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.JSON" title="qgis.server.QgsServerOgcApi.JSON"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JSON</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.OPENAPI3" title="qgis.server.QgsServerOgcApi.OPENAPI3"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OPENAPI3</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.XML" title="qgis.server.QgsServerOgcApi.XML"><code class="xref py py-obj docutils literal notranslate"><span class="pre">XML</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.alternate" title="qgis.server.QgsServerOgcApi.alternate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">alternate</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.collection" title="qgis.server.QgsServerOgcApi.collection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">collection</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.conformance" title="qgis.server.QgsServerOgcApi.conformance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">conformance</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.data" title="qgis.server.QgsServerOgcApi.data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">data</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.describedBy" title="qgis.server.QgsServerOgcApi.describedBy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">describedBy</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.item" title="qgis.server.QgsServerOgcApi.item"><code class="xref py py-obj docutils literal notranslate"><span class="pre">item</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.items" title="qgis.server.QgsServerOgcApi.items"><code class="xref py py-obj docutils literal notranslate"><span class="pre">items</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.license" title="qgis.server.QgsServerOgcApi.license"><code class="xref py py-obj docutils literal notranslate"><span class="pre">license</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.next" title="qgis.server.QgsServerOgcApi.next"><code class="xref py py-obj docutils literal notranslate"><span class="pre">next</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.prev" title="qgis.server.QgsServerOgcApi.prev"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prev</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.self" title="qgis.server.QgsServerOgcApi.self"><code class="xref py py-obj docutils literal notranslate"><span class="pre">self</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.service_desc" title="qgis.server.QgsServerOgcApi.service_desc"><code class="xref py py-obj docutils literal notranslate"><span class="pre">service_desc</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.service_doc" title="qgis.server.QgsServerOgcApi.service_doc"><code class="xref py py-obj docutils literal notranslate"><span class="pre">service_doc</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.server.</span></span><span class="sig-name descname"><span class="pre">QgsServerOgcApi</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/server/qgsserverogcapi.h#L48"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.server.QgsServerOgcApi" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="QgsServerApi.html#qgis.server.QgsServerApi" title="qgis._server.QgsServerApi"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsServerApi</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">serverIface</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsServerInterface.html#qgis.server.QgsServerInterface" title="qgis.server.QgsServerInterface"><span class="pre">QgsServerInterface</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rootPath</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.server.QgsServerOgcApi.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>QgsServerOgcApi constructor</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>serverIface</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsServerInterface.html#qgis.server.QgsServerInterface" title="qgis.server.QgsServerInterface"><em>QgsServerInterface</em></a><em>]</em>) – pointer to the server interface</p></li>
+<li><p><strong>rootPath</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – root path for this API (usually starts with a “/”, e.g.
+“/wfs3”)</p></li>
+<li><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – API name</p></li>
+<li><p><strong>description</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>) – API description</p></li>
+<li><p><strong>version</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>) – API version</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.server.QgsServerOgcApi" title="qgis.server.QgsServerOgcApi"><span class="pre">QgsServerOgcApi</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>a0</strong> (<a class="reference internal" href="#qgis.server.QgsServerOgcApi" title="qgis.server.QgsServerOgcApi"><em>QgsServerOgcApi</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.ContentType">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ContentType</span></span><a class="headerlink" href="#qgis.server.QgsServerOgcApi.ContentType" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.GEOJSON">
+<span class="sig-name descname"><span class="pre">GEOJSON</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.server.QgsServerOgcApi.GEOJSON" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.HTML">
+<span class="sig-name descname"><span class="pre">HTML</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#qgis.server.QgsServerOgcApi.HTML" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.JSON">
+<span class="sig-name descname"><span class="pre">JSON</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.server.QgsServerOgcApi.JSON" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.OPENAPI3">
+<span class="sig-name descname"><span class="pre">OPENAPI3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.server.QgsServerOgcApi.OPENAPI3" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.Rel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Rel</span></span><a class="headerlink" href="#qgis.server.QgsServerOgcApi.Rel" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.XML">
+<span class="sig-name descname"><span class="pre">XML</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#qgis.server.QgsServerOgcApi.XML" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.alternate">
+<span class="sig-name descname"><span class="pre">alternate</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.server.QgsServerOgcApi.alternate" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.collection">
+<span class="sig-name descname"><span class="pre">collection</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.server.QgsServerOgcApi.collection" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.conformance">
+<span class="sig-name descname"><span class="pre">conformance</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">11</span></span><a class="headerlink" href="#qgis.server.QgsServerOgcApi.conformance" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.contenTypeFromExtension">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">contenTypeFromExtension</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">extension</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.server.QgsServerOgcApi.ContentType" title="qgis.server.QgsServerOgcApi.ContentType"><span class="pre">QgsServerOgcApi.ContentType</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/server/qgsserverogcapi.h#L171"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.server.QgsServerOgcApi.contenTypeFromExtension" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the Content-Type value corresponding to <code class="docutils literal notranslate"><span class="pre">extension</span></code>.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.40: </span>Use <a class="reference internal" href="#qgis.server.QgsServerOgcApi.contentTypeFromExtension" title="qgis.server.QgsServerOgcApi.contentTypeFromExtension"><code class="xref py py-func docutils literal notranslate"><span class="pre">contentTypeFromExtension()</span></code></a>.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>extension</strong> (<a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.ContentType" title="qgis.server.QgsServerOgcApi.ContentType">QgsServerOgcApi.ContentType</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.contentTypeFromExtension">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">contentTypeFromExtension</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">extension</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.server.QgsServerOgcApi.ContentType" title="qgis.server.QgsServerOgcApi.ContentType"><span class="pre">QgsServerOgcApi.ContentType</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/server/qgsserverogcapi.h#L177"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.server.QgsServerOgcApi.contentTypeFromExtension" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the Content-Type value corresponding to <code class="docutils literal notranslate"><span class="pre">extension</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.38.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>extension</strong> (<a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><em>Any</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.server.QgsServerOgcApi.ContentType" title="qgis.server.QgsServerOgcApi.ContentType">QgsServerOgcApi.ContentType</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.contentTypeToExtension">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">contentTypeToExtension</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ct</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.server.QgsServerOgcApi.ContentType" title="qgis.server.QgsServerOgcApi.ContentType"><span class="pre">QgsServerOgcApi.ContentType</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/server/qgsserverogcapi.h#L165"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.server.QgsServerOgcApi.contentTypeToExtension" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the file extension for a <code class="docutils literal notranslate"><span class="pre">ct</span></code> (Content-Type).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ct</strong> (<a class="reference internal" href="#qgis.server.QgsServerOgcApi.ContentType" title="qgis.server.QgsServerOgcApi.ContentType"><em>QgsServerOgcApi.ContentType</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.contentTypeToStdString">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">contentTypeToStdString</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ct</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.server.QgsServerOgcApi.ContentType" title="qgis.server.QgsServerOgcApi.ContentType"><span class="pre">QgsServerOgcApi.ContentType</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/server/qgsserverogcapi.h#L160"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.server.QgsServerOgcApi.contentTypeToStdString" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the string representation of a <code class="docutils literal notranslate"><span class="pre">ct</span></code> (Content-Type) attribute.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ct</strong> (<a class="reference internal" href="#qgis.server.QgsServerOgcApi.ContentType" title="qgis.server.QgsServerOgcApi.ContentType"><em>QgsServerOgcApi.ContentType</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.contentTypeToString">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">contentTypeToString</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ct</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.server.QgsServerOgcApi.ContentType" title="qgis.server.QgsServerOgcApi.ContentType"><span class="pre">QgsServerOgcApi.ContentType</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/server/qgsserverogcapi.h#L155"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.server.QgsServerOgcApi.contentTypeToString" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the string representation of a <code class="docutils literal notranslate"><span class="pre">ct</span></code> (Content-Type) attribute.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ct</strong> (<a class="reference internal" href="#qgis.server.QgsServerOgcApi.ContentType" title="qgis.server.QgsServerOgcApi.ContentType"><em>QgsServerOgcApi.ContentType</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.data">
+<span class="sig-name descname"><span class="pre">data</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">12</span></span><a class="headerlink" href="#qgis.server.QgsServerOgcApi.data" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.describedBy">
+<span class="sig-name descname"><span class="pre">describedBy</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.server.QgsServerOgcApi.describedBy" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.item">
+<span class="sig-name descname"><span class="pre">item</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#qgis.server.QgsServerOgcApi.item" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.items">
+<span class="sig-name descname"><span class="pre">items</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10</span></span><a class="headerlink" href="#qgis.server.QgsServerOgcApi.items" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.license">
+<span class="sig-name descname"><span class="pre">license</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">9</span></span><a class="headerlink" href="#qgis.server.QgsServerOgcApi.license" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.mimeType">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">mimeType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">contentType</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.server.QgsServerOgcApi.ContentType" title="qgis.server.QgsServerOgcApi.ContentType"><span class="pre">QgsServerOgcApi.ContentType</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/server/qgsserverogcapi.h#L182"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.server.QgsServerOgcApi.mimeType" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the mime-type for the <code class="docutils literal notranslate"><span class="pre">contentType</span></code> or an empty string if not
+found</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>contentType</strong> (<a class="reference internal" href="#qgis.server.QgsServerOgcApi.ContentType" title="qgis.server.QgsServerOgcApi.ContentType"><em>QgsServerOgcApi.ContentType</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.next">
+<span class="sig-name descname"><span class="pre">next</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#qgis.server.QgsServerOgcApi.next" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.prev">
+<span class="sig-name descname"><span class="pre">prev</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">7</span></span><a class="headerlink" href="#qgis.server.QgsServerOgcApi.prev" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.registerHandler">
+<span class="sig-name descname"><span class="pre">registerHandler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">handler</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsServerOgcApiHandler.html#qgis.server.QgsServerOgcApiHandler" title="qgis.server.QgsServerOgcApiHandler"><span class="pre">QgsServerOgcApiHandler</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/server/qgsserverogcapi.h#L139"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.server.QgsServerOgcApi.registerHandler" title="Link to this definition">¶</a></dt>
+<dd><p>Registers an OGC API <code class="docutils literal notranslate"><span class="pre">handler</span></code>, ownership of the handler is
+transferred to the API</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>handler</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsServerOgcApiHandler.html#qgis.server.QgsServerOgcApiHandler" title="qgis.server.QgsServerOgcApiHandler"><em>QgsServerOgcApiHandler</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.relToString">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">relToString</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.server.QgsServerOgcApi.Rel" title="qgis.server.QgsServerOgcApi.Rel"><span class="pre">QgsServerOgcApi.Rel</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any"><span class="pre">Any</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/server/qgsserverogcapi.h#L150"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.server.QgsServerOgcApi.relToString" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the string representation of <code class="docutils literal notranslate"><span class="pre">rel</span></code> attribute.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>rel</strong> (<a class="reference internal" href="#qgis.server.QgsServerOgcApi.Rel" title="qgis.server.QgsServerOgcApi.Rel"><em>QgsServerOgcApi.Rel</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../core/Qgis.html#qgis.core.Qgis.SettingsOrigin.Any" title="qgis.core.Qgis.SettingsOrigin.Any">Any</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.sanitizeUrl">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sanitizeUrl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QUrl</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QUrl</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/server/qgsserverogcapi.h#L145"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.server.QgsServerOgcApi.sanitizeUrl" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a sanitized <code class="docutils literal notranslate"><span class="pre">url</span></code> with extra slashes removed and the path URL
+component that always starts with a slash.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>url</strong> (<em>QUrl</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QUrl</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.self">
+<span class="sig-name descname"><span class="pre">self</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#qgis.server.QgsServerOgcApi.self" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.service_desc">
+<span class="sig-name descname"><span class="pre">service_desc</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#qgis.server.QgsServerOgcApi.service_desc" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.server.QgsServerOgcApi.service_doc">
+<span class="sig-name descname"><span class="pre">service_doc</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></span><a class="headerlink" href="#qgis.server.QgsServerOgcApi.service_doc" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

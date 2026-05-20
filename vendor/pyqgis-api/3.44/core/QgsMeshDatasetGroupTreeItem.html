@@ -1,0 +1,671 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsMeshDatasetGroupTreeItem</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsMeshDatasetGroupTreeItem.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsMeshDatasetIndex" href="QgsMeshDatasetIndex.html" />
+    <link rel="prev" title="Class: QgsMeshDatasetGroupMetadata" href="QgsMeshDatasetGroupMetadata.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsMeshDatasetGroupTreeItem</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsMeshDatasetGroupTreeItem">
+<span id="class-qgsmeshdatasetgrouptreeitem"></span><h1>Class: QgsMeshDatasetGroupTreeItem<a class="headerlink" href="#module-QgsMeshDatasetGroupTreeItem" title="Link to this heading">¶</a></h1>
+<p>Tree item for display of the mesh dataset groups.</p>
+<p>Dataset groups are sets of datasets with the same name, but different
+control variable (e.g. time)</p>
+<p>Support for multiple levels, because groups can have subgroups, for
+example</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">+</span> <span class="n">Groups</span><span class="p">:</span>
+  <span class="o">+</span> <span class="n">Depth</span>
+    <span class="o">+</span> <span class="n">Minimum</span>
+    <span class="o">+</span> <span class="n">Maximum</span>
+  <span class="o">+</span> <span class="n">Velocity</span>
+  <span class="o">+</span> <span class="n">Wind</span> <span class="n">speed</span>
+     <span class="o">+</span> <span class="n">Minimum</span>
+     <span class="o">+</span> <span class="n">Maximum</span>
+</pre></div>
+</div>
+<p>Tree items handle also the dependencies between dataset groups
+represented by these items.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<p><a class="reference external" href="QgsMeshDatasetGroupTreeItem-all-members.html">List of all members, including inherited members</a></p>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.__init__" title="qgis.core.QgsMeshDatasetGroupTreeItem.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.appendChild" title="qgis.core.QgsMeshDatasetGroupTreeItem.appendChild"><code class="xref py py-obj docutils literal notranslate"><span class="pre">appendChild</span></code></a></p></td>
+<td><p>Appends a child <cite>item</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.child" title="qgis.core.QgsMeshDatasetGroupTreeItem.child"><code class="xref py py-obj docutils literal notranslate"><span class="pre">child</span></code></a></p></td>
+<td><p>Returns a child</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.childCount" title="qgis.core.QgsMeshDatasetGroupTreeItem.childCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">childCount</span></code></a></p></td>
+<td><p>Returns the count of children</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.childFromDatasetGroupIndex" title="qgis.core.QgsMeshDatasetGroupTreeItem.childFromDatasetGroupIndex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">childFromDatasetGroupIndex</span></code></a></p></td>
+<td><p>Returns the child with dataset group <cite>index</cite> Searches as depper as needed on the child hierarchy</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.clone" title="qgis.core.QgsMeshDatasetGroupTreeItem.clone"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clone</span></code></a></p></td>
+<td><p>Clones the item</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.datasetGroupIndex" title="qgis.core.QgsMeshDatasetGroupTreeItem.datasetGroupIndex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetGroupIndex</span></code></a></p></td>
+<td><p>Returns the dataset group index.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.datasetGroupType" title="qgis.core.QgsMeshDatasetGroupTreeItem.datasetGroupType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetGroupType</span></code></a></p></td>
+<td><p>Returns the dataset group type.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.defaultName" title="qgis.core.QgsMeshDatasetGroupTreeItem.defaultName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">defaultName</span></code></a></p></td>
+<td><p>Returns the default name.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.description" title="qgis.core.QgsMeshDatasetGroupTreeItem.description"><code class="xref py py-obj docutils literal notranslate"><span class="pre">description</span></code></a></p></td>
+<td><p>Returns description about the dataset group (URI, formula,...)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.enabledDatasetGroupIndexes" title="qgis.core.QgsMeshDatasetGroupTreeItem.enabledDatasetGroupIndexes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">enabledDatasetGroupIndexes</span></code></a></p></td>
+<td><p>Returns a list of enabled dataset group indexes, included deeper children</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.groupIndexDependencies" title="qgis.core.QgsMeshDatasetGroupTreeItem.groupIndexDependencies"><code class="xref py py-obj docutils literal notranslate"><span class="pre">groupIndexDependencies</span></code></a></p></td>
+<td><p>Returns a list of group index corresponding to dataset group that depends on the dataset group represented by this item</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.isEnabled" title="qgis.core.QgsMeshDatasetGroupTreeItem.isEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isEnabled</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the item is enabled, i.e. if it is displayed in view.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.isVector" title="qgis.core.QgsMeshDatasetGroupTreeItem.isVector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isVector</span></code></a></p></td>
+<td><p>Return <code class="docutils literal notranslate"><span class="pre">True</span></code> if the dataset group is vector.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.name" title="qgis.core.QgsMeshDatasetGroupTreeItem.name"><code class="xref py py-obj docutils literal notranslate"><span class="pre">name</span></code></a></p></td>
+<td><p>Returns the name of the item This name is the default name if the name has not been overridden (<code class="xref py py-func docutils literal notranslate"><span class="pre">setName()</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.parentItem" title="qgis.core.QgsMeshDatasetGroupTreeItem.parentItem"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parentItem</span></code></a></p></td>
+<td><p>Returns the parent item, None if it is root item</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.providerName" title="qgis.core.QgsMeshDatasetGroupTreeItem.providerName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">providerName</span></code></a></p></td>
+<td><p>Returns the name used by the provider to identify the dataset</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.removeChild" title="qgis.core.QgsMeshDatasetGroupTreeItem.removeChild"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeChild</span></code></a></p></td>
+<td><p>Removes and destroy a item child if exists</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.row" title="qgis.core.QgsMeshDatasetGroupTreeItem.row"><code class="xref py py-obj docutils literal notranslate"><span class="pre">row</span></code></a></p></td>
+<td><p>Returns the position of the item in the parent</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.setDatasetGroup" title="qgis.core.QgsMeshDatasetGroupTreeItem.setDatasetGroup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setDatasetGroup</span></code></a></p></td>
+<td><p>Set parameters of the item in accordance with the dataset group</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.setIsEnabled" title="qgis.core.QgsMeshDatasetGroupTreeItem.setIsEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setIsEnabled</span></code></a></p></td>
+<td><p>Sets whether the item is enabled, that is if it is displayed in view</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.setName" title="qgis.core.QgsMeshDatasetGroupTreeItem.setName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setName</span></code></a></p></td>
+<td><p>Overrides the default name with the name to display.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.setPersistentDatasetGroup" title="qgis.core.QgsMeshDatasetGroupTreeItem.setPersistentDatasetGroup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setPersistentDatasetGroup</span></code></a></p></td>
+<td><p>Set parameters of the item in accordance with the persistent dataset group with <cite>uri</cite></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.totalChildCount" title="qgis.core.QgsMeshDatasetGroupTreeItem.totalChildCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">totalChildCount</span></code></a></p></td>
+<td><p>Returns the total count of children, that is included deeper children and disabled items</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.writeXml" title="qgis.core.QgsMeshDatasetGroupTreeItem.writeXml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">writeXml</span></code></a></p></td>
+<td><p>Writes the item and its children in a DOM document</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsMeshDatasetGroupTreeItem</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataset.h#L860"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for an empty dataset group tree item</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">defaultName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sourceName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isVector</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Constructor</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>defaultName</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – the name that will be used to display the item if
+iot not overrides (<a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.setName" title="qgis.core.QgsMeshDatasetGroupTreeItem.setName"><code class="xref py py-func docutils literal notranslate"><span class="pre">setName()</span></code></a>)</p></li>
+<li><p><strong>sourceName</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – the name used by the source (provider, dataset group
+store,…)</p></li>
+<li><p><strong>isVector</strong> (<em>bool</em>) – whether the dataset group is a vector dataset group</p></li>
+<li><p><strong>index</strong> (<em>int</em>) – index of the dataset group</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">itemElement</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomElement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Constructor from a DOM element, constructs also the children</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>itemElement</strong> (<em>QDomElement</em>) – the DOM element</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>) – writing context (e.g. for conversion between relative
+and absolute paths)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem" title="qgis.core.QgsMeshDatasetGroupTreeItem"><span class="pre">QgsMeshDatasetGroupTreeItem</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>a0</strong> (<a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem" title="qgis.core.QgsMeshDatasetGroupTreeItem"><em>QgsMeshDatasetGroupTreeItem</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.appendChild">
+<span class="sig-name descname"><span class="pre">appendChild</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem" title="qgis.core.QgsMeshDatasetGroupTreeItem"><span class="pre">QgsMeshDatasetGroupTreeItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataset.h#L908"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.appendChild" title="Link to this definition">¶</a></dt>
+<dd><p>Appends a child <code class="docutils literal notranslate"><span class="pre">item</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>takes ownership of item</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>item</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem" title="qgis.core.QgsMeshDatasetGroupTreeItem"><em>QgsMeshDatasetGroupTreeItem</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.child">
+<span class="sig-name descname"><span class="pre">child</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">row</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem" title="qgis.core.QgsMeshDatasetGroupTreeItem"><span class="pre">QgsMeshDatasetGroupTreeItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataset.h#L923"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.child" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a child</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>row</strong> (<em>int</em>) – the position of the child</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem" title="qgis.core.QgsMeshDatasetGroupTreeItem">QgsMeshDatasetGroupTreeItem</a>]</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the item at the position <code class="docutils literal notranslate"><span class="pre">row</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.childCount">
+<span class="sig-name descname"><span class="pre">childCount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataset.h#L938"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.childCount" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the count of children</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the children’s count</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.childFromDatasetGroupIndex">
+<span class="sig-name descname"><span class="pre">childFromDatasetGroupIndex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem" title="qgis.core.QgsMeshDatasetGroupTreeItem"><span class="pre">QgsMeshDatasetGroupTreeItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataset.h#L932"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.childFromDatasetGroupIndex" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the child with dataset group <code class="docutils literal notranslate"><span class="pre">index</span></code> Searches as depper as
+needed on the child hierarchy</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<em>int</em>) – the index of the dataset group index</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem" title="qgis.core.QgsMeshDatasetGroupTreeItem">QgsMeshDatasetGroupTreeItem</a>]</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the item with index as dataset group index, None if no item is
+found</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.clone">
+<span class="sig-name descname"><span class="pre">clone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem" title="qgis.core.QgsMeshDatasetGroupTreeItem"><span class="pre">QgsMeshDatasetGroupTreeItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataset.h#L901"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.clone" title="Link to this definition">¶</a></dt>
+<dd><p>Clones the item</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem" title="qgis.core.QgsMeshDatasetGroupTreeItem">QgsMeshDatasetGroupTreeItem</a>]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the cloned item</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.datasetGroupIndex">
+<span class="sig-name descname"><span class="pre">datasetGroupIndex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataset.h#L998"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.datasetGroupIndex" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the dataset group index.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.datasetGroupType">
+<span class="sig-name descname"><span class="pre">datasetGroupType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshDatasetGroup.html#qgis.core.QgsMeshDatasetGroup.Type" title="qgis.core.QgsMeshDatasetGroup.Type"><span class="pre">QgsMeshDatasetGroup.Type</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataset.h#L1021"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.datasetGroupType" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the dataset group type.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsMeshDatasetGroup.html#qgis.core.QgsMeshDatasetGroup.Type" title="qgis.core.QgsMeshDatasetGroup.Type">QgsMeshDatasetGroup.Type</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.defaultName">
+<span class="sig-name descname"><span class="pre">defaultName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataset.h#L1014"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.defaultName" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the default name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.description">
+<span class="sig-name descname"><span class="pre">description</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataset.h#L1036"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.description" title="Link to this definition">¶</a></dt>
+<dd><p>Returns description about the dataset group (URI, formula,…)</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.enabledDatasetGroupIndexes">
+<span class="sig-name descname"><span class="pre">enabledDatasetGroupIndexes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.enabledDatasetGroupIndexes" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of enabled dataset group indexes, included deeper
+children</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[int]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the list of dataset group indexes</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.3.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.groupIndexDependencies">
+<span class="sig-name descname"><span class="pre">groupIndexDependencies</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.groupIndexDependencies" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of group index corresponding to dataset group that
+depends on the dataset group represented by this item</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[int]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>list of group index</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.isEnabled">
+<span class="sig-name descname"><span class="pre">isEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataset.h#L1003"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.isEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the item is enabled, i.e. if it is displayed in
+view.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.isVector">
+<span class="sig-name descname"><span class="pre">isVector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataset.h#L993"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.isVector" title="Link to this definition">¶</a></dt>
+<dd><p>Return <code class="docutils literal notranslate"><span class="pre">True</span></code> if the dataset group is vector.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataset.h#L971"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.name" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the name of the item This name is the default name if the name
+has not been overridden (<a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem.setName" title="qgis.core.QgsMeshDatasetGroupTreeItem.setName"><code class="xref py py-func docutils literal notranslate"><span class="pre">setName()</span></code></a>)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the name to display</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.parentItem">
+<span class="sig-name descname"><span class="pre">parentItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem" title="qgis.core.QgsMeshDatasetGroupTreeItem"><span class="pre">QgsMeshDatasetGroupTreeItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataset.h#L958"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.parentItem" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the parent item, None if it is root item</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem" title="qgis.core.QgsMeshDatasetGroupTreeItem">QgsMeshDatasetGroupTreeItem</a>]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the parent item</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.providerName">
+<span class="sig-name descname"><span class="pre">providerName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataset.h#L988"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.providerName" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the name used by the provider to identify the dataset</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the provider name</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.removeChild">
+<span class="sig-name descname"><span class="pre">removeChild</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem" title="qgis.core.QgsMeshDatasetGroupTreeItem"><span class="pre">QgsMeshDatasetGroupTreeItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataset.h#L916"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.removeChild" title="Link to this definition">¶</a></dt>
+<dd><p>Removes and destroy a item child if exists</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>item</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="#qgis.core.QgsMeshDatasetGroupTreeItem" title="qgis.core.QgsMeshDatasetGroupTreeItem"><em>QgsMeshDatasetGroupTreeItem</em></a><em>]</em>) – the item to append</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.row">
+<span class="sig-name descname"><span class="pre">row</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataset.h#L964"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.row" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the position of the item in the parent</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>tow position of the item</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.setDatasetGroup">
+<span class="sig-name descname"><span class="pre">setDatasetGroup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">datasetGroup</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDatasetGroup.html#qgis.core.QgsMeshDatasetGroup" title="qgis.core.QgsMeshDatasetGroup"><span class="pre">QgsMeshDatasetGroup</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataset.h#L1045"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.setDatasetGroup" title="Link to this definition">¶</a></dt>
+<dd><p>Set parameters of the item in accordance with the dataset group</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>datasetGroup</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMeshDatasetGroup.html#qgis.core.QgsMeshDatasetGroup" title="qgis.core.QgsMeshDatasetGroup"><em>QgsMeshDatasetGroup</em></a><em>]</em>) – pointer to the dataset group to accord with</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.setIsEnabled">
+<span class="sig-name descname"><span class="pre">setIsEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">isEnabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataset.h#L1009"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.setIsEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether the item is enabled, that is if it is displayed in view</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>isEnabled</strong> (<em>bool</em>) – whether the item is enabled</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.setName">
+<span class="sig-name descname"><span class="pre">setName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataset.h#L979"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.setName" title="Link to this definition">¶</a></dt>
+<dd><p>Overrides the default name with the name to display. The default name is
+still stored in the item but will not be displayed anymore except if the
+empty string is set.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – to display</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.setPersistentDatasetGroup">
+<span class="sig-name descname"><span class="pre">setPersistentDatasetGroup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataset.h#L1054"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.setPersistentDatasetGroup" title="Link to this definition">¶</a></dt>
+<dd><p>Set parameters of the item in accordance with the persistent dataset
+group with <code class="docutils literal notranslate"><span class="pre">uri</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – uri of the persistent dataset group</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.totalChildCount">
+<span class="sig-name descname"><span class="pre">totalChildCount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataset.h#L944"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.totalChildCount" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the total count of children, that is included deeper children
+and disabled items</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the total children’s count</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshDatasetGroupTreeItem.writeXml">
+<span class="sig-name descname"><span class="pre">writeXml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomDocument</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QDomElement</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshdataset.h#L1062"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshDatasetGroupTreeItem.writeXml" title="Link to this definition">¶</a></dt>
+<dd><p>Writes the item and its children in a DOM document</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>doc</strong> (<em>QDomDocument</em>) – the DOM document</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>) – writing context (e.g. for conversion between relative
+and absolute paths)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QDomElement</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the dom element where the item is written</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

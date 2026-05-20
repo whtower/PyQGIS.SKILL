@@ -1,0 +1,626 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsAuthMethod</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsAuthMethod.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsAuthMethodConfig" href="QgsAuthMethodConfig.html" />
+    <link rel="prev" title="Class: QgsAuthManager" href="QgsAuthManager.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsAuthMethod</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsAuthMethod">
+<span id="class-qgsauthmethod"></span><h1>Class: QgsAuthMethod<a class="headerlink" href="#module-QgsAuthMethod" title="Link to this heading">¶</a></h1>
+<p>Abstract base class for authentication method plugins.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="#qgis.core.QgsAuthMethod.clearCachedConfig" title="qgis.core.QgsAuthMethod.clearCachedConfig"><code class="xref py py-func docutils literal notranslate"><span class="pre">clearCachedConfig()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthMethod.description" title="qgis.core.QgsAuthMethod.description"><code class="xref py py-func docutils literal notranslate"><span class="pre">description()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthMethod.displayDescription" title="qgis.core.QgsAuthMethod.displayDescription"><code class="xref py py-func docutils literal notranslate"><span class="pre">displayDescription()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthMethod.key" title="qgis.core.QgsAuthMethod.key"><code class="xref py py-func docutils literal notranslate"><span class="pre">key()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAuthMethod.updateMethodConfig" title="qgis.core.QgsAuthMethod.updateMethodConfig"><code class="xref py py-func docutils literal notranslate"><span class="pre">updateMethodConfig()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsAuthMethod-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-591a3b8450c73298e4281714cc037076677897f3.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsAuthMethod</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.__init__" title="qgis.core.QgsAuthMethod.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.Expansion" title="qgis.core.QgsAuthMethod.Expansion"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expansion</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.Expansions" title="qgis.core.QgsAuthMethod.Expansions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expansions</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.clearCachedConfig" title="qgis.core.QgsAuthMethod.clearCachedConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clearCachedConfig</span></code></a></p></td>
+<td><p>Clear any cached configuration.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.description" title="qgis.core.QgsAuthMethod.description"><code class="xref py py-obj docutils literal notranslate"><span class="pre">description</span></code></a></p></td>
+<td><p>A non-translated short description representing the auth method for use in debug output and About dialog</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.displayDescription" title="qgis.core.QgsAuthMethod.displayDescription"><code class="xref py py-obj docutils literal notranslate"><span class="pre">displayDescription</span></code></a></p></td>
+<td><p>Translatable display version of the '<code class="xref py py-func docutils literal notranslate"><span class="pre">description()</span></code>'</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.key" title="qgis.core.QgsAuthMethod.key"><code class="xref py py-obj docutils literal notranslate"><span class="pre">key</span></code></a></p></td>
+<td><p>A non-translated short name representing the auth method</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.updateMethodConfig" title="qgis.core.QgsAuthMethod.updateMethodConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">updateMethodConfig</span></code></a></p></td>
+<td><p>Update an authentication configuration in place</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.setDataProviders" title="qgis.core.QgsAuthMethod.setDataProviders"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setDataProviders</span></code></a></p></td>
+<td><p>Sets list of data providers this auth method supports</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.setExpansions" title="qgis.core.QgsAuthMethod.setExpansions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setExpansions</span></code></a></p></td>
+<td><p>Sets the support expansions (points in providers where the authentication is injected) of the auth method</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.setVersion" title="qgis.core.QgsAuthMethod.setVersion"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setVersion</span></code></a></p></td>
+<td><p>Sets the version of the auth method (useful for future upgrading)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.supportedDataProviders" title="qgis.core.QgsAuthMethod.supportedDataProviders"><code class="xref py py-obj docutils literal notranslate"><span class="pre">supportedDataProviders</span></code></a></p></td>
+<td><p>The data providers that the method supports, allowing for filtering out authcfgs that are not applicable to a given provider, or where the updating code is not currently implemented.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.supportedExpansions" title="qgis.core.QgsAuthMethod.supportedExpansions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">supportedExpansions</span></code></a></p></td>
+<td><p>Flags that represent the update points (where authentication configurations are expanded) supported by an authentication method.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.version" title="qgis.core.QgsAuthMethod.version"><code class="xref py py-obj docutils literal notranslate"><span class="pre">version</span></code></a></p></td>
+<td><p>Increment this if method is significantly updated, allow updater code to be written for previously stored authcfg</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsAuthMethod. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.editWidget" title="qgis.core.QgsAuthMethod.editWidget"><code class="xref py py-obj docutils literal notranslate"><span class="pre">editWidget</span></code></a></p></td>
+<td><p>Constructs the configuration for the authentication method</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.updateDataSourceUriItems" title="qgis.core.QgsAuthMethod.updateDataSourceUriItems"><code class="xref py py-obj docutils literal notranslate"><span class="pre">updateDataSourceUriItems</span></code></a></p></td>
+<td><p>Update data source connection items with authentication components</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.updateNetworkProxy" title="qgis.core.QgsAuthMethod.updateNetworkProxy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">updateNetworkProxy</span></code></a></p></td>
+<td><p>Update proxy settings with authentication components</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.updateNetworkReply" title="qgis.core.QgsAuthMethod.updateNetworkReply"><code class="xref py py-obj docutils literal notranslate"><span class="pre">updateNetworkReply</span></code></a></p></td>
+<td><p>Update a network reply with authentication components</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.updateNetworkRequest" title="qgis.core.QgsAuthMethod.updateNetworkRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">updateNetworkRequest</span></code></a></p></td>
+<td><p>Update a network request with authentication components</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.authMethodTag" title="qgis.core.QgsAuthMethod.authMethodTag"><code class="xref py py-obj docutils literal notranslate"><span class="pre">authMethodTag</span></code></a></p></td>
+<td><p>Tag signifying that this is an authentcation method (e.g. for use as title in message log panel output).</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.All" title="qgis.core.QgsAuthMethod.All"><code class="xref py py-obj docutils literal notranslate"><span class="pre">All</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.DataSourceUri" title="qgis.core.QgsAuthMethod.DataSourceUri"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DataSourceUri</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.GenericDataSourceUri" title="qgis.core.QgsAuthMethod.GenericDataSourceUri"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GenericDataSourceUri</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.NetworkProxy" title="qgis.core.QgsAuthMethod.NetworkProxy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NetworkProxy</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.NetworkReply" title="qgis.core.QgsAuthMethod.NetworkReply"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NetworkReply</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.NetworkRequest" title="qgis.core.QgsAuthMethod.NetworkRequest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NetworkRequest</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsAuthMethod</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthmethod.h#L38"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthMethod" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QObject</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsAuthMethod.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Construct a default authentication method</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Non-public since this is an abstract base class</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.All">
+<span class="sig-name descname"><span class="pre">All</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">31</span></span><a class="headerlink" href="#qgis.core.QgsAuthMethod.All" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.DataSourceUri">
+<span class="sig-name descname"><span class="pre">DataSourceUri</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#qgis.core.QgsAuthMethod.DataSourceUri" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.Expansion">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Expansion</span></span><a class="headerlink" href="#qgis.core.QgsAuthMethod.Expansion" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.Expansions">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Expansions</span></span><a class="headerlink" href="#qgis.core.QgsAuthMethod.Expansions" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Expansions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsAuthMethod.Expansions" title="qgis.core.QgsAuthMethod.Expansions"><span class="pre">QgsAuthMethod.Expansions</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#qgis.core.QgsAuthMethod.Expansion" title="qgis.core.QgsAuthMethod.Expansion"><span class="pre">QgsAuthMethod.Expansion</span></a></span></em><span class="sig-paren">)</span></dt>
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Expansions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsAuthMethod.Expansions" title="qgis.core.QgsAuthMethod.Expansions"><span class="pre">QgsAuthMethod.Expansions</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.GenericDataSourceUri">
+<span class="sig-name descname"><span class="pre">GenericDataSourceUri</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#qgis.core.QgsAuthMethod.GenericDataSourceUri" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.NetworkProxy">
+<span class="sig-name descname"><span class="pre">NetworkProxy</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">22</span></span><a class="headerlink" href="#qgis.core.QgsAuthMethod.NetworkProxy" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.NetworkReply">
+<span class="sig-name descname"><span class="pre">NetworkReply</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.core.QgsAuthMethod.NetworkReply" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.NetworkRequest">
+<span class="sig-name descname"><span class="pre">NetworkRequest</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.core.QgsAuthMethod.NetworkRequest" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.authMethodTag">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">authMethodTag</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthmethod.h#L192"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthMethod.authMethodTag" title="Link to this definition">¶</a></dt>
+<dd><p>Tag signifying that this is an authentcation method (e.g. for use as
+title in message log panel output)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.clearCachedConfig">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">clearCachedConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">authcfg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthmethod.h#L175"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthMethod.clearCachedConfig" title="Link to this definition">¶</a></dt>
+<dd><p>Clear any cached configuration. Called when the
+<a class="reference internal" href="QgsAuthManager.html#module-QgsAuthManager" title="QgsAuthManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAuthManager</span></code></a> deletes an authentication configuration
+(authcfg).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It is highly recommended that a cache of authentication components (per requested authcfg)
+be implemented, to avoid excessive queries on the auth database. Such a cache could be as
+simple as a QHash or QMap of authcfg -&gt; <a class="reference internal" href="QgsAuthMethodConfig.html#module-QgsAuthMethodConfig" title="QgsAuthMethodConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAuthMethodConfig</span></code></a>. See ‘Basic’ auth method plugin for example.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>authcfg</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.description">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">description</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthmethod.h#L68"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthMethod.description" title="Link to this definition">¶</a></dt>
+<dd><p>A non-translated short description representing the auth method for use
+in debug output and About dialog</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.displayDescription">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">displayDescription</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthmethod.h#L71"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthMethod.displayDescription" title="Link to this definition">¶</a></dt>
+<dd><p>Translatable display version of the
+‘<a class="reference internal" href="#qgis.core.QgsAuthMethod.description" title="qgis.core.QgsAuthMethod.description"><code class="xref py py-func docutils literal notranslate"><span class="pre">description()</span></code></a>’</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.editWidget">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">editWidget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthmethod.h#L84"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthMethod.editWidget" title="Link to this definition">¶</a></dt>
+<dd><p>Constructs the configuration for the authentication method</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> (<em>Optional</em><em>[</em><em>QWidget</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[QWidget]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.key">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">key</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthmethod.h#L65"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthMethod.key" title="Link to this definition">¶</a></dt>
+<dd><p>A non-translated short name representing the auth method</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.setDataProviders">
+<span class="sig-name descname"><span class="pre">setDataProviders</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataproviders</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthmethod.h#L200"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthMethod.setDataProviders" title="Link to this definition">¶</a></dt>
+<dd><p>Sets list of data providers this auth method supports</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dataproviders</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.setExpansions">
+<span class="sig-name descname"><span class="pre">setExpansions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expansions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsAuthMethod.Expansions" title="qgis.core.QgsAuthMethod.Expansions"><span class="pre">QgsAuthMethod.Expansions</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#qgis.core.QgsAuthMethod.Expansion" title="qgis.core.QgsAuthMethod.Expansion"><span class="pre">QgsAuthMethod.Expansion</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthmethod.h#L198"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthMethod.setExpansions" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the support expansions (points in providers where the
+authentication is injected) of the auth method</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>expansions</strong> (<em>Union</em><em>[</em><a class="reference internal" href="#qgis.core.QgsAuthMethod.Expansions" title="qgis.core.QgsAuthMethod.Expansions"><em>QgsAuthMethod.Expansions</em></a><em>, </em><a class="reference internal" href="#qgis.core.QgsAuthMethod.Expansion" title="qgis.core.QgsAuthMethod.Expansion"><em>QgsAuthMethod.Expansion</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.setVersion">
+<span class="sig-name descname"><span class="pre">setVersion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthmethod.h#L195"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthMethod.setVersion" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the version of the auth method (useful for future upgrading)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>version</strong> (<em>int</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.supportedDataProviders">
+<span class="sig-name descname"><span class="pre">supportedDataProviders</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthmethod.h#L99"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthMethod.supportedDataProviders" title="Link to this definition">¶</a></dt>
+<dd><p>The data providers that the method supports, allowing for filtering out
+authcfgs that are not applicable to a given provider, or where the
+updating code is not currently implemented.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.supportedExpansions">
+<span class="sig-name descname"><span class="pre">supportedExpansions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsAuthMethod.Expansions" title="qgis.core.QgsAuthMethod.Expansions"><span class="pre">QgsAuthMethod.Expansions</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthmethod.h#L93"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthMethod.supportedExpansions" title="Link to this definition">¶</a></dt>
+<dd><p>Flags that represent the update points (where authentication
+configurations are expanded) supported by an authentication method.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>These should directly correlate to existing ‘update*()’ member functions</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#qgis.core.QgsAuthMethod.Expansions" title="qgis.core.QgsAuthMethod.Expansions">QgsAuthMethod.Expansions</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.updateDataSourceUriItems">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">updateDataSourceUriItems</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">connectionItems</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">authcfg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataprovider</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthmethod.h#L143"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthMethod.updateDataSourceUriItems" title="Link to this definition">¶</a></dt>
+<dd><p>Update data source connection items with authentication components</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>connectionItems</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em>) – QStringlist of ‘key=value’ pairs, as utilized in
+<a class="reference internal" href="QgsDataSourceUri.html#qgis.core.QgsDataSourceUri.connectionInfo" title="qgis.core.QgsDataSourceUri.connectionInfo"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsDataSourceUri.connectionInfo()</span></code></a></p></li>
+<li><p><strong>authcfg</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – Authentication configuration ID</p></li>
+<li><p><strong>dataprovider</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>) – Textual key for a data provider, e.g. ‘postgres’,
+that allows for custom updater code specific to the
+provider</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether the update succeeded</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.updateMethodConfig">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">updateMethodConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mconfig</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsAuthMethodConfig.html#qgis.core.QgsAuthMethodConfig" title="qgis.core.QgsAuthMethodConfig"><span class="pre">QgsAuthMethodConfig</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthmethod.h#L181"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthMethod.updateMethodConfig" title="Link to this definition">¶</a></dt>
+<dd><p>Update an authentication configuration in place</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Useful for updating previously stored authcfgs, when an authentication method has been significantly updated</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>mconfig</strong> (<a class="reference internal" href="QgsAuthMethodConfig.html#qgis.core.QgsAuthMethodConfig" title="qgis.core.QgsAuthMethodConfig"><em>QgsAuthMethodConfig</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.updateNetworkProxy">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">updateNetworkProxy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">proxy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QNetworkProxy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">authcfg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataprovider</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthmethod.h#L160"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthMethod.updateNetworkProxy" title="Link to this definition">¶</a></dt>
+<dd><p>Update proxy settings with authentication components</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>proxy</strong> (<em>QNetworkProxy</em>)</p></li>
+<li><p><strong>authcfg</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – Authentication configuration ID</p></li>
+<li><p><strong>dataprovider</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>) – Textual key for a data provider, e.g. ‘proxy’, that
+allows for custom updater code specific to the
+provider</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether the update succeeded</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.updateNetworkReply">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">updateNetworkReply</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reply</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QNetworkReply</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">authcfg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataprovider</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthmethod.h#L126"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthMethod.updateNetworkReply" title="Link to this definition">¶</a></dt>
+<dd><p>Update a network reply with authentication components</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>reply</strong> (<em>Optional</em><em>[</em><em>QNetworkReply</em><em>]</em>) – The network reply object to update</p></li>
+<li><p><strong>authcfg</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – Authentication configuration ID</p></li>
+<li><p><strong>dataprovider</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>) – Textual key for a data provider, e.g. ‘postgres’,
+that allows for custom updater code specific to the
+provider</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether the update succeeded</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.updateNetworkRequest">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">updateNetworkRequest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QNetworkRequest</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">authcfg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataprovider</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthmethod.h#L109"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthMethod.updateNetworkRequest" title="Link to this definition">¶</a></dt>
+<dd><p>Update a network request with authentication components</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> (<em>QNetworkRequest</em>) – The network request to update</p></li>
+<li><p><strong>authcfg</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – Authentication configuration ID</p></li>
+<li><p><strong>dataprovider</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>) – Textual key for a data provider, e.g. ‘postgres’,
+that allows for custom updater code specific to the
+provider</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether the update succeeded</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAuthMethod.version">
+<span class="sig-name descname"><span class="pre">version</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/auth/qgsauthmethod.h#L74"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAuthMethod.version" title="Link to this definition">¶</a></dt>
+<dd><p>Increment this if method is significantly updated, allow updater code to
+be written for previously stored authcfg</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

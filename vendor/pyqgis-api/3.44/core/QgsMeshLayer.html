@@ -1,0 +1,1992 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsMeshLayer</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsMeshLayer.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsMeshLayerElevationProperties" href="QgsMeshLayerElevationProperties.html" />
+    <link rel="prev" title="Class: QgsMeshElevationAveragingMethod" href="QgsMeshElevationAveragingMethod.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsMeshLayer</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsMeshLayer">
+<span id="class-qgsmeshlayer"></span><h1>Class: QgsMeshLayer<a class="headerlink" href="#module-QgsMeshLayer" title="Link to this heading">¶</a></h1>
+<p>Represents a mesh layer supporting display of data on structured or
+unstructured meshes.</p>
+<p>The <a class="reference internal" href="#module-QgsMeshLayer" title="QgsMeshLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMeshLayer</span></code></a> is instantiated by specifying the name of a
+data provider, such as mdal, and url defining the specific data set to
+connect to. The vector layer constructor in turn instantiates a
+<a class="reference internal" href="QgsMeshDataProvider.html#module-QgsMeshDataProvider" title="QgsMeshDataProvider"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMeshDataProvider</span></code></a> subclass corresponding to the provider
+type, and passes it the url. The data provider connects to the data
+source.</p>
+<p>The <a class="reference internal" href="#module-QgsMeshLayer" title="QgsMeshLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMeshLayer</span></code></a> provides a common interface to the
+different data types. It does not yet support editing transactions.</p>
+<p>The main data providers supported by QGIS are listed below.</p>
+<section id="mesh-data-providers">
+<h2>Mesh data providers<a class="headerlink" href="#mesh-data-providers" title="Link to this heading">¶</a></h2>
+<section id="memory-data-providertype-mesh-memory">
+<h3>Memory data providerType (mesh_memory)<a class="headerlink" href="#memory-data-providertype-mesh-memory" title="Link to this heading">¶</a></h3>
+<p>The memory data provider is used to construct in memory data, for
+example scratch data. There is no inherent persistent storage of the
+data. The data source uri is constructed where vertices and faces are
+comma separated coordinates and connections for the mesh. E.g. to create
+a mesh with one quad and one triangle</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">uri</span> <span class="o">=</span> <span class="s2">&quot;1.0, 2.0 </span><span class="se">\n</span><span class="s2">&quot;</span> \
+    <span class="s2">&quot;2.0, 2.0 </span><span class="se">\n</span><span class="s2">&quot;</span> \
+    <span class="s2">&quot;3.0, 2.0 </span><span class="se">\n</span><span class="s2">&quot;</span> \
+    <span class="s2">&quot;2.0, 3.0 </span><span class="se">\n</span><span class="s2">&quot;</span> \
+    <span class="s2">&quot;1.0, 3.0 </span><span class="se">\n</span><span class="s2">&quot;</span> \
+    <span class="s2">&quot;---&quot;</span> \
+    <span class="s2">&quot;0, 1, 3, 4 </span><span class="se">\n</span><span class="s2">&quot;</span> \
+    <span class="s2">&quot;1, 2, 3 </span><span class="se">\n</span><span class="s2">&quot;</span>
+
+<span class="n">scratchLayer</span> <span class="o">=</span> <span class="n">QgsMeshLayer</span><span class="p">(</span><span class="n">uri</span><span class="p">,</span> <span class="s2">&quot;My Scratch layer&quot;</span><span class="p">,</span> <span class="s2">&quot;mesh_memory&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="mdal-data-provider-mdal">
+<h3>MDAL data provider (mdal)<a class="headerlink" href="#mdal-data-provider-mdal" title="Link to this heading">¶</a></h3>
+<p>Accesses data using the MDAL drivers
+(<a class="reference external" href="https://github.com/lutraconsulting/MDAL">https://github.com/lutraconsulting/MDAL</a>). The url is the MDAL
+connection string. QGIS must be built with MDAL support to allow this
+provider.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">uri</span> <span class="o">=</span> <span class="s2">&quot;test/land.2dm&quot;</span>
+<span class="n">scratchLayer</span> <span class="o">=</span> <span class="n">QgsMeshLayer</span><span class="p">(</span><span class="n">uri</span><span class="p">,</span> <span class="s2">&quot;My Scratch Layer&quot;</span><span class="p">,</span>  <span class="s2">&quot;mdal&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The API is considered EXPERIMENTAL and can be changed without a notice</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.</span></p>
+</div>
+<p><a class="reference external" href="QgsMeshLayer-all-members.html">List of all members, including inherited members</a></p>
+</section>
+<section id="class-hierarchy">
+<h3>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h3>
+<div class="graphviz"><object data="../_images/inheritance-6e4df8d7405423d7d423a4e13f915f62992ef747.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsMeshLayer</p></object></div>
+</section>
+</section>
+<section id="base-classes">
+<h2>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapLayer</span></code></a></p></td>
+<td><p>Base class for all map layer types.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsAbstractProfileSource.html#qgis.core.QgsAbstractProfileSource" title="qgis.core.QgsAbstractProfileSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAbstractProfileSource</span></code></a></p></td>
+<td><p>Interface for classes which can generate elevation profiles.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.__init__" title="qgis.core.QgsMeshLayer.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.LayerOptions" title="qgis.core.QgsMeshLayer.LayerOptions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LayerOptions</span></code></a></p></td>
+<td><p>Setting options for loading mesh layers.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.setTransformContext" title="qgis.core.QgsMeshLayer.setTransformContext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setTransformContext</span></code></a></p></td>
+<td><p>Sets the coordinate transform context to <cite>transformContext</cite>.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.activeScalarDatasetAtTime" title="qgis.core.QgsMeshLayer.activeScalarDatasetAtTime"><code class="xref py py-obj docutils literal notranslate"><span class="pre">activeScalarDatasetAtTime</span></code></a></p></td>
+<td><p>Returns dataset index from active scalar group depending on the time range.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.activeScalarDatasetIndex" title="qgis.core.QgsMeshLayer.activeScalarDatasetIndex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">activeScalarDatasetIndex</span></code></a></p></td>
+<td><p>Returns current active scalar dataset index for current renderer context.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.activeVectorDatasetAtTime" title="qgis.core.QgsMeshLayer.activeVectorDatasetAtTime"><code class="xref py py-obj docutils literal notranslate"><span class="pre">activeVectorDatasetAtTime</span></code></a></p></td>
+<td><p>Returns dataset index from active vector group depending on the time range If the temporal properties is not active, return the static dataset</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.addDatasets" title="qgis.core.QgsMeshLayer.addDatasets"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addDatasets</span></code></a></p></td>
+<td><p>Adds datasets to the mesh from file with <cite>path</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.areFacesActive" title="qgis.core.QgsMeshLayer.areFacesActive"><code class="xref py py-obj docutils literal notranslate"><span class="pre">areFacesActive</span></code></a></p></td>
+<td><p>Returns whether the faces are active for particular dataset</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.closestElement" title="qgis.core.QgsMeshLayer.closestElement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">closestElement</span></code></a></p></td>
+<td><p>Returns the index of the snapped point on the mesh element closest to <cite>point</cite> intersecting with the searching area defined by <cite>point</cite> and <cite>searchRadius</cite> The position of the snapped point on the closest element is stored in <cite>projectedPoint</cite></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.commitFrameEditing" title="qgis.core.QgsMeshLayer.commitFrameEditing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">commitFrameEditing</span></code></a></p></td>
+<td><p>Commits editing of the mesh frame, Rebuilds the triangular mesh and its spatial index with <cite>transform</cite>, Continue editing with the same mesh editor if <cite>continueEditing</cite> is True</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.contains" title="qgis.core.QgsMeshLayer.contains"><code class="xref py py-obj docutils literal notranslate"><span class="pre">contains</span></code></a></p></td>
+<td><p>Returns whether the mesh contains at mesh elements of given type</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.dataset1dValue" title="qgis.core.QgsMeshLayer.dataset1dValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dataset1dValue</span></code></a></p></td>
+<td><p>Returns the value of 1D mesh dataset defined on edge that are in the search area defined by point ans searchRadius</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.dataset3dValue" title="qgis.core.QgsMeshLayer.dataset3dValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dataset3dValue</span></code></a></p></td>
+<td><p>Returns the 3d values of stacked 3d mesh defined by the given point</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.dataset3dValues" title="qgis.core.QgsMeshLayer.dataset3dValues"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dataset3dValues</span></code></a></p></td>
+<td><p>Returns N vector/scalar values from the face index from the dataset for 3d stacked meshes</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.datasetCount" title="qgis.core.QgsMeshLayer.datasetCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetCount</span></code></a></p></td>
+<td><p>Returns the dataset count in the dataset groups</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.datasetGroupCount" title="qgis.core.QgsMeshLayer.datasetGroupCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetGroupCount</span></code></a></p></td>
+<td><p>Returns the dataset groups count handle by the layer</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.datasetGroupMetadata" title="qgis.core.QgsMeshLayer.datasetGroupMetadata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetGroupMetadata</span></code></a></p></td>
+<td><p>Returns the dataset groups metadata</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.datasetGroupTreeRootItem" title="qgis.core.QgsMeshLayer.datasetGroupTreeRootItem"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetGroupTreeRootItem</span></code></a></p></td>
+<td><p>Returns the root items of the dataset group tree item</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.datasetGroupsIndexes" title="qgis.core.QgsMeshLayer.datasetGroupsIndexes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetGroupsIndexes</span></code></a></p></td>
+<td><p>Returns the list of indexes of dataset groups handled by the layer</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.datasetIndexAtRelativeTime" title="qgis.core.QgsMeshLayer.datasetIndexAtRelativeTime"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetIndexAtRelativeTime</span></code></a></p></td>
+<td><p>Returns dataset index from datasets group depending on the relative time from the layer reference time.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.datasetIndexAtTime" title="qgis.core.QgsMeshLayer.datasetIndexAtTime"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetIndexAtTime</span></code></a></p></td>
+<td><p>Returns dataset index from datasets group depending on the time range.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.datasetIndexInRelativeTimeInterval" title="qgis.core.QgsMeshLayer.datasetIndexInRelativeTimeInterval"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetIndexInRelativeTimeInterval</span></code></a></p></td>
+<td><p>Returns a list of dataset indexes from datasets group that are in a interval time from the layer reference time.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.datasetMetadata" title="qgis.core.QgsMeshLayer.datasetMetadata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetMetadata</span></code></a></p></td>
+<td><p>Returns the dataset metadata</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.datasetRelativeTime" title="qgis.core.QgsMeshLayer.datasetRelativeTime"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetRelativeTime</span></code></a></p></td>
+<td><p>Returns the relative time of the dataset from the reference time of its group</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.datasetRelativeTimeInMilliseconds" title="qgis.core.QgsMeshLayer.datasetRelativeTimeInMilliseconds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetRelativeTimeInMilliseconds</span></code></a></p></td>
+<td><p>Returns the relative time (in milliseconds) of the dataset from the reference time of its group</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.datasetValue" title="qgis.core.QgsMeshLayer.datasetValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetValue</span></code></a></p></td>
+<td><p>Returns vector/scalar value associated with the index from the dataset To read multiple continuous values, use <code class="xref py py-func docutils literal notranslate"><span class="pre">datasetValues()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.datasetValues" title="qgis.core.QgsMeshLayer.datasetValues"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetValues</span></code></a></p></td>
+<td><p>Returns N vector/scalar values from the index from the dataset</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.datasetsPathUnique" title="qgis.core.QgsMeshLayer.datasetsPathUnique"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasetsPathUnique</span></code></a></p></td>
+<td><p>Checks whether that datasets path is already added to this mesh layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.enabledDatasetGroupsIndexes" title="qgis.core.QgsMeshLayer.enabledDatasetGroupsIndexes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">enabledDatasetGroupsIndexes</span></code></a></p></td>
+<td><p>Returns the list of indexes of enables dataset groups handled by the layer</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.extraDatasetGroupCount" title="qgis.core.QgsMeshLayer.extraDatasetGroupCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">extraDatasetGroupCount</span></code></a></p></td>
+<td><p>Returns the extra dataset groups count handle by the layer</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.firstValidTimeStep" title="qgis.core.QgsMeshLayer.firstValidTimeStep"><code class="xref py py-obj docutils literal notranslate"><span class="pre">firstValidTimeStep</span></code></a></p></td>
+<td><p>Returns the first valid time step of the dataset groups, invalid QgInterval if no time step is present</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.formatTime" title="qgis.core.QgsMeshLayer.formatTime"><code class="xref py py-obj docutils literal notranslate"><span class="pre">formatTime</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.isFaceActive" title="qgis.core.QgsMeshLayer.isFaceActive"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isFaceActive</span></code></a></p></td>
+<td><p>Returns N vector/scalar values from the face index from the dataset for 3d stacked meshes</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.labeling" title="qgis.core.QgsMeshLayer.labeling"><code class="xref py py-obj docutils literal notranslate"><span class="pre">labeling</span></code></a></p></td>
+<td><p>Access to labeling configuration.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.labelsEnabled" title="qgis.core.QgsMeshLayer.labelsEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">labelsEnabled</span></code></a></p></td>
+<td><p>Returns whether the layer contains labels which are enabled and should be drawn.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.meshEdgeCount" title="qgis.core.QgsMeshLayer.meshEdgeCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">meshEdgeCount</span></code></a></p></td>
+<td><p>Returns the edges count of the mesh frame</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.meshEditor" title="qgis.core.QgsMeshLayer.meshEditor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">meshEditor</span></code></a></p></td>
+<td><p>Returns a pointer to the mesh editor own by the mesh layer</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.meshFaceCount" title="qgis.core.QgsMeshLayer.meshFaceCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">meshFaceCount</span></code></a></p></td>
+<td><p>Returns the faces count of the mesh frame</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.meshVertexCount" title="qgis.core.QgsMeshLayer.meshVertexCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">meshVertexCount</span></code></a></p></td>
+<td><p>Returns the vertices count of the mesh frame</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.minimumMaximumActiveScalarDataset" title="qgis.core.QgsMeshLayer.minimumMaximumActiveScalarDataset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">minimumMaximumActiveScalarDataset</span></code></a></p></td>
+<td><p>Extracts minimum and maximum value for active scalar dataset on mesh faces.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.reindex" title="qgis.core.QgsMeshLayer.reindex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reindex</span></code></a></p></td>
+<td><p>Re-indexes the faces and vertices, and renumber the indexes if <cite>renumber</cite> is <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.removeDatasets" title="qgis.core.QgsMeshLayer.removeDatasets"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeDatasets</span></code></a></p></td>
+<td><p>Removes datasets from the mesh with given <cite>name</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.rendererSettings" title="qgis.core.QgsMeshLayer.rendererSettings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rendererSettings</span></code></a></p></td>
+<td><p>Returns renderer settings</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.resetDatasetGroupTreeItem" title="qgis.core.QgsMeshLayer.resetDatasetGroupTreeItem"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resetDatasetGroupTreeItem</span></code></a></p></td>
+<td><p>Reset the dataset group tree item to default from provider</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.rollBackFrameEditing" title="qgis.core.QgsMeshLayer.rollBackFrameEditing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rollBackFrameEditing</span></code></a></p></td>
+<td><p>Rolls Back editing of the mesh frame.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.saveDataset" title="qgis.core.QgsMeshLayer.saveDataset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">saveDataset</span></code></a></p></td>
+<td><p>Saves datasets group on file with the specified <cite>driver</cite></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.selectFacesByExpression" title="qgis.core.QgsMeshLayer.selectFacesByExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">selectFacesByExpression</span></code></a></p></td>
+<td><p>Returns a list of faces indexes that meet the condition defined by <cite>expression</cite> with the context <cite>expressionContext</cite></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.selectVerticesByExpression" title="qgis.core.QgsMeshLayer.selectVerticesByExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">selectVerticesByExpression</span></code></a></p></td>
+<td><p>Returns a list of vertex indexes that meet the condition defined by <cite>expression</cite> with the context <cite>expressionContext</cite></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.setDatasetGroupTreeRootItem" title="qgis.core.QgsMeshLayer.setDatasetGroupTreeRootItem"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setDatasetGroupTreeRootItem</span></code></a></p></td>
+<td><p>Sets the root items of the dataset group tree item.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.setLabeling" title="qgis.core.QgsMeshLayer.setLabeling"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setLabeling</span></code></a></p></td>
+<td><p>Sets labeling configuration.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.setLabelsEnabled" title="qgis.core.QgsMeshLayer.setLabelsEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setLabelsEnabled</span></code></a></p></td>
+<td><p>Sets whether labels should be <cite>enabled</cite> for the layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.setReferenceTime" title="qgis.core.QgsMeshLayer.setReferenceTime"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setReferenceTime</span></code></a></p></td>
+<td><p>Sets the reference time of the layer</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.setRendererSettings" title="qgis.core.QgsMeshLayer.setRendererSettings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setRendererSettings</span></code></a></p></td>
+<td><p>Sets new renderer settings</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.setTemporalMatchingMethod" title="qgis.core.QgsMeshLayer.setTemporalMatchingMethod"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setTemporalMatchingMethod</span></code></a></p></td>
+<td><p>Sets the method used to match the temporal dataset from a requested time, see <code class="xref py py-func docutils literal notranslate"><span class="pre">activeVectorDatasetAtTime()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.setTimeSettings" title="qgis.core.QgsMeshLayer.setTimeSettings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setTimeSettings</span></code></a></p></td>
+<td><p>Sets time format settings</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.snapOnElement" title="qgis.core.QgsMeshLayer.snapOnElement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">snapOnElement</span></code></a></p></td>
+<td><p>Returns the position of the snapped point on the mesh element closest to <cite>point</cite> intersecting with the searching area defined by <cite>point</cite> and <cite>searchRadius</cite></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.startFrameEditing" title="qgis.core.QgsMeshLayer.startFrameEditing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">startFrameEditing</span></code></a></p></td>
+<td><p>Starts editing of the mesh frame.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.staticScalarDatasetIndex" title="qgis.core.QgsMeshLayer.staticScalarDatasetIndex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">staticScalarDatasetIndex</span></code></a></p></td>
+<td><p>Returns the static scalar dataset index that is rendered if the temporal properties is not active.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.staticVectorDatasetIndex" title="qgis.core.QgsMeshLayer.staticVectorDatasetIndex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">staticVectorDatasetIndex</span></code></a></p></td>
+<td><p>Returns the static vector dataset index that is rendered if the temporal properties is not active.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.stopFrameEditing" title="qgis.core.QgsMeshLayer.stopFrameEditing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stopFrameEditing</span></code></a></p></td>
+<td><p>Stops editing of the mesh, re-indexes the faces and vertices, rebuilds the triangular mesh and its spatial index with <cite>transform</cite>, clean the undostack</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.timeSettings" title="qgis.core.QgsMeshLayer.timeSettings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">timeSettings</span></code></a></p></td>
+<td><p>Returns time format settings</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.updateTriangularMesh" title="qgis.core.QgsMeshLayer.updateTriangularMesh"><code class="xref py py-obj docutils literal notranslate"><span class="pre">updateTriangularMesh</span></code></a></p></td>
+<td><p>Gets native mesh and updates (creates if it doesn't exist) the base triangular mesh</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsMeshLayer. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.isModified" title="qgis.core.QgsMeshLayer.isModified"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isModified</span></code></a></p></td>
+<td><p>Returns whether the mesh frame has been modified since the last save</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.activeScalarDatasetGroupChanged" title="qgis.core.QgsMeshLayer.activeScalarDatasetGroupChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">activeScalarDatasetGroupChanged</span></code></a></p></td>
+<td><p>Emitted when active scalar group dataset is changed</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.activeVectorDatasetGroupChanged" title="qgis.core.QgsMeshLayer.activeVectorDatasetGroupChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">activeVectorDatasetGroupChanged</span></code></a></p></td>
+<td><p>Emitted when active vector group dataset is changed</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.reloaded" title="qgis.core.QgsMeshLayer.reloaded"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reloaded</span></code></a></p></td>
+<td><p>Emitted when the mesh layer is reloaded, see <code class="xref py py-func docutils literal notranslate"><span class="pre">reload()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsMeshLayer.timeSettingsChanged" title="qgis.core.QgsMeshLayer.timeSettingsChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">timeSettingsChanged</span></code></a></p></td>
+<td><p>Emitted when time format is changed</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsMeshLayer</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L100"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis._core.QgsMapLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapLayer</span></code></a>, <a class="reference internal" href="QgsAbstractProfileSource.html#qgis.core.QgsAbstractProfileSource" title="qgis._core.QgsAbstractProfileSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAbstractProfileSource</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">baseName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">providerLib</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsMeshLayer.LayerOptions" title="qgis.core.QgsMeshLayer.LayerOptions"><span class="pre">QgsMeshLayer.LayerOptions</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsMeshLayer.LayerOptions()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsMeshLayer.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor - creates a mesh layer</p>
+<p>The QgsMeshLayer is constructed by instantiating a data provider. The
+provider interprets the supplied path (url) of the data source to
+connect to and access the data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>) – The path or url of the parameter. Typically this encodes
+parameters used by the data provider as url query items.</p></li>
+<li><p><strong>baseName</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>) – The name used to represent the layer in the legend</p></li>
+<li><p><strong>providerLib</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>) – The name of the data provider, e.g., “mesh_memory”,
+“mdal”</p></li>
+<li><p><strong>options</strong> (<em>QgsMeshLayer.LayerOptions = QgsMeshLayer.LayerOptions</em><em>(</em><em>)</em>) – general mesh layer options</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.LayerOptions">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">LayerOptions</span></span><a class="headerlink" href="#qgis.core.QgsMeshLayer.LayerOptions" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Setting options for loading mesh layers.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.LayerOptions.skipCrsValidation">
+<span class="sig-name descname"><span class="pre">skipCrsValidation</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#qgis.core.QgsMeshLayer.LayerOptions.skipCrsValidation" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.activeScalarDatasetAtTime">
+<span class="sig-name descname"><span class="pre">activeScalarDatasetAtTime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeRange</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsDateTimeRange.html#qgis.core.QgsDateTimeRange" title="qgis.core.QgsDateTimeRange"><span class="pre">QgsDateTimeRange</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">group</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L630"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.activeScalarDatasetAtTime" title="Link to this definition">¶</a></dt>
+<dd><p>Returns dataset index from active scalar group depending on the time
+range. If the temporal properties is not active, return the static
+dataset</p>
+<p>Since QGIS 3.38, the <code class="docutils literal notranslate"><span class="pre">group</span></code> argument can be used to specify a fixed
+group to use. If this is not specified, then the active group from the
+layer’s renderer will be used.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>the returned dataset index depends on the matching method, see <a class="reference internal" href="#qgis.core.QgsMeshLayer.setTemporalMatchingMethod" title="qgis.core.QgsMeshLayer.setTemporalMatchingMethod"><code class="xref py py-func docutils literal notranslate"><span class="pre">setTemporalMatchingMethod()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>timeRange</strong> (<a class="reference internal" href="QgsDateTimeRange.html#qgis.core.QgsDateTimeRange" title="qgis.core.QgsDateTimeRange"><em>QgsDateTimeRange</em></a>)</p></li>
+<li><p><strong>group</strong> (<em>int = -1</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex">QgsMeshDatasetIndex</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.activeScalarDatasetGroupChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">activeScalarDatasetGroupChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L1022"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.activeScalarDatasetGroupChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when active scalar group dataset is changed</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<em>int</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.activeScalarDatasetIndex">
+<span class="sig-name descname"><span class="pre">activeScalarDatasetIndex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rendererContext</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><span class="pre">QgsRenderContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L993"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.activeScalarDatasetIndex" title="Link to this definition">¶</a></dt>
+<dd><p>Returns current active scalar dataset index for current renderer
+context.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.42.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>rendererContext</strong> (<a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><em>QgsRenderContext</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex">QgsMeshDatasetIndex</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.activeVectorDatasetAtTime">
+<span class="sig-name descname"><span class="pre">activeVectorDatasetAtTime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeRange</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsDateTimeRange.html#qgis.core.QgsDateTimeRange" title="qgis.core.QgsDateTimeRange"><span class="pre">QgsDateTimeRange</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">group</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L643"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.activeVectorDatasetAtTime" title="Link to this definition">¶</a></dt>
+<dd><p>Returns dataset index from active vector group depending on the time
+range If the temporal properties is not active, return the static
+dataset</p>
+<p>Since QGIS 3.38, the <code class="docutils literal notranslate"><span class="pre">group</span></code> argument can be used to specify a fixed
+group to use. If this is not specified, then the active group from the
+layer’s renderer will be used.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>the returned dataset index depends on the matching method, see <a class="reference internal" href="#qgis.core.QgsMeshLayer.setTemporalMatchingMethod" title="qgis.core.QgsMeshLayer.setTemporalMatchingMethod"><code class="xref py py-func docutils literal notranslate"><span class="pre">setTemporalMatchingMethod()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>timeRange</strong> (<a class="reference internal" href="QgsDateTimeRange.html#qgis.core.QgsDateTimeRange" title="qgis.core.QgsDateTimeRange"><em>QgsDateTimeRange</em></a>)</p></li>
+<li><p><strong>group</strong> (<em>int = -1</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex">QgsMeshDatasetIndex</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.activeVectorDatasetGroupChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">activeVectorDatasetGroupChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L1029"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.activeVectorDatasetGroupChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when active vector group dataset is changed</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<em>int</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.addDatasets">
+<span class="sig-name descname"><span class="pre">addDatasets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">defaultReferenceTime</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDateTime</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">datetime.datetime</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QDateTime()</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L230"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.addDatasets" title="Link to this definition">¶</a></dt>
+<dd><p>Adds datasets to the mesh from file with <code class="docutils literal notranslate"><span class="pre">path</span></code>. Use the the time
+<code class="docutils literal notranslate"><span class="pre">defaultReferenceTime</span></code> as reference time is not provided in the file</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – the path to the datasets file</p></li>
+<li><p><strong>defaultReferenceTime</strong> (<em>Union</em><em>[</em><em>QDateTime</em><em>, </em><em>datetime.datetime</em><em>] </em><em>= QDateTime</em><em>(</em><em>)</em>) – reference time used if not provided in the
+file</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>whether the dataset is added</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<p>addDatasets(self, datasetGroup: Optional[QgsMeshDatasetGroup]) -&gt; bool
+Adds extra datasets to the mesh. Take ownership.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>datasetGroup</strong> – the extra dataset group</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>whether the dataset is effectively added</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.areFacesActive">
+<span class="sig-name descname"><span class="pre">areFacesActive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">faceIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshDataBlock.html#qgis.core.QgsMeshDataBlock" title="qgis.core.QgsMeshDataBlock"><span class="pre">QgsMeshDataBlock</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L501"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.areFacesActive" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether the faces are active for particular dataset</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>index</strong> (<a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><em>QgsMeshDatasetIndex</em></a>) – index of the dataset</p></li>
+<li><p><strong>faceIndex</strong> (<em>int</em>) – index of the face</p></li>
+<li><p><strong>count</strong> (<em>int</em>) – number of values to return</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>indexes are used to distinguish all the dataset groups handled by the layer (from dataprovider, extra dataset group,…)
+In the layer scope, those indexes are different from the data provider indexes.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsMeshDataBlock.html#qgis.core.QgsMeshDataBlock" title="qgis.core.QgsMeshDataBlock">QgsMeshDataBlock</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.closestElement">
+<span class="sig-name descname"><span class="pre">closestElement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">elementType</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMesh.html#qgis.core.QgsMesh.ElementType" title="qgis.core.QgsMesh.ElementType"><span class="pre">QgsMesh.ElementType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">searchRadius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L750"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.closestElement" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the index of the snapped point on the mesh element closest to
+<code class="docutils literal notranslate"><span class="pre">point</span></code> intersecting with the searching area defined by <code class="docutils literal notranslate"><span class="pre">point</span></code> and
+<code class="docutils literal notranslate"><span class="pre">searchRadius</span></code> The position of the snapped point on the closest
+element is stored in <code class="docutils literal notranslate"><span class="pre">projectedPoint</span></code></p>
+<p>For vertex, the snapped position is the vertex position For edge, the
+snapped position is the projected point on the edge, extremity of edge
+if outside the edge For face, the snapped position is the centroid of
+the face The snapped position is in map coordinates.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It uses previously cached and indexed triangular mesh
+and so if the layer has not been rendered previously
+(e.g. when used in a script) it returns empty <a class="reference internal" href="QgsPointXY.html#module-QgsPointXY" title="QgsPointXY"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointXY</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMeshLayer.updateTriangularMesh" title="qgis.core.QgsMeshLayer.updateTriangularMesh"><code class="xref py py-func docutils literal notranslate"><span class="pre">updateTriangularMesh()</span></code></a></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is similar to the <a class="reference internal" href="#qgis.core.QgsMeshLayer.snapOnElement" title="qgis.core.QgsMeshLayer.snapOnElement"><code class="xref py py-func docutils literal notranslate"><span class="pre">snapOnElement()</span></code></a> method, except it also returns the index of the snapped point</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMeshLayer.snapOnElement" title="qgis.core.QgsMeshLayer.snapOnElement"><code class="xref py py-func docutils literal notranslate"><span class="pre">snapOnElement()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>elementType</strong> (<a class="reference internal" href="QgsMesh.html#qgis.core.QgsMesh.ElementType" title="qgis.core.QgsMesh.ElementType"><em>QgsMesh.ElementType</em></a>) – the type of element to snap</p></li>
+<li><p><strong>point</strong> (<a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><em>QgsPointXY</em></a>) – the center of the search area in map coordinates</p></li>
+<li><p><strong>searchRadius</strong> (<em>float</em>) – the radius of the search area in map units</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(int, <a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointXY</span></code></a>)</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>index of the snapped point on the closest element, -1 if no
+element of type <code class="docutils literal notranslate"><span class="pre">elementType</span></code></p></li>
+<li><p>projectedPoint: the position of the snapped point on the
+closest element, empty <a class="reference internal" href="QgsPointXY.html#module-QgsPointXY" title="QgsPointXY"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointXY</span></code></a> if no element
+of type <code class="docutils literal notranslate"><span class="pre">elementType</span></code></p></li>
+</ul>
+</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.44.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.commitFrameEditing">
+<span class="sig-name descname"><span class="pre">commitFrameEditing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transform</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateTransform.html#qgis.core.QgsCoordinateTransform" title="qgis.core.QgsCoordinateTransform"><span class="pre">QgsCoordinateTransform</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">continueEditing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L854"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.commitFrameEditing" title="Link to this definition">¶</a></dt>
+<dd><p>Commits editing of the mesh frame, Rebuilds the triangular mesh and its
+spatial index with <code class="docutils literal notranslate"><span class="pre">transform</span></code>, Continue editing with the same mesh
+editor if <code class="docutils literal notranslate"><span class="pre">continueEditing</span></code> is True</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the commit succeeds</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>transform</strong> (<a class="reference internal" href="QgsCoordinateTransform.html#qgis.core.QgsCoordinateTransform" title="qgis.core.QgsCoordinateTransform"><em>QgsCoordinateTransform</em></a>)</p></li>
+<li><p><strong>continueEditing</strong> (<em>bool = True</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.contains">
+<span class="sig-name descname"><span class="pre">contains</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMesh.html#qgis.core.QgsMesh.ElementType" title="qgis.core.QgsMesh.ElementType"><span class="pre">QgsMesh.ElementType</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L904"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.contains" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether the mesh contains at mesh elements of given type</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>type</strong> (<a class="reference internal" href="QgsMesh.html#qgis.core.QgsMesh.ElementType" title="qgis.core.QgsMesh.ElementType"><em>QgsMesh.ElementType</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.dataset1dValue">
+<span class="sig-name descname"><span class="pre">dataset1dValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">searchRadius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshDatasetValue.html#qgis.core.QgsMeshDatasetValue" title="qgis.core.QgsMeshDatasetValue"><span class="pre">QgsMeshDatasetValue</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L567"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.dataset1dValue" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the value of 1D mesh dataset defined on edge that are in the
+search area defined by point ans searchRadius</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It uses previously cached and indexed triangular mesh
+and so if the layer has not been rendered previously
+(e.g. when used in a script) it returns NaN value</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMeshLayer.updateTriangularMesh" title="qgis.core.QgsMeshLayer.updateTriangularMesh"><code class="xref py py-func docutils literal notranslate"><span class="pre">updateTriangularMesh()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>index</strong> (<a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><em>QgsMeshDatasetIndex</em></a>) – dataset index specifying group and dataset to extract
+value from</p></li>
+<li><p><strong>point</strong> (<a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><em>QgsPointXY</em></a>) – the center point of the search area</p></li>
+<li><p><strong>searchRadius</strong> (<em>float</em>) – the radius of the searc area in map unit</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsMeshDatasetValue.html#qgis.core.QgsMeshDatasetValue" title="qgis.core.QgsMeshDatasetValue">QgsMeshDatasetValue</a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>interpolated value at the projected point. Returns NaN values
+for values outside the mesh layer and in case triangular mesh
+was not previously used for rendering</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>indexes are used to distinguish all the dataset groups handled by the layer (from dataprovider, extra dataset group,…)
+In the layer scope, those indexes are different from the data provider indexes.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.dataset3dValue">
+<span class="sig-name descname"><span class="pre">dataset3dValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMesh3DDataBlock.html#qgis.core.QgsMesh3DDataBlock" title="qgis.core.QgsMesh3DDataBlock"><span class="pre">QgsMesh3DDataBlock</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L546"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.dataset3dValue" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the 3d values of stacked 3d mesh defined by the given point</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It uses previously cached and indexed triangular mesh
+and so if the layer has not been rendered previously
+(e.g. when used in a script) it returns NaN value</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMeshLayer.updateTriangularMesh" title="qgis.core.QgsMeshLayer.updateTriangularMesh"><code class="xref py py-func docutils literal notranslate"><span class="pre">updateTriangularMesh()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>index</strong> (<a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><em>QgsMeshDatasetIndex</em></a>) – dataset index specifying group and dataset to extract
+value from</p></li>
+<li><p><strong>point</strong> (<a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><em>QgsPointXY</em></a>) – point to query in map coordinates</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsMesh3DDataBlock.html#qgis.core.QgsMesh3DDataBlock" title="qgis.core.QgsMesh3DDataBlock">QgsMesh3DDataBlock</a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>all 3d stacked values that belong to face defined by given
+point. Returns invalid block for point outside the mesh layer
+or in case triangular mesh was not previously used for
+rendering or for datasets that do not have type DataOnVolumes</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>indexes are used to distinguish all the dataset groups handled by the layer (from dataprovider, extra dataset group,…)
+In the layer scope, those indexes are different from the data provider indexes.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.dataset3dValues">
+<span class="sig-name descname"><span class="pre">dataset3dValues</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">faceIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMesh3DDataBlock.html#qgis.core.QgsMesh3DDataBlock" title="qgis.core.QgsMesh3DDataBlock"><span class="pre">QgsMesh3DDataBlock</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L478"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.dataset3dValues" title="Link to this definition">¶</a></dt>
+<dd><p>Returns N vector/scalar values from the face index from the dataset for
+3d stacked meshes</p>
+<p>See <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMeshDatasetMetadata.isVector()</span></code> to check if the
+returned value is vector or scalar</p>
+<p>returns invalid block for DataOnFaces and DataOnVertices.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>index</strong> (<a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><em>QgsMeshDatasetIndex</em></a>) – index of the dataset</p></li>
+<li><p><strong>faceIndex</strong> (<em>int</em>) – index of the face</p></li>
+<li><p><strong>count</strong> (<em>int</em>) – number of values to return</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>indexes are used to distinguish all the dataset groups handled by the layer (from dataprovider, extra dataset group,…)
+In the layer scope, those indexes can be different from the data provider indexes.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsMesh3DDataBlock.html#qgis.core.QgsMesh3DDataBlock" title="qgis.core.QgsMesh3DDataBlock">QgsMesh3DDataBlock</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.datasetCount">
+<span class="sig-name descname"><span class="pre">datasetCount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L409"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.datasetCount" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the dataset count in the dataset groups</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><em>QgsMeshDatasetIndex</em></a>) – index of the dataset in the group</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>indexes are used to distinguish all the dataset groups handled by the layer (from dataprovider, extra dataset group,…)
+In the layer scope, those indexes can be different from the data provider indexes.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.datasetGroupCount">
+<span class="sig-name descname"><span class="pre">datasetGroupCount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L360"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.datasetGroupCount" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the dataset groups count handle by the layer</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.datasetGroupMetadata">
+<span class="sig-name descname"><span class="pre">datasetGroupMetadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshDatasetGroupMetadata.html#qgis.core.QgsMeshDatasetGroupMetadata" title="qgis.core.QgsMeshDatasetGroupMetadata"><span class="pre">QgsMeshDatasetGroupMetadata</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L397"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.datasetGroupMetadata" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the dataset groups metadata</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>indexes are used to distinguish all the dataset groups handled by the layer (from dataprovider, extra dataset group,…)
+In the layer scope, those indexes can be different from the data provider indexes.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><em>QgsMeshDatasetIndex</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsMeshDatasetGroupMetadata.html#qgis.core.QgsMeshDatasetGroupMetadata" title="qgis.core.QgsMeshDatasetGroupMetadata">QgsMeshDatasetGroupMetadata</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.datasetGroupTreeRootItem">
+<span class="sig-name descname"><span class="pre">datasetGroupTreeRootItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshDatasetGroupTreeItem.html#qgis.core.QgsMeshDatasetGroupTreeItem" title="qgis.core.QgsMeshDatasetGroupTreeItem"><span class="pre">QgsMeshDatasetGroupTreeItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L779"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.datasetGroupTreeRootItem" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the root items of the dataset group tree item</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsMeshDatasetGroupTreeItem.html#qgis.core.QgsMeshDatasetGroupTreeItem" title="qgis.core.QgsMeshDatasetGroupTreeItem">QgsMeshDatasetGroupTreeItem</a>]</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the root item</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.datasetGroupsIndexes">
+<span class="sig-name descname"><span class="pre">datasetGroupsIndexes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsMeshLayer.datasetGroupsIndexes" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of indexes of dataset groups handled by the layer</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>indexes are used to distinguish all the dataset groups handled by the layer (from dataprovider, extra dataset group,…)
+In the layer scope, those indexes can be different from the data provider indexes.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.datasetIndexAtRelativeTime">
+<span class="sig-name descname"><span class="pre">datasetIndexAtRelativeTime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relativeTime</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsInterval.html#qgis.core.QgsInterval" title="qgis.core.QgsInterval"><span class="pre">QgsInterval</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">datasetGroupIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L601"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.datasetIndexAtRelativeTime" title="Link to this definition">¶</a></dt>
+<dd><p>Returns dataset index from datasets group depending on the relative time
+from the layer reference time. Dataset index is valid even the temporal
+properties is inactive. This method is used for calculation on mesh
+layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>relativeTime</strong> (<a class="reference internal" href="QgsInterval.html#qgis.core.QgsInterval" title="qgis.core.QgsInterval"><em>QgsInterval</em></a>) – the relative from the mesh layer reference time</p></li>
+<li><p><strong>datasetGroupIndex</strong> (<em>int</em>) – the index of the dataset group</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex">QgsMeshDatasetIndex</a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dataset index</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>the returned dataset index depends on the matching method, see <a class="reference internal" href="#qgis.core.QgsMeshLayer.setTemporalMatchingMethod" title="qgis.core.QgsMeshLayer.setTemporalMatchingMethod"><code class="xref py py-func docutils literal notranslate"><span class="pre">setTemporalMatchingMethod()</span></code></a></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>indexes are used to distinguish all the dataset groups handled by the layer (from dataprovider, extra dataset group,…)
+In the layer scope, those indexes are different from the data provider indexes.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.datasetIndexAtTime">
+<span class="sig-name descname"><span class="pre">datasetIndexAtTime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeRange</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsDateTimeRange.html#qgis.core.QgsDateTimeRange" title="qgis.core.QgsDateTimeRange"><span class="pre">QgsDateTimeRange</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">datasetGroupIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L584"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.datasetIndexAtTime" title="Link to this definition">¶</a></dt>
+<dd><p>Returns dataset index from datasets group depending on the time range.
+If the temporal properties is not active, returns invalid dataset index.
+This method is used for rendering mesh layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>timeRange</strong> (<a class="reference internal" href="QgsDateTimeRange.html#qgis.core.QgsDateTimeRange" title="qgis.core.QgsDateTimeRange"><em>QgsDateTimeRange</em></a>) – the time range</p></li>
+<li><p><strong>datasetGroupIndex</strong> (<em>int</em>) – the index of the dataset group</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex">QgsMeshDatasetIndex</a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dataset index</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>the returned dataset index depends on the matching method, see <a class="reference internal" href="#qgis.core.QgsMeshLayer.setTemporalMatchingMethod" title="qgis.core.QgsMeshLayer.setTemporalMatchingMethod"><code class="xref py py-func docutils literal notranslate"><span class="pre">setTemporalMatchingMethod()</span></code></a></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>indexes are used to distinguish all the dataset groups handled by the layer (from dataprovider, extra dataset group,…)
+In the layer scope, those indexes are different from the data provider indexes.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.datasetIndexInRelativeTimeInterval">
+<span class="sig-name descname"><span class="pre">datasetIndexInRelativeTimeInterval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">startRelativeTime</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsInterval.html#qgis.core.QgsInterval" title="qgis.core.QgsInterval"><span class="pre">QgsInterval</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">endRelativeTime</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsInterval.html#qgis.core.QgsInterval" title="qgis.core.QgsInterval"><span class="pre">QgsInterval</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">datasetGroupIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsMeshLayer.datasetIndexInRelativeTimeInterval" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of dataset indexes from datasets group that are in a
+interval time from the layer reference time. Dataset index is valid even
+the temporal properties is inactive. This method is used for calculation
+on mesh layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>startRelativeTime</strong> (<a class="reference internal" href="QgsInterval.html#qgis.core.QgsInterval" title="qgis.core.QgsInterval"><em>QgsInterval</em></a>) – the start time of the relative interval from
+the reference time.</p></li>
+<li><p><strong>endRelativeTime</strong> (<a class="reference internal" href="QgsInterval.html#qgis.core.QgsInterval" title="qgis.core.QgsInterval"><em>QgsInterval</em></a>) – the end time of the relative interval from the
+reference time.</p></li>
+<li><p><strong>datasetGroupIndex</strong> (<em>int</em>) – the index of the dataset group</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex">QgsMeshDatasetIndex</a>]</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dataset index</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>indexes are used to distinguish all the dataset groups handled by the layer (from dataprovider, extra dataset group,…)
+In the layer scope, those indexes are different from the data provider indexes.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.datasetMetadata">
+<span class="sig-name descname"><span class="pre">datasetMetadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshDatasetMetadata.html#qgis.core.QgsMeshDatasetMetadata" title="qgis.core.QgsMeshDatasetMetadata"><span class="pre">QgsMeshDatasetMetadata</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L421"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.datasetMetadata" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the dataset metadata</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><em>QgsMeshDatasetIndex</em></a>) – index of the dataset</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>indexes are used to distinguish all the dataset groups handled by the layer (from dataprovider, extra dataset group,…)
+In the layer scope, those indexes can be different from the data provider indexes.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsMeshDatasetMetadata.html#qgis.core.QgsMeshDatasetMetadata" title="qgis.core.QgsMeshDatasetMetadata">QgsMeshDatasetMetadata</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.datasetRelativeTime">
+<span class="sig-name descname"><span class="pre">datasetRelativeTime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsInterval.html#qgis.core.QgsInterval" title="qgis.core.QgsInterval"><span class="pre">QgsInterval</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L815"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.datasetRelativeTime" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the relative time of the dataset from the reference time of its
+group</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><em>QgsMeshDatasetIndex</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsInterval.html#qgis.core.QgsInterval" title="qgis.core.QgsInterval">QgsInterval</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.datasetRelativeTimeInMilliseconds">
+<span class="sig-name descname"><span class="pre">datasetRelativeTimeInMilliseconds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L822"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.datasetRelativeTimeInMilliseconds" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the relative time (in milliseconds) of the dataset from the
+reference time of its group</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><em>QgsMeshDatasetIndex</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.datasetValue">
+<span class="sig-name descname"><span class="pre">datasetValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">valueIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshDatasetValue.html#qgis.core.QgsMeshDatasetValue" title="qgis.core.QgsMeshDatasetValue"><span class="pre">QgsMeshDatasetValue</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L525"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.datasetValue" title="Link to this definition">¶</a></dt>
+<dd><p>Returns vector/scalar value associated with the index from the dataset
+To read multiple continuous values, use
+<a class="reference internal" href="#qgis.core.QgsMeshLayer.datasetValues" title="qgis.core.QgsMeshLayer.datasetValues"><code class="xref py py-func docutils literal notranslate"><span class="pre">datasetValues()</span></code></a></p>
+<p>See <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMeshDatasetMetadata.isVector()</span></code> or
+<a class="reference internal" href="QgsMeshDataBlock.html#qgis.core.QgsMeshDataBlock.type" title="qgis.core.QgsMeshDataBlock.type"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMeshDataBlock.type()</span></code></a> to check if the returned value is
+vector or scalar</p>
+<p>Returns invalid value for DataOnVolumes</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>index</strong> (<a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><em>QgsMeshDatasetIndex</em></a>) – index of the dataset</p></li>
+<li><p><strong>valueIndex</strong> (<em>int</em>) – index of the value</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>indexes are used to distinguish all the dataset groups handled by the layer (from dataprovider, extra dataset group,…)
+In the layer scope, those indexes can be different from the data provider indexes.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+<p>datasetValue(self, index: <a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMeshDatasetIndex</span></code></a>, point: <a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointXY</span></code></a>, searchRadius: float = 0) -&gt; QgsMeshDatasetValue
+Interpolates the value on the given point from given dataset. For 3D
+datasets, it uses <a class="reference internal" href="#qgis.core.QgsMeshLayer.dataset3dValue" title="qgis.core.QgsMeshLayer.dataset3dValue"><code class="xref py py-func docutils literal notranslate"><span class="pre">dataset3dValue()</span></code></a>, n For 1D
+datasets, it uses <a class="reference internal" href="#qgis.core.QgsMeshLayer.dataset1dValue" title="qgis.core.QgsMeshLayer.dataset1dValue"><code class="xref py py-func docutils literal notranslate"><span class="pre">dataset1dValue()</span></code></a> with
+<code class="docutils literal notranslate"><span class="pre">searchRadius</span></code></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It uses previously cached and indexed triangular mesh
+and so if the layer has not been rendered previously
+(e.g. when used in a script) it returns NaN value</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMeshLayer.updateTriangularMesh" title="qgis.core.QgsMeshLayer.updateTriangularMesh"><code class="xref py py-func docutils literal notranslate"><span class="pre">updateTriangularMesh()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>index</strong> – dataset index specifying group and dataset to extract
+value from</p></li>
+<li><p><strong>point</strong> – point to query in map coordinates</p></li>
+<li><p><strong>searchRadius</strong> – the radius of the search area in map unit</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsMeshDatasetValue.html#qgis.core.QgsMeshDatasetValue" title="qgis.core.QgsMeshDatasetValue">QgsMeshDatasetValue</a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>interpolated value at the point. Returns NaN values for values
+outside the mesh layer, nodata values and in case triangular
+mesh was not previously used for rendering</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>indexes are used to distinguish all the dataset groups handled by the layer (from dataprovider, extra dataset group,…)
+In the layer scope, those indexes are different from the data provider indexes.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.datasetValues">
+<span class="sig-name descname"><span class="pre">datasetValues</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">valueIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshDataBlock.html#qgis.core.QgsMeshDataBlock" title="qgis.core.QgsMeshDataBlock"><span class="pre">QgsMeshDataBlock</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L460"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.datasetValues" title="Link to this definition">¶</a></dt>
+<dd><p>Returns N vector/scalar values from the index from the dataset</p>
+<p>See <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMeshDatasetMetadata.isVector()</span></code> or
+<a class="reference internal" href="QgsMeshDataBlock.html#qgis.core.QgsMeshDataBlock.type" title="qgis.core.QgsMeshDataBlock.type"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMeshDataBlock.type()</span></code></a> to check if the returned value is
+vector or scalar</p>
+<p>Returns invalid block for DataOnVolumes. Use
+<code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMeshLayerUtils.datasetValues()</span></code> if you need block for any
+type of data type</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>index</strong> (<a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><em>QgsMeshDatasetIndex</em></a>) – index of the dataset</p></li>
+<li><p><strong>valueIndex</strong> (<em>int</em>) – index of the value</p></li>
+<li><p><strong>count</strong> (<em>int</em>) – number of values to return</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>indexes are used to distinguish all the dataset groups handled by the layer (from dataprovider, extra dataset group,…)
+In the layer scope, those indexes can be different from the data provider indexes.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsMeshDataBlock.html#qgis.core.QgsMeshDataBlock" title="qgis.core.QgsMeshDataBlock">QgsMeshDataBlock</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.datasetsPathUnique">
+<span class="sig-name descname"><span class="pre">datasetsPathUnique</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L1004"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.datasetsPathUnique" title="Link to this definition">¶</a></dt>
+<dd><p>Checks whether that datasets path is already added to this mesh layer.
+Return <code class="docutils literal notranslate"><span class="pre">True</span></code> if the dataset path is not already added.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – the path to the datasets file</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>whether the datasets path is unique</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.42.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.enabledDatasetGroupsIndexes">
+<span class="sig-name descname"><span class="pre">enabledDatasetGroupsIndexes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsMeshLayer.enabledDatasetGroupsIndexes" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of indexes of enables dataset groups handled by the
+layer</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>indexes are used to distinguish all the dataset groups handled by the layer (from dataprovider, extra dataset group,…)
+In the layer scope, those indexes can be different from the data provider indexes.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.3.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.extraDatasetGroupCount">
+<span class="sig-name descname"><span class="pre">extraDatasetGroupCount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L367"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.extraDatasetGroupCount" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the extra dataset groups count handle by the layer</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.firstValidTimeStep">
+<span class="sig-name descname"><span class="pre">firstValidTimeStep</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsInterval.html#qgis.core.QgsInterval" title="qgis.core.QgsInterval"><span class="pre">QgsInterval</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L808"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.firstValidTimeStep" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the first valid time step of the dataset groups, invalid
+QgInterval if no time step is present</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsInterval.html#qgis.core.QgsInterval" title="qgis.core.QgsInterval">QgsInterval</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.formatTime">
+<span class="sig-name descname"><span class="pre">formatTime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hours</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L353"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.formatTime" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>hours</strong> – time in double in hours</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>formatted time string</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.8.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.isFaceActive">
+<span class="sig-name descname"><span class="pre">isFaceActive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">faceIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L487"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.isFaceActive" title="Link to this definition">¶</a></dt>
+<dd><p>Returns N vector/scalar values from the face index from the dataset for
+3d stacked meshes</p>
+<p>See <code class="xref py py-func docutils literal notranslate"><span class="pre">QgsMeshDatasetMetadata.isVector()</span></code> to check if the
+returned value is vector or scalar</p>
+<p>returns invalid block for DataOnFaces and DataOnVertices.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>index</strong> (<a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><em>QgsMeshDatasetIndex</em></a>)</p></li>
+<li><p><strong>faceIndex</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.isModified">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">isModified</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L898"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.isModified" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether the mesh frame has been modified since the last save</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.labeling">
+<span class="sig-name descname"><span class="pre">labeling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsAbstractMeshLayerLabeling.html#qgis.core.QgsAbstractMeshLayerLabeling" title="qgis.core.QgsAbstractMeshLayerLabeling"><span class="pre">QgsAbstractMeshLayerLabeling</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L969"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.labeling" title="Link to this definition">¶</a></dt>
+<dd><p>Access to labeling configuration. May be <code class="docutils literal notranslate"><span class="pre">None</span></code> if labeling is not
+used.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Labels will only be rendered if <a class="reference internal" href="#qgis.core.QgsMeshLayer.labelsEnabled" title="qgis.core.QgsMeshLayer.labelsEnabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">labelsEnabled()</span></code></a> returns <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMeshLayer.labelsEnabled" title="qgis.core.QgsMeshLayer.labelsEnabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">labelsEnabled()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.36.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsAbstractMeshLayerLabeling.html#qgis.core.QgsAbstractMeshLayerLabeling" title="qgis.core.QgsAbstractMeshLayerLabeling">QgsAbstractMeshLayerLabeling</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.labelsEnabled">
+<span class="sig-name descname"><span class="pre">labelsEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L939"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.labelsEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Returns whether the layer contains labels which are enabled and should
+be drawn.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if layer contains enabled labels</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMeshLayer.setLabelsEnabled" title="qgis.core.QgsMeshLayer.setLabelsEnabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">setLabelsEnabled()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMeshLayer.labeling" title="qgis.core.QgsMeshLayer.labeling"><code class="xref py py-func docutils literal notranslate"><span class="pre">labeling()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.36.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.meshEdgeCount">
+<span class="sig-name descname"><span class="pre">meshEdgeCount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L929"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.meshEdgeCount" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the edges count of the mesh frame</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.meshEditor">
+<span class="sig-name descname"><span class="pre">meshEditor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshEditor.html#qgis.core.QgsMeshEditor" title="qgis.core.QgsMeshEditor"><span class="pre">QgsMeshEditor</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L891"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.meshEditor" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a pointer to the mesh editor own by the mesh layer</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsMeshEditor.html#qgis.core.QgsMeshEditor" title="qgis.core.QgsMeshEditor">QgsMeshEditor</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.meshFaceCount">
+<span class="sig-name descname"><span class="pre">meshFaceCount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L922"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.meshFaceCount" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the faces count of the mesh frame</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>during mesh editing, some faces can be void and are not included in this returned value</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.meshVertexCount">
+<span class="sig-name descname"><span class="pre">meshVertexCount</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L913"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.meshVertexCount" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the vertices count of the mesh frame</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>during mesh editing, some vertices can be void and are not included in this returned value</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.minimumMaximumActiveScalarDataset">
+<span class="sig-name descname"><span class="pre">minimumMaximumActiveScalarDataset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><span class="pre">QgsRectangle</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">datasetIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L986"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.minimumMaximumActiveScalarDataset" title="Link to this definition">¶</a></dt>
+<dd><p>Extracts minimum and maximum value for active scalar dataset on mesh
+faces.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>extent</strong> (<a class="reference internal" href="QgsRectangle.html#qgis.core.QgsRectangle" title="qgis.core.QgsRectangle"><em>QgsRectangle</em></a>) – extent in which intersecting faces are searched for</p></li>
+<li><p><strong>datasetIndex</strong> (<a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><em>QgsMeshDatasetIndex</em></a>) – index for which dataset the values should be
+extracted</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>(bool, float, float)</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if values were extracted</p></li>
+<li><p>min: minimal value</p></li>
+<li><p>max: maximal value</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.42.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.reindex">
+<span class="sig-name descname"><span class="pre">reindex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transform</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateTransform.html#qgis.core.QgsCoordinateTransform" title="qgis.core.QgsCoordinateTransform"><span class="pre">QgsCoordinateTransform</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">renumber</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L884"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.reindex" title="Link to this definition">¶</a></dt>
+<dd><p>Re-indexes the faces and vertices, and renumber the indexes if
+<code class="docutils literal notranslate"><span class="pre">renumber</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>. rebuilds the triangular mesh and its spatial
+index with <code class="docutils literal notranslate"><span class="pre">transform</span></code>, clean the undostack</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">False</span></code> if the operation fails</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>transform</strong> (<a class="reference internal" href="QgsCoordinateTransform.html#qgis.core.QgsCoordinateTransform" title="qgis.core.QgsCoordinateTransform"><em>QgsCoordinateTransform</em></a>)</p></li>
+<li><p><strong>renumber</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.reloaded">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">reloaded</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L1043"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.reloaded" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the mesh layer is reloaded, see
+<code class="xref py py-func docutils literal notranslate"><span class="pre">reload()</span></code></p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.removeDatasets">
+<span class="sig-name descname"><span class="pre">removeDatasets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L220"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.removeDatasets" title="Link to this definition">¶</a></dt>
+<dd><p>Removes datasets from the mesh with given <code class="docutils literal notranslate"><span class="pre">name</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – name of dataset group to remove</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>whether the dataset is removed</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.42.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.rendererSettings">
+<span class="sig-name descname"><span class="pre">rendererSettings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshRendererSettings.html#qgis.core.QgsMeshRendererSettings" title="qgis.core.QgsMeshRendererSettings"><span class="pre">QgsMeshRendererSettings</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L309"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.rendererSettings" title="Link to this definition">¶</a></dt>
+<dd><p>Returns renderer settings</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsMeshRendererSettings.html#qgis.core.QgsMeshRendererSettings" title="qgis.core.QgsMeshRendererSettings">QgsMeshRendererSettings</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.resetDatasetGroupTreeItem">
+<span class="sig-name descname"><span class="pre">resetDatasetGroupTreeItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L801"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.resetDatasetGroupTreeItem" title="Link to this definition">¶</a></dt>
+<dd><p>Reset the dataset group tree item to default from provider</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.rollBackFrameEditing">
+<span class="sig-name descname"><span class="pre">rollBackFrameEditing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transform</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateTransform.html#qgis.core.QgsCoordinateTransform" title="qgis.core.QgsCoordinateTransform"><span class="pre">QgsCoordinateTransform</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">continueEditing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L864"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.rollBackFrameEditing" title="Link to this definition">¶</a></dt>
+<dd><p>Rolls Back editing of the mesh frame. Reload mesh from file, rebuilds
+the triangular mesh and its spatial index with <code class="docutils literal notranslate"><span class="pre">transform</span></code>, Continue
+editing with the same mesh editor if <code class="docutils literal notranslate"><span class="pre">continueEditing</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the rollback succeeds</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>transform</strong> (<a class="reference internal" href="QgsCoordinateTransform.html#qgis.core.QgsCoordinateTransform" title="qgis.core.QgsCoordinateTransform"><em>QgsCoordinateTransform</em></a>)</p></li>
+<li><p><strong>continueEditing</strong> (<em>bool = True</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.saveDataset">
+<span class="sig-name descname"><span class="pre">saveDataset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">datasetGroupIndex</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">driver</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L242"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.saveDataset" title="Link to this definition">¶</a></dt>
+<dd><p>Saves datasets group on file with the specified <code class="docutils literal notranslate"><span class="pre">driver</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – the path of the file</p></li>
+<li><p><strong>datasetGroupIndex</strong> (<em>int</em>) – the index of the dataset group</p></li>
+<li><p><strong>driver</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>) – the driver to used for saving</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>false if succeeds</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.selectFacesByExpression">
+<span class="sig-name descname"><span class="pre">selectFacesByExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expression</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsExpression.html#qgis.core.QgsExpression" title="qgis.core.QgsExpression"><span class="pre">QgsExpression</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsMeshLayer.selectFacesByExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of faces indexes that meet the condition defined by
+<code class="docutils literal notranslate"><span class="pre">expression</span></code> with the context <code class="docutils literal notranslate"><span class="pre">expressionContext</span></code></p>
+<p>To express the relation with a face, the expression can be defined with
+function returning value linked to the current face, like “ $face_area “</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>expression</strong> (<a class="reference internal" href="QgsExpression.html#qgis.core.QgsExpression" title="qgis.core.QgsExpression"><em>QgsExpression</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.selectVerticesByExpression">
+<span class="sig-name descname"><span class="pre">selectVerticesByExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expression</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsExpression.html#qgis.core.QgsExpression" title="qgis.core.QgsExpression"><span class="pre">QgsExpression</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsMeshLayer.selectVerticesByExpression" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a list of vertex indexes that meet the condition defined by
+<code class="docutils literal notranslate"><span class="pre">expression</span></code> with the context <code class="docutils literal notranslate"><span class="pre">expressionContext</span></code></p>
+<p>To express the relation with a vertex, the expression can be defined
+with function returning value linked to the current vertex, like ”
+$vertex_z “, “$vertex_as_point”</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>expression</strong> (<a class="reference internal" href="QgsExpression.html#qgis.core.QgsExpression" title="qgis.core.QgsExpression"><em>QgsExpression</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[int]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.setDatasetGroupTreeRootItem">
+<span class="sig-name descname"><span class="pre">setDatasetGroupTreeRootItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rootItem</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDatasetGroupTreeItem.html#qgis.core.QgsMeshDatasetGroupTreeItem" title="qgis.core.QgsMeshDatasetGroupTreeItem"><span class="pre">QgsMeshDatasetGroupTreeItem</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L794"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.setDatasetGroupTreeRootItem" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the root items of the dataset group tree item. Changes active
+dataset groups if those one are not enabled anymore :</p>
+<ul class="simple">
+<li><p>new active scalar dataset group is the first root item enabled child</p></li>
+<li><p>new active vector dataset group is none</p></li>
+</ul>
+<p>Doesn’t take ownership of the pointed item, the root item is cloned.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>rootItem</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMeshDatasetGroupTreeItem.html#qgis.core.QgsMeshDatasetGroupTreeItem" title="qgis.core.QgsMeshDatasetGroupTreeItem"><em>QgsMeshDatasetGroupTreeItem</em></a><em>]</em>) – the new root item</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.setLabeling">
+<span class="sig-name descname"><span class="pre">setLabeling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labeling</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsAbstractMeshLayerLabeling.html#qgis.core.QgsAbstractMeshLayerLabeling" title="qgis.core.QgsAbstractMeshLayerLabeling"><span class="pre">QgsAbstractMeshLayerLabeling</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L975"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.setLabeling" title="Link to this definition">¶</a></dt>
+<dd><p>Sets labeling configuration. Takes ownership of the object.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.36.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>labeling</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsAbstractMeshLayerLabeling.html#qgis.core.QgsAbstractMeshLayerLabeling" title="qgis.core.QgsAbstractMeshLayerLabeling"><em>QgsAbstractMeshLayerLabeling</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.setLabelsEnabled">
+<span class="sig-name descname"><span class="pre">setLabelsEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L951"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.setLabelsEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether labels should be <code class="docutils literal notranslate"><span class="pre">enabled</span></code> for the layer.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Labels will only be rendered if <a class="reference internal" href="#qgis.core.QgsMeshLayer.labelsEnabled" title="qgis.core.QgsMeshLayer.labelsEnabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">labelsEnabled()</span></code></a> is <code class="docutils literal notranslate"><span class="pre">True</span></code> and a labeling
+object is returned by <a class="reference internal" href="#qgis.core.QgsMeshLayer.labeling" title="qgis.core.QgsMeshLayer.labeling"><code class="xref py py-func docutils literal notranslate"><span class="pre">labeling()</span></code></a>.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMeshLayer.labelsEnabled" title="qgis.core.QgsMeshLayer.labelsEnabled"><code class="xref py py-func docutils literal notranslate"><span class="pre">labelsEnabled()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMeshLayer.labeling" title="qgis.core.QgsMeshLayer.labeling"><code class="xref py py-func docutils literal notranslate"><span class="pre">labeling()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.36.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.setReferenceTime">
+<span class="sig-name descname"><span class="pre">setReferenceTime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">referenceTime</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDateTime</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">datetime.datetime</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L690"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.setReferenceTime" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the reference time of the layer</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>referenceTime</strong> (<em>Union</em><em>[</em><em>QDateTime</em><em>, </em><em>datetime.datetime</em><em>]</em>) – the reference time</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.setRendererSettings">
+<span class="sig-name descname"><span class="pre">setRendererSettings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshRendererSettings.html#qgis.core.QgsMeshRendererSettings" title="qgis.core.QgsMeshRendererSettings"><span class="pre">QgsMeshRendererSettings</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">repaint</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L317"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.setRendererSettings" title="Link to this definition">¶</a></dt>
+<dd><p>Sets new renderer settings</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>settings</strong> (<a class="reference internal" href="QgsMeshRendererSettings.html#qgis.core.QgsMeshRendererSettings" title="qgis.core.QgsMeshRendererSettings"><em>QgsMeshRendererSettings</em></a>)</p></li>
+<li><p><strong>repaint</strong> (<em>bool = True</em>) – should the update of renderer settings trigger repaint
+and emit rendererChanged signal</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.setTemporalMatchingMethod">
+<span class="sig-name descname"><span class="pre">setTemporalMatchingMethod</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">matchingMethod</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshDataProviderTemporalCapabilities.html#qgis.core.QgsMeshDataProviderTemporalCapabilities.MatchingTemporalDatasetMethod" title="qgis.core.QgsMeshDataProviderTemporalCapabilities.MatchingTemporalDatasetMethod"><span class="pre">QgsMeshDataProviderTemporalCapabilities.MatchingTemporalDatasetMethod</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L699"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.setTemporalMatchingMethod" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the method used to match the temporal dataset from a requested
+time, see <a class="reference internal" href="#qgis.core.QgsMeshLayer.activeVectorDatasetAtTime" title="qgis.core.QgsMeshLayer.activeVectorDatasetAtTime"><code class="xref py py-func docutils literal notranslate"><span class="pre">activeVectorDatasetAtTime()</span></code></a></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>matchingMethod</strong> (<a class="reference internal" href="QgsMeshDataProviderTemporalCapabilities.html#qgis.core.QgsMeshDataProviderTemporalCapabilities.MatchingTemporalDatasetMethod" title="qgis.core.QgsMeshDataProviderTemporalCapabilities.MatchingTemporalDatasetMethod"><em>QgsMeshDataProviderTemporalCapabilities.MatchingTemporalDatasetMethod</em></a>) – the matching method</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.setTimeSettings">
+<span class="sig-name descname"><span class="pre">setTimeSettings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMeshTimeSettings.html#qgis.core.QgsMeshTimeSettings" title="qgis.core.QgsMeshTimeSettings"><span class="pre">QgsMeshTimeSettings</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L331"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.setTimeSettings" title="Link to this definition">¶</a></dt>
+<dd><p>Sets time format settings</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.8.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>settings</strong> (<a class="reference internal" href="QgsMeshTimeSettings.html#qgis.core.QgsMeshTimeSettings" title="qgis.core.QgsMeshTimeSettings"><em>QgsMeshTimeSettings</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.setTransformContext">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setTransformContext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transformContext</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateTransformContext.html#qgis.core.QgsCoordinateTransformContext" title="qgis.core.QgsCoordinateTransformContext"><span class="pre">QgsCoordinateTransformContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L1013"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.setTransformContext" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the coordinate transform context to <code class="docutils literal notranslate"><span class="pre">transformContext</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.8.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>transformContext</strong> (<a class="reference internal" href="QgsCoordinateTransformContext.html#qgis.core.QgsCoordinateTransformContext" title="qgis.core.QgsCoordinateTransformContext"><em>QgsCoordinateTransformContext</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.snapOnElement">
+<span class="sig-name descname"><span class="pre">snapOnElement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">elementType</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMesh.html#qgis.core.QgsMesh.ElementType" title="qgis.core.QgsMesh.ElementType"><span class="pre">QgsMesh.ElementType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">searchRadius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L722"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.snapOnElement" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the position of the snapped point on the mesh element closest to
+<code class="docutils literal notranslate"><span class="pre">point</span></code> intersecting with the searching area defined by <code class="docutils literal notranslate"><span class="pre">point</span></code> and
+<code class="docutils literal notranslate"><span class="pre">searchRadius</span></code></p>
+<p>For vertex, the snapped position is the vertex position For edge, the
+snapped position is the projected point on the edge, extremity of edge
+if outside the edge For face, the snapped position is the centroid of
+the face The returned position is in map coordinates.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It uses previously cached and indexed triangular mesh
+and so if the layer has not been rendered previously
+(e.g. when used in a script) it returns empty <a class="reference internal" href="QgsPointXY.html#module-QgsPointXY" title="QgsPointXY"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointXY</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsMeshLayer.updateTriangularMesh" title="qgis.core.QgsMeshLayer.updateTriangularMesh"><code class="xref py py-func docutils literal notranslate"><span class="pre">updateTriangularMesh()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>elementType</strong> (<a class="reference internal" href="QgsMesh.html#qgis.core.QgsMesh.ElementType" title="qgis.core.QgsMesh.ElementType"><em>QgsMesh.ElementType</em></a>) – the type of element to snap</p></li>
+<li><p><strong>point</strong> (<a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><em>QgsPointXY</em></a>) – the center of the search area in map coordinates</p></li>
+<li><p><strong>searchRadius</strong> (<em>float</em>) – the radius of the search area in map units</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY">QgsPointXY</a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the position of the snapped point on the closest element, empty
+<a class="reference internal" href="QgsPointXY.html#module-QgsPointXY" title="QgsPointXY"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointXY</span></code></a> if no element of type <code class="docutils literal notranslate"><span class="pre">elementType</span></code></p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.startFrameEditing">
+<span class="sig-name descname"><span class="pre">startFrameEditing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transform</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateTransform.html#qgis.core.QgsCoordinateTransform" title="qgis.core.QgsCoordinateTransform"><span class="pre">QgsCoordinateTransform</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L843"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.startFrameEditing" title="Link to this definition">¶</a></dt>
+<dd><p>Starts editing of the mesh frame. Coordinate <code class="docutils literal notranslate"><span class="pre">transform</span></code> used to
+initialize the triangular mesh if needed. This operation will disconnect
+the mesh layer from the data provider and removes all existing dataset
+group</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.28: </span>Use the version with <a class="reference internal" href="QgsMeshEditingError.html#module-QgsMeshEditingError" title="QgsMeshEditingError"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMeshEditingError</span></code></a> instead.</p>
+</div>
+<p>startFrameEditing(self, transform: <a class="reference internal" href="QgsCoordinateTransform.html#qgis.core.QgsCoordinateTransform" title="qgis.core.QgsCoordinateTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCoordinateTransform</span></code></a>, fixErrors: bool) -&gt; (bool, <a class="reference internal" href="QgsMeshEditingError.html#qgis.core.QgsMeshEditingError" title="qgis.core.QgsMeshEditingError"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMeshEditingError</span></code></a>)
+Starts editing of the mesh frame. Coordinate <code class="docutils literal notranslate"><span class="pre">transform</span></code> used to
+initialize the triangular mesh if needed. This operation will disconnect
+the mesh layer from the data provider and removes all existing dataset
+group. Returns <code class="docutils literal notranslate"><span class="pre">False</span></code> if starting fails and the <code class="docutils literal notranslate"><span class="pre">error</span></code> that is the
+reason (No error, if the mesh is not editable or already in edit mode).</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">fixErrors</span></code> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code>, errors will be attempted to be
+fixed. In that case returns <code class="docutils literal notranslate"><span class="pre">False</span></code> if there is an error that could
+not be fixed and the remaining <code class="docutils literal notranslate"><span class="pre">error</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>transform</strong> (<a class="reference internal" href="QgsCoordinateTransform.html#qgis.core.QgsCoordinateTransform" title="qgis.core.QgsCoordinateTransform"><em>QgsCoordinateTransform</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.staticScalarDatasetIndex">
+<span class="sig-name descname"><span class="pre">staticScalarDatasetIndex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L671"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.staticScalarDatasetIndex" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the static scalar dataset index that is rendered if the temporal
+properties is not active.</p>
+<p>Since QGIS 3.38, the <code class="docutils literal notranslate"><span class="pre">group</span></code> argument can be used to specify a fixed
+group to use. If this is not specified, then the active group from the
+layer’s renderer will be used.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>group</strong> (<em>int = -1</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex">QgsMeshDatasetIndex</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.staticVectorDatasetIndex">
+<span class="sig-name descname"><span class="pre">staticVectorDatasetIndex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex"><span class="pre">QgsMeshDatasetIndex</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L681"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.staticVectorDatasetIndex" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the static vector dataset index that is rendered if the temporal
+properties is not active.</p>
+<p>Since QGIS 3.38, the <code class="docutils literal notranslate"><span class="pre">group</span></code> argument can be used to specify a fixed
+group to use. If this is not specified, then the active group from the
+layer’s renderer will be used.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>group</strong> (<em>int = -1</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsMeshDatasetIndex.html#qgis.core.QgsMeshDatasetIndex" title="qgis.core.QgsMeshDatasetIndex">QgsMeshDatasetIndex</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.stopFrameEditing">
+<span class="sig-name descname"><span class="pre">stopFrameEditing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transform</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateTransform.html#qgis.core.QgsCoordinateTransform" title="qgis.core.QgsCoordinateTransform"><span class="pre">QgsCoordinateTransform</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L873"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.stopFrameEditing" title="Link to this definition">¶</a></dt>
+<dd><p>Stops editing of the mesh, re-indexes the faces and vertices, rebuilds
+the triangular mesh and its spatial index with <code class="docutils literal notranslate"><span class="pre">transform</span></code>, clean the
+undostack</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>transform</strong> (<a class="reference internal" href="QgsCoordinateTransform.html#qgis.core.QgsCoordinateTransform" title="qgis.core.QgsCoordinateTransform"><em>QgsCoordinateTransform</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.timeSettings">
+<span class="sig-name descname"><span class="pre">timeSettings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMeshTimeSettings.html#qgis.core.QgsMeshTimeSettings" title="qgis.core.QgsMeshTimeSettings"><span class="pre">QgsMeshTimeSettings</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L324"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.timeSettings" title="Link to this definition">¶</a></dt>
+<dd><p>Returns time format settings</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.8.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsMeshTimeSettings.html#qgis.core.QgsMeshTimeSettings" title="qgis.core.QgsMeshTimeSettings">QgsMeshTimeSettings</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.timeSettingsChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">timeSettingsChanged</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L1036"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.timeSettingsChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when time format is changed</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.8.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsMeshLayer.updateTriangularMesh">
+<span class="sig-name descname"><span class="pre">updateTriangularMesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transform</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateTransform.html#qgis.core.QgsCoordinateTransform" title="qgis.core.QgsCoordinateTransform"><span class="pre">QgsCoordinateTransform</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsCoordinateTransform()</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/mesh/qgsmeshlayer.h#L299"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsMeshLayer.updateTriangularMesh" title="Link to this definition">¶</a></dt>
+<dd><p>Gets native mesh and updates (creates if it doesn’t exist) the base
+triangular mesh</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>transform</strong> (<a class="reference internal" href="QgsCoordinateTransform.html#qgis.core.QgsCoordinateTransform" title="qgis.core.QgsCoordinateTransform"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCoordinateTransform</span></code></a> = QgsCoordinateTransform()) – Transformation from layer CRS to destination (e.g.
+map) CRS. With invalid transform, it keeps the native
+mesh CRS</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

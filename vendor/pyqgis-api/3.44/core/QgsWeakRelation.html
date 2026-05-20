@@ -1,0 +1,1095 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsWeakRelation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsWeakRelation.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsWkbPtr" href="QgsWkbPtr.html" />
+    <link rel="prev" title="Class: QgsVtpkTiles" href="QgsVtpkTiles.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsWeakRelation</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsWeakRelation">
+<span id="class-qgsweakrelation"></span><h1>Class: QgsWeakRelation<a class="headerlink" href="#module-QgsWeakRelation" title="Link to this heading">¶</a></h1>
+<p>Represent a <a class="reference internal" href="QgsRelation.html#module-QgsRelation" title="QgsRelation"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRelation</span></code></a> with possibly unresolved layers or
+unmatched fields.</p>
+<p>This class is used to store relation information attached to a layer
+style, a method to attempt relation resolution is also implemented and
+can be used to create a <a class="reference internal" href="QgsRelation.html#module-QgsRelation" title="QgsRelation"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRelation</span></code></a> after the dependent
+layers are loaded and available.</p>
+<p>In contrast to <a class="reference internal" href="QgsRelation.html#module-QgsRelation" title="QgsRelation"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRelation</span></code></a>, <a class="reference internal" href="#module-QgsWeakRelation" title="QgsWeakRelation"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsWeakRelation</span></code></a> can
+be used to encapsulate information about a relationship which does not
+currently exist in a QGIS project. E.g. it can be used to represent a
+relationship which exists in a database backend (but not within a QGIS
+project). Accordingly, some properties available in
+<a class="reference internal" href="#module-QgsWeakRelation" title="QgsWeakRelation"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsWeakRelation</span></code></a> are included for informational purposes
+only, and cannot be translated to <code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRelations</span></code> or respected
+in QGIS relationships.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.12.</span></p>
+</div>
+<p><a class="reference external" href="QgsWeakRelation-all-members.html">List of all members, including inherited members</a></p>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.__init__" title="qgis.core.QgsWeakRelation.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.WeakRelationType" title="qgis.core.QgsWeakRelation.WeakRelationType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WeakRelationType</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.backwardPathLabel" title="qgis.core.QgsWeakRelation.backwardPathLabel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">backwardPathLabel</span></code></a></p></td>
+<td><p>Returns the label of the backward path for the relationship.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.cardinality" title="qgis.core.QgsWeakRelation.cardinality"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cardinality</span></code></a></p></td>
+<td><p>Returns the relationship's cardinality.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.forwardPathLabel" title="qgis.core.QgsWeakRelation.forwardPathLabel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">forwardPathLabel</span></code></a></p></td>
+<td><p>Returns the label of the forward path for the relationship.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.id" title="qgis.core.QgsWeakRelation.id"><code class="xref py py-obj docutils literal notranslate"><span class="pre">id</span></code></a></p></td>
+<td><p>Returns the relationship's ID.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.mappingReferencedLayerFields" title="qgis.core.QgsWeakRelation.mappingReferencedLayerFields"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mappingReferencedLayerFields</span></code></a></p></td>
+<td><p>Returns the list of fields from the <code class="xref py py-func docutils literal notranslate"><span class="pre">mappingTable()</span></code> involved in the relationship.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.mappingReferencingLayerFields" title="qgis.core.QgsWeakRelation.mappingReferencingLayerFields"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mappingReferencingLayerFields</span></code></a></p></td>
+<td><p>Returns the list of fields from the <code class="xref py py-func docutils literal notranslate"><span class="pre">mappingTable()</span></code> involved in the relationship.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.mappingTableName" title="qgis.core.QgsWeakRelation.mappingTableName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mappingTableName</span></code></a></p></td>
+<td><p>Returns the layer name of the mapping table, which forms the middle table in many-to-many relationships.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.mappingTableProvider" title="qgis.core.QgsWeakRelation.mappingTableProvider"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mappingTableProvider</span></code></a></p></td>
+<td><p>Returns the provider ID for the mapping table, which forms the middle table in many-to-many relationships.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.mappingTableSource" title="qgis.core.QgsWeakRelation.mappingTableSource"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mappingTableSource</span></code></a></p></td>
+<td><p>Returns the source URI for the mapping table, which forms the middle table in many-to-many relationships.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.name" title="qgis.core.QgsWeakRelation.name"><code class="xref py py-obj docutils literal notranslate"><span class="pre">name</span></code></a></p></td>
+<td><p>Returns the relationship's name.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.referencedLayerFields" title="qgis.core.QgsWeakRelation.referencedLayerFields"><code class="xref py py-obj docutils literal notranslate"><span class="pre">referencedLayerFields</span></code></a></p></td>
+<td><p>Returns the list of fields from the <code class="xref py py-func docutils literal notranslate"><span class="pre">referencedLayer()</span></code> involved in the relationship.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.referencedLayerName" title="qgis.core.QgsWeakRelation.referencedLayerName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">referencedLayerName</span></code></a></p></td>
+<td><p>Returns the layer name of the referenced (or &quot;parent&quot; / &quot;left&quot;) layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.referencedLayerProvider" title="qgis.core.QgsWeakRelation.referencedLayerProvider"><code class="xref py py-obj docutils literal notranslate"><span class="pre">referencedLayerProvider</span></code></a></p></td>
+<td><p>Returns the provider ID for the referenced (or &quot;parent&quot; / &quot;left&quot;) layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.referencedLayerSource" title="qgis.core.QgsWeakRelation.referencedLayerSource"><code class="xref py py-obj docutils literal notranslate"><span class="pre">referencedLayerSource</span></code></a></p></td>
+<td><p>Returns the source URI for the referenced (or &quot;parent&quot; / &quot;left&quot;) layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.referencingLayerFields" title="qgis.core.QgsWeakRelation.referencingLayerFields"><code class="xref py py-obj docutils literal notranslate"><span class="pre">referencingLayerFields</span></code></a></p></td>
+<td><p>Returns the list of fields from the <code class="xref py py-func docutils literal notranslate"><span class="pre">referencingLayer()</span></code> involved in the relationship.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.referencingLayerName" title="qgis.core.QgsWeakRelation.referencingLayerName"><code class="xref py py-obj docutils literal notranslate"><span class="pre">referencingLayerName</span></code></a></p></td>
+<td><p>Returns the layer name of the referencing (or &quot;child&quot; / &quot;right&quot;) layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.referencingLayerProvider" title="qgis.core.QgsWeakRelation.referencingLayerProvider"><code class="xref py py-obj docutils literal notranslate"><span class="pre">referencingLayerProvider</span></code></a></p></td>
+<td><p>Returns the provider ID for the referencing (or &quot;child&quot; / &quot;right&quot;) layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.referencingLayerSource" title="qgis.core.QgsWeakRelation.referencingLayerSource"><code class="xref py py-obj docutils literal notranslate"><span class="pre">referencingLayerSource</span></code></a></p></td>
+<td><p>Returns the source URI for the referencing (or &quot;child&quot; / &quot;right&quot;) layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.relatedTableType" title="qgis.core.QgsWeakRelation.relatedTableType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">relatedTableType</span></code></a></p></td>
+<td><p>Returns the type string of the related table.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.resolvedRelations" title="qgis.core.QgsWeakRelation.resolvedRelations"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resolvedRelations</span></code></a></p></td>
+<td><p>Resolves a weak relation in the given <cite>project</cite> returning a list of possibly invalid <code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRelations</span></code> and without performing any kind of validity check.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.setBackwardPathLabel" title="qgis.core.QgsWeakRelation.setBackwardPathLabel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setBackwardPathLabel</span></code></a></p></td>
+<td><p>Sets the <cite>label</cite> of the backward path for the relationship.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.setCardinality" title="qgis.core.QgsWeakRelation.setCardinality"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setCardinality</span></code></a></p></td>
+<td><p>Sets the relationship's <cite>cardinality</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.setForwardPathLabel" title="qgis.core.QgsWeakRelation.setForwardPathLabel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setForwardPathLabel</span></code></a></p></td>
+<td><p>Sets the <cite>label</cite> of the forward path for the relationship.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.setMappingReferencedLayerFields" title="qgis.core.QgsWeakRelation.setMappingReferencedLayerFields"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setMappingReferencedLayerFields</span></code></a></p></td>
+<td><p>Sets the list of <cite>fields</cite> from the <code class="xref py py-func docutils literal notranslate"><span class="pre">mappingTable()</span></code> involved in the relationship.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.setMappingReferencingLayerFields" title="qgis.core.QgsWeakRelation.setMappingReferencingLayerFields"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setMappingReferencingLayerFields</span></code></a></p></td>
+<td><p>Sets the list of <cite>fields</cite> from the <code class="xref py py-func docutils literal notranslate"><span class="pre">mappingTable()</span></code> involved in the relationship.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.setMappingTable" title="qgis.core.QgsWeakRelation.setMappingTable"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setMappingTable</span></code></a></p></td>
+<td><p>Sets the source for the mapping table, which forms the middle table in many-to-many relationships, by <cite>sourceUri</cite> and <cite>provider</cite> ID.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.setReferencedLayer" title="qgis.core.QgsWeakRelation.setReferencedLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setReferencedLayer</span></code></a></p></td>
+<td><p>Sets the source for the referenced (or &quot;parent&quot; / &quot;left&quot;) layer, by <cite>sourceUri</cite> and <cite>provider</cite> ID.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.setReferencedLayerFields" title="qgis.core.QgsWeakRelation.setReferencedLayerFields"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setReferencedLayerFields</span></code></a></p></td>
+<td><p>Sets the list of <cite>fields</cite> from the <code class="xref py py-func docutils literal notranslate"><span class="pre">referencedLayer()</span></code> involved in the relationship.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.setReferencingLayer" title="qgis.core.QgsWeakRelation.setReferencingLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setReferencingLayer</span></code></a></p></td>
+<td><p>Sets the source for the referencing (or &quot;child&quot; / &quot;right&quot;) layer, by <cite>sourceUri</cite> and <cite>provider</cite> ID.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.setReferencingLayerFields" title="qgis.core.QgsWeakRelation.setReferencingLayerFields"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setReferencingLayerFields</span></code></a></p></td>
+<td><p>Sets the list of <cite>fields</cite> from the <code class="xref py py-func docutils literal notranslate"><span class="pre">referencingLayer()</span></code> involved in the relationship.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.setRelatedTableType" title="qgis.core.QgsWeakRelation.setRelatedTableType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setRelatedTableType</span></code></a></p></td>
+<td><p>Sets the <cite>type</cite> string of the related table.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.strength" title="qgis.core.QgsWeakRelation.strength"><code class="xref py py-obj docutils literal notranslate"><span class="pre">strength</span></code></a></p></td>
+<td><p>Returns the strength of the relation.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Static Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.readXml" title="qgis.core.QgsWeakRelation.readXml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">readXml</span></code></a></p></td>
+<td><p>Returns a weak relation for the given layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.writeXml" title="qgis.core.QgsWeakRelation.writeXml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">writeXml</span></code></a></p></td>
+<td><p>Writes a weak relation infoto an XML structure.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.Referenced" title="qgis.core.QgsWeakRelation.Referenced"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Referenced</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsWeakRelation.Referencing" title="qgis.core.QgsWeakRelation.Referencing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Referencing</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsWeakRelation</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L41"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsWeakRelation.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Default constructor for an invalid relation.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">relationId</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relationName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strength</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RelationshipStrength" title="qgis.core.Qgis.RelationshipStrength"><span class="pre">Qgis.RelationshipStrength</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">referencingLayerId</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">referencingLayerName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">referencingLayerSource</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">referencingLayerProviderKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">referencedLayerId</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">referencedLayerName</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">referencedLayerSource</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">referencedLayerProviderKey</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Creates a QgsWeakRelation.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.30.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>relationId</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>relationName</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>strength</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.RelationshipStrength" title="qgis.core.Qgis.RelationshipStrength"><em>Qgis.RelationshipStrength</em></a>)</p></li>
+<li><p><strong>referencingLayerId</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>referencingLayerName</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>referencingLayerSource</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>referencingLayerProviderKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>referencedLayerId</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>referencedLayerName</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>referencedLayerSource</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>referencedLayerProviderKey</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsWeakRelation" title="qgis.core.QgsWeakRelation"><span class="pre">QgsWeakRelation</span></a></span></em><span class="sig-paren">)</span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>a0</strong> (<a class="reference internal" href="#qgis.core.QgsWeakRelation" title="qgis.core.QgsWeakRelation"><em>QgsWeakRelation</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.Referenced">
+<span class="sig-name descname"><span class="pre">Referenced</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.core.QgsWeakRelation.Referenced" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.Referencing">
+<span class="sig-name descname"><span class="pre">Referencing</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.core.QgsWeakRelation.Referencing" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.WeakRelationType">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">WeakRelationType</span></span><a class="headerlink" href="#qgis.core.QgsWeakRelation.WeakRelationType" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.backwardPathLabel">
+<span class="sig-name descname"><span class="pre">backwardPathLabel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L369"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.backwardPathLabel" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the label of the backward path for the relationship.</p>
+<p>The forward and backward path labels are free-form, user-friendly
+strings which can be used to generate descriptions of the relationship
+between features from the right and left tables.</p>
+<p>E.g. when the left table contains buildings and the right table contains
+furniture, the forward path label could be “contains” and the backward
+path label could be “is located within”. A client could then generate a
+user friendly description string such as “fire hose 1234 is located
+within building 15a”.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.setBackwardPathLabel" title="qgis.core.QgsWeakRelation.setBackwardPathLabel"><code class="xref py py-func docutils literal notranslate"><span class="pre">setBackwardPathLabel()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.forwardPathLabel" title="qgis.core.QgsWeakRelation.forwardPathLabel"><code class="xref py py-func docutils literal notranslate"><span class="pre">forwardPathLabel()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.cardinality">
+<span class="sig-name descname"><span class="pre">cardinality</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RelationshipCardinality" title="qgis.core.Qgis.RelationshipCardinality"><span class="pre">Qgis.RelationshipCardinality</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L323"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.cardinality" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the relationship’s cardinality.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.setCardinality" title="qgis.core.QgsWeakRelation.setCardinality"><code class="xref py py-func docutils literal notranslate"><span class="pre">setCardinality()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RelationshipCardinality" title="qgis.core.Qgis.RelationshipCardinality">Qgis.RelationshipCardinality</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.forwardPathLabel">
+<span class="sig-name descname"><span class="pre">forwardPathLabel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L350"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.forwardPathLabel" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the label of the forward path for the relationship.</p>
+<p>The forward and backward path labels are free-form, user-friendly
+strings which can be used to generate descriptions of the relationship
+between features from the right and left tables.</p>
+<p>E.g. when the left table contains buildings and the right table contains
+furniture, the forward path label could be “contains” and the backward
+path label could be “is located within”. A client could then generate a
+user friendly description string such as “fire hose 1234 is located
+within building 15a”.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.setForwardPathLabel" title="qgis.core.QgsWeakRelation.setForwardPathLabel"><code class="xref py py-func docutils literal notranslate"><span class="pre">setForwardPathLabel()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.backwardPathLabel" title="qgis.core.QgsWeakRelation.backwardPathLabel"><code class="xref py py-func docutils literal notranslate"><span class="pre">backwardPathLabel()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.id">
+<span class="sig-name descname"><span class="pre">id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L96"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.id" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the relationship’s ID.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.mappingReferencedLayerFields">
+<span class="sig-name descname"><span class="pre">mappingReferencedLayerFields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L301"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.mappingReferencedLayerFields" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of fields from the
+<code class="xref py py-func docutils literal notranslate"><span class="pre">mappingTable()</span></code> involved in the relationship.</p>
+<p>These fields will be matched to the
+<a class="reference internal" href="#qgis.core.QgsWeakRelation.referencedLayerFields" title="qgis.core.QgsWeakRelation.referencedLayerFields"><code class="xref py py-func docutils literal notranslate"><span class="pre">referencedLayerFields()</span></code></a> in many-to-many joins.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.mappingReferencingLayerFields">
+<span class="sig-name descname"><span class="pre">mappingReferencingLayerFields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L269"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.mappingReferencingLayerFields" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of fields from the
+<code class="xref py py-func docutils literal notranslate"><span class="pre">mappingTable()</span></code> involved in the relationship.</p>
+<p>These fields will be matched to the
+<a class="reference internal" href="#qgis.core.QgsWeakRelation.referencingLayerFields" title="qgis.core.QgsWeakRelation.referencingLayerFields"><code class="xref py py-func docutils literal notranslate"><span class="pre">referencingLayerFields()</span></code></a> in many-to-many
+joins.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.mappingTableName">
+<span class="sig-name descname"><span class="pre">mappingTableName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L237"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.mappingTableName" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the layer name of the mapping table, which forms the middle
+table in many-to-many relationships.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>the layer name refers to the layer name used in the datasource, not in any associated
+<a class="reference internal" href="QgsVectorLayer.html#module-QgsVectorLayer" title="QgsVectorLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorLayer</span></code></a>.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.mappingTableProvider">
+<span class="sig-name descname"><span class="pre">mappingTableProvider</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L227"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.mappingTableProvider" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the provider ID for the mapping table, which forms the middle
+table in many-to-many relationships.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.mappingTableSource" title="qgis.core.QgsWeakRelation.mappingTableSource"><code class="xref py py-func docutils literal notranslate"><span class="pre">mappingTableSource()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.setMappingTable" title="qgis.core.QgsWeakRelation.setMappingTable"><code class="xref py py-func docutils literal notranslate"><span class="pre">setMappingTable()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.mappingTableSource">
+<span class="sig-name descname"><span class="pre">mappingTableSource</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L218"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.mappingTableSource" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the source URI for the mapping table, which forms the middle
+table in many-to-many relationships.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.mappingTableProvider" title="qgis.core.QgsWeakRelation.mappingTableProvider"><code class="xref py py-func docutils literal notranslate"><span class="pre">mappingTableProvider()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.setMappingTable" title="qgis.core.QgsWeakRelation.setMappingTable"><code class="xref py py-func docutils literal notranslate"><span class="pre">setMappingTable()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L103"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.name" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the relationship’s name.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.readXml">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">readXml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsWeakRelation.WeakRelationType" title="qgis.core.QgsWeakRelation.WeakRelationType"><span class="pre">QgsWeakRelation.WeakRelationType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomNode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resolver</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPathResolver.html#qgis.core.QgsPathResolver" title="qgis.core.QgsPathResolver"><span class="pre">QgsPathResolver</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsWeakRelation" title="qgis.core.QgsWeakRelation"><span class="pre">QgsWeakRelation</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L444"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.readXml" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a weak relation for the given layer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>) – the layer of the weak relation</p></li>
+<li><p><strong>type</strong> (<a class="reference internal" href="#qgis.core.QgsWeakRelation.WeakRelationType" title="qgis.core.QgsWeakRelation.WeakRelationType"><em>QgsWeakRelation.WeakRelationType</em></a>) – determines if the layer is referencing or referenced</p></li>
+<li><p><strong>node</strong> (<em>QDomNode</em>) – the QDomNode</p></li>
+<li><p><strong>resolver</strong> (<a class="reference internal" href="QgsPathResolver.html#qgis.core.QgsPathResolver" title="qgis.core.QgsPathResolver"><em>QgsPathResolver</em></a>) – the path resolver</p></li>
+</ul>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#qgis.core.QgsWeakRelation" title="qgis.core.QgsWeakRelation">QgsWeakRelation</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.referencedLayerFields">
+<span class="sig-name descname"><span class="pre">referencedLayerFields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L285"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.referencedLayerFields" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of fields from the
+<code class="xref py py-func docutils literal notranslate"><span class="pre">referencedLayer()</span></code> involved in the
+relationship.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.referencedLayerName">
+<span class="sig-name descname"><span class="pre">referencedLayerName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L182"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.referencedLayerName" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the layer name of the referenced (or “parent” / “left”) layer.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>the layer name refers to the layer name used in the datasource, not in any associated
+<a class="reference internal" href="QgsVectorLayer.html#module-QgsVectorLayer" title="QgsVectorLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorLayer</span></code></a>.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.referencedLayerProvider">
+<span class="sig-name descname"><span class="pre">referencedLayerProvider</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L172"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.referencedLayerProvider" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the provider ID for the referenced (or “parent” / “left”) layer.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.referencedLayerSource" title="qgis.core.QgsWeakRelation.referencedLayerSource"><code class="xref py py-func docutils literal notranslate"><span class="pre">referencedLayerSource()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.setReferencedLayer" title="qgis.core.QgsWeakRelation.setReferencedLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">setReferencedLayer()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.referencedLayerSource">
+<span class="sig-name descname"><span class="pre">referencedLayerSource</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L163"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.referencedLayerSource" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the source URI for the referenced (or “parent” / “left”) layer.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.referencedLayerProvider" title="qgis.core.QgsWeakRelation.referencedLayerProvider"><code class="xref py py-func docutils literal notranslate"><span class="pre">referencedLayerProvider()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.setReferencedLayer" title="qgis.core.QgsWeakRelation.setReferencedLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">setReferencedLayer()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.referencingLayerFields">
+<span class="sig-name descname"><span class="pre">referencingLayerFields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L253"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.referencingLayerFields" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of fields from the
+<code class="xref py py-func docutils literal notranslate"><span class="pre">referencingLayer()</span></code> involved in the
+relationship.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.referencingLayerName">
+<span class="sig-name descname"><span class="pre">referencingLayerName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L138"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.referencingLayerName" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the layer name of the referencing (or “child” / “right”) layer.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>the layer name refers to the layer name used in the datasource, not in any associated
+<a class="reference internal" href="QgsVectorLayer.html#module-QgsVectorLayer" title="QgsVectorLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsVectorLayer</span></code></a>.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.referencingLayerProvider">
+<span class="sig-name descname"><span class="pre">referencingLayerProvider</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L128"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.referencingLayerProvider" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the provider ID for the referencing (or “child” / “right”)
+layer.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.referencingLayerSource" title="qgis.core.QgsWeakRelation.referencingLayerSource"><code class="xref py py-func docutils literal notranslate"><span class="pre">referencingLayerSource()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.setReferencingLayer" title="qgis.core.QgsWeakRelation.setReferencingLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">setReferencingLayer()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.referencingLayerSource">
+<span class="sig-name descname"><span class="pre">referencingLayerSource</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L119"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.referencingLayerSource" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the source URI for the referencing (or “child” / “right”) layer.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.referencingLayerProvider" title="qgis.core.QgsWeakRelation.referencingLayerProvider"><code class="xref py py-func docutils literal notranslate"><span class="pre">referencingLayerProvider()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.setReferencingLayer" title="qgis.core.QgsWeakRelation.setReferencingLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">setReferencingLayer()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.relatedTableType">
+<span class="sig-name descname"><span class="pre">relatedTableType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L420"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.relatedTableType" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the type string of the related table.</p>
+<p>This a free-form string representing the type of related features, where
+the exact interpretation is format dependent. For instance, table types
+from GeoPackage relationships will directly reflect the categories from
+the GeoPackage related tables extension (i.e. “media”, “simple
+attributes”, “features”, “attributes” and “tiles”).</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.setRelatedTableType" title="qgis.core.QgsWeakRelation.setRelatedTableType"><code class="xref py py-func docutils literal notranslate"><span class="pre">setRelatedTableType()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.resolvedRelations">
+<span class="sig-name descname"><span class="pre">resolvedRelations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">project</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><span class="pre">QgsProject</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsRelation.html#qgis.core.QgsRelation" title="qgis.core.QgsRelation"><span class="pre">QgsRelation</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsWeakRelation.resolvedRelations" title="Link to this definition">¶</a></dt>
+<dd><p>Resolves a weak relation in the given <code class="docutils literal notranslate"><span class="pre">project</span></code> returning a list of
+possibly invalid <code class="xref py py-class docutils literal notranslate"><span class="pre">QgsRelations</span></code> and without performing any
+kind of validity check.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Client code should never assume that the returned relations are valid and the
+layer components are not NULL.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>project</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsProject.html#qgis.core.QgsProject" title="qgis.core.QgsProject"><em>QgsProject</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[<a class="reference internal" href="QgsRelation.html#qgis.core.QgsRelation" title="qgis.core.QgsRelation">QgsRelation</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.setBackwardPathLabel">
+<span class="sig-name descname"><span class="pre">setBackwardPathLabel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L407"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.setBackwardPathLabel" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the <code class="docutils literal notranslate"><span class="pre">label</span></code> of the backward path for the relationship.</p>
+<p>The forward and backward path labels are free-form, user-friendly
+strings which can be used to generate descriptions of the relationship
+between features from the right and left tables.</p>
+<p>E.g. when the left table contains buildings and the right table contains
+furniture, the forward path label could be “contains” and the backward
+path label could be “is located within”. A client could then generate a
+user friendly description string such as “fire hose 1234 is located
+within building 15a”.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.backwardPathLabel" title="qgis.core.QgsWeakRelation.backwardPathLabel"><code class="xref py py-func docutils literal notranslate"><span class="pre">backwardPathLabel()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.setForwardPathLabel" title="qgis.core.QgsWeakRelation.setForwardPathLabel"><code class="xref py py-func docutils literal notranslate"><span class="pre">setForwardPathLabel()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>label</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.setCardinality">
+<span class="sig-name descname"><span class="pre">setCardinality</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cardinality</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RelationshipCardinality" title="qgis.core.Qgis.RelationshipCardinality"><span class="pre">Qgis.RelationshipCardinality</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L331"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.setCardinality" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the relationship’s <code class="docutils literal notranslate"><span class="pre">cardinality</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.cardinality" title="qgis.core.QgsWeakRelation.cardinality"><code class="xref py py-func docutils literal notranslate"><span class="pre">cardinality()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cardinality</strong> (<a class="reference internal" href="Qgis.html#qgis.core.Qgis.RelationshipCardinality" title="qgis.core.Qgis.RelationshipCardinality"><em>Qgis.RelationshipCardinality</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.setForwardPathLabel">
+<span class="sig-name descname"><span class="pre">setForwardPathLabel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L388"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.setForwardPathLabel" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the <code class="docutils literal notranslate"><span class="pre">label</span></code> of the forward path for the relationship.</p>
+<p>The forward and backward path labels are free-form, user-friendly
+strings which can be used to generate descriptions of the relationship
+between features from the right and left tables.</p>
+<p>E.g. when the left table contains buildings and the right table contains
+furniture, the forward path label could be “contains” and the backward
+path label could be “is located within”. A client could then generate a
+user friendly description string such as “fire hose 1234 is located
+within building 15a”.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.forwardPathLabel" title="qgis.core.QgsWeakRelation.forwardPathLabel"><code class="xref py py-func docutils literal notranslate"><span class="pre">forwardPathLabel()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.setBackwardPathLabel" title="qgis.core.QgsWeakRelation.setBackwardPathLabel"><code class="xref py py-func docutils literal notranslate"><span class="pre">setBackwardPathLabel()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>label</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.setMappingReferencedLayerFields">
+<span class="sig-name descname"><span class="pre">setMappingReferencedLayerFields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L310"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.setMappingReferencedLayerFields" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the list of <code class="docutils literal notranslate"><span class="pre">fields</span></code> from the
+<code class="xref py py-func docutils literal notranslate"><span class="pre">mappingTable()</span></code> involved in the relationship.</p>
+<p>These fields will be matched to the
+<a class="reference internal" href="#qgis.core.QgsWeakRelation.referencedLayerFields" title="qgis.core.QgsWeakRelation.referencedLayerFields"><code class="xref py py-func docutils literal notranslate"><span class="pre">referencedLayerFields()</span></code></a> in many-to-many joins.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fields</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.setMappingReferencingLayerFields">
+<span class="sig-name descname"><span class="pre">setMappingReferencingLayerFields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L278"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.setMappingReferencingLayerFields" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the list of <code class="docutils literal notranslate"><span class="pre">fields</span></code> from the
+<code class="xref py py-func docutils literal notranslate"><span class="pre">mappingTable()</span></code> involved in the relationship.</p>
+<p>These fields will be matched to the
+<a class="reference internal" href="#qgis.core.QgsWeakRelation.referencingLayerFields" title="qgis.core.QgsWeakRelation.referencingLayerFields"><code class="xref py py-func docutils literal notranslate"><span class="pre">referencingLayerFields()</span></code></a> in many-to-many
+joins.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fields</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.setMappingTable">
+<span class="sig-name descname"><span class="pre">setMappingTable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sourceUri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">provider</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L246"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.setMappingTable" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the source for the mapping table, which forms the middle table in
+many-to-many relationships, by <code class="docutils literal notranslate"><span class="pre">sourceUri</span></code> and <code class="docutils literal notranslate"><span class="pre">provider</span></code> ID.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.mappingTableSource" title="qgis.core.QgsWeakRelation.mappingTableSource"><code class="xref py py-func docutils literal notranslate"><span class="pre">mappingTableSource()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.mappingTableProvider" title="qgis.core.QgsWeakRelation.mappingTableProvider"><code class="xref py py-func docutils literal notranslate"><span class="pre">mappingTableProvider()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.36.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sourceUri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>provider</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.setReferencedLayer">
+<span class="sig-name descname"><span class="pre">setReferencedLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sourceUri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">provider</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L191"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.setReferencedLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the source for the referenced (or “parent” / “left”) layer, by
+<code class="docutils literal notranslate"><span class="pre">sourceUri</span></code> and <code class="docutils literal notranslate"><span class="pre">provider</span></code> ID.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.referencedLayerSource" title="qgis.core.QgsWeakRelation.referencedLayerSource"><code class="xref py py-func docutils literal notranslate"><span class="pre">referencedLayerSource()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.referencedLayerProvider" title="qgis.core.QgsWeakRelation.referencedLayerProvider"><code class="xref py py-func docutils literal notranslate"><span class="pre">referencedLayerProvider()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.36.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sourceUri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>provider</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.setReferencedLayerFields">
+<span class="sig-name descname"><span class="pre">setReferencedLayerFields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L292"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.setReferencedLayerFields" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the list of <code class="docutils literal notranslate"><span class="pre">fields</span></code> from the
+<code class="xref py py-func docutils literal notranslate"><span class="pre">referencedLayer()</span></code> involved in the
+relationship.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fields</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.setReferencingLayer">
+<span class="sig-name descname"><span class="pre">setReferencingLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sourceUri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">provider</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L147"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.setReferencingLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the source for the referencing (or “child” / “right”) layer, by
+<code class="docutils literal notranslate"><span class="pre">sourceUri</span></code> and <code class="docutils literal notranslate"><span class="pre">provider</span></code> ID.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.referencingLayerSource" title="qgis.core.QgsWeakRelation.referencingLayerSource"><code class="xref py py-func docutils literal notranslate"><span class="pre">referencingLayerSource()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.referencingLayerProvider" title="qgis.core.QgsWeakRelation.referencingLayerProvider"><code class="xref py py-func docutils literal notranslate"><span class="pre">referencingLayerProvider()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.36.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sourceUri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>provider</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.setReferencingLayerFields">
+<span class="sig-name descname"><span class="pre">setReferencingLayerFields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L260"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.setReferencingLayerFields" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the list of <code class="docutils literal notranslate"><span class="pre">fields</span></code> from the
+<code class="xref py py-func docutils literal notranslate"><span class="pre">referencingLayer()</span></code> involved in the
+relationship.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fields</strong> (<em>Iterable</em><em>[</em><em>Optional</em><em>[</em><em>str</em><em>]</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.setRelatedTableType">
+<span class="sig-name descname"><span class="pre">setRelatedTableType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L433"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.setRelatedTableType" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the <code class="docutils literal notranslate"><span class="pre">type</span></code> string of the related table.</p>
+<p>This a free-form string representing the type of related features, where
+the exact interpretation is format dependent. For instance, table types
+from GeoPackage relationships will directly reflect the categories from
+the GeoPackage related tables extension (i.e. “media”, “simple
+attributes”, “features”, “attributes” and “tiles”).</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsWeakRelation.relatedTableType" title="qgis.core.QgsWeakRelation.relatedTableType"><code class="xref py py-func docutils literal notranslate"><span class="pre">relatedTableType()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>type</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.strength">
+<span class="sig-name descname"><span class="pre">strength</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RelationshipStrength" title="qgis.core.Qgis.RelationshipStrength"><span class="pre">Qgis.RelationshipStrength</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L315"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.strength" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the strength of the relation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="Qgis.html#qgis.core.Qgis.RelationshipStrength" title="qgis.core.Qgis.RelationshipStrength">Qgis.RelationshipStrength</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsWeakRelation.writeXml">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">writeXml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsWeakRelation.WeakRelationType" title="qgis.core.QgsWeakRelation.WeakRelationType"><span class="pre">QgsWeakRelation.WeakRelationType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">relation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRelation.html#qgis.core.QgsRelation" title="qgis.core.QgsRelation"><span class="pre">QgsRelation</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomNode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomDocument</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgsweakrelation.h#L456"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsWeakRelation.writeXml" title="Link to this definition">¶</a></dt>
+<dd><p>Writes a weak relation infoto an XML structure. Used for saving .qgs
+projects</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>) – the layer which we save the weak relation for</p></li>
+<li><p><strong>type</strong> (<a class="reference internal" href="#qgis.core.QgsWeakRelation.WeakRelationType" title="qgis.core.QgsWeakRelation.WeakRelationType"><em>QgsWeakRelation.WeakRelationType</em></a>) – determines if the layer is referencing or referenced</p></li>
+<li><p><strong>relation</strong> (<a class="reference internal" href="QgsRelation.html#qgis.core.QgsRelation" title="qgis.core.QgsRelation"><em>QgsRelation</em></a>) – the relation to save as a weak relation</p></li>
+<li><p><strong>node</strong> (<em>QDomNode</em>) – The parent node in which the relation will be created</p></li>
+<li><p><strong>doc</strong> (<em>QDomDocument</em>) – The document in which the relation will be saved</p></li>
+</ul>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.16.</span></p>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

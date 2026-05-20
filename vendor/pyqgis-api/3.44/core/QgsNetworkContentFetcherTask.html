@@ -1,0 +1,363 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsNetworkContentFetcherTask</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsNetworkContentFetcherTask.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsNetworkReplyContent" href="QgsNetworkReplyContent.html" />
+    <link rel="prev" title="Class: QgsNetworkContentFetcherRegistry" href="QgsNetworkContentFetcherRegistry.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsNetworkContentFetcherTask</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsNetworkContentFetcherTask">
+<span id="class-qgsnetworkcontentfetchertask"></span><h1>Class: QgsNetworkContentFetcherTask<a class="headerlink" href="#module-QgsNetworkContentFetcherTask" title="Link to this heading">¶</a></h1>
+<p>Handles HTTP network content fetching in a background task.</p>
+<p>Provides a simple method for fetching remote HTTP content in a
+<a class="reference internal" href="QgsTask.html#module-QgsTask" title="QgsTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTask</span></code></a>. Url redirects are automatically handled.</p>
+<p>After constructing a <a class="reference internal" href="#module-QgsNetworkContentFetcherTask" title="QgsNetworkContentFetcherTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsNetworkContentFetcherTask</span></code></a>, callers
+should connect to the <a class="reference internal" href="#module-QgsNetworkContentFetcherTask" title="QgsNetworkContentFetcherTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsNetworkContentFetcherTask</span></code></a>.fetched
+signal. They can then safely access the network <a class="reference internal" href="#qgis.core.QgsNetworkContentFetcherTask.reply" title="qgis.core.QgsNetworkContentFetcherTask.reply"><code class="xref py py-func docutils literal notranslate"><span class="pre">reply()</span></code></a> from
+the connected slot without danger of the task being first removed by the
+<a class="reference internal" href="QgsTaskManager.html#module-QgsTaskManager" title="QgsTaskManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTaskManager</span></code></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="QgsNetworkContentFetcher.html#module-QgsNetworkContentFetcher" title="QgsNetworkContentFetcher"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsNetworkContentFetcher</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.</span></p>
+</div>
+<p><a class="reference external" href="QgsNetworkContentFetcherTask-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-5566ec94a379db8c128aafae90630eef43130375.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsNetworkContentFetcherTask</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsTask.html#qgis.core.QgsTask" title="qgis.core.QgsTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTask</span></code></a></p></td>
+<td><p>Abstract base class for long running background tasks.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsNetworkContentFetcherTask.__init__" title="qgis.core.QgsNetworkContentFetcherTask.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsNetworkContentFetcherTask.contentAsString" title="qgis.core.QgsNetworkContentFetcherTask.contentAsString"><code class="xref py py-obj docutils literal notranslate"><span class="pre">contentAsString</span></code></a></p></td>
+<td><p>Returns the fetched content as a string</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsNetworkContentFetcherTask.contentDispositionFilename" title="qgis.core.QgsNetworkContentFetcherTask.contentDispositionFilename"><code class="xref py py-obj docutils literal notranslate"><span class="pre">contentDispositionFilename</span></code></a></p></td>
+<td><p>Returns the associated filename from the reply's content disposition header, if present.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsNetworkContentFetcherTask.reply" title="qgis.core.QgsNetworkContentFetcherTask.reply"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reply</span></code></a></p></td>
+<td><p>Returns the network reply.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsNetworkContentFetcherTask.errorOccurred" title="qgis.core.QgsNetworkContentFetcherTask.errorOccurred"><code class="xref py py-obj docutils literal notranslate"><span class="pre">errorOccurred</span></code></a></p></td>
+<td><p>Emitted when an error with <cite>code</cite> error occurred while processing the request <cite>errorMsg</cite> is a textual description of the error</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsNetworkContentFetcherTask.fetched" title="qgis.core.QgsNetworkContentFetcherTask.fetched"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fetched</span></code></a></p></td>
+<td><p>Emitted when the network content has been fetched, regardless of whether the fetch was successful or not.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsNetworkContentFetcherTask">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsNetworkContentFetcherTask</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/network/qgsnetworkcontentfetchertask.h#L49"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsNetworkContentFetcherTask" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="QgsTask.html#qgis.core.QgsTask" title="qgis._core.QgsTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTask</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsNetworkContentFetcherTask.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QUrl</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">authcfg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flags</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsTask.html#qgis.core.QgsTask.Flags" title="qgis.core.QgsTask.Flags"><span class="pre">QgsTask.Flags</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="QgsTask.html#qgis.core.QgsTask.Flag" title="qgis.core.QgsTask.Flag"><span class="pre">QgsTask.Flag</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsTask.CanCancel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">headers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsHttpHeaders.html#qgis.core.QgsHttpHeaders" title="qgis.core.QgsHttpHeaders"><span class="pre">QgsHttpHeaders</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsHttpHeaders()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsNetworkContentFetcherTask.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for a QgsNetworkContentFetcherTask which fetches the
+specified <code class="docutils literal notranslate"><span class="pre">url</span></code>.</p>
+<p>Optionally, authentication configuration can be set via the <code class="docutils literal notranslate"><span class="pre">authcfg</span></code>
+argument.</p>
+<p>Since QGIS 3.28 the optional <code class="docutils literal notranslate"><span class="pre">description</span></code> can be explicitly set. If
+not specified, a default task description will be generated.</p>
+<p>Since QGIS 3.44.8 the optional <code class="docutils literal notranslate"><span class="pre">headers</span></code> can be used to add custom
+HTTP headers to the request.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>url</strong> (<em>QUrl</em>)</p></li>
+<li><p><strong>authcfg</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+<li><p><strong>flags</strong> (<em>Union</em><em>[</em><a class="reference internal" href="QgsTask.html#qgis.core.QgsTask.Flags" title="qgis.core.QgsTask.Flags"><em>QgsTask.Flags</em></a><em>, </em><a class="reference internal" href="QgsTask.html#qgis.core.QgsTask.Flag" title="qgis.core.QgsTask.Flag"><em>QgsTask.Flag</em></a><em>] </em><em>= QgsTask.CanCancel</em>)</p></li>
+<li><p><strong>description</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+<li><p><strong>headers</strong> (<a class="reference internal" href="QgsHttpHeaders.html#qgis.core.QgsHttpHeaders" title="qgis.core.QgsHttpHeaders"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsHttpHeaders</span></code></a> = QgsHttpHeaders())</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QNetworkRequest</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">authcfg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flags</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsTask.html#qgis.core.QgsTask.Flags" title="qgis.core.QgsTask.Flags"><span class="pre">QgsTask.Flags</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="QgsTask.html#qgis.core.QgsTask.Flag" title="qgis.core.QgsTask.Flag"><span class="pre">QgsTask.Flag</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsTask.CanCancel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">headers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsHttpHeaders.html#qgis.core.QgsHttpHeaders" title="qgis.core.QgsHttpHeaders"><span class="pre">QgsHttpHeaders</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">QgsHttpHeaders()</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Constructor for a QgsNetworkContentFetcherTask which fetches the
+specified network <code class="docutils literal notranslate"><span class="pre">request</span></code>.</p>
+<p>Optionally, authentication configuration can be set via the <code class="docutils literal notranslate"><span class="pre">authcfg</span></code>
+argument.</p>
+<p>Since QGIS 3.28 the optional <code class="docutils literal notranslate"><span class="pre">description</span></code> can be explicitly set. If
+not specified, a default task description will be generated.</p>
+<p>Since QGIS 3.44.8 the optional <code class="docutils literal notranslate"><span class="pre">headers</span></code> can be used to add custom
+HTTP headers to the request.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> (<em>QNetworkRequest</em>)</p></li>
+<li><p><strong>authcfg</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+<li><p><strong>flags</strong> (<em>Union</em><em>[</em><a class="reference internal" href="QgsTask.html#qgis.core.QgsTask.Flags" title="qgis.core.QgsTask.Flags"><em>QgsTask.Flags</em></a><em>, </em><a class="reference internal" href="QgsTask.html#qgis.core.QgsTask.Flag" title="qgis.core.QgsTask.Flag"><em>QgsTask.Flag</em></a><em>] </em><em>= QgsTask.CanCancel</em>)</p></li>
+<li><p><strong>description</strong> (<em>Optional</em><em>[</em><em>str</em><em>] </em><em>= ''</em>)</p></li>
+<li><p><strong>headers</strong> (<a class="reference internal" href="QgsHttpHeaders.html#qgis.core.QgsHttpHeaders" title="qgis.core.QgsHttpHeaders"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsHttpHeaders</span></code></a> = QgsHttpHeaders())</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsNetworkContentFetcherTask.contentAsString">
+<span class="sig-name descname"><span class="pre">contentAsString</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/network/qgsnetworkcontentfetchertask.h#L111"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsNetworkContentFetcherTask.contentAsString" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the fetched content as a string</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This should only be accessed from a slot connected directly to
+the <a class="reference internal" href="#qgis.core.QgsNetworkContentFetcherTask.fetched" title="qgis.core.QgsNetworkContentFetcherTask.fetched"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsNetworkContentFetcherTask.fetched()</span></code></a> signal.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsNetworkContentFetcherTask.contentDispositionFilename">
+<span class="sig-name descname"><span class="pre">contentDispositionFilename</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/network/qgsnetworkcontentfetchertask.h#L101"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsNetworkContentFetcherTask.contentDispositionFilename" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the associated filename from the reply’s content disposition
+header, if present.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.28.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsNetworkContentFetcherTask.errorOccurred">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">errorOccurred</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QNetworkReply.NetworkError</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errorMsg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/network/qgsnetworkcontentfetchertask.h#L130"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsNetworkContentFetcherTask.errorOccurred" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when an error with <code class="docutils literal notranslate"><span class="pre">code</span></code> error occurred while processing the
+request <code class="docutils literal notranslate"><span class="pre">errorMsg</span></code> is a textual description of the error</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>code</strong> (<em>QNetworkReply.NetworkError</em>)</p></li>
+<li><p><strong>errorMsg</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsNetworkContentFetcherTask.fetched">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fetched</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/network/qgsnetworkcontentfetchertask.h#L123"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsNetworkContentFetcherTask.fetched" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the network content has been fetched, regardless of whether
+the fetch was successful or not.</p>
+<p>Users of <a class="reference internal" href="#qgis.core.QgsNetworkContentFetcherTask" title="qgis.core.QgsNetworkContentFetcherTask"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsNetworkContentFetcherTask</span></code></a> should connect to this signal, and
+from the associated slot they can then safely access the network
+<a class="reference internal" href="#qgis.core.QgsNetworkContentFetcherTask.reply" title="qgis.core.QgsNetworkContentFetcherTask.reply"><code class="xref py py-func docutils literal notranslate"><span class="pre">reply()</span></code></a> without danger of the
+task being first removed by the <a class="reference internal" href="QgsTaskManager.html#module-QgsTaskManager" title="QgsTaskManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTaskManager</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsNetworkContentFetcherTask.reply">
+<span class="sig-name descname"><span class="pre">reply</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QNetworkReply</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/network/qgsnetworkcontentfetchertask.h#L94"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsNetworkContentFetcherTask.reply" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the network reply. Ownership is not transferred.</p>
+<p>May return <code class="docutils literal notranslate"><span class="pre">None</span></code> if the request has not yet completed.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This should only be accessed from a slot connected directly to
+the <a class="reference internal" href="#qgis.core.QgsNetworkContentFetcherTask.fetched" title="qgis.core.QgsNetworkContentFetcherTask.fetched"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsNetworkContentFetcherTask.fetched()</span></code></a> signal.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[QNetworkReply]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

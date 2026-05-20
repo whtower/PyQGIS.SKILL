@@ -1,0 +1,605 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsProviderSublayerModel</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsProviderSublayerModel.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsProviderSublayerProxyModel" href="QgsProviderSublayerProxyModel.html" />
+    <link rel="prev" title="Class: QgsProviderSublayerDetails" href="QgsProviderSublayerDetails.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsProviderSublayerModel</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsProviderSublayerModel">
+<span id="class-qgsprovidersublayermodel"></span><h1>Class: QgsProviderSublayerModel<a class="headerlink" href="#module-QgsProviderSublayerModel" title="Link to this heading">¶</a></h1>
+<p>A model for representing the sublayers present in a URI.</p>
+<p><a class="reference internal" href="#module-QgsProviderSublayerModel" title="QgsProviderSublayerModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProviderSublayerModel</span></code></a> is designed to present a tree view
+of the sublayers available for a URI, including any vector, raster or
+mesh sublayers present.</p>
+<p>Additionally, <a class="reference internal" href="#module-QgsProviderSublayerModel" title="QgsProviderSublayerModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProviderSublayerModel</span></code></a> can include some
+non-sublayer items, e.g. in order to represent other content available
+for a URI, such as embedded project items. The non-sublayer items can be
+added by calling <a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.addNonLayerItem" title="qgis.core.QgsProviderSublayerModel.addNonLayerItem"><code class="xref py py-func docutils literal notranslate"><span class="pre">addNonLayerItem()</span></code></a>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<p><a class="reference external" href="QgsProviderSublayerModel-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-70bf7ffde3c2feb0faee97cf70c8b7f1018a9b7d.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsProviderSublayerModel</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qabstractitemmodel.html">QAbstractItemModel</a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="../gui/QgsProviderSublayerDialogModel.html#qgis.gui.QgsProviderSublayerDialogModel" title="qgis.gui.QgsProviderSublayerDialogModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProviderSublayerDialogModel</span></code></a></p></td>
+<td><p>A model for representing the sublayers present in a URI for the <a class="reference internal" href="../gui/QgsProviderSublayersDialog.html#module-QgsProviderSublayersDialog" title="QgsProviderSublayersDialog"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsProviderSublayersDialog</span></code></a>.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.__init__" title="qgis.core.QgsProviderSublayerModel.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem" title="qgis.core.QgsProviderSublayerModel.NonLayerItem"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonLayerItem</span></code></a></p></td>
+<td><p>Contains details for a non-sublayer item to include in a QgsProviderSublayerModel.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Enums</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.Column" title="qgis.core.QgsProviderSublayerModel.Column"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Column</span></code></a></p></td>
+<td><p>Model columns</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.Role" title="qgis.core.QgsProviderSublayerModel.Role"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Role</span></code></a></p></td>
+<td><p>Custom model roles</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.addNonLayerItem" title="qgis.core.QgsProviderSublayerModel.addNonLayerItem"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addNonLayerItem</span></code></a></p></td>
+<td><p>Adds a non-layer item (e.g. an embedded QGIS project item) to the model.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.indexToNonLayerItem" title="qgis.core.QgsProviderSublayerModel.indexToNonLayerItem"><code class="xref py py-obj docutils literal notranslate"><span class="pre">indexToNonLayerItem</span></code></a></p></td>
+<td><p>Returns the non layer item corresponding to the given <cite>index</cite>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.indexToSublayer" title="qgis.core.QgsProviderSublayerModel.indexToSublayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">indexToSublayer</span></code></a></p></td>
+<td><p>Returns the sublayer corresponding to the given <cite>index</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.setSublayerDetails" title="qgis.core.QgsProviderSublayerModel.setSublayerDetails"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setSublayerDetails</span></code></a></p></td>
+<td><p>Sets the sublayer <cite>details</cite> to show in the model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.sublayerDetails" title="qgis.core.QgsProviderSublayerModel.sublayerDetails"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sublayerDetails</span></code></a></p></td>
+<td><p>Returns the sublayer details shown in the model.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsProviderSublayerModel</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsprovidersublayermodel.h#L54"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QAbstractItemModel</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QObject</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for QgsProviderSublayerModel, with the specified <code class="docutils literal notranslate"><span class="pre">parent</span></code>
+object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> (<em>Optional</em><em>[</em><em>QObject</em><em>] </em><em>= None</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.Column">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Column</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.Column" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>Model columns</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Name</span></code>: Layer name</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Description</span></code>: Layer description</p></li>
+</ul>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.Column.Description">
+<span class="sig-name descname"><span class="pre">Description</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.Column.Description" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.Column.Name">
+<span class="sig-name descname"><span class="pre">Name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.Column.Name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.NonLayerItem">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">NonLayerItem</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsprovidersublayermodel.h#L92"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Contains details for a non-sublayer item to include in a
+QgsProviderSublayerModel.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.22.</span></p>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.NonLayerItem.description">
+<span class="sig-name descname"><span class="pre">description</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsprovidersublayermodel.h#L124"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem.description" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the item’s description.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem.setDescription" title="qgis.core.QgsProviderSublayerModel.NonLayerItem.setDescription"><code class="xref py py-func docutils literal notranslate"><span class="pre">setDescription()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.NonLayerItem.icon">
+<span class="sig-name descname"><span class="pre">icon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QIcon</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsprovidersublayermodel.h#L148"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem.icon" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the item’s icon.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem.setIcon" title="qgis.core.QgsProviderSublayerModel.NonLayerItem.setIcon"><code class="xref py py-func docutils literal notranslate"><span class="pre">setIcon()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QIcon</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.NonLayerItem.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsprovidersublayermodel.h#L112"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem.name" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the item’s name.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem.setName" title="qgis.core.QgsProviderSublayerModel.NonLayerItem.setName"><code class="xref py py-func docutils literal notranslate"><span class="pre">setName()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.NonLayerItem.setDescription">
+<span class="sig-name descname"><span class="pre">setDescription</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsprovidersublayermodel.h#L130"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem.setDescription" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the item’s <code class="docutils literal notranslate"><span class="pre">description</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem.setDescription" title="qgis.core.QgsProviderSublayerModel.NonLayerItem.setDescription"><code class="xref py py-func docutils literal notranslate"><span class="pre">setDescription()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>description</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.NonLayerItem.setIcon">
+<span class="sig-name descname"><span class="pre">setIcon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">icon</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QIcon</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsprovidersublayermodel.h#L154"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem.setIcon" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the item’s <code class="docutils literal notranslate"><span class="pre">icon</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem.setIcon" title="qgis.core.QgsProviderSublayerModel.NonLayerItem.setIcon"><code class="xref py py-func docutils literal notranslate"><span class="pre">setIcon()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>icon</strong> (<em>QIcon</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.NonLayerItem.setName">
+<span class="sig-name descname"><span class="pre">setName</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsprovidersublayermodel.h#L118"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem.setName" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the item’s <code class="docutils literal notranslate"><span class="pre">name</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem.setName" title="qgis.core.QgsProviderSublayerModel.NonLayerItem.setName"><code class="xref py py-func docutils literal notranslate"><span class="pre">setName()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.NonLayerItem.setType">
+<span class="sig-name descname"><span class="pre">setType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsprovidersublayermodel.h#L106"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem.setType" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the item’s <code class="docutils literal notranslate"><span class="pre">type</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem.type" title="qgis.core.QgsProviderSublayerModel.NonLayerItem.type"><code class="xref py py-func docutils literal notranslate"><span class="pre">type()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>type</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.NonLayerItem.setUri">
+<span class="sig-name descname"><span class="pre">setUri</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsprovidersublayermodel.h#L142"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem.setUri" title="Link to this definition">¶</a></dt>
+<dd><p>Set the item’s <code class="docutils literal notranslate"><span class="pre">uri</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem.setUri" title="qgis.core.QgsProviderSublayerModel.NonLayerItem.setUri"><code class="xref py py-func docutils literal notranslate"><span class="pre">setUri()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>uri</strong> (<em>Optional</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.NonLayerItem.type">
+<span class="sig-name descname"><span class="pre">type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsprovidersublayermodel.h#L100"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem.type" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the item’s type.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem.setType" title="qgis.core.QgsProviderSublayerModel.NonLayerItem.setType"><code class="xref py py-func docutils literal notranslate"><span class="pre">setType()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.NonLayerItem.uri">
+<span class="sig-name descname"><span class="pre">uri</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsprovidersublayermodel.h#L136"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem.uri" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the item’s URI.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem.setUri" title="qgis.core.QgsProviderSublayerModel.NonLayerItem.setUri"><code class="xref py py-func docutils literal notranslate"><span class="pre">setUri()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.Role">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Role</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.Role" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">IntEnum</span></code></p>
+<p>Custom model roles</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ProviderKey</span></code>: Provider key</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LayerType</span></code>: Layer type</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Uri</span></code>: Layer URI</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Name</span></code>: Layer name</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Description</span></code>: Layer description</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Path</span></code>: Layer path</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FeatureCount</span></code>: Feature count (for vector sublayers)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WkbType</span></code>: WKB geometry type (for vector sublayers)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GeometryColumnName</span></code>: Geometry column name (for vector sublayers)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LayerNumber</span></code>: Layer number</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">IsNonLayerItem</span></code>: <code class="docutils literal notranslate"><span class="pre">True</span></code> if item is a non-sublayer item (e.g. an embedded project)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NonLayerItemType</span></code>: Item type (for non-sublayer items)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Flags</span></code>: Sublayer flags</p></li>
+</ul>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.Role.Description">
+<span class="sig-name descname"><span class="pre">Description</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">261</span></span><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.Role.Description" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.Role.FeatureCount">
+<span class="sig-name descname"><span class="pre">FeatureCount</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">263</span></span><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.Role.FeatureCount" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.Role.Flags">
+<span class="sig-name descname"><span class="pre">Flags</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">269</span></span><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.Role.Flags" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.Role.GeometryColumnName">
+<span class="sig-name descname"><span class="pre">GeometryColumnName</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">265</span></span><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.Role.GeometryColumnName" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.Role.IsNonLayerItem">
+<span class="sig-name descname"><span class="pre">IsNonLayerItem</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">267</span></span><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.Role.IsNonLayerItem" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.Role.LayerNumber">
+<span class="sig-name descname"><span class="pre">LayerNumber</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">266</span></span><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.Role.LayerNumber" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.Role.LayerType">
+<span class="sig-name descname"><span class="pre">LayerType</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">258</span></span><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.Role.LayerType" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.Role.Name">
+<span class="sig-name descname"><span class="pre">Name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">260</span></span><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.Role.Name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.Role.NonLayerItemType">
+<span class="sig-name descname"><span class="pre">NonLayerItemType</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">268</span></span><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.Role.NonLayerItemType" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.Role.Path">
+<span class="sig-name descname"><span class="pre">Path</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">262</span></span><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.Role.Path" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.Role.ProviderKey">
+<span class="sig-name descname"><span class="pre">ProviderKey</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">257</span></span><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.Role.ProviderKey" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.Role.Uri">
+<span class="sig-name descname"><span class="pre">Uri</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">259</span></span><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.Role.Uri" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.Role.WkbType">
+<span class="sig-name descname"><span class="pre">WkbType</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">264</span></span><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.Role.WkbType" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.addNonLayerItem">
+<span class="sig-name descname"><span class="pre">addNonLayerItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem" title="qgis.core.QgsProviderSublayerModel.NonLayerItem"><span class="pre">QgsProviderSublayerModel.NonLayerItem</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsprovidersublayermodel.h#L209"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.addNonLayerItem" title="Link to this definition">¶</a></dt>
+<dd><p>Adds a non-layer item (e.g. an embedded QGIS project item) to the model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>item</strong> (<a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem" title="qgis.core.QgsProviderSublayerModel.NonLayerItem"><em>QgsProviderSublayerModel.NonLayerItem</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.indexToNonLayerItem">
+<span class="sig-name descname"><span class="pre">indexToNonLayerItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QModelIndex</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem" title="qgis.core.QgsProviderSublayerModel.NonLayerItem"><span class="pre">QgsProviderSublayerModel.NonLayerItem</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsprovidersublayermodel.h#L204"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.indexToNonLayerItem" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the non layer item corresponding to the given <code class="docutils literal notranslate"><span class="pre">index</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<em>QModelIndex</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.NonLayerItem" title="qgis.core.QgsProviderSublayerModel.NonLayerItem">QgsProviderSublayerModel.NonLayerItem</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.indexToSublayer">
+<span class="sig-name descname"><span class="pre">indexToSublayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QModelIndex</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsProviderSublayerDetails.html#qgis.core.QgsProviderSublayerDetails" title="qgis.core.QgsProviderSublayerDetails"><span class="pre">QgsProviderSublayerDetails</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsprovidersublayermodel.h#L199"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.indexToSublayer" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the sublayer corresponding to the given <code class="docutils literal notranslate"><span class="pre">index</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<em>QModelIndex</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsProviderSublayerDetails.html#qgis.core.QgsProviderSublayerDetails" title="qgis.core.QgsProviderSublayerDetails">QgsProviderSublayerDetails</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.setSublayerDetails">
+<span class="sig-name descname"><span class="pre">setSublayerDetails</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">details</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsProviderSublayerDetails.html#qgis.core.QgsProviderSublayerDetails" title="qgis.core.QgsProviderSublayerDetails"><span class="pre">QgsProviderSublayerDetails</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/providers/qgsprovidersublayermodel.h#L187"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.setSublayerDetails" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the sublayer <code class="docutils literal notranslate"><span class="pre">details</span></code> to show in the model.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.sublayerDetails" title="qgis.core.QgsProviderSublayerModel.sublayerDetails"><code class="xref py py-func docutils literal notranslate"><span class="pre">sublayerDetails()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>details</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="QgsProviderSublayerDetails.html#qgis.core.QgsProviderSublayerDetails" title="qgis.core.QgsProviderSublayerDetails"><em>QgsProviderSublayerDetails</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsProviderSublayerModel.sublayerDetails">
+<span class="sig-name descname"><span class="pre">sublayerDetails</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsProviderSublayerDetails.html#qgis.core.QgsProviderSublayerDetails" title="qgis.core.QgsProviderSublayerDetails"><span class="pre">QgsProviderSublayerDetails</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsProviderSublayerModel.sublayerDetails" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the sublayer details shown in the model.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsProviderSublayerModel.setSublayerDetails" title="qgis.core.QgsProviderSublayerModel.setSublayerDetails"><code class="xref py py-func docutils literal notranslate"><span class="pre">setSublayerDetails()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="QgsProviderSublayerDetails.html#qgis.core.QgsProviderSublayerDetails" title="qgis.core.QgsProviderSublayerDetails">QgsProviderSublayerDetails</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

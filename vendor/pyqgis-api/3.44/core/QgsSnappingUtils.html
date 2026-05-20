@@ -1,0 +1,704 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsSnappingUtils</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsSnappingUtils.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsSourceCache" href="QgsSourceCache.html" />
+    <link rel="prev" title="Class: QgsSnappingConfig" href="QgsSnappingConfig.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsSnappingUtils</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsSnappingUtils">
+<span id="class-qgssnappingutils"></span><h1>Class: QgsSnappingUtils<a class="headerlink" href="#module-QgsSnappingUtils" title="Link to this heading">¶</a></h1>
+<p>Contains configuration of snapping and can return answers to snapping
+queries.</p>
+<p>Internally, it keeps a cache of <a class="reference internal" href="QgsPointLocator.html#module-QgsPointLocator" title="QgsPointLocator"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointLocator</span></code></a> instances
+for multiple layers.</p>
+<p>Currently it supports the following queries:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.snapToMap" title="qgis.core.QgsSnappingUtils.snapToMap"><code class="xref py py-func docutils literal notranslate"><span class="pre">snapToMap()</span></code></a> - has multiple modes of operation</p></li>
+<li><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.snapToCurrentLayer" title="qgis.core.QgsSnappingUtils.snapToCurrentLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">snapToCurrentLayer()</span></code></a></p></li>
+</ul>
+<p>For more complex queries it is possible to use
+<a class="reference internal" href="#qgis.core.QgsSnappingUtils.locatorForLayer" title="qgis.core.QgsSnappingUtils.locatorForLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">locatorForLayer()</span></code></a> method that returns point locator instance
+with layer’s indexed data.</p>
+<p>Indexing strategy determines how fast the queries will be and how much
+memory will be used.</p>
+<p>When working with map canvas, it may be useful to use derived class
+<a class="reference internal" href="../gui/QgsMapCanvasSnappingUtils.html#module-QgsMapCanvasSnappingUtils" title="QgsMapCanvasSnappingUtils"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapCanvasSnappingUtils</span></code></a> which keeps the configuration in
+sync with map canvas (e.g. current view, active layer).</p>
+<p><a class="reference external" href="QgsSnappingUtils-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-fd86d86dd96d9f4e2006a14c50d3c47fca7d8762.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsSnappingUtils</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="../gui/QgsMapCanvasSnappingUtils.html#qgis.gui.QgsMapCanvasSnappingUtils" title="qgis.gui.QgsMapCanvasSnappingUtils"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsMapCanvasSnappingUtils</span></code></a></p></td>
+<td><p>Snapping utils instance that is connected to a canvas and updates the configuration (map settings + current layer) whenever that is changed in the canvas.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.__init__" title="qgis.core.QgsSnappingUtils.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.IndexingStrategy" title="qgis.core.QgsSnappingUtils.IndexingStrategy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndexingStrategy</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.LayerConfig" title="qgis.core.QgsSnappingUtils.LayerConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LayerConfig</span></code></a></p></td>
+<td><p>Configures how a certain layer should be handled in a snapping operation</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.addExtraSnapLayer" title="qgis.core.QgsSnappingUtils.addExtraSnapLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">addExtraSnapLayer</span></code></a></p></td>
+<td><p>Supply an extra snapping layer (typically a memory layer).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.clearAllLocators" title="qgis.core.QgsSnappingUtils.clearAllLocators"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clearAllLocators</span></code></a></p></td>
+<td><p>Deletes all existing locators (e.g. when destination CRS has changed and we need to reindex).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.config" title="qgis.core.QgsSnappingUtils.config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">config</span></code></a></p></td>
+<td><p>The snapping configuration controls the behavior of this object</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.currentLayer" title="qgis.core.QgsSnappingUtils.currentLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">currentLayer</span></code></a></p></td>
+<td><p>The current layer used if mode is SnapCurrentLayer</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.dump" title="qgis.core.QgsSnappingUtils.dump"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dump</span></code></a></p></td>
+<td><p>Gets extra information about the instance</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.getExtraSnapLayers" title="qgis.core.QgsSnappingUtils.getExtraSnapLayers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">getExtraSnapLayers</span></code></a></p></td>
+<td><p>Returns the list of extra snapping layers</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.indexingStrategy" title="qgis.core.QgsSnappingUtils.indexingStrategy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">indexingStrategy</span></code></a></p></td>
+<td><p>Find out which strategy is used for indexing - by default hybrid indexing is used</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.layers" title="qgis.core.QgsSnappingUtils.layers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">layers</span></code></a></p></td>
+<td><p>Query layers used for snapping</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.locatorForLayer" title="qgis.core.QgsSnappingUtils.locatorForLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">locatorForLayer</span></code></a></p></td>
+<td><p>Gets a point locator for the given layer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.mapSettings" title="qgis.core.QgsSnappingUtils.mapSettings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mapSettings</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.removeExtraSnapLayer" title="qgis.core.QgsSnappingUtils.removeExtraSnapLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">removeExtraSnapLayer</span></code></a></p></td>
+<td><p>Removes an extra snapping layer</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.setConfig" title="qgis.core.QgsSnappingUtils.setConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setConfig</span></code></a></p></td>
+<td><p>The snapping configuration controls the behavior of this object</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.setCurrentLayer" title="qgis.core.QgsSnappingUtils.setCurrentLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setCurrentLayer</span></code></a></p></td>
+<td><p>Sets current layer so that if mode is SnapCurrentLayer we know which layer to use</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.setEnableSnappingForInvisibleFeature" title="qgis.core.QgsSnappingUtils.setEnableSnappingForInvisibleFeature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setEnableSnappingForInvisibleFeature</span></code></a></p></td>
+<td><p>Set if invisible features must be snapped or not.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.setIndexingStrategy" title="qgis.core.QgsSnappingUtils.setIndexingStrategy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setIndexingStrategy</span></code></a></p></td>
+<td><p>Sets a strategy for indexing geometry data - determines how fast and memory consuming the data structures will be</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.setMapSettings" title="qgis.core.QgsSnappingUtils.setMapSettings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setMapSettings</span></code></a></p></td>
+<td><p>Assign current map settings to the utils - used for conversion between screen coords to map coords</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.snapToCurrentLayer" title="qgis.core.QgsSnappingUtils.snapToCurrentLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">snapToCurrentLayer</span></code></a></p></td>
+<td><p>Snap to current layer</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.snapToMap" title="qgis.core.QgsSnappingUtils.snapToMap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">snapToMap</span></code></a></p></td>
+<td><p>Snap to map according to the current configuration.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.toggleEnabled" title="qgis.core.QgsSnappingUtils.toggleEnabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">toggleEnabled</span></code></a></p></td>
+<td><p>Toggles the state of snapping</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsSnappingUtils. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.prepareIndexProgress" title="qgis.core.QgsSnappingUtils.prepareIndexProgress"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prepareIndexProgress</span></code></a></p></td>
+<td><p>Called when finished indexing a layer with snapToMap.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.prepareIndexStarting" title="qgis.core.QgsSnappingUtils.prepareIndexStarting"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prepareIndexStarting</span></code></a></p></td>
+<td><p>Called when starting to index with snapToMap - can be overridden and e.g. progress dialog can be provided.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.configChanged" title="qgis.core.QgsSnappingUtils.configChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">configChanged</span></code></a></p></td>
+<td><p>Emitted when the snapping settings object changes.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.IndexAlwaysFull" title="qgis.core.QgsSnappingUtils.IndexAlwaysFull"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndexAlwaysFull</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.IndexExtent" title="qgis.core.QgsSnappingUtils.IndexExtent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndexExtent</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.IndexHybrid" title="qgis.core.QgsSnappingUtils.IndexHybrid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndexHybrid</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.IndexNeverFull" title="qgis.core.QgsSnappingUtils.IndexNeverFull"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndexNeverFull</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsSnappingUtils</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgssnappingutils.h#L49"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSnappingUtils" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QObject</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QObject</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enableSnappingForInvisibleFeature</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsSnappingUtils.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for QgsSnappingUtils</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>Optional</em><em>[</em><em>QObject</em><em>] </em><em>= None</em>) – parent object</p></li>
+<li><p><strong>enableSnappingForInvisibleFeature</strong> (<em>bool = True</em>) – <code class="docutils literal notranslate"><span class="pre">True</span></code> if we want to snap
+feature even if there are not
+visible</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.IndexAlwaysFull">
+<span class="sig-name descname"><span class="pre">IndexAlwaysFull</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#qgis.core.QgsSnappingUtils.IndexAlwaysFull" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.IndexExtent">
+<span class="sig-name descname"><span class="pre">IndexExtent</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#qgis.core.QgsSnappingUtils.IndexExtent" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.IndexHybrid">
+<span class="sig-name descname"><span class="pre">IndexHybrid</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#qgis.core.QgsSnappingUtils.IndexHybrid" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.IndexNeverFull">
+<span class="sig-name descname"><span class="pre">IndexNeverFull</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#qgis.core.QgsSnappingUtils.IndexNeverFull" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.IndexingStrategy">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">IndexingStrategy</span></span><a class="headerlink" href="#qgis.core.QgsSnappingUtils.IndexingStrategy" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.LayerConfig">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">LayerConfig</span></span><a class="headerlink" href="#qgis.core.QgsSnappingUtils.LayerConfig" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Configures how a certain layer should be handled in a snapping operation</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.LayerConfig.layer">
+<span class="sig-name descname"><span class="pre">layer</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis._core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a></span><a class="headerlink" href="#qgis.core.QgsSnappingUtils.LayerConfig.layer" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.LayerConfig.tolerance">
+<span class="sig-name descname"><span class="pre">tolerance</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#qgis.core.QgsSnappingUtils.LayerConfig.tolerance" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.LayerConfig.type">
+<span class="sig-name descname"><span class="pre">type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="QgsPointLocator.html#qgis.core.QgsPointLocator.Types" title="qgis._core.QgsPointLocator.Types"><span class="pre">Types</span></a></span><a class="headerlink" href="#qgis.core.QgsSnappingUtils.LayerConfig.type" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.LayerConfig.unit">
+<span class="sig-name descname"><span class="pre">unit</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="Qgis.html#qgis.core.Qgis.MapToolUnit" title="qgis._core.Qgis.MapToolUnit"><span class="pre">MapToolUnit</span></a></span><a class="headerlink" href="#qgis.core.QgsSnappingUtils.LayerConfig.unit" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.addExtraSnapLayer">
+<span class="sig-name descname"><span class="pre">addExtraSnapLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vl</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgssnappingutils.h#L203"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSnappingUtils.addExtraSnapLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Supply an extra snapping layer (typically a memory layer). This can be
+used by map tools to provide additional snappings points.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.removeExtraSnapLayer" title="qgis.core.QgsSnappingUtils.removeExtraSnapLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeExtraSnapLayer()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.getExtraSnapLayers" title="qgis.core.QgsSnappingUtils.getExtraSnapLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">getExtraSnapLayers()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>vl</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.clearAllLocators">
+<span class="sig-name descname"><span class="pre">clearAllLocators</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgssnappingutils.h#L260"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSnappingUtils.clearAllLocators" title="Link to this definition">¶</a></dt>
+<dd><p>Deletes all existing locators (e.g. when destination CRS has changed and
+we need to reindex)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.config">
+<span class="sig-name descname"><span class="pre">config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsSnappingConfig.html#qgis.core.QgsSnappingConfig" title="qgis.core.QgsSnappingConfig"><span class="pre">QgsSnappingConfig</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgssnappingutils.h#L179"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSnappingUtils.config" title="Link to this definition">¶</a></dt>
+<dd><p>The snapping configuration controls the behavior of this object</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsSnappingConfig.html#qgis.core.QgsSnappingConfig" title="qgis.core.QgsSnappingConfig">QgsSnappingConfig</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.configChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">configChanged</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">snappingConfig</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsSnappingConfig.html#qgis.core.QgsSnappingConfig" title="qgis.core.QgsSnappingConfig"><span class="pre">QgsSnappingConfig</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgssnappingutils.h#L250"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSnappingUtils.configChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the snapping settings object changes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>snappingConfig</strong> (<a class="reference internal" href="QgsSnappingConfig.html#qgis.core.QgsSnappingConfig" title="qgis.core.QgsSnappingConfig"><em>QgsSnappingConfig</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.currentLayer">
+<span class="sig-name descname"><span class="pre">currentLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgssnappingutils.h#L101"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSnappingUtils.currentLayer" title="Link to this definition">¶</a></dt>
+<dd><p>The current layer used if mode is SnapCurrentLayer</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer">QgsVectorLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.dump">
+<span class="sig-name descname"><span class="pre">dump</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgssnappingutils.h#L174"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSnappingUtils.dump" title="Link to this definition">¶</a></dt>
+<dd><p>Gets extra information about the instance</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.getExtraSnapLayers">
+<span class="sig-name descname"><span class="pre">getExtraSnapLayers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">set</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsSnappingUtils.getExtraSnapLayers" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the list of extra snapping layers</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.addExtraSnapLayer" title="qgis.core.QgsSnappingUtils.addExtraSnapLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">addExtraSnapLayer()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.removeExtraSnapLayer" title="qgis.core.QgsSnappingUtils.removeExtraSnapLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">removeExtraSnapLayer()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[<a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer">QgsVectorLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.indexingStrategy">
+<span class="sig-name descname"><span class="pre">indexingStrategy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsSnappingUtils.IndexingStrategy" title="qgis.core.QgsSnappingUtils.IndexingStrategy"><span class="pre">QgsSnappingUtils.IndexingStrategy</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgssnappingutils.h#L116"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSnappingUtils.indexingStrategy" title="Link to this definition">¶</a></dt>
+<dd><p>Find out which strategy is used for indexing - by default hybrid
+indexing is used</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.IndexingStrategy" title="qgis.core.QgsSnappingUtils.IndexingStrategy">QgsSnappingUtils.IndexingStrategy</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.layers">
+<span class="sig-name descname"><span class="pre">layers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#qgis.core.QgsSnappingUtils.LayerConfig" title="qgis.core.QgsSnappingUtils.LayerConfig"><span class="pre">QgsSnappingUtils.LayerConfig</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#qgis.core.QgsSnappingUtils.layers" title="Link to this definition">¶</a></dt>
+<dd><p>Query layers used for snapping</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="#qgis.core.QgsSnappingUtils.LayerConfig" title="qgis.core.QgsSnappingUtils.LayerConfig">QgsSnappingUtils.LayerConfig</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.locatorForLayer">
+<span class="sig-name descname"><span class="pre">locatorForLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vl</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsPointLocator.html#qgis.core.QgsPointLocator" title="qgis.core.QgsPointLocator"><span class="pre">QgsPointLocator</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgssnappingutils.h#L71"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSnappingUtils.locatorForLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Gets a point locator for the given layer. If such locator does not
+exist, it will be created</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>vl</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>) – the vector layer</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Optional[<a class="reference internal" href="QgsPointLocator.html#qgis.core.QgsPointLocator" title="qgis.core.QgsPointLocator">QgsPointLocator</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.mapSettings">
+<span class="sig-name descname"><span class="pre">mapSettings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMapSettings.html#qgis.core.QgsMapSettings" title="qgis.core.QgsMapSettings"><span class="pre">QgsMapSettings</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgssnappingutils.h#L96"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSnappingUtils.mapSettings" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsMapSettings.html#qgis.core.QgsMapSettings" title="qgis.core.QgsMapSettings">QgsMapSettings</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.prepareIndexProgress">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">prepareIndexProgress</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgssnappingutils.h#L257"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSnappingUtils.prepareIndexProgress" title="Link to this definition">¶</a></dt>
+<dd><p>Called when finished indexing a layer with snapToMap. When index ==
+count the indexing is complete</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<em>int</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.prepareIndexStarting">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">prepareIndexStarting</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgssnappingutils.h#L255"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSnappingUtils.prepareIndexStarting" title="Link to this definition">¶</a></dt>
+<dd><p>Called when starting to index with snapToMap - can be overridden and
+e.g. progress dialog can be provided</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>count</strong> (<em>int</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.removeExtraSnapLayer">
+<span class="sig-name descname"><span class="pre">removeExtraSnapLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vl</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgssnappingutils.h#L216"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSnappingUtils.removeExtraSnapLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Removes an extra snapping layer</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.addExtraSnapLayer" title="qgis.core.QgsSnappingUtils.addExtraSnapLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">addExtraSnapLayer()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsSnappingUtils.getExtraSnapLayers" title="qgis.core.QgsSnappingUtils.getExtraSnapLayers"><code class="xref py py-func docutils literal notranslate"><span class="pre">getExtraSnapLayers()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.14.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>vl</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.setConfig">
+<span class="sig-name descname"><span class="pre">setConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">snappingConfig</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsSnappingConfig.html#qgis.core.QgsSnappingConfig" title="qgis.core.QgsSnappingConfig"><span class="pre">QgsSnappingConfig</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgssnappingutils.h#L237"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSnappingUtils.setConfig" title="Link to this definition">¶</a></dt>
+<dd><p>The snapping configuration controls the behavior of this object</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>snappingConfig</strong> (<a class="reference internal" href="QgsSnappingConfig.html#qgis.core.QgsSnappingConfig" title="qgis.core.QgsSnappingConfig"><em>QgsSnappingConfig</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.setCurrentLayer">
+<span class="sig-name descname"><span class="pre">setCurrentLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><span class="pre">QgsVectorLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgssnappingutils.h#L99"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSnappingUtils.setCurrentLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Sets current layer so that if mode is SnapCurrentLayer we know which
+layer to use</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsVectorLayer.html#qgis.core.QgsVectorLayer" title="qgis.core.QgsVectorLayer"><em>QgsVectorLayer</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.setEnableSnappingForInvisibleFeature">
+<span class="sig-name descname"><span class="pre">setEnableSnappingForInvisibleFeature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enable</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgssnappingutils.h#L188"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSnappingUtils.setEnableSnappingForInvisibleFeature" title="Link to this definition">¶</a></dt>
+<dd><p>Set if invisible features must be snapped or not.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enable</strong> (<em>bool</em>) – Enable or not this feature</p>
+</dd>
+</dl>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.setIndexingStrategy">
+<span class="sig-name descname"><span class="pre">setIndexingStrategy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strategy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsSnappingUtils.IndexingStrategy" title="qgis.core.QgsSnappingUtils.IndexingStrategy"><span class="pre">QgsSnappingUtils.IndexingStrategy</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgssnappingutils.h#L114"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSnappingUtils.setIndexingStrategy" title="Link to this definition">¶</a></dt>
+<dd><p>Sets a strategy for indexing geometry data - determines how fast and
+memory consuming the data structures will be</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>strategy</strong> (<a class="reference internal" href="#qgis.core.QgsSnappingUtils.IndexingStrategy" title="qgis.core.QgsSnappingUtils.IndexingStrategy"><em>QgsSnappingUtils.IndexingStrategy</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.setMapSettings">
+<span class="sig-name descname"><span class="pre">setMapSettings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapSettings.html#qgis.core.QgsMapSettings" title="qgis.core.QgsMapSettings"><span class="pre">QgsMapSettings</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgssnappingutils.h#L95"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSnappingUtils.setMapSettings" title="Link to this definition">¶</a></dt>
+<dd><p>Assign current map settings to the utils - used for conversion between
+screen coords to map coords</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>settings</strong> (<a class="reference internal" href="QgsMapSettings.html#qgis.core.QgsMapSettings" title="qgis.core.QgsMapSettings"><em>QgsMapSettings</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.snapToCurrentLayer">
+<span class="sig-name descname"><span class="pre">snapToCurrentLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPoint</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointLocator.html#qgis.core.QgsPointLocator.Types" title="qgis.core.QgsPointLocator.Types"><span class="pre">QgsPointLocator.Types</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="QgsPointLocator.html#qgis.core.QgsPointLocator.Type" title="qgis.core.QgsPointLocator.Type"><span class="pre">QgsPointLocator.Type</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointLocator.html#qgis.core.QgsPointLocator.MatchFilter" title="qgis.core.QgsPointLocator.MatchFilter"><span class="pre">QgsPointLocator.MatchFilter</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsPointLocator.html#qgis.core.QgsPointLocator.Match" title="qgis.core.QgsPointLocator.Match"><span class="pre">QgsPointLocator.Match</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgssnappingutils.h#L90"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSnappingUtils.snapToCurrentLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Snap to current layer</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>point</strong> (<em>QPoint</em>)</p></li>
+<li><p><strong>type</strong> (<em>Union</em><em>[</em><a class="reference internal" href="QgsPointLocator.html#qgis.core.QgsPointLocator.Types" title="qgis.core.QgsPointLocator.Types"><em>QgsPointLocator.Types</em></a><em>, </em><a class="reference internal" href="QgsPointLocator.html#qgis.core.QgsPointLocator.Type" title="qgis.core.QgsPointLocator.Type"><em>QgsPointLocator.Type</em></a><em>]</em>)</p></li>
+<li><p><strong>filter</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsPointLocator.html#qgis.core.QgsPointLocator.MatchFilter" title="qgis.core.QgsPointLocator.MatchFilter"><em>QgsPointLocator.MatchFilter</em></a><em>] </em><em>= None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsPointLocator.html#qgis.core.QgsPointLocator.Match" title="qgis.core.QgsPointLocator.Match">QgsPointLocator.Match</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.snapToMap">
+<span class="sig-name descname"><span class="pre">snapToMap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPoint</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointLocator.html#qgis.core.QgsPointLocator.MatchFilter" title="qgis.core.QgsPointLocator.MatchFilter"><span class="pre">QgsPointLocator.MatchFilter</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relaxed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsPointLocator.html#qgis.core.QgsPointLocator.Match" title="qgis.core.QgsPointLocator.Match"><span class="pre">QgsPointLocator.Match</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgssnappingutils.h#L87"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSnappingUtils.snapToMap" title="Link to this definition">¶</a></dt>
+<dd><p>Snap to map according to the current configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>point</strong> (<em>QPoint</em>) – point in canvas coordinates</p></li>
+<li><p><strong>filter</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsPointLocator.html#qgis.core.QgsPointLocator.MatchFilter" title="qgis.core.QgsPointLocator.MatchFilter"><em>QgsPointLocator.MatchFilter</em></a><em>] </em><em>= None</em>) – allows discarding unwanted matches.</p></li>
+<li><p><strong>relaxed</strong> (<em>bool = False</em>) – <code class="docutils literal notranslate"><span class="pre">True</span></code> if this method is non blocking and the matching
+result can be invalid while indexing</p></li>
+</ul>
+</dd>
+</dl>
+<p>snapToMap(self, pointMap: <a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsPointXY</span></code></a>, filter: Optional[QgsPointLocator.MatchFilter] = None, relaxed: bool = False) -&gt; QgsPointLocator.Match
+Snap to map according to the current configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pointMap</strong> – point in map coordinates</p></li>
+<li><p><strong>filter</strong> – allows discarding unwanted matches.</p></li>
+<li><p><strong>relaxed</strong> – <code class="docutils literal notranslate"><span class="pre">True</span></code> if this method is non blocking and the matching
+result can be invalid while indexing</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="QgsPointLocator.html#qgis.core.QgsPointLocator.Match" title="qgis.core.QgsPointLocator.Match">QgsPointLocator.Match</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsSnappingUtils.toggleEnabled">
+<span class="sig-name descname"><span class="pre">toggleEnabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/qgssnappingutils.h#L243"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsSnappingUtils.toggleEnabled" title="Link to this definition">¶</a></dt>
+<dd><p>Toggles the state of snapping</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

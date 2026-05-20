@@ -1,0 +1,1015 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class: QgsAnnotation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=43df18cc" />
+
+  
+    <link rel="shortcut icon" href="../_static/qgis.ico"/>
+    <link rel="canonical" href="https://qgis.org/pyqgis/latestcore/QgsAnnotation.html"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=4bae5ad2"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/js/custom.js?v=6b2ce8a1"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Class: QgsAnnotationItem" href="QgsAnnotationItem.html" />
+    <link rel="prev" title="Class: QgsAnimatedMarkerSymbolLayer" href="QgsAnimatedMarkerSymbolLayer.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            QGIS Python API
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gui/index.html">gui</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../analysis/index.html">analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../processing/index.html">processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_3d/index.html">_3d</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">QGIS Python API</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">core</a></li>
+      <li class="breadcrumb-item active">Class: QgsAnnotation</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-QgsAnnotation">
+<span id="class-qgsannotation"></span><h1>Class: QgsAnnotation<a class="headerlink" href="#module-QgsAnnotation" title="Link to this heading">¶</a></h1>
+<p>Abstract base class for annotation items which are drawn over a map.</p>
+<p><a class="reference internal" href="#module-QgsAnnotation" title="QgsAnnotation"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsAnnotation</span></code></a> is an abstract base class for map annotation
+items. These annotations can be drawn within a map, and have either a
+fixed map position (retrieved using <a class="reference internal" href="#qgis.core.QgsAnnotation.mapPosition" title="qgis.core.QgsAnnotation.mapPosition"><code class="xref py py-func docutils literal notranslate"><span class="pre">mapPosition()</span></code></a>) or are
+placed relative to the map’s frame (retrieved using
+<a class="reference internal" href="#qgis.core.QgsAnnotation.relativePosition" title="qgis.core.QgsAnnotation.relativePosition"><code class="xref py py-func docutils literal notranslate"><span class="pre">relativePosition()</span></code></a>). Annotations with a fixed map position
+also have a corresponding <a class="reference internal" href="QgsCoordinateReferenceSystem.html#module-QgsCoordinateReferenceSystem" title="QgsCoordinateReferenceSystem"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsCoordinateReferenceSystem</span></code></a>,
+which can be determined by calling <a class="reference internal" href="#qgis.core.QgsAnnotation.mapPositionCrs" title="qgis.core.QgsAnnotation.mapPositionCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">mapPositionCrs()</span></code></a>.</p>
+<p>Derived classes should implement their custom painting routines within a
+<a class="reference internal" href="#qgis.core.QgsAnnotation.renderAnnotation" title="qgis.core.QgsAnnotation.renderAnnotation"><code class="xref py py-func docutils literal notranslate"><span class="pre">renderAnnotation()</span></code></a> override.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is an abstract class, with methods which <strong>must</strong> be implemented by a subclass.</p>
+<p>The following methods must be implemented: <a class="reference internal" href="#qgis.core.QgsAnnotation.clone" title="qgis.core.QgsAnnotation.clone"><code class="xref py py-func docutils literal notranslate"><span class="pre">clone()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAnnotation.readXml" title="qgis.core.QgsAnnotation.readXml"><code class="xref py py-func docutils literal notranslate"><span class="pre">readXml()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAnnotation.renderAnnotation" title="qgis.core.QgsAnnotation.renderAnnotation"><code class="xref py py-func docutils literal notranslate"><span class="pre">renderAnnotation()</span></code></a>, <a class="reference internal" href="#qgis.core.QgsAnnotation.writeXml" title="qgis.core.QgsAnnotation.writeXml"><code class="xref py py-func docutils literal notranslate"><span class="pre">writeXml()</span></code></a></p>
+</div>
+<p><a class="reference external" href="QgsAnnotation-all-members.html">List of all members, including inherited members</a></p>
+<section id="class-hierarchy">
+<h2>Class Hierarchy<a class="headerlink" href="#class-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="graphviz"><object data="../_images/inheritance-ca68c286b6d783645dd140c04ce897941d973836.svg" type="image/svg+xml" class="inheritance graphviz">
+<p class="warning">Inheritance diagram of qgis.core.QgsAnnotation</p></object></div>
+<section id="base-classes">
+<h3>Base classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doc.qt.io/qt-5/qobject.html">QObject</a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="subclasses">
+<h3>Subclasses<a class="headerlink" href="#subclasses" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsHtmlAnnotation.html#qgis.core.QgsHtmlAnnotation" title="qgis.core.QgsHtmlAnnotation"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsHtmlAnnotation</span></code></a></p></td>
+<td><p>An annotation item that embeds HTML content.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="QgsSvgAnnotation.html#qgis.core.QgsSvgAnnotation" title="qgis.core.QgsSvgAnnotation"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsSvgAnnotation</span></code></a></p></td>
+<td><p>An annotation which renders the contents of an SVG file.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="QgsTextAnnotation.html#qgis.core.QgsTextAnnotation" title="qgis.core.QgsTextAnnotation"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsTextAnnotation</span></code></a></p></td>
+<td><p>An annotation item that displays formatted text from a QTextDocument document.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../gui/QgsFormAnnotation.html#qgis.gui.QgsFormAnnotation" title="qgis.gui.QgsFormAnnotation"><code class="xref py py-class docutils literal notranslate"><span class="pre">QgsFormAnnotation</span></code></a></p></td>
+<td><p>An annotation item that embeds a designer form showing the feature attribute.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Constructor</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.__init__" title="qgis.core.QgsAnnotation.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Abstract Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.clone" title="qgis.core.QgsAnnotation.clone"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clone</span></code></a></p></td>
+<td><p>Clones the annotation, returning a new copy of the annotation reflecting the annotation's current state.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.readXml" title="qgis.core.QgsAnnotation.readXml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">readXml</span></code></a></p></td>
+<td><p>Restores the annotation's state from a DOM element.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.renderAnnotation" title="qgis.core.QgsAnnotation.renderAnnotation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">renderAnnotation</span></code></a></p></td>
+<td><p>Renders the annotation's contents to a target /a context at the specified /a size.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.writeXml" title="qgis.core.QgsAnnotation.writeXml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">writeXml</span></code></a></p></td>
+<td><p>Writes the annotation state to a DOM element.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Methods</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.associatedFeature" title="qgis.core.QgsAnnotation.associatedFeature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">associatedFeature</span></code></a></p></td>
+<td><p>Returns the feature associated with the annotation, or an invalid feature if none has been set.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.contentsMargin" title="qgis.core.QgsAnnotation.contentsMargin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">contentsMargin</span></code></a></p></td>
+<td><p>Returns the margins (in millimeters) between the outside of the frame and the annotation content.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.copyCommonProperties" title="qgis.core.QgsAnnotation.copyCommonProperties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">copyCommonProperties</span></code></a></p></td>
+<td><p>Copies common annotation properties to the <cite>targe</cite> annotation.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.fillSymbol" title="qgis.core.QgsAnnotation.fillSymbol"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fillSymbol</span></code></a></p></td>
+<td><p>Returns the symbol that is used for rendering the annotation frame.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.frameOffsetFromReferencePoint" title="qgis.core.QgsAnnotation.frameOffsetFromReferencePoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">frameOffsetFromReferencePoint</span></code></a></p></td>
+<td><p>Returns the annotation's frame's offset (in pixels) from the <code class="xref py py-func docutils literal notranslate"><span class="pre">mapPosition()</span></code> reference point.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.frameOffsetFromReferencePointMm" title="qgis.core.QgsAnnotation.frameOffsetFromReferencePointMm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">frameOffsetFromReferencePointMm</span></code></a></p></td>
+<td><p>Returns the annotation's frame's offset (in millimeters) from the <code class="xref py py-func docutils literal notranslate"><span class="pre">mapPosition()</span></code> reference point.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.frameSize" title="qgis.core.QgsAnnotation.frameSize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">frameSize</span></code></a></p></td>
+<td><p>Returns the size (in pixels) of the annotation's frame (the main area in which the annotation's content is drawn).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.frameSizeMm" title="qgis.core.QgsAnnotation.frameSizeMm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">frameSizeMm</span></code></a></p></td>
+<td><p>Returns the size (in millimeters) of the annotation's frame (the main area in which the annotation's content is drawn).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.hasFixedMapPosition" title="qgis.core.QgsAnnotation.hasFixedMapPosition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hasFixedMapPosition</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the annotation is attached to a fixed map position, or <code class="docutils literal notranslate"><span class="pre">False</span></code> if the annotation uses a position relative to the current map extent.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.isVisible" title="qgis.core.QgsAnnotation.isVisible"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isVisible</span></code></a></p></td>
+<td><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the annotation is visible and should be rendered.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.mapLayer" title="qgis.core.QgsAnnotation.mapLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mapLayer</span></code></a></p></td>
+<td><p>Returns the map layer associated with the annotation.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.mapPosition" title="qgis.core.QgsAnnotation.mapPosition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mapPosition</span></code></a></p></td>
+<td><p>Returns the map position of the annotation, if it is attached to a fixed map position.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.mapPositionCrs" title="qgis.core.QgsAnnotation.mapPositionCrs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mapPositionCrs</span></code></a></p></td>
+<td><p>Returns the CRS of the map position, or an invalid CRS if the annotation does not have a fixed map position.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.markerSymbol" title="qgis.core.QgsAnnotation.markerSymbol"><code class="xref py py-obj docutils literal notranslate"><span class="pre">markerSymbol</span></code></a></p></td>
+<td><p>Returns the symbol that is drawn at the annotation's map position.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.relativePosition" title="qgis.core.QgsAnnotation.relativePosition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">relativePosition</span></code></a></p></td>
+<td><p>Returns the relative position of the annotation, if it is not attached to a fixed map position.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.render" title="qgis.core.QgsAnnotation.render"><code class="xref py py-obj docutils literal notranslate"><span class="pre">render</span></code></a></p></td>
+<td><p>Renders the annotation to a target render context.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.setContentsMargin" title="qgis.core.QgsAnnotation.setContentsMargin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setContentsMargin</span></code></a></p></td>
+<td><p>Sets the margins (in millimeters) between the outside of the frame and the annotation content.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.setFillSymbol" title="qgis.core.QgsAnnotation.setFillSymbol"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setFillSymbol</span></code></a></p></td>
+<td><p>Sets the fill symbol used for rendering the annotation frame.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.setFrameOffsetFromReferencePoint" title="qgis.core.QgsAnnotation.setFrameOffsetFromReferencePoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setFrameOffsetFromReferencePoint</span></code></a></p></td>
+<td><p>Sets the annotation's frame's offset (in pixels) from the <code class="xref py py-func docutils literal notranslate"><span class="pre">mapPosition()</span></code> reference point.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.setFrameOffsetFromReferencePointMm" title="qgis.core.QgsAnnotation.setFrameOffsetFromReferencePointMm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setFrameOffsetFromReferencePointMm</span></code></a></p></td>
+<td><p>Sets the annotation's frame's offset (in millimeters) from the <code class="xref py py-func docutils literal notranslate"><span class="pre">mapPosition()</span></code> reference point.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.setFrameSize" title="qgis.core.QgsAnnotation.setFrameSize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setFrameSize</span></code></a></p></td>
+<td><p>Sets the size (in pixels) of the annotation's frame (the main area in which the annotation's content is drawn).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.setFrameSizeMm" title="qgis.core.QgsAnnotation.setFrameSizeMm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setFrameSizeMm</span></code></a></p></td>
+<td><p>Sets the size (in millimeters) of the annotation's frame (the main area in which the annotation's content is drawn).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.setHasFixedMapPosition" title="qgis.core.QgsAnnotation.setHasFixedMapPosition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setHasFixedMapPosition</span></code></a></p></td>
+<td><p>Sets whether the annotation is attached to a fixed map position, or uses a position relative to the current map extent.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.setMapLayer" title="qgis.core.QgsAnnotation.setMapLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setMapLayer</span></code></a></p></td>
+<td><p>Sets the map layer associated with the annotation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.setMapPosition" title="qgis.core.QgsAnnotation.setMapPosition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setMapPosition</span></code></a></p></td>
+<td><p>Sets the map position of the annotation, if it is attached to a fixed map position.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.setMapPositionCrs" title="qgis.core.QgsAnnotation.setMapPositionCrs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setMapPositionCrs</span></code></a></p></td>
+<td><p>Sets the CRS of the map position.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.setMarkerSymbol" title="qgis.core.QgsAnnotation.setMarkerSymbol"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setMarkerSymbol</span></code></a></p></td>
+<td><p>Sets the symbol that is drawn at the annotation's map position.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.setRelativePosition" title="qgis.core.QgsAnnotation.setRelativePosition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setRelativePosition</span></code></a></p></td>
+<td><p>Sets the relative position of the annotation, if it is not attached to a fixed map position.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.setVisible" title="qgis.core.QgsAnnotation.setVisible"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setVisible</span></code></a></p></td>
+<td><p>Sets whether the annotation is visible and should be rendered.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Virtual Methods</p>
+<p>In PyQGIS, <strong>only</strong> methods marked as <code class="docutils literal notranslate"><span class="pre">virtual</span></code> can be safely overridden in a Python subclass of QgsAnnotation. See the <a class="reference external" href="../faq.html#what-are-virtual-methods">FAQ</a> for more details.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.accept" title="qgis.core.QgsAnnotation.accept"><code class="xref py py-obj docutils literal notranslate"><span class="pre">accept</span></code></a></p></td>
+<td><p>Accepts the specified style entity <cite>visitor</cite>, causing it to visit all style entities associated within the annotation.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.minimumFrameSize" title="qgis.core.QgsAnnotation.minimumFrameSize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">minimumFrameSize</span></code></a></p></td>
+<td><p>Returns the minimum frame size for the annotation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.setAssociatedFeature" title="qgis.core.QgsAnnotation.setAssociatedFeature"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setAssociatedFeature</span></code></a></p></td>
+<td><p>Sets the feature associated with the annotation.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Signals</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.appearanceChanged" title="qgis.core.QgsAnnotation.appearanceChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">appearanceChanged</span></code></a></p></td>
+<td><p>Emitted whenever the annotation's appearance changes</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.mapLayerChanged" title="qgis.core.QgsAnnotation.mapLayerChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mapLayerChanged</span></code></a></p></td>
+<td><p>Emitted when the map layer associated with the annotation changes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qgis.core.QgsAnnotation.moved" title="qgis.core.QgsAnnotation.moved"><code class="xref py py-obj docutils literal notranslate"><span class="pre">moved</span></code></a></p></td>
+<td><p>Emitted when the annotation's position has changed and items need to be moved to reflect this.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qgis.core.</span></span><span class="sig-name descname"><span class="pre">QgsAnnotation</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L52"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QObject</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QObject</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qgis.core.QgsAnnotation.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Constructor for QgsAnnotation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> (<em>Optional</em><em>[</em><em>QObject</em><em>] </em><em>= None</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.accept">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">accept</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">visitor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsStyleEntityVisitorInterface.html#qgis.core.QgsStyleEntityVisitorInterface" title="qgis.core.QgsStyleEntityVisitorInterface"><span class="pre">QgsStyleEntityVisitorInterface</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L323"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.accept" title="Link to this definition">¶</a></dt>
+<dd><p>Accepts the specified style entity <code class="docutils literal notranslate"><span class="pre">visitor</span></code>, causing it to visit all
+style entities associated within the annotation.</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the visitor should continue visiting other objects,
+or <code class="docutils literal notranslate"><span class="pre">False</span></code> if visiting should be canceled.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.10.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>visitor</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsStyleEntityVisitorInterface.html#qgis.core.QgsStyleEntityVisitorInterface" title="qgis.core.QgsStyleEntityVisitorInterface"><em>QgsStyleEntityVisitorInterface</em></a><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.appearanceChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">appearanceChanged</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L328"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.appearanceChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted whenever the annotation’s appearance changes</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.associatedFeature">
+<span class="sig-name descname"><span class="pre">associatedFeature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><span class="pre">QgsFeature</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L306"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.associatedFeature" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the feature associated with the annotation, or an invalid
+feature if none has been set.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.setAssociatedFeature" title="qgis.core.QgsAnnotation.setAssociatedFeature"><code class="xref py py-func docutils literal notranslate"><span class="pre">setAssociatedFeature()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature">QgsFeature</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.clone">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">clone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qgis.core.QgsAnnotation" title="qgis.core.QgsAnnotation"><span class="pre">QgsAnnotation</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L88"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.clone" title="Link to this definition">¶</a></dt>
+<dd><p>Clones the annotation, returning a new copy of the annotation reflecting
+the annotation’s current state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="#qgis.core.QgsAnnotation" title="qgis.core.QgsAnnotation">QgsAnnotation</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.contentsMargin">
+<span class="sig-name descname"><span class="pre">contentsMargin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMargins.html#qgis.core.QgsMargins" title="qgis.core.QgsMargins"><span class="pre">QgsMargins</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L236"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.contentsMargin" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the margins (in millimeters) between the outside of the frame
+and the annotation content.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.setContentsMargin" title="qgis.core.QgsAnnotation.setContentsMargin"><code class="xref py py-func docutils literal notranslate"><span class="pre">setContentsMargin()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsMargins.html#qgis.core.QgsMargins" title="qgis.core.QgsMargins">QgsMargins</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.copyCommonProperties">
+<span class="sig-name descname"><span class="pre">copyCommonProperties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#qgis.core.QgsAnnotation" title="qgis.core.QgsAnnotation"><span class="pre">QgsAnnotation</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L377"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.copyCommonProperties" title="Link to this definition">¶</a></dt>
+<dd><p>Copies common annotation properties to the <code class="docutils literal notranslate"><span class="pre">targe</span></code> annotation. Can be
+used within <a class="reference internal" href="#qgis.core.QgsAnnotation.clone" title="qgis.core.QgsAnnotation.clone"><code class="xref py py-func docutils literal notranslate"><span class="pre">QgsAnnotation.clone()</span></code></a> implementations to assist
+with creating copies.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>target</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="#qgis.core.QgsAnnotation" title="qgis.core.QgsAnnotation"><em>QgsAnnotation</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.fillSymbol">
+<span class="sig-name descname"><span class="pre">fillSymbol</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsFillSymbol.html#qgis.core.QgsFillSymbol" title="qgis.core.QgsFillSymbol"><span class="pre">QgsFillSymbol</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L249"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.fillSymbol" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the symbol that is used for rendering the annotation frame.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.setFillSymbol" title="qgis.core.QgsAnnotation.setFillSymbol"><code class="xref py py-func docutils literal notranslate"><span class="pre">setFillSymbol()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsFillSymbol.html#qgis.core.QgsFillSymbol" title="qgis.core.QgsFillSymbol">QgsFillSymbol</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.frameOffsetFromReferencePoint">
+<span class="sig-name descname"><span class="pre">frameOffsetFromReferencePoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QPointF</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L176"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.frameOffsetFromReferencePoint" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the annotation’s frame’s offset (in pixels) from the
+<a class="reference internal" href="#qgis.core.QgsAnnotation.mapPosition" title="qgis.core.QgsAnnotation.mapPosition"><code class="xref py py-func docutils literal notranslate"><span class="pre">mapPosition()</span></code></a> reference point.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.setFrameOffsetFromReferencePoint" title="qgis.core.QgsAnnotation.setFrameOffsetFromReferencePoint"><code class="xref py py-func docutils literal notranslate"><span class="pre">setFrameOffsetFromReferencePoint()</span></code></a></p>
+</div>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.40: </span>Use <a class="reference internal" href="#qgis.core.QgsAnnotation.frameOffsetFromReferencePointMm" title="qgis.core.QgsAnnotation.frameOffsetFromReferencePointMm"><code class="xref py py-func docutils literal notranslate"><span class="pre">frameOffsetFromReferencePointMm()</span></code></a> instead.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QPointF</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.frameOffsetFromReferencePointMm">
+<span class="sig-name descname"><span class="pre">frameOffsetFromReferencePointMm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QPointF</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L190"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.frameOffsetFromReferencePointMm" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the annotation’s frame’s offset (in millimeters) from the
+<a class="reference internal" href="#qgis.core.QgsAnnotation.mapPosition" title="qgis.core.QgsAnnotation.mapPosition"><code class="xref py py-func docutils literal notranslate"><span class="pre">mapPosition()</span></code></a> reference point.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.setFrameOffsetFromReferencePointMm" title="qgis.core.QgsAnnotation.setFrameOffsetFromReferencePointMm"><code class="xref py py-func docutils literal notranslate"><span class="pre">setFrameOffsetFromReferencePointMm()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.8.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QPointF</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.frameSize">
+<span class="sig-name descname"><span class="pre">frameSize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QSizeF</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L206"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.frameSize" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the size (in pixels) of the annotation’s frame (the main area in
+which the annotation’s content is drawn).</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.setFrameSize" title="qgis.core.QgsAnnotation.setFrameSize"><code class="xref py py-func docutils literal notranslate"><span class="pre">setFrameSize()</span></code></a></p>
+</div>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.40: </span>Use <a class="reference internal" href="#qgis.core.QgsAnnotation.frameSizeMm" title="qgis.core.QgsAnnotation.frameSizeMm"><code class="xref py py-func docutils literal notranslate"><span class="pre">frameSizeMm()</span></code></a> instead.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QSizeF</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.frameSizeMm">
+<span class="sig-name descname"><span class="pre">frameSizeMm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QSizeF</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L222"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.frameSizeMm" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the size (in millimeters) of the annotation’s frame (the main
+area in which the annotation’s content is drawn).</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.setFrameSizeMm" title="qgis.core.QgsAnnotation.setFrameSizeMm"><code class="xref py py-func docutils literal notranslate"><span class="pre">setFrameSizeMm()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.8.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QSizeF</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.hasFixedMapPosition">
+<span class="sig-name descname"><span class="pre">hasFixedMapPosition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L110"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.hasFixedMapPosition" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the annotation is attached to a fixed map position,
+or <code class="docutils literal notranslate"><span class="pre">False</span></code> if the annotation uses a position relative to the current
+map extent.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.setHasFixedMapPosition" title="qgis.core.QgsAnnotation.setHasFixedMapPosition"><code class="xref py py-func docutils literal notranslate"><span class="pre">setHasFixedMapPosition()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.mapPosition" title="qgis.core.QgsAnnotation.mapPosition"><code class="xref py py-func docutils literal notranslate"><span class="pre">mapPosition()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.relativePosition" title="qgis.core.QgsAnnotation.relativePosition"><code class="xref py py-func docutils literal notranslate"><span class="pre">relativePosition()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.isVisible">
+<span class="sig-name descname"><span class="pre">isVisible</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L94"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.isVisible" title="Link to this definition">¶</a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the annotation is visible and should be rendered.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.setVisible" title="qgis.core.QgsAnnotation.setVisible"><code class="xref py py-func docutils literal notranslate"><span class="pre">setVisible()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.mapLayer">
+<span class="sig-name descname"><span class="pre">mapLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L291"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.mapLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the map layer associated with the annotation. Annotations can be
+associated with a map layer if their visibility should be synchronized
+with the layer’s visibility.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.setMapLayer" title="qgis.core.QgsAnnotation.setMapLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">setMapLayer()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer">QgsMapLayer</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.mapLayerChanged">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">mapLayerChanged</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L339"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.mapLayerChanged" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the map layer associated with the annotation changes.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.mapPosition">
+<span class="sig-name descname"><span class="pre">mapPosition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L126"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.mapPosition" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the map position of the annotation, if it is attached to a fixed
+map position.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.setMapPosition" title="qgis.core.QgsAnnotation.setMapPosition"><code class="xref py py-func docutils literal notranslate"><span class="pre">setMapPosition()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.hasFixedMapPosition" title="qgis.core.QgsAnnotation.hasFixedMapPosition"><code class="xref py py-func docutils literal notranslate"><span class="pre">hasFixedMapPosition()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.mapPositionCrs" title="qgis.core.QgsAnnotation.mapPositionCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">mapPositionCrs()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY">QgsPointXY</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.mapPositionCrs">
+<span class="sig-name descname"><span class="pre">mapPositionCrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L140"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.mapPositionCrs" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the CRS of the map position, or an invalid CRS if the annotation
+does not have a fixed map position.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.setMapPositionCrs" title="qgis.core.QgsAnnotation.setMapPositionCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">setMapPositionCrs()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem">QgsCoordinateReferenceSystem</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.markerSymbol">
+<span class="sig-name descname"><span class="pre">markerSymbol</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="QgsMarkerSymbol.html#qgis.core.QgsMarkerSymbol" title="qgis.core.QgsMarkerSymbol"><span class="pre">QgsMarkerSymbol</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L283"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.markerSymbol" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the symbol that is drawn at the annotation’s map position.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.setMarkerSymbol" title="qgis.core.QgsAnnotation.setMarkerSymbol"><code class="xref py py-func docutils literal notranslate"><span class="pre">setMarkerSymbol()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Optional[<a class="reference internal" href="QgsMarkerSymbol.html#qgis.core.QgsMarkerSymbol" title="qgis.core.QgsMarkerSymbol">QgsMarkerSymbol</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.minimumFrameSize">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">minimumFrameSize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QSizeF</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L353"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.minimumFrameSize" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the minimum frame size for the annotation. Subclasses should
+implement this if they cannot be resized smaller than a certain minimum
+size.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QSizeF</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.moved">
+<span class="property"><span class="pre">signal</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">moved</span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L334"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.moved" title="Link to this definition">¶</a></dt>
+<dd><p>Emitted when the annotation’s position has changed and items need to be
+moved to reflect this.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.readXml">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">readXml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">itemElem</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomElement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L270"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.readXml" title="Link to this definition">¶</a></dt>
+<dd><p>Restores the annotation’s state from a DOM element. Derived classes
+should call _readXml() within their implementation of this method.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.writeXml" title="qgis.core.QgsAnnotation.writeXml"><code class="xref py py-func docutils literal notranslate"><span class="pre">writeXml()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>_readXml</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>itemElem</strong> (<em>QDomElement</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.relativePosition">
+<span class="sig-name descname"><span class="pre">relativePosition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QPointF</span></span></span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L154"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.relativePosition" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the relative position of the annotation, if it is not attached
+to a fixed map position. The coordinates in the return point should be
+between 0 and 1, and represent the relative percentage for the position
+compared to the map width and height.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.setRelativePosition" title="qgis.core.QgsAnnotation.setRelativePosition"><code class="xref py py-func docutils literal notranslate"><span class="pre">setRelativePosition()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QPointF</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.render">
+<span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><span class="pre">QgsRenderContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L254"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.render" title="Link to this definition">¶</a></dt>
+<dd><p>Renders the annotation to a target render context.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>context</strong> (<a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><em>QgsRenderContext</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.renderAnnotation">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">renderAnnotation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><span class="pre">QgsRenderContext</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QSizeF</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L347"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.renderAnnotation" title="Link to this definition">¶</a></dt>
+<dd><p>Renders the annotation’s contents to a target /a context at the
+specified /a size. Derived classes should implement their custom
+annotation drawing logic here.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsRenderContext.html#qgis.core.QgsRenderContext" title="qgis.core.QgsRenderContext"><em>QgsRenderContext</em></a>)</p></li>
+<li><p><strong>size</strong> (<em>QSizeF</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.setAssociatedFeature">
+<span class="property"><span class="pre">virtual</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">setAssociatedFeature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><span class="pre">QgsFeature</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L312"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.setAssociatedFeature" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the feature associated with the annotation.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.associatedFeature" title="qgis.core.QgsAnnotation.associatedFeature"><code class="xref py py-func docutils literal notranslate"><span class="pre">associatedFeature()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feature</strong> (<a class="reference internal" href="QgsFeature.html#qgis.core.QgsFeature" title="qgis.core.QgsFeature"><em>QgsFeature</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.setContentsMargin">
+<span class="sig-name descname"><span class="pre">setContentsMargin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">margins</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMargins.html#qgis.core.QgsMargins" title="qgis.core.QgsMargins"><span class="pre">QgsMargins</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L229"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.setContentsMargin" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the margins (in millimeters) between the outside of the frame and
+the annotation content.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.contentsMargin" title="qgis.core.QgsAnnotation.contentsMargin"><code class="xref py py-func docutils literal notranslate"><span class="pre">contentsMargin()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>margins</strong> (<a class="reference internal" href="QgsMargins.html#qgis.core.QgsMargins" title="qgis.core.QgsMargins"><em>QgsMargins</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.setFillSymbol">
+<span class="sig-name descname"><span class="pre">setFillSymbol</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">symbol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsFillSymbol.html#qgis.core.QgsFillSymbol" title="qgis.core.QgsFillSymbol"><span class="pre">QgsFillSymbol</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L243"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.setFillSymbol" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the fill symbol used for rendering the annotation frame. Ownership
+of the symbol is transferred to the annotation.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.fillSymbol" title="qgis.core.QgsAnnotation.fillSymbol"><code class="xref py py-func docutils literal notranslate"><span class="pre">fillSymbol()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>symbol</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsFillSymbol.html#qgis.core.QgsFillSymbol" title="qgis.core.QgsFillSymbol"><em>QgsFillSymbol</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.setFrameOffsetFromReferencePoint">
+<span class="sig-name descname"><span class="pre">setFrameOffsetFromReferencePoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPointF</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">QPoint</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L169"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.setFrameOffsetFromReferencePoint" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the annotation’s frame’s offset (in pixels) from the
+<a class="reference internal" href="#qgis.core.QgsAnnotation.mapPosition" title="qgis.core.QgsAnnotation.mapPosition"><code class="xref py py-func docutils literal notranslate"><span class="pre">mapPosition()</span></code></a> reference point.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.frameOffsetFromReferencePoint" title="qgis.core.QgsAnnotation.frameOffsetFromReferencePoint"><code class="xref py py-func docutils literal notranslate"><span class="pre">frameOffsetFromReferencePoint()</span></code></a></p>
+</div>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.40: </span>Use <a class="reference internal" href="#qgis.core.QgsAnnotation.setFrameOffsetFromReferencePointMm" title="qgis.core.QgsAnnotation.setFrameOffsetFromReferencePointMm"><code class="xref py py-func docutils literal notranslate"><span class="pre">setFrameOffsetFromReferencePointMm()</span></code></a> instead.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>offset</strong> (<em>Union</em><em>[</em><em>QPointF</em><em>, </em><em>QPoint</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.setFrameOffsetFromReferencePointMm">
+<span class="sig-name descname"><span class="pre">setFrameOffsetFromReferencePointMm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPointF</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">QPoint</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L183"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.setFrameOffsetFromReferencePointMm" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the annotation’s frame’s offset (in millimeters) from the
+<a class="reference internal" href="#qgis.core.QgsAnnotation.mapPosition" title="qgis.core.QgsAnnotation.mapPosition"><code class="xref py py-func docutils literal notranslate"><span class="pre">mapPosition()</span></code></a> reference point.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.frameOffsetFromReferencePointMm" title="qgis.core.QgsAnnotation.frameOffsetFromReferencePointMm"><code class="xref py py-func docutils literal notranslate"><span class="pre">frameOffsetFromReferencePointMm()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.8.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>offset</strong> (<em>Union</em><em>[</em><em>QPointF</em><em>, </em><em>QPoint</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.setFrameSize">
+<span class="sig-name descname"><span class="pre">setFrameSize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QSizeF</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L198"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.setFrameSize" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the size (in pixels) of the annotation’s frame (the main area in
+which the annotation’s content is drawn).</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.frameSize" title="qgis.core.QgsAnnotation.frameSize"><code class="xref py py-func docutils literal notranslate"><span class="pre">frameSize()</span></code></a></p>
+</div>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.40: </span>Use <a class="reference internal" href="#qgis.core.QgsAnnotation.setFrameSizeMm" title="qgis.core.QgsAnnotation.setFrameSizeMm"><code class="xref py py-func docutils literal notranslate"><span class="pre">setFrameSizeMm()</span></code></a> instead.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>size</strong> (<em>QSizeF</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.setFrameSizeMm">
+<span class="sig-name descname"><span class="pre">setFrameSizeMm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QSizeF</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L214"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.setFrameSizeMm" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the size (in millimeters) of the annotation’s frame (the main area
+in which the annotation’s content is drawn).</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.frameSizeMm" title="qgis.core.QgsAnnotation.frameSizeMm"><code class="xref py py-func docutils literal notranslate"><span class="pre">frameSizeMm()</span></code></a></p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.4.8.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>size</strong> (<em>QSizeF</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.setHasFixedMapPosition">
+<span class="sig-name descname"><span class="pre">setHasFixedMapPosition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fixed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L117"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.setHasFixedMapPosition" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether the annotation is attached to a fixed map position, or uses
+a position relative to the current map extent.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.hasFixedMapPosition" title="qgis.core.QgsAnnotation.hasFixedMapPosition"><code class="xref py py-func docutils literal notranslate"><span class="pre">hasFixedMapPosition()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>fixed</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.setMapLayer">
+<span class="sig-name descname"><span class="pre">setMapLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><span class="pre">QgsMapLayer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L299"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.setMapLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the map layer associated with the annotation. Annotations can be
+associated with a map layer if their visibility should be synchronized
+with the layer’s visibility.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.mapLayer" title="qgis.core.QgsAnnotation.mapLayer"><code class="xref py py-func docutils literal notranslate"><span class="pre">mapLayer()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>layer</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMapLayer.html#qgis.core.QgsMapLayer" title="qgis.core.QgsMapLayer"><em>QgsMapLayer</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.setMapPosition">
+<span class="sig-name descname"><span class="pre">setMapPosition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><span class="pre">QgsPointXY</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L133"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.setMapPosition" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the map position of the annotation, if it is attached to a fixed
+map position.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.mapPosition" title="qgis.core.QgsAnnotation.mapPosition"><code class="xref py py-func docutils literal notranslate"><span class="pre">mapPosition()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>position</strong> (<a class="reference internal" href="QgsPointXY.html#qgis.core.QgsPointXY" title="qgis.core.QgsPointXY"><em>QgsPointXY</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.setMapPositionCrs">
+<span class="sig-name descname"><span class="pre">setMapPositionCrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">crs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><span class="pre">QgsCoordinateReferenceSystem</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L146"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.setMapPositionCrs" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the CRS of the map position.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.mapPositionCrs" title="qgis.core.QgsAnnotation.mapPositionCrs"><code class="xref py py-func docutils literal notranslate"><span class="pre">mapPositionCrs()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>crs</strong> (<a class="reference internal" href="QgsCoordinateReferenceSystem.html#qgis.core.QgsCoordinateReferenceSystem" title="qgis.core.QgsCoordinateReferenceSystem"><em>QgsCoordinateReferenceSystem</em></a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.setMarkerSymbol">
+<span class="sig-name descname"><span class="pre">setMarkerSymbol</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">symbol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsMarkerSymbol.html#qgis.core.QgsMarkerSymbol" title="qgis.core.QgsMarkerSymbol"><span class="pre">QgsMarkerSymbol</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L277"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.setMarkerSymbol" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the symbol that is drawn at the annotation’s map position.
+Ownership of the symbol is transferred to the annotation.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.markerSymbol" title="qgis.core.QgsAnnotation.markerSymbol"><code class="xref py py-func docutils literal notranslate"><span class="pre">markerSymbol()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>symbol</strong> (<em>Optional</em><em>[</em><a class="reference internal" href="QgsMarkerSymbol.html#qgis.core.QgsMarkerSymbol" title="qgis.core.QgsMarkerSymbol"><em>QgsMarkerSymbol</em></a><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.setRelativePosition">
+<span class="sig-name descname"><span class="pre">setRelativePosition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPointF</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">QPoint</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L162"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.setRelativePosition" title="Link to this definition">¶</a></dt>
+<dd><p>Sets the relative position of the annotation, if it is not attached to a
+fixed map position. The coordinates in the return point should be
+between 0 and 1, and represent the relative percentage for the position
+compared to the map width and height.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.relativePosition" title="qgis.core.QgsAnnotation.relativePosition"><code class="xref py py-func docutils literal notranslate"><span class="pre">relativePosition()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>position</strong> (<em>Union</em><em>[</em><em>QPointF</em><em>, </em><em>QPoint</em><em>]</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.setVisible">
+<span class="sig-name descname"><span class="pre">setVisible</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">visible</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L100"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.setVisible" title="Link to this definition">¶</a></dt>
+<dd><p>Sets whether the annotation is visible and should be rendered.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.isVisible" title="qgis.core.QgsAnnotation.isVisible"><code class="xref py py-func docutils literal notranslate"><span class="pre">isVisible()</span></code></a></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>visible</strong> (<em>bool</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qgis.core.QgsAnnotation.writeXml">
+<span class="property"><span class="pre">abstract</span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">writeXml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">elem</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomElement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QDomDocument</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><span class="pre">QgsReadWriteContext</span></a></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/qgis/QGIS/tree/release-3_44/src/core/annotations/qgsannotation.h#L262"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qgis.core.QgsAnnotation.writeXml" title="Link to this definition">¶</a></dt>
+<dd><p>Writes the annotation state to a DOM element. Derived classes should
+call _writeXml() within their implementation of this method.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#qgis.core.QgsAnnotation.readXml" title="qgis.core.QgsAnnotation.readXml"><code class="xref py py-func docutils literal notranslate"><span class="pre">readXml()</span></code></a></p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>_writeXml</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>elem</strong> (<em>QDomElement</em>)</p></li>
+<li><p><strong>doc</strong> (<em>QDomDocument</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="QgsReadWriteContext.html#qgis.core.QgsReadWriteContext" title="qgis.core.QgsReadWriteContext"><em>QgsReadWriteContext</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on 00:41 May 17, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> QGIS Python API</span>
+      v: 3.44
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      <dl>
+        <dt>Versions</dt>
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/master">master</a></dd>
+          
+        
+          
+          <dd><a href="https://qgis.org/pyqgis/4.0">4.0</a></dd>
+          
+        
+           <strong> 
+          <dd><a href="https://qgis.org/pyqgis/3.44">3.44</a></dd>
+           </strong> 
+        
+      </dl>
+      
+      
+      
+      <dl>
+        <dt>On QGIS Project</dt>
+          <dd>
+            <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">Project Home</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/pyqgis/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
+          </dd>
+          <dd>
+            <a href="https://github.com/qgis/QGIS/tree/release-3_44" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </dd>
+      </dl>
+      <hr/>
+    </div>
+  </div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>
